@@ -33,7 +33,7 @@ export default function TermsOfService() {
 
             <div className="text-base leading-relaxed [&_h2]:scroll-mt-24 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-slate-900 [&_p]:text-slate-600 [&_li]:text-slate-600 [&_strong]:font-semibold [&_strong]:text-slate-800 [&_section]:mb-10">
               <p className="mb-8 inline-block rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm text-slate-600">
-                Last updated: March 2026
+                Last updated: December 2026
               </p>
 
               <section className="mb-8">
@@ -182,13 +182,14 @@ export default function TermsOfService() {
 
               <section className="mb-8">
                 <h2 className="text-xl font-semibold mb-4">
-                  11. Dispute Resolution
+                  11. Governing Law and Dispute Resolution
                 </h2>
                 <p className="text-muted-foreground mb-4">
-                  Any disputes arising from these terms or our services shall
-                  first be attempted to be resolved through good-faith
-                  negotiation. If resolution cannot be reached, disputes shall
-                  be subject to the laws and courts of Turkey.
+                  These terms and our services are governed by Dutch law. Any
+                  disputes arising from these terms or our services shall first
+                  be attempted to be resolved through good-faith negotiation. If
+                  resolution cannot be reached, disputes shall be submitted to
+                  the competent court in the Netherlands.
                 </p>
               </section>
 
