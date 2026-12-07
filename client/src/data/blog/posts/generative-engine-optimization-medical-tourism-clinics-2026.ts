@@ -79,7 +79,7 @@ The goal is to be cited for your core procedures in your top two source countrie
 1. **Days 1–15: Audit and baseline.** Run the ten-question test above and record results. Check robots.txt, structured data and crawlability. Fix inconsistent facts across profiles.
 2. **Days 16–45: Publish the foundation.** Procedure pages with price ranges for your top three procedures, surgeon profiles, one FAQ page per procedure, llms.txt, schema markup on all of them. Server-render if needed.
 3. **Days 46–75: Corroborate.** Launch a systematic review request flow (ideally automated after treatment), claim and complete directory listings, pitch two or three case studies to medical tourism publications.
-4. **Days 76–90: Measure and expand.** Re-run the ten-question test. Add procedure pages for the next three treatments and translate the top pages into German and Arabic. Connect the WhatsApp number named in your pages to an AI agent so the enquiries the AI sends you are answered in under 3 seconds.
+4. **Days 76–90: Measure and expand.** Re-run the ten-question test. Add procedure pages for the next three treatments and translate the top pages into German and Arabic. Connect the WhatsApp number named in your pages to an AI agent so the enquiries the AI sends you are answered right away.
 
 That last step matters more than it looks. GEO changes where patients find you, not how fast you reply. A clinic that is recommended by ChatGPT at 23:00 and answers at 09:30 has handed the patient to the next clinic in the list. Webimot's [WhatsApp AI](/products/whatsapp-ai) is built for exactly this moment.
 
@@ -111,7 +111,7 @@ Technical fixes (crawler access, schema, consistent facts) can change AI answers
 - AI engines cite clinics that publish direct, specific, consistent facts: procedure pages, price ranges, surgeon credentials, FAQs and case studies.
 - Technical basics: allow AI crawlers, add MedicalClinic, Physician, MedicalProcedure and FAQPage schema, publish llms.txt, server-render content, keep facts identical everywhere.
 - Follow a 90-day plan: audit, publish the foundation, corroborate with reviews and directories, measure and expand.
-- Being recommended is only half the job; the enquiry still has to be answered within seconds.
+- Being recommended is only half the job; the enquiry still has to be answered right away.
 
-Webimot builds the publishing side (SEO blog articles and llms.txt for clinics) and the answering side (the WhatsApp AI Capture system) so that being found by AI turns into booked consultations. If you want to know where your clinic stands today, our free AI audit covers both within 3 days — [book your free AI audit](/contact) or explore [AI systems for clinics](/clinics).
+Webimot builds the publishing side (SEO blog articles and llms.txt for clinics) and the answering side (the WhatsApp AI Capture system) so that being found by AI turns into booked consultations. If you want to know where your clinic stands today, our free AI audit covers both within 3 days. The founder does it himself, and there is no commitment. [Get your free AI audit](/contact) or explore [AI systems for clinics](/clinics).
 `;

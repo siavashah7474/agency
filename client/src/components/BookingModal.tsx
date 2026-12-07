@@ -148,7 +148,7 @@ export default function BookingModal({
 
       toast({
         title: t("bookingModal.toast.successTitle", "Request received!"),
-        description: t("bookingModal.toast.successDescription", "We've emailed you a confirmation and will reply within a few hours with available times for your call."),
+        description: t("bookingModal.toast.successDescription", "We've emailed you a confirmation and will reply with available times for your first call."),
       });
 
       form.reset();
@@ -173,7 +173,7 @@ export default function BookingModal({
         <DialogHeader>
           <DialogTitle>{t("bookingModal.title", "Book Your Free AI Audit")}</DialogTitle>
           <DialogDescription>
-            {t("bookingModal.description", "Fill in the form — we'll reply within a few hours with available times for your free 30-minute strategy call.")}
+            {t("bookingModal.description", "Fill in the form and our founder will reply with available times for a short first call. Your free AI audit follows within 3 days of that call.")}
           </DialogDescription>
         </DialogHeader>
 
@@ -280,7 +280,7 @@ export default function BookingModal({
                   <FormLabel>{t("bookingModal.fields.message", "What's your main challenge?")} <span className="text-muted-foreground font-normal">{t("bookingModal.fields.optional", "(optional)")}</span></FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder={t("bookingModal.fields.messagePlaceholder", "e.g. We get leads from Facebook Ads but respond too slowly and lose them to competitors...")}
+                      placeholder={t("bookingModal.fields.messagePlaceholder", "e.g. We miss calls while we are with customers and nobody has time to follow up...")}
                       rows={3}
                       {...field}
                       disabled={isSubmitting}
@@ -307,7 +307,7 @@ export default function BookingModal({
                     {t("bookingModal.submitting", "Submitting...")}
                   </>
                 ) : (
-                  t("bookingModal.submit", "Book Strategy Call")
+                  t("bookingModal.submit", "Request my free audit")
                 )}
               </Button>
             </div>

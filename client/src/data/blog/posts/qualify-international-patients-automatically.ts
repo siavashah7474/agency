@@ -38,7 +38,7 @@ A well-designed automated pre-qualification flow for medical tourism looks like 
 
 ### Step 1: Instant acknowledgment
 
-When a patient sends their first message, they receive an immediate, personalised response in under 3 seconds. This isn't a generic "thank you for your enquiry": it's a response that acknowledges their specific question and sets the stage for a productive conversation.
+When a patient sends their first message, they receive an immediate, personalised response. This isn't a generic "thank you for your enquiry": it's a response that acknowledges their specific question and sets the stage for a productive conversation.
 
 Example: a patient who asks "how much does a hair transplant cost?" receives a response like: "Thank you for reaching out! Hair transplant costs at our clinic depend on the number of grafts needed, which varies by patient and is set by our doctor after reviewing your photos. Could I ask a couple of quick questions so our team can give you an accurate quote?"
 
@@ -92,7 +92,7 @@ The practical steps for implementing automated patient pre-qualification:
 - **Configure the AI**: the system needs to know your clinic's services, price ranges, tone, and boundaries (what questions to answer and what to pass to a coordinator or doctor, including every medical question)
 - **Test with real scenarios**: run test conversations simulating different patient types before going live
 
-With a done-for-you setup service, the system is live within 48 hours after onboarding. The clinic provides the information; the system is configured and tested before going live.
+With a done-for-you setup service, the clinic provides the information and the system is configured and tested before going live. How long that takes depends on the clinic; at Webimot the timeline comes with the quote.
 
 ## Measuring the Impact
 
@@ -104,9 +104,9 @@ Once automated pre-qualification is running, track these metrics monthly:
 - Time from first enquiry to first reply and to first coordinator contact (should drop sharply)
 - Consultation booking rate on qualified leads (should increase)
 
-The improvement comes not from getting more enquiries, but from converting a higher percentage of the enquiries you already have. Clinics can expect around 60% more consultations booked (not guaranteed), and coordinators save 40+ hours of manual messaging per month.
+The improvement comes not from getting more enquiries, but from converting a higher percentage of the enquiries you already have, with less manual messaging for coordinators.
 
-See how [Webimot's WhatsApp AI Agent](/products/whatsapp-ai) pre-qualifies patients on WhatsApp, or [book a free consultation](/contact).
+See how [Webimot's WhatsApp AI Agent](/products/whatsapp-ai) pre-qualifies patients on WhatsApp, or [get your free AI audit](/contact): in 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote, and no commitment.
 
 Related reading: [Why Hair Transplant Clinics Lose International Leads](/blog/why-clinics-lose-international-leads) and [WhatsApp Automation for Medical Tourism](/blog/whatsapp-automation-medical-tourism).
 `;

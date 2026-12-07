@@ -209,7 +209,7 @@ export const blogPosts: BlogPost[] = [
     slug: "ai-for-real-estate-agents-2026-lead-response-automation",
     title: "AI for Real Estate Agents in 2026: The 21:40 Portal Lead Test",
     seoTitle: "AI for Real Estate Agents 2026: Lead Response Guide",
-    excerpt: "AI for real estate agents answers portal leads in under 60 seconds, qualifies buyers, books viewings and follows up. The 21:40 lead, with and without AI.",
+    excerpt: "AI for real estate agents answers portal leads right away, qualifies buyers, books viewings and follows up. The 21:40 lead, with and without AI.",
     category: "Business Automation",
     date: "Oct 30, 2026",
     readTime: "10 min read",

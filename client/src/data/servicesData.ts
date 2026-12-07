@@ -10,312 +10,318 @@ interface ServiceData {
   faqs: { question: string; answer: string }[];
 }
 
+// No prices, plan tiers, go-live dates or promised results in this file. Pricing and the
+// timeline are quoted after the free AI audit; every service ends with the same cost answer.
+const costFaq = {
+  question: "What does it cost?",
+  answer: "Pricing is quoted after the free AI audit. The audit shows which systems and services would actually save you time, and the quote covers only those, so you see the full cost before you decide. The audit itself is free and there is no obligation to go ahead.",
+};
+
 export const serviceData: Record<string, ServiceData> = {
   "whatsapp-ai-agent": {
     title: "WhatsApp AI Agent",
-    tagline: "24/7 Intelligent Lead Handling & Booking Automation",
-    metaDescription: "AI WhatsApp agent for clinics that answers patient inquiries 24/7, qualifies leads, collects photos for your doctors, and books consultations automatically.",
-    what: "Our WhatsApp AI Agent is a sophisticated automation system that handles incoming messages on WhatsApp 24/7. It uses advanced AI to understand customer inquiries, qualify leads, collect and sort photos for your doctors with Vision AI, transcribe voice messages, and automatically book consultations. The system integrates with your calendar, CRM, and provides real-time dashboards for monitoring performance.",
-    why: "In the medical tourism and service industries, speed is everything. Fast replies win more leads. Our AI agent is designed to answer every enquiry in under 3 seconds, in the customer's language, and book consultations automatically - even when your team is asleep.",
+    tagline: "Every WhatsApp message answered right away, day or night",
+    metaDescription: "WhatsApp AI agent for small and local businesses: answers enquiries day or night, asks your qualifying questions and books appointments into your calendar.",
+    what: "The WhatsApp AI Agent answers the messages that arrive on your WhatsApp number, day or night. It replies to common questions, asks the qualifying questions you would ask, understands voice notes and books the appointment into your calendar. It connects to your calendar and CRM, and your team can take over any conversation.",
+    why: "Customers message when it suits them, often after hours or while you are with someone else. A message that waits for a reply is easy to lose to another business. The AI agent answers right away, in the customer's language, and hands over to a person whenever one is needed.",
     benefits: [
-      "Never miss a lead - every enquiry answered 24/7",
-      "Instant replies in multiple languages",
-      "AI photo pre-qualification for medical cases (never a diagnosis)",
-      "Automatic lead qualification and scoring",
-      "Direct calendar booking without human intervention",
-      "Less time spent by staff on repetitive questions",
-      "Complete conversation history and analytics"
+      "Every enquiry answered, day or night",
+      "Replies in 40+ languages",
+      "Qualifying questions asked the way you would ask them",
+      "Appointments booked straight into your calendar",
+      "Your team can take over any conversation",
+      "Less staff time spent on repeated questions",
+      "Full conversation history in one place"
     ],
     deliverables: [
-      "Fully configured WhatsApp Business API integration",
-      "Custom AI agent trained on your services",
-      "Voice-to-text transcription system",
-      "Vision AI photo pre-qualification",
-      "Lead qualification workflow",
+      "WhatsApp Business API set-up on your number",
+      "AI agent set up around your services and common questions",
+      "Voice notes transcribed and answered",
+      "Qualifying questions and hand-over rules",
       "Calendar booking integration",
       "CRM integration (optional)",
-      "Real-time dashboard",
-      "Training documentation",
-      "30 days of optimization support"
+      "Conversation dashboard",
+      "Go-live support and handover training"
     ],
     process: [
-      { title: "Discovery & Setup", description: "We analyze your business, define conversation flows, and set up the WhatsApp Business API" },
-      { title: "AI Training", description: "We train the AI on your services, pricing, FAQs, and typical customer questions" },
-      { title: "Integration", description: "Connect calendar, CRM, and other tools for seamless automation" },
-      { title: "Testing", description: "Testing with realistic scenarios before go-live" },
-      { title: "Launch & Monitor", description: "Go live with continuous monitoring and optimization for 30 days" },
-      { title: "Ongoing Support", description: "Regular updates, performance reviews, and AI improvements" }
+      { title: "Free AI audit", description: "Our founder reviews how messages are answered today and sends a written plan and a quote" },
+      { title: "Set-up", description: "We connect the WhatsApp Business API and define the conversation flows with you" },
+      { title: "Training the AI", description: "The AI learns your services, your common questions and when to hand over" },
+      { title: "Integration", description: "We connect your calendar, CRM and other tools" },
+      { title: "Testing", description: "We test with realistic conversations before go-live" },
+      { title: "Launch and handover", description: "Go-live support, training for your team and regular reviews afterwards" }
     ],
     faqs: [
       {
         question: "How long does setup take?",
-        answer: "The WhatsApp AI is live within 48 hours of onboarding, including AI training and testing. Wider builds with CRM and calendar integrations take 2–4 weeks."
+        answer: "It depends on what the free AI audit finds. One WhatsApp number connected to your calendar is a smaller job than a build with CRM integrations. You get the timeline together with the quote, before you commit to anything."
       },
       {
         question: "What languages does the AI support?",
-        answer: "The AI supports 40+ languages including English, Turkish, Arabic, Russian, German, and French. We can add custom languages as needed."
+        answer: "The AI can reply in 40+ languages, including English, Turkish, Arabic, Russian, German and French."
       },
       {
-        question: "Can the AI handle complex medical questions?",
-        answer: "The AI is trained on your specific services and can handle most common inquiries. For complex medical questions, it seamlessly escalates to your human team with full context."
-      },
-      {
-        question: "How does the photo pre-qualification work?",
-        answer: "The AI collects the photos patients send, checks they are complete and usable, and sorts them against rules your doctors define, so the doctor sees a prepared case. It never gives a diagnosis, a candidacy decision or a final price: those always come from your medical team."
+        question: "Can the AI answer medical questions?",
+        answer: "No. For healthcare centers the AI handles scheduling, reminders and routine questions. Anything medical goes to your staff, with the conversation so far, and the AI never diagnoses."
       },
       {
         question: "What happens if the AI doesn't understand something?",
-        answer: "The AI is designed to ask clarifying questions. If it still cannot help, it escalates to a human supervisor with complete conversation history and context."
-      }
+        answer: "It asks a clarifying question first. If it still cannot help, it hands over to a person on your team with the full conversation history."
+      },
+      costFaq
     ]
   },
   "seo-blog-generator": {
     title: "SEO Blog AI",
-    tagline: "Automated Content Creation & Publishing System",
-    metaDescription: "Automated SEO blog generator that writes, optimizes, and publishes 20-30 keyword-targeted posts per month on autopilot — no manual writing needed.",
-    what: "Our SEO Blog AI is an automated content marketing system that generates SEO-optimized blog posts based on your industry, keywords, and RSS feed sources. It handles everything from content generation to meta tag optimization, internal linking, scheduling, and publishing - all without manual intervention.",
-    why: "Content marketing is essential for SEO but extremely time-consuming. Writing each post by hand takes hours. Our AI system is built to generate 20-30 SEO-optimized posts a month, so your site keeps publishing without a content team.",
+    tagline: "Search-optimised articles written and published on a schedule",
+    metaDescription: "AI blog system for small and local businesses: researches keywords, drafts search-optimised articles and publishes them on a schedule you approve.",
+    what: "SEO Blog AI is a content system that drafts search-optimised articles for your website, based on your services, your area and the questions your customers search for. It handles keyword research, meta tags, internal links, scheduling and publishing. You can review every article before it goes live.",
+    why: "Articles that answer customers' questions help people find you on Google, but writing them takes hours most small teams do not have. The system keeps your site publishing on a steady schedule without a content team.",
     benefits: [
-      "20-30 SEO-optimized posts per month",
+      "Articles published on a steady schedule",
       "No manual writing or scheduling",
-      "Automatic keyword research and optimization",
-      "Internal linking for better SEO",
-      "Multi-language content generation",
-      "Consistent publishing schedule",
-      "Built-in plagiarism checking",
-      "Performance tracking and analytics"
+      "Keyword research built in",
+      "Internal links between related articles",
+      "Content in more than one language",
+      "Review mode: nothing goes live without your approval",
+      "Originality check on every article",
+      "Traffic and rankings tracked for you"
     ],
     deliverables: [
-      "Custom AI content engine setup",
-      "RSS feed integration",
-      "Keyword research system",
-      "Content templates for your niche",
-      "Auto-publishing integration",
+      "AI content engine set up for your business",
+      "RSS and source integration",
+      "Keyword research",
+      "Article templates for your services",
+      "Publishing integration with your website",
       "Internal linking automation",
-      "Meta tag optimization",
+      "Meta tag optimisation",
       "Performance dashboard",
       "Monthly content calendar",
-      "Training and documentation"
+      "Handover training"
     ],
     process: [
-      { title: "Industry Analysis", description: "We research your niche, competitors, and high-value keywords" },
-      { title: "AI Configuration", description: "Set up content templates, tone of voice, and SEO parameters" },
-      { title: "RSS & Source Setup", description: "Connect industry news sources and trending topics for content ideas" },
-      { title: "Testing Phase", description: "Generate sample posts for your review and approval" },
-      { title: "Launch", description: "Activate automated publishing with your approved schedule" },
-      { title: "Optimization", description: "Monitor performance and refine content strategy monthly" }
+      { title: "Research", description: "We research your services, your area, your competitors and the keywords worth targeting" },
+      { title: "AI set-up", description: "We configure the article templates, the tone of voice and the SEO settings" },
+      { title: "Sources", description: "We connect industry news sources and topic lists for article ideas" },
+      { title: "Sample articles", description: "You review and approve sample articles" },
+      { title: "Launch", description: "Publishing starts on the schedule you approved" },
+      { title: "Optimisation", description: "We review performance every month and adjust the topics" }
     ],
     faqs: [
       {
         question: "Is the content original?",
-        answer: "Yes, all content is generated by AI and passes plagiarism checks. We use advanced models to ensure uniqueness and quality."
+        answer: "Yes. Every article is written by AI for your site and passes an originality check before it is published."
       },
       {
         question: "Can I review posts before publishing?",
-        answer: "Absolutely. You can choose auto-publish or review mode where posts are saved as drafts for your approval."
+        answer: "Yes. You choose between automatic publishing and review mode, where articles are saved as drafts for your approval."
       },
       {
         question: "How does the AI know what to write about?",
-        answer: "The AI analyzes your RSS feeds, trending topics in your industry, keyword opportunities, and your content calendar to generate relevant posts."
+        answer: "It uses your services, the keywords we research, your content calendar and the sources we connect to choose topics your customers search for."
       },
       {
-        question: "What about SEO optimization?",
-        answer: "Every post is optimized with target keywords, meta descriptions, proper heading structure, internal links, and SEO-friendly URLs."
+        question: "What about SEO optimisation?",
+        answer: "Every article gets a target keyword, a meta description, a clear heading structure, internal links and a search-friendly URL."
       },
       {
-        question: "Can I customize the writing style?",
-        answer: "Yes, we train the AI on your preferred tone, style, and brand voice during setup. You can adjust this at any time."
-      }
+        question: "Can I customise the writing style?",
+        answer: "Yes. We set the AI up with your tone, style and brand voice, and you can adjust this at any time."
+      },
+      costFaq
     ]
   },
   "ai-ops-autopilot": {
     title: "AI Operations Autopilot",
-    tagline: "Plan, Coordinate & Automate Your Internal Business Operations",
-    metaDescription: "AI automation for business operations — handles invoices, HR tasks, meeting prep, and recurring admin on autopilot, using the tools you already have.",
-    what: "AI Operations Autopilot is an end-to-end internal automation system that handles the repetitive work that drains your team's time every day. From automatically sending invoice emails and payment reminders to managing HR onboarding checklists, scheduling internal meetings, and flagging overdue tasks — the system coordinates your back-office operations around the clock. It integrates with your existing tools (email, Google Workspace, Notion, Slack, HR platforms) and acts as a tireless operations coordinator that never misses a deadline.",
-    why: "Teams lose hours every week to administrative tasks that follow a predictable pattern — chasing invoices, sending reminder emails, assigning recurring tasks, updating spreadsheets, and manually escalating overdue items. These tasks don't require judgment; they require consistency. Our AI is built to handle them automatically, freeing your team to focus on work that actually moves the business forward.",
+    tagline: "Plan, coordinate and automate your internal operations",
+    metaDescription: "AI agents for daily admin in small businesses: invoice reminders, HR checklists, meeting prep and recurring tasks handled in the tools you already use.",
+    what: "AI Operations Autopilot is the part of the Operations system that takes over the repetitive admin your team does by hand every day. It sends invoice emails and payment reminders, runs HR onboarding checklists, schedules internal meetings and flags overdue tasks. It works inside the tools you already use, such as email, Google Workspace, Notion, Slack and HR platforms, and your team keeps every decision that needs a person.",
+    why: "Teams lose hours every week to admin that follows a predictable pattern: chasing invoices, sending reminder emails, assigning recurring tasks, updating spreadsheets and escalating overdue items by hand. These tasks need consistency, not judgement. The AI agents handle them automatically, so your team can spend its time on customers.",
     benefits: [
-      "Automated invoice generation and payment reminder emails",
-      "HR task automation — onboarding checklists, contract reminders, holiday tracking",
-      "Internal task planning with AI-assigned priorities and deadlines",
-      "Escalation workflows — overdue items automatically flagged to managers",
-      "Recurring admin tasks handled on schedule without manual intervention",
-      "Meeting scheduling and agenda preparation automation",
-      "Weekly internal status reports generated and distributed automatically"
+      "Invoice emails and payment reminders sent automatically",
+      "HR tasks automated: onboarding checklists, contract reminders, holiday tracking",
+      "Internal tasks planned with priorities and deadlines",
+      "Overdue items flagged to the right manager automatically",
+      "Recurring admin done on schedule without manual work",
+      "Meeting scheduling and agenda preparation automated",
+      "Weekly internal status report written and sent automatically"
     ],
     deliverables: [
-      "Business operations audit and workflow mapping",
+      "Operations review and workflow mapping",
       "Automated invoice email system with follow-up sequences",
       "HR automation workflows (onboarding, reminders, document collection)",
-      "Internal task management automation with priority scoring",
+      "Internal task automation with priority scoring",
       "Escalation and notification system for overdue items",
       "Recurring task scheduler (daily, weekly, monthly)",
       "Meeting and planning automation (agendas, summaries, action items)",
-      "Weekly internal report generation and distribution",
-      "Integration with email, Slack, Notion, Google Workspace, or equivalent",
-      "Training documentation and 30 days of optimization support"
+      "Weekly internal report, written and distributed",
+      "Integration with email, Slack, Notion, Google Workspace or equivalent",
+      "Go-live support and handover training for your team"
     ],
     process: [
-      { title: "Operations Audit", description: "We map every recurring task your team does manually — emails, reports, reminders, checklists, and escalations" },
-      { title: "Workflow Design", description: "We design automation workflows for each task, defining triggers, conditions, and output actions" },
-      { title: "AI Configuration", description: "We configure the AI to draft, send, and track communications and tasks using your tone and templates" },
-      { title: "Tool Integration", description: "Connect your email, Slack, HR platform, project management tools, and accounting software" },
-      { title: "Testing & Handover", description: "Test every workflow with real scenarios, then run in parallel with your team before full handover" },
-      { title: "Ongoing Optimization", description: "Monthly reviews to add new automations as your operations grow and evolve" }
+      { title: "Operations audit", description: "We map the recurring tasks your team does by hand: emails, reports, reminders, checklists and escalations. It starts with the free AI audit" },
+      { title: "Workflow design", description: "We design an automation for each task: the trigger, the conditions and the action" },
+      { title: "AI set-up", description: "We set the AI up to draft, send and track messages and tasks in your tone and with your templates" },
+      { title: "Tool integration", description: "We connect your email, Slack, HR platform, project tools and accounting software" },
+      { title: "Testing and handover", description: "We test every workflow with real scenarios and run it alongside your team before full handover" },
+      { title: "Ongoing optimisation", description: "Regular reviews to add new automations as your operations change" }
     ],
     faqs: [
       {
         question: "What kinds of tasks can this automate?",
-        answer: "Anything that follows a repeatable pattern: invoice emails, payment chasers, HR onboarding steps, contract renewal reminders, recurring meeting prep, internal status updates, task assignment, deadline escalations, and more."
+        answer: "Anything that follows a repeatable pattern: invoice emails, payment reminders, HR onboarding steps, contract renewal reminders, recurring meeting prep, internal status updates, task assignment and deadline escalations."
       },
       {
         question: "What tools does it integrate with?",
-        answer: "We integrate with Gmail, Outlook, Google Workspace, Slack, Notion, Trello, Asana, ClickUp, QuickBooks, Xero, HubSpot, and most major business tools via API or automation middleware."
+        answer: "Gmail, Outlook, Google Workspace, Slack, Notion, Trello, Asana, ClickUp, QuickBooks, Xero, HubSpot and most other business tools that offer an API or work with automation middleware."
       },
       {
         question: "Do we need to change how we currently work?",
-        answer: "No. We build automations around your existing tools and workflows. Your team keeps using the same platforms — the AI just handles the repetitive parts in the background."
+        answer: "No. We build the automations around your existing tools and workflows. Your team keeps using the same platforms, and the AI handles the repetitive parts in the background."
       },
       {
         question: "How long does it take to set up?",
-        answer: "Invoice and reminder automations are usually the first to go live. We plan for full automation of all workflows in about 3-4 weeks."
+        answer: "It depends on what the free AI audit finds. A single invoice-reminder workflow is a much smaller job than automating finance, HR and operations together. You get the timeline together with the quote, before you commit to anything."
       },
       {
-        question: "Can the AI handle different departments — finance, HR, and operations?",
-        answer: "Yes. We build department-specific workflows. Finance gets invoice and payment automation, HR gets onboarding and compliance reminders, and operations gets task coordination and escalation workflows — all running in parallel."
-      }
+        question: "Can the AI handle different departments, such as finance, HR and operations?",
+        answer: "Yes. We build workflows for each department. Finance gets invoice and payment automation, HR gets onboarding and compliance reminders, and operations gets task coordination and escalation workflows, all running side by side."
+      },
+      costFaq
     ]
   },
   "meta-ads": {
     title: "Meta Ads Management",
-    tagline: "Facebook & Instagram Advertising, Managed for You",
-    metaDescription: "Meta Ads management for clinics and medical tourism businesses. We plan, build, and optimise your Facebook and Instagram campaigns and report weekly.",
-    what: "Professional management of your Facebook and Instagram advertising campaigns. We handle everything from strategy and creative to targeting, optimization, and reporting. We use AI tools alongside hands-on optimisation to get more from your ad spend.",
-    why: "Meta's advertising platform is powerful but complex. Without careful setup and tracking, ad budget is easily wasted. We structure, test, and optimise campaigns continuously, aiming for qualified leads at a lower cost.",
+    tagline: "Facebook and Instagram ads, managed for you in your own ad account",
+    metaDescription: "Meta Ads management for small and local businesses: Facebook and Instagram campaigns in your own ad account, with every new lead answered right away.",
+    what: "We manage your Facebook and Instagram advertising: strategy, creatives, targeting, optimisation and reporting. Campaigns run in your own ad account, and new leads can go straight into the Capture system, so each one gets a reply right away.",
+    why: "Meta's advertising platform is easy to get wrong. Without careful set-up and tracking, the budget goes on clicks that never become customers. We structure, test and optimise the campaigns continuously and measure them by booked appointments and jobs, not clicks.",
     benefits: [
-      "Campaigns optimised toward cost per qualified lead",
-      "Professional ad creative and copywriting",
-      "Advanced targeting and audience research",
-      "A/B testing and optimization",
-      "Detailed performance reporting",
+      "Campaigns measured by bookings, not clicks",
+      "Ad creatives and copy written for your business",
+      "Audience research and local targeting",
+      "Regular A/B testing",
+      "Weekly report in plain language",
       "Retargeting campaigns",
-      "Lead generation funnels",
-      "Conversion tracking setup"
+      "Lead forms and click-to-WhatsApp ads",
+      "Conversion tracking set-up"
     ],
     deliverables: [
-      "Complete campaign strategy",
+      "Campaign strategy",
       "Audience research and targeting",
-      "Ad creative design (5-10 variants)",
+      "Ad creative design",
       "Ad copywriting",
-      "Campaign setup and launch",
-      "Daily monitoring and optimization",
+      "Campaign set-up and launch",
+      "Ongoing monitoring and optimisation",
       "A/B testing",
       "Weekly performance reports",
-      "Monthly strategy calls",
-      "Conversion tracking setup"
+      "Regular review calls",
+      "Conversion tracking set-up"
     ],
     process: [
-      { title: "Strategy Development", description: "We analyze your business, competitors, and define campaign objectives" },
-      { title: "Audience Research", description: "Identify and segment your ideal customers on Meta platforms" },
-      { title: "Creative Production", description: "Design compelling ad visuals and write persuasive copy" },
-      { title: "Campaign Launch", description: "Set up tracking, launch campaigns with optimized targeting" },
-      { title: "Optimization", description: "Daily monitoring and adjustments for maximum performance" },
-      { title: "Scaling", description: "Gradually increase budget on winning campaigns while maintaining ROI" }
+      { title: "Strategy", description: "We look at your business, your area and your competitors and set the campaign goals" },
+      { title: "Audience research", description: "We identify the customers you want more of and how to reach them on Facebook and Instagram" },
+      { title: "Creative production", description: "We design the ads and write the copy" },
+      { title: "Campaign launch", description: "We set up tracking and launch the campaigns in your own ad account" },
+      { title: "Optimisation", description: "We monitor the campaigns and move budget to what brings bookings" },
+      { title: "Review", description: "A weekly report and regular reviews of what to change next" }
     ],
     faqs: [
       {
-        question: "What's the minimum ad spend?",
-        answer: "We recommend a minimum of €500/month in ad spend to have enough data for optimization. This is separate from our management fee."
+        question: "How much should I spend on ads?",
+        answer: "That depends on your area, your service and your goals. The ad spend is yours and is paid directly to Meta. Our management fee is separate and is quoted after the free AI audit."
       },
       {
         question: "How long until I see results?",
-        answer: "Campaigns need time to gather data. Expect the first few weeks to be a learning phase, with optimisation continuing over the following 2-3 months. Results depend on your market, offer, and budget."
+        answer: "Campaigns need time to gather data. The first weeks are a learning phase, and optimisation continues after that. Results depend on your area, your offer and your budget, and we do not promise a cost per lead."
       },
       {
         question: "Do you create ad visuals?",
-        answer: "Yes, all plans include professionally designed ad creatives. Scale plans also include video ad production."
+        answer: "Yes. Ad creatives and copy are part of the service."
       },
       {
-        question: "Can you target international audiences?",
-        answer: "Yes. We set up international targeting by country and language, which suits medical tourism and real estate campaigns."
+        question: "Can you target my local area?",
+        answer: "Yes. Campaigns are targeted to the area you serve: a radius around your address, a city or a list of postcodes."
       },
       {
         question: "What if the ads don't perform?",
-        answer: "We continuously test and optimize. If campaigns underperform, we revise strategy, creative, and targeting and tell you plainly what we are changing and why."
-      }
+        answer: "We test and optimise continuously. If campaigns underperform, we revise the strategy, creatives and targeting and tell you plainly what we are changing and why."
+      },
+      costFaq
     ]
   },
   "google-ads": {
     title: "Google Ads Management",
-    tagline: "Search & Display Advertising That Converts",
-    metaDescription: "Google Ads management for medical tourism clinics. We build Search, Display, and YouTube campaigns for high-intent searches, with tracking.",
-    what: "Professional Google Ads management including Search, Display, and YouTube advertising. We create data-driven campaigns that put your business in front of customers actively searching for your services. From keyword research to ad creation and optimization, we handle everything.",
-    why: "Your potential customers are searching on Google right now. Google Ads puts your business in front of them at the moment they are looking. We build and manage campaigns around high-intent keywords, with conversion tracking so you can see what each lead costs.",
+    tagline: "Search ads for people already looking for what you offer",
+    metaDescription: "Google Ads management for small and local businesses: search campaigns for people already looking for what you offer, tracked to the booking.",
+    what: "We manage your Google Ads: keyword research, campaign structure, ad copy, tracking and optimisation. Campaigns run in your own ad account and put your business in front of people who are searching for your service in your area.",
+    why: "Your potential customers are searching on Google right now. Google Ads shows your business at the moment they are looking. We build the campaigns around searches with buying intent and set up conversion tracking, so you can see which campaigns bring booked appointments and jobs.",
     benefits: [
-      "Immediate visibility in Google search results",
-      "Pay only for clicks from interested prospects",
-      "Advanced keyword targeting",
-      "Geographic and demographic targeting",
-      "Retargeting across Google network",
-      "Detailed conversion tracking",
+      "Visible on Google for the searches that matter to you",
+      "You pay for clicks, not for impressions",
+      "Keyword targeting by buying intent",
+      "Location targeting: radius, city or postcode",
+      "Remarketing to past visitors",
+      "Conversion tracking to the booking",
       "Ongoing bid and keyword optimisation",
-      "Scalable campaigns"
+      "Weekly report in plain language"
     ],
     deliverables: [
-      "Comprehensive keyword research",
+      "Keyword research",
       "Competitor analysis",
-      "Ad copywriting (multiple variants)",
+      "Ad copywriting (several variants)",
       "Landing page recommendations",
-      "Campaign structure and setup",
-      "Conversion tracking implementation",
-      "Daily bid optimization",
+      "Campaign structure and set-up",
+      "Conversion tracking",
+      "Ongoing bid optimisation",
       "Quality Score improvements",
       "Weekly performance reports",
-      "Monthly strategy sessions"
+      "Regular review calls"
     ],
     process: [
-      { title: "Keyword Research", description: "Identify high-intent keywords your customers are searching for" },
-      { title: "Campaign Structure", description: "Build organized campaigns and ad groups for maximum relevance" },
-      { title: "Ad Creation", description: "Write compelling ads that drive clicks and conversions" },
-      { title: "Tracking Setup", description: "Implement conversion tracking and analytics" },
-      { title: "Launch & Monitor", description: "Go live and monitor performance closely" },
-      { title: "Optimize", description: "Continuous testing and optimization for better results" }
+      { title: "Keyword research", description: "We find the searches with buying intent that your customers make" },
+      { title: "Campaign structure", description: "We build campaigns and ad groups by service and area" },
+      { title: "Ad creation", description: "We write the ads for each service" },
+      { title: "Tracking set-up", description: "We set up conversion tracking and analytics" },
+      { title: "Launch and monitor", description: "We go live in your own ad account and watch performance closely" },
+      { title: "Optimise", description: "We keep testing and move budget to what brings bookings" }
     ],
     faqs: [
       {
         question: "How much should I spend on Google Ads?",
-        answer: "It depends on your industry and goals. We typically recommend starting with €1,000-2,000/month and scaling up once the campaigns show a return."
+        answer: "That depends on your area, your service and your goals. The ad spend is yours and is paid directly to Google. Our management fee is separate and is quoted after the free AI audit."
       },
       {
         question: "What's the difference between Search and Display?",
-        answer: "Search ads appear when people search for your keywords. Display ads show on websites across Google's network. We typically recommend starting with Search for direct response."
+        answer: "Search ads appear when people search for your keywords. Display ads show on websites across Google's network. We usually recommend starting with Search, because those people are already looking."
       },
       {
         question: "How do you measure success?",
-        answer: "We track clicks, conversions, cost per conversion, and ROI. Success means achieving your business goals at an acceptable cost per acquisition."
+        answer: "We track clicks, leads, bookings and the cost of each. We measure campaigns by booked appointments and jobs, not clicks."
       },
       {
-        question: "Can you beat my competitors?",
-        answer: "We use competitive intelligence and optimization techniques to improve your ad position while maintaining profitable economics."
+        question: "Can you promise results?",
+        answer: "No. Results depend on your area, your offer, your budget and your competitors. We tell you plainly what the numbers show and what we are changing."
       },
       {
         question: "Do I need a landing page?",
-        answer: "For best results, yes. We can provide recommendations or work with your existing pages to improve conversion rates."
-      }
+        answer: "A landing page that matches the ad helps. We review your existing pages and tell you what each one needs before launch."
+      },
+      costFaq
     ]
   },
   "website-development": {
     title: "Website Development",
-    tagline: "Fast, Beautiful, Conversion-Optimized Websites",
-    metaDescription: "Custom website design for clinics and medical tourism businesses. Fast, mobile-ready, SEO-optimized sites built to convert visitors into booked patients.",
-    what: "We build modern, responsive websites that look stunning and convert visitors into customers. Using the latest technologies and best practices, we create fast-loading, mobile-friendly websites optimized for search engines and user experience. From simple landing pages to complex multi-page sites.",
-    why: "Your website is often the first impression customers have of your business. A slow, outdated, or confusing website drives customers away. Our conversion-focused approach ensures your website not only looks professional but actually drives business results.",
+    tagline: "Fast, clear websites that turn visitors into enquiries",
+    metaDescription: "Websites for small and local businesses, healthcare centers and real estate agencies: fast, mobile-ready and built so visitors call, message or book.",
+    what: "We build modern, responsive websites for small and local businesses. Each site loads fast, works on every device, is structured for search engines and makes it easy for a visitor to call, message or book. We build anything from a single landing page to a full multi-page site.",
+    why: "Your website is often the first impression a customer has of your business. A slow, outdated or confusing site sends them elsewhere. We design every page around the next step you want the visitor to take. Website chat and contact forms can be connected to the Capture system, so every enquiry gets a reply right away.",
     benefits: [
       "Professional, modern design",
       "Mobile-responsive on all devices",
-      "Fast loading speed (< 3 seconds)",
-      "SEO-optimized structure",
-      "Conversion-focused layout",
+      "Fast loading on mobile and desktop",
+      "SEO-ready structure",
+      "A clear next step on every page",
       "Easy content management",
       "Security and SSL included",
       "Analytics integration"
@@ -325,123 +331,125 @@ export const serviceData: Record<string, ServiceData> = {
       "Responsive development",
       "Content management system",
       "Contact forms",
-      "Google Analytics setup",
-      "SEO optimization",
+      "Google Analytics set-up",
+      "SEO optimisation",
       "SSL certificate",
-      "One month of updates",
-      "Training documentation",
+      "Go-live support",
+      "Handover training for your team",
       "Source code and assets"
     ],
     process: [
-      { title: "Discovery", description: "Understand your business, goals, and target audience" },
-      { title: "Design", description: "Create custom mockups and get your approval" },
-      { title: "Development", description: "Build your website with clean, modern code" },
-      { title: "Content", description: "Add all content, images, and copy" },
-      { title: "Testing", description: "Test on all devices and browsers for quality" },
-      { title: "Launch", description: "Deploy your website and provide training" }
+      { title: "Discovery", description: "We learn about your business, your goals and your customers" },
+      { title: "Design", description: "We create custom mockups for your approval" },
+      { title: "Development", description: "We build the site with clean, modern code" },
+      { title: "Content", description: "We add the content, images and copy" },
+      { title: "Testing", description: "We test on all devices and browsers" },
+      { title: "Launch", description: "We put the site live and train your team" }
     ],
     faqs: [
       {
         question: "How long does it take?",
-        answer: "Landing pages take 2 weeks, business sites 4-6 weeks, and custom projects vary based on complexity."
+        answer: "It depends on the size of the site: a single landing page is a much smaller job than a full multi-page site. You get the timeline together with the quote, before you commit to anything."
       },
       {
         question: "Can I update the website myself?",
-        answer: "Yes, we include a user-friendly content management system and provide training so you can make updates easily."
+        answer: "Yes. The site comes with a content management system, and we train you so you can make updates yourself."
       },
       {
         question: "Is hosting included?",
-        answer: "Hosting is separate but we can recommend reliable providers or manage hosting for you at an additional cost."
+        answer: "Hosting is separate. We can recommend reliable providers or manage hosting for you. If you want us to manage it, that is included in the quote."
       },
       {
         question: "Will my website be mobile-friendly?",
-        answer: "Absolutely. All websites are fully responsive and optimized for mobile devices."
+        answer: "Yes. Every website is fully responsive and optimised for mobile devices."
       },
       {
         question: "What if I need changes after launch?",
-        answer: "All packages include post-launch support. Additional changes can be made at our standard hourly rate or through a maintenance package."
-      }
+        answer: "Every launch includes go-live support and handover training. Ongoing changes and maintenance can be included in the quote."
+      },
+      costFaq
     ]
   },
   "seo": {
     title: "SEO Services",
-    tagline: "Rank Higher & Drive Organic Traffic",
-    metaDescription: "SEO services for medical tourism clinics and businesses. Technical SEO, content strategy, and link building to rank higher and drive organic leads.",
-    what: "Comprehensive search engine optimization services to improve your website's visibility in Google and other search engines. We handle technical SEO, on-page optimization, content strategy, link building, and local SEO to help you rank higher for valuable keywords.",
-    why: "Most people never look past the first page of search results. If you're not ranking there, most potential customers won't find you. Our SEO work is aimed at improving your rankings, bringing in qualified organic traffic, and reducing your dependence on paid advertising.",
+    tagline: "Be found on Google by customers in your area",
+    metaDescription: "SEO for small and local businesses: technical fixes, on-page work, content and local SEO, including your Google Business Profile, with monthly reports.",
+    what: "Search engine optimisation for your website: technical SEO, on-page optimisation, content, link building and local SEO. The work is aimed at the searches your customers actually make, such as your service plus your town.",
+    why: "Most people do not look past the first page of search results. If your business is not there, many potential customers will not find you. SEO work is aimed at better visibility for the searches that matter and less dependence on paid advertising. It takes time, and nobody can promise a position.",
     benefits: [
-      "Higher search engine rankings",
-      "Increased organic traffic",
-      "Better quality leads",
-      "Reduced advertising costs",
-      "Improved website authority",
-      "Long-term sustainable results",
-      "Competitive advantage",
-      "Better user experience"
+      "Work aimed at the searches your customers make",
+      "Technical problems found and fixed",
+      "Pages and content improved for search and for readers",
+      "Local SEO, including your Google Business Profile",
+      "Links built from relevant websites",
+      "Monthly ranking and traffic reports",
+      "Less dependence on paid advertising over time",
+      "A better experience for visitors"
     ],
     deliverables: [
-      "Comprehensive SEO audit",
+      "SEO audit",
       "Keyword research and strategy",
       "Technical SEO fixes",
-      "On-page optimization",
-      "Content optimization",
-      "Link building campaign",
+      "On-page optimisation",
+      "Content optimisation",
+      "Link building",
       "Local SEO (if applicable)",
       "Monthly ranking reports",
       "Traffic and conversion analytics",
-      "Ongoing optimization"
+      "Ongoing optimisation"
     ],
     process: [
-      { title: "Audit", description: "Analyze your current SEO performance and identify opportunities" },
-      { title: "Strategy", description: "Develop a customized SEO strategy for your business" },
-      { title: "Technical SEO", description: "Fix technical issues affecting your rankings" },
-      { title: "On-Page", description: "Optimize pages, content, and metadata" },
-      { title: "Link Building", description: "Build high-quality backlinks to increase authority" },
-      { title: "Monitor & Refine", description: "Track rankings and continuously optimize" }
+      { title: "Audit", description: "We analyse your current search performance and find the opportunities" },
+      { title: "Strategy", description: "We write an SEO plan for your business and your area" },
+      { title: "Technical SEO", description: "We fix the technical issues that hold your pages back" },
+      { title: "On-page", description: "We optimise pages, content and metadata" },
+      { title: "Link building", description: "We build links from relevant, trustworthy websites" },
+      { title: "Monitor and refine", description: "We track rankings and keep adjusting" }
     ],
     faqs: [
       {
         question: "How long until I see results?",
-        answer: "SEO is a long-term strategy. It usually takes a few months before changes show in rankings, and longer for competitive keywords. Timelines depend on your market and starting point."
+        answer: "SEO is long-term work. It usually takes a few months before changes show in rankings, and longer for competitive keywords. Timelines depend on your market and your starting point."
       },
       {
-        question: "Can you guarantee #1 rankings?",
-        answer: "No ethical SEO company can guarantee specific rankings. We focus on improving your overall visibility and driving qualified traffic."
+        question: "Can you promise a number 1 ranking?",
+        answer: "No. Nobody controls Google's rankings, and we do not promise positions. We work on your overall visibility and on bringing in qualified visitors."
       },
       {
         question: "What's the difference between local and national SEO?",
-        answer: "Local SEO targets customers in specific geographic areas. National SEO targets broader keywords across the country or internationally."
+        answer: "Local SEO targets customers in a specific area, for example through your Google Business Profile. National SEO targets broader keywords across a country or internationally."
       },
       {
         question: "Do you create content?",
-        answer: "Yes, SEO requires quality content. We can optimize your existing content or create new content as part of our strategy."
+        answer: "Yes. We can optimise your existing content or write new content as part of the plan."
       },
       {
         question: "What if my rankings drop?",
-        answer: "Rankings fluctuate naturally. We monitor continuously and respond quickly to any significant changes with strategy adjustments."
-      }
+        answer: "Rankings move naturally. We monitor them and respond to any significant change with adjustments."
+      },
+      costFaq
     ]
   },
   "content-creation": {
     title: "Social Media Content Creation",
-    tagline: "Engaging Content That Drives Results",
-    metaDescription: "Professional social media content creation for clinics and businesses. Strategy, graphics, copywriting, and daily scheduling handled for you.",
-    what: "Professional social media content creation and management services. We create compelling posts, graphics, videos, and stories for your social media channels. From strategy to creation to scheduling, we handle everything to keep your brand active and engaging online.",
-    why: "Consistent, quality social media content is essential for building brand awareness and engaging customers. But creating content daily is time-consuming. Our team ensures your channels stay active with professional content that resonates with your audience and drives engagement.",
+    tagline: "Regular, on-brand posts without the daily work",
+    metaDescription: "Social media content for small and local businesses: strategy, graphics, copywriting and scheduling handled for you, with your approval before posting.",
+    what: "We plan, create and schedule the content for your social media channels: posts, graphics, short videos and stories. You approve the content calendar before anything goes out, and we keep your profiles active and consistent.",
+    why: "Customers check your social profiles before they call. A profile that has been quiet for months makes a business look closed. Creating content every week takes time most small teams do not have, so we take it over.",
     benefits: [
-      "Professional, branded content",
-      "Consistent posting schedule",
-      "Increased engagement",
-      "Time savings",
-      "Multi-platform management",
+      "Professional content in your brand's style",
+      "A consistent posting schedule",
+      "Content built around what your customers ask",
+      "Time back for your team",
+      "Several platforms managed together",
       "Hashtag research",
-      "Community management",
-      "Performance analytics"
+      "Community management (optional)",
+      "Monthly performance report"
     ],
     deliverables: [
       "Content strategy",
       "Monthly content calendar",
-      "15-30 posts per month",
+      "Posts on an agreed monthly schedule",
       "Custom graphics",
       "Copywriting",
       "Hashtag research",
@@ -451,56 +459,57 @@ export const serviceData: Record<string, ServiceData> = {
       "Strategy adjustments"
     ],
     process: [
-      { title: "Brand Analysis", description: "Understand your brand, audience, and goals" },
-      { title: "Strategy Development", description: "Create content themes and posting schedule" },
-      { title: "Content Creation", description: "Design graphics and write compelling copy" },
-      { title: "Approval", description: "Review and approve content before scheduling" },
-      { title: "Scheduling", description: "Schedule posts for optimal engagement times" },
-      { title: "Management", description: "Monitor performance and engage with audience" }
+      { title: "Brand analysis", description: "We learn about your brand, your customers and your goals" },
+      { title: "Strategy", description: "We set the content themes and the posting schedule" },
+      { title: "Content creation", description: "We design the graphics and write the copy" },
+      { title: "Approval", description: "You review and approve the content before it is scheduled" },
+      { title: "Scheduling", description: "We schedule the posts for the times your audience is online" },
+      { title: "Management", description: "We monitor performance and adjust the plan" }
     ],
     faqs: [
       {
         question: "What platforms do you manage?",
-        answer: "We manage Instagram, Facebook, LinkedIn, Twitter/X, TikTok, and YouTube depending on your package."
+        answer: "Instagram, Facebook, LinkedIn, Twitter/X, TikTok and YouTube. We agree with you which ones are worth your time."
       },
       {
         question: "Can I review content before posting?",
-        answer: "Yes, we provide content calendars for your approval before scheduling anything."
+        answer: "Yes. You get the content calendar for approval before anything is scheduled."
       },
       {
         question: "Do you respond to comments?",
-        answer: "Community management is included in Growth and Scale plans. We can add it to Starter for an additional fee."
+        answer: "If you want us to. Community management is optional and is included in the quote when you ask for it."
       },
       {
         question: "What about video content?",
-        answer: "Growth plans include simple video editing. Scale plans include professional video production."
+        answer: "Video editing and video production can be part of the service. Tell us what you need and it is included in the quote."
       },
       {
         question: "How do you measure success?",
-        answer: "We track engagement rate, follower growth, reach, and website clicks. Monthly reports show all key metrics."
-      }
+        answer: "We track engagement rate, follower growth, reach and website clicks. A monthly report shows all the key metrics."
+      },
+      costFaq
     ]
   },
   "branding": {
     title: "Branding & Identity",
-    tagline: "Build a Memorable Brand That Stands Out",
-    metaDescription: "Complete brand identity design for clinics and businesses. Logo, color palette, typography, and brand guidelines that build patient trust and stand out.",
-    what: "Complete brand identity development services including logo design, color palette, typography, brand guidelines, and visual assets. We help you create a cohesive, professional brand that resonates with your target audience and differentiates you from competitors.",
-    why: "Your brand is more than a logo - it's how customers perceive your business. A strong brand builds trust, commands premium pricing, and makes marketing more effective. Our strategic approach ensures your brand accurately reflects your values and appeals to your ideal customers.",
+    tagline: "A clear, consistent brand your customers recognise",
+    metaDescription: "Brand identity design for small and local businesses: logo, colour palette, typography and brand guidelines that keep your business consistent everywhere.",
+    what: "Complete brand identity development: logo design, colour palette, typography, brand guidelines and visual assets. You get a consistent, professional brand that fits your customers and sets you apart from competitors.",
+    why: "Your brand is more than a logo. It is how customers see your business, from the sign on your door to your website and your WhatsApp profile. A clear, consistent brand builds trust and makes your marketing easier to recognise.",
     benefits: [
       "Professional, memorable brand identity",
-      "Stand out from competitors",
-      "Build customer trust",
-      "Consistent brand presence",
-      "Premium positioning",
+      "A clear difference from competitors",
+      "A brand that builds customer trust",
+      "The same look on every channel",
+      "Clear positioning",
       "Marketing clarity",
-      "Scalable visual system",
+      "A visual system that grows with you",
       "Brand guidelines for consistency"
     ],
     deliverables: [
       "Brand strategy session",
       "Logo design (3 concepts)",
-      "Color palette",
+      "Colour palette",
       "Typography system",
       "Brand guidelines document",
       "Business card design",
@@ -510,48 +519,49 @@ export const serviceData: Record<string, ServiceData> = {
       "Usage guidelines"
     ],
     process: [
-      { title: "Discovery", description: "Deep dive into your business, values, and target audience" },
-      { title: "Research", description: "Analyze competitors and market positioning" },
-      { title: "Concepts", description: "Create multiple logo and brand concepts" },
-      { title: "Refinement", description: "Refine chosen concept based on feedback" },
-      { title: "System Development", description: "Develop complete visual identity system" },
-      { title: "Guidelines", description: "Create comprehensive brand guidelines" }
+      { title: "Discovery", description: "We learn about your business, your values and your customers" },
+      { title: "Research", description: "We analyse competitors and market positioning" },
+      { title: "Concepts", description: "We create several logo and brand concepts" },
+      { title: "Refinement", description: "We refine the chosen concept based on your feedback" },
+      { title: "System development", description: "We develop the complete visual identity system" },
+      { title: "Guidelines", description: "We write the brand guidelines" }
     ],
     faqs: [
       {
         question: "How long does branding take?",
-        answer: "Starter package takes 2 weeks, Growth takes 4 weeks, and Scale takes 6 weeks from kickoff to final delivery."
+        answer: "It depends on the scope: a logo and colour palette is a smaller job than a full identity with guidelines and templates. You get the timeline together with the quote, before you commit to anything."
       },
       {
         question: "What if I don't like the designs?",
-        answer: "We include multiple revisions and work closely with you until you're completely satisfied with the result."
+        answer: "The process includes revision rounds, and we work closely with you until the result is right."
       },
       {
         question: "Do I own the brand files?",
-        answer: "Yes, upon final payment you receive all source files and full ownership of your brand assets."
+        answer: "Yes. You receive all source files and full ownership of your brand assets."
       },
       {
         question: "Can you refresh my existing brand?",
-        answer: "Absolutely. We can modernize your existing brand while maintaining recognition, or create a completely new identity."
+        answer: "Yes. We can modernise your existing brand while keeping it recognisable, or create a completely new identity."
       },
       {
         question: "What about trademark?",
         answer: "We design unique logos and check basic availability, but trademark registration is separate and handled by legal professionals."
-      }
+      },
+      costFaq
     ]
   },
   "funnel-automation": {
     title: "Funnel Automation",
-    tagline: "Convert More Visitors Into Customers",
-    metaDescription: "Sales funnel automation for clinics and businesses. Landing pages, email sequences, and CRM workflows that turn visitors into paying patients automatically.",
-    what: "Complete sales funnel development and automation. We build high-converting landing pages, email sequences, and automation workflows that guide prospects from first click to paying customer. Integration with CRM, email marketing, and payment systems included.",
-    why: "Most website visitors leave without taking action, and many businesses have no follow-up system for the ones who do. Automated funnels make sure every lead is nurtured, educated, and guided toward purchase - even while you sleep.",
+    tagline: "A clear path from first click to booked customer",
+    metaDescription: "Sales funnel automation for small and local businesses: landing pages, follow-up sequences and CRM workflows that take a lead from first click to booking.",
+    what: "Complete sales funnel development and automation. We build the landing pages, the email sequences and the automation workflows that take a prospect from the first click to a booked appointment or a purchase. CRM, email marketing and payment integrations are included.",
+    why: "Most website visitors leave without taking action, and many businesses have no follow-up for the ones who do. An automated funnel makes sure every lead gets a reply and a follow-up across WhatsApp, email and SMS until they book or opt out, day or night.",
     benefits: [
       "A clear path from first click to purchase",
       "Automated follow-up sequences",
-      "Lead nurturing on autopilot",
+      "No lead forgotten after the first message",
       "Better lead qualification",
-      "Scalable sales process",
+      "A sales process that does not depend on memory",
       "Detailed conversion tracking"
     ],
     deliverables: [
@@ -560,146 +570,148 @@ export const serviceData: Record<string, ServiceData> = {
       "Email sequence copywriting (5-10 emails)",
       "Thank you and confirmation pages",
       "CRM integration",
-      "Email marketing setup",
+      "Email marketing set-up",
       "Payment integration",
       "Analytics and tracking",
-      "A/B testing setup",
-      "30 days optimization support"
+      "A/B testing set-up",
+      "Optimisation after launch"
     ],
     process: [
-      { title: "Strategy", description: "Map out your customer journey and funnel stages" },
-      { title: "Landing Pages", description: "Design and build high-converting landing pages" },
-      { title: "Email Sequences", description: "Write persuasive email sequences for each stage" },
-      { title: "Integration", description: "Connect CRM, email, payment, and other tools" },
-      { title: "Testing", description: "Test entire funnel flow and fix any issues" },
-      { title: "Optimize", description: "Launch and optimize based on conversion data" }
+      { title: "Strategy", description: "We map your customer journey and the funnel stages" },
+      { title: "Landing pages", description: "We design and build the landing pages" },
+      { title: "Email sequences", description: "We write the email sequences for each stage" },
+      { title: "Integration", description: "We connect CRM, email, payment and other tools" },
+      { title: "Testing", description: "We test the whole funnel and fix any issues" },
+      { title: "Optimise", description: "We launch and optimise based on conversion data" }
     ],
     faqs: [
       {
         question: "What platforms do you build funnels on?",
-        answer: "We work with most major platforms including ClickFunnels, Unbounce, WordPress, and custom solutions depending on your needs."
+        answer: "We work with most major platforms, including ClickFunnels, Unbounce and WordPress, and with custom builds, depending on your needs."
       },
       {
         question: "Do you write the email copy?",
-        answer: "Yes, all packages include professional email copywriting."
+        answer: "Yes. Writing the emails is part of the service."
       },
       {
         question: "Can you integrate with my CRM?",
-        answer: "Yes, we integrate with major CRMs including HubSpot, Salesforce, Pipedrive, and others."
+        answer: "Yes. We integrate with HubSpot, Salesforce, Pipedrive and other major CRMs."
       },
       {
         question: "How long until I see results?",
-        answer: "The funnel starts collecting data as soon as it launches. We plan 30-60 days of optimisation as that data comes in. Results depend on your traffic and offer."
+        answer: "The funnel starts collecting data as soon as it launches, and we keep optimising as that data comes in. Results depend on your traffic and your offer."
       },
       {
         question: "What if my funnel doesn't convert?",
-        answer: "We include an optimisation period. We review the data with you, find where people drop off, and change pages and emails accordingly."
-      }
+        answer: "Optimisation after launch is part of the work. We review the data with you, find where people drop off and change the pages and emails accordingly."
+      },
+      costFaq
     ]
   },
   "reputation-management": {
     title: "Reputation Management",
-    tagline: "Monitor & Enhance Your Online Reputation",
-    metaDescription: "Online reputation management for clinics and businesses. Monitor reviews, respond professionally, and build your ratings on Google, Facebook, and Trustpilot.",
-    what: "Comprehensive online reputation monitoring and management. We track mentions of your brand across review sites, social media, and the web. Respond to reviews, address negative feedback, and build a positive online presence that attracts new customers.",
+    tagline: "Every review monitored, answered and followed up",
+    metaDescription: "Online reputation management for small and local businesses: reviews monitored and answered on Google and other sites, and customers asked for reviews.",
+    what: "Online reputation monitoring and management. We track what is said about your business on review sites, social media and the web, reply to reviews, deal with negative feedback and ask your customers to leave a review. It fits with the Capture system, where we manage your Google Business Profile so the reviews and messages that arrive through Google get a reply.",
     why: "People read online reviews before they choose a business, and an unanswered negative review can put them off. Our reputation management is designed to make your online presence reflect the quality of your service.",
     benefits: [
       "Every review monitored and answered",
-      "A steady flow of review requests to happy customers",
+      "Review requests sent to your customers automatically",
       "Quick response to negative feedback",
-      "Increased customer trust",
-      "Better search engine visibility",
-      "Competitive advantage",
-      "Crisis management preparedness",
-      "Review generation system"
+      "Replies written in your tone of voice",
+      "Google Business Profile reviews included",
+      "One monthly report on ratings and reviews",
+      "A plan ready for a serious complaint",
+      "Fake or policy-breaking reviews reported"
     ],
     deliverables: [
       "Reputation audit",
-      "Review monitoring setup",
+      "Review monitoring set-up",
       "Review response templates",
       "Monthly review requests",
       "Negative review management",
       "Social media monitoring",
       "Monthly reputation reports",
       "Crisis management plan",
-      "Review generation campaigns",
-      "Ongoing optimization"
+      "Review request campaigns",
+      "Ongoing optimisation"
     ],
     process: [
-      { title: "Audit", description: "Analyze your current online reputation across all platforms" },
-      { title: "Strategy", description: "Develop plan to improve ratings and generate reviews" },
-      { title: "Monitoring", description: "Set up automated monitoring of all review sites" },
-      { title: "Response", description: "Respond professionally to all reviews" },
-      { title: "Generation", description: "Implement system to generate new positive reviews" },
-      { title: "Maintenance", description: "Ongoing monitoring and reputation building" }
+      { title: "Audit", description: "We analyse your current online reputation on every platform" },
+      { title: "Strategy", description: "We write a plan to answer reviews and collect new ones" },
+      { title: "Monitoring", description: "We set up automated monitoring of the review sites" },
+      { title: "Response", description: "We reply professionally to every review" },
+      { title: "Review requests", description: "We set up a system that asks your customers for reviews" },
+      { title: "Maintenance", description: "Ongoing monitoring and reporting" }
     ],
     faqs: [
       {
         question: "Can you remove negative reviews?",
-        answer: "We can't remove legitimate reviews, but we can help address concerns, respond professionally, and in some cases request removal of fake or policy-violating reviews."
+        answer: "We cannot remove genuine reviews. We can help you address the concern, reply professionally and, in some cases, request removal of fake or policy-breaking reviews."
       },
       {
-        question: "How do you generate positive reviews?",
-        answer: "We implement automated email and SMS campaigns asking satisfied customers to leave reviews. We make it easy with direct links and follow-up reminders."
+        question: "How do you collect new reviews?",
+        answer: "We set up automated email and SMS messages that ask your customers to leave a review, with a direct link and a follow-up reminder."
       },
       {
         question: "What platforms do you monitor?",
-        answer: "Google, Facebook, Yelp, TripAdvisor, Trustpilot, and industry-specific review sites relevant to your business."
+        answer: "Google, Facebook, Yelp, TripAdvisor, Trustpilot and the review sites specific to your industry."
       },
       {
         question: "Do you respond to reviews?",
-        answer: "Yes, we respond to all reviews (positive and negative) with professional, branded responses."
+        answer: "Yes. We reply to every review, positive and negative, in your tone of voice."
       },
       {
         question: "How long until my rating improves?",
         answer: "It varies. Ratings move as new reviews come in, so it depends on how many customers you serve and how many respond to review requests."
-      }
+      },
+      costFaq
     ]
   },
   "shopify-ecommerce-automation": {
     title: "Shopify & eCommerce Automation",
-    tagline: "Find Winning Products, Automate Operations, Scale Revenue",
-    metaDescription: "Shopify and eCommerce automation that finds winning products, manages inventory, automates pricing, and recovers abandoned carts — all on autopilot.",
-    what: "We build end-to-end AI automation systems for Shopify and eCommerce stores — from finding profitable products before your competitors do, to running inventory, pricing, email flows, and fulfillment on autopilot. Whether you're launching a new store or scaling an existing one, we turn your eCommerce operation into a machine that runs itself.",
-    why: "Many eCommerce store owners spend most of their time on tasks a machine could do — restocking inventory, writing product descriptions, chasing abandoned carts, monitoring competitor prices. Our automation systems are built to take those tasks over, giving you back your time while your store keeps running around the clock.",
+    tagline: "Product research, stock, pricing and order follow-up, automated",
+    metaDescription: "Shopify and eCommerce automation for small online shops: product research, stock rules, pricing, abandoned-cart follow-up and order routing handled by AI.",
+    what: "We build AI automation for Shopify and other eCommerce stores: product research, inventory, pricing, email flows and fulfilment. Whether you are launching a new shop or running an existing one, the routine work is handled automatically and you keep the decisions.",
+    why: "Many shop owners spend most of their time on tasks a machine could do: restocking, writing product descriptions, chasing abandoned carts and watching competitor prices. Our automations take those tasks over, so you get time back while the shop keeps running day and night.",
     benefits: [
-      "AI product research that surfaces trending products early",
-      "Inventory auto-managed: reorders triggered before you run out",
-      "Dynamic pricing adjusts in real-time based on competitor data",
-      "Abandoned cart flows follow up with shoppers automatically",
-      "Bulk AI-written product descriptions — 100 products in hours, not weeks",
-      "Supplier sourcing automation with margin analysis built in",
-      "Order routing and fulfillment handled without manual input",
-      "Weekly revenue dashboards delivered straight to your inbox"
+      "AI product research that flags products with rising demand",
+      "Inventory rules that trigger a reorder before you run out",
+      "Pricing that adjusts to competitor data",
+      "Abandoned-cart flows that follow up with shoppers automatically",
+      "Product descriptions drafted in bulk by AI",
+      "Supplier sourcing with margin analysis built in",
+      "Order routing and fulfilment without manual input",
+      "A weekly revenue report in your inbox"
     ],
     deliverables: [
-      "AI product research system (trend + competition + margin analysis)",
-      "Shopify store audit & conversion rate optimization",
-      "Inventory management automation with reorder rules",
-      "Dynamic pricing engine with competitor tracking",
-      "Abandoned cart & post-purchase email/SMS flows",
+      "AI product research system (trend, competition and margin analysis)",
+      "Shopify store audit and conversion review",
+      "Inventory automation with reorder rules",
+      "Dynamic pricing with competitor tracking",
+      "Abandoned-cart and post-purchase email and SMS flows",
       "Bulk AI product description generator",
-      "Supplier sourcing workflow with profit margin calculator",
-      "Order fulfillment & dropshipping automation",
+      "Supplier sourcing workflow with margin calculator",
+      "Order fulfilment and dropshipping automation",
       "Customer review collection automation",
-      "Weekly revenue & performance dashboard"
+      "Weekly revenue and performance dashboard"
     ],
     process: [
-      { title: "Store Audit", description: "We audit your current store, identify revenue leaks, and map the highest-impact automation opportunities" },
-      { title: "Product Research Setup", description: "Deploy AI tools to scan trending products across TikTok, Amazon, AliExpress, and competitor stores daily" },
-      { title: "Automation Build", description: "Set up inventory rules, pricing engine, email flows, and order routing tailored to your business" },
-      { title: "AI Content Engine", description: "Generate SEO-optimized product titles, descriptions, and meta tags for your entire catalog" },
-      { title: "Launch & Test", description: "Go live with all automations running, test edge cases, and monitor closely for 2 weeks" },
-      { title: "Scale", description: "Monthly performance reviews, add new automations as you grow, optimize ad feeds and product mix" }
+      { title: "Store audit", description: "We review your store, find where sales are lost and list the automations worth building first" },
+      { title: "Product research set-up", description: "We set up AI tools that scan trending products on TikTok, Amazon, AliExpress and competitor stores every day" },
+      { title: "Automation build", description: "We set up the inventory rules, pricing, email flows and order routing for your shop" },
+      { title: "AI content engine", description: "We generate search-optimised product titles, descriptions and meta tags for your catalogue" },
+      { title: "Launch and test", description: "Everything goes live, we test the edge cases and monitor closely after launch" },
+      { title: "Review", description: "Monthly reviews, new automations as you grow, and adjustments to ad feeds and product mix" }
     ],
     faqs: [
       {
         question: "Does this work for dropshipping stores?",
-        answer: "Yes — dropshipping stores are a good fit for our product research and order routing automations. We connect directly to your suppliers and automate the full fulfillment chain."
+        answer: "Yes. Dropshipping stores are a good fit for the product research and order routing automations. We connect to your suppliers and automate the fulfilment chain."
       },
       {
-        question: "How does the AI find winning products?",
-        answer: "We use AI to monitor trending hashtags, TikTok ads, Amazon bestseller movements, AliExpress order volumes, and competitor store updates daily. Products with rising demand and low competition are surfaced to you with margin analysis included."
+        question: "How does the AI find products?",
+        answer: "It monitors trending hashtags, TikTok ads, Amazon bestseller movements, AliExpress order volumes and competitor store updates every day. Products with rising demand and low competition are shown to you with a margin analysis. You decide what to sell."
       },
       {
         question: "What platforms do you support?",
@@ -707,16 +719,17 @@ export const serviceData: Record<string, ServiceData> = {
       },
       {
         question: "Can you help with existing stores or only new ones?",
-        answer: "Both. For existing stores, we audit what's working, fix conversion killers, and layer automations on top. For new stores, we build the right foundation from day one."
+        answer: "Both. For an existing store we review what works, fix what blocks sales and add automations on top. For a new store we set up the right foundation from the start."
       },
       {
         question: "How long before I see results?",
-        answer: "Abandoned cart flows and email sequences start running as soon as they go live. Product research and pricing automation take longer to show an effect. Results depend on your traffic, products, and margins."
+        answer: "Abandoned-cart flows and email sequences start running as soon as they go live. Product research and pricing automation take longer to show an effect. Results depend on your traffic, products and margins."
       },
       {
         question: "Do I need to know how to code?",
-        answer: "No. We handle all the technical setup. You get a dashboard and weekly reports — no code, no complicated tools to manage yourself."
-      }
+        answer: "No. We handle the technical set-up. You get a dashboard and weekly reports."
+      },
+      costFaq
     ]
   }
 };

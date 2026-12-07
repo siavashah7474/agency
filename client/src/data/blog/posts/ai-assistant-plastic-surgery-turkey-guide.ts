@@ -10,7 +10,7 @@ But here is the problem clinics face: **international demand arrives around the 
 
 When a patient in Amsterdam searches "rhinoplasty Turkey cost" at 11 PM, they often send inquiries to several clinics at once. The first clinic to respond with helpful, personalised information has a clear advantage.
 
-A clinic that relies on office-hours staff may reply the next morning. A clinic with an AI assistant can reply in under 3 seconds.
+A clinic that relies on office-hours staff may reply the next morning. A clinic with an AI assistant can reply right away.
 
 That gap can be the difference between a booked patient and a lost lead.
 
@@ -26,7 +26,7 @@ An illustration (an example scenario, not a client result):
 
 **Clinic with an AI assistant**
 - 11:45 PM: the same enquiry arrives
-- Within 3 seconds: the AI replies in English, thanks the patient, explains the techniques the clinic offers and asks the questions the medical team needs answered
+- Right away: the AI replies in English, thanks the patient, explains the techniques the clinic offers and asks the questions the medical team needs answered
 - A few minutes later: the AI sends the clinic's package details and offers a video consultation
 - Next morning: the coordinator opens a prepared case, with photos, instead of a cold message
 
@@ -73,8 +73,8 @@ Once a patient is qualified and interested, [Webimot's AI assistant](/clinics) b
 
 ## What a Clinic Can Expect From [Webimot AI](/systems)
 
-What clinics can expect from the WhatsApp AI is around 60% more consultations booked and 40+ hours of manual messaging saved per month. That is an expectation, not a guarantee, and we do not publish performance figures for individual client clinics. What the system is designed to change is straightforward:
-- **First response** goes out in under 3 seconds instead of hours
+We do not publish performance figures for individual client clinics. What the system is designed to change is straightforward:
+- **First response** goes out right away instead of hours later
 - **Consultations** are offered while the patient is still interested
 - **Staff time** on initial inquiry handling goes down
 - **Nights, weekends, and public holidays** are covered
@@ -128,7 +128,7 @@ A complex medical procedure that needs detailed information before a consultatio
 For aesthetic and hair transplant clinics, the assistant is most useful when it is connected to the rest of the clinic's work:
 
 - **Photo workflows:** patients almost always send photos. The AI requests them, checks they have arrived and routes them to the right medical consultant for review.
-- **More than one channel:** WhatsApp is the main channel for medical tourism leads, and Instagram DMs matter a great deal for cosmetic surgery. The same assistant can also cover website chat.
+- **More than one channel:** WhatsApp is the main channel for medical tourism leads. The same assistant can also cover website chat and contact forms.
 - **CRM logging:** every lead, conversation and qualification answer is logged, so the medical team has full context before the consultation.
 - **After treatment:** recovery check-ins and review requests go out on schedule, and anything that sounds like a clinical concern is passed to the medical team.
 
@@ -136,15 +136,15 @@ For aesthetic and hair transplant clinics, the assistant is most useful when it 
 
 The clinics that win international patients are not necessarily the largest — they are often the fastest and most responsive.
 
-**[Webimot Agency](/)** builds AI assistants for medical tourism clinics in Turkey and beyond. Our AI systems are designed for:
+**[Webimot Agency](/)** builds AI automation for small businesses, healthcare centers, real estate agencies and local businesses. The AI assistant described in this guide suits clinics such as:
 - Plastic surgery and aesthetic clinics
 - Hair transplant centres
-- Dental tourism practices
-- Multi-specialty medical tourism operators
+- Dental practices
+- Multi-specialty clinics
 
-We handle everything: setup, training the AI on your procedures and pricing, language configuration, and ongoing optimisation.
+We handle everything: setup, training the AI on your procedures and pricing, language configuration, and ongoing optimisation. The founder does the audit, the build and the launch himself.
 
-**Ready to convert more international patients?** Visit [webimot.com](/) to book a free strategy call and see how AI automation could work for your clinic's lead handling.
+**Want to see where AI would save your clinic time?** [Get your free AI audit](/contact): in 3 days you get a written list of your top 5 automation opportunities, with a plan and a quote. No credit card, no commitment.
 
 Related reading: for the market itself (prices, source countries and how patients choose), see [Turkey Medical Tourism 2026](/blog/turkey-medical-tourism-guide-2026).
     `;

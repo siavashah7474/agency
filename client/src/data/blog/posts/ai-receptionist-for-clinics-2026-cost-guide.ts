@@ -1,14 +1,14 @@
 // Article body (markdown) for /blog/ai-receptionist-for-clinics-2026-cost-guide. Title, date and excerpt live in ../index.ts.
 export default `
-An AI receptionist for clinics is software that answers every patient enquiry on WhatsApp, web chat and phone within seconds, in the patient's language, then qualifies the patient, collects photos for the doctor where relevant and books the consultation straight into your calendar. It replaces the gap between "message received" and "human replied" — the gap where most clinics lose patients. Whether it pays for itself depends on your enquiry volume and treatment value; the worked example below shows how to check.
+An AI receptionist for clinics is software that answers every patient enquiry on WhatsApp and web chat right away, in the patient's language, then qualifies the patient, collects photos for the doctor where relevant and books the consultation straight into your calendar. It replaces the gap between "message received" and "human replied" — the gap where most clinics lose patients. Whether it pays for itself depends on your enquiry volume and treatment value; the worked example below shows how to check.
 
 ## What an AI receptionist for clinics actually does
 
 The short version: it does the repetitive first part of front-desk conversations so your coordinators only handle the patients who are ready to book or who genuinely need a human.
 
-A modern clinic receptionist AI is not a scripted chatbot with buttons. It is an AI agent connected to your WhatsApp Business number, website chat and (optionally) phone line, with access to your calendar, price list and treatment FAQs. In a typical hair transplant, dental or cosmetic surgery clinic it handles:
+A modern clinic receptionist AI is not a scripted chatbot with buttons. It is an AI agent connected to your WhatsApp Business number and website chat, with access to your calendar, price list and treatment FAQs. In a typical hair transplant, dental or cosmetic surgery clinic it handles:
 
-- **WhatsApp and web chat** — replies in under 3 seconds, 24/7, including weekends and public holidays
+- **WhatsApp and web chat** — replies right away, 24/7, including weekends and public holidays
 - **Languages** — detects the patient's language automatically and answers in it (German, Arabic, English, Dutch, Russian, French, Turkish and 40+ more)
 - **Qualification** — asks the questions your coordinators ask: procedure, timeline, budget range, medical history flags, city of residence
 - **Photo collection** — accepts hair, teeth or skin photos, checks they are complete and usable and organises them for the doctor, who decides candidacy and the graft or treatment plan (see our guide to [Vision AI photo evaluation](/blog/vision-ai-photo-evaluation-medical-tourism))
@@ -60,7 +60,7 @@ Generic AI receptionist tools are sold as monthly subscriptions, often with per-
 
 ### 2. Managed retainer (done for you)
 
-A managed service builds the agent around your procedures, prices, languages and calendar, connects it to your WhatsApp Business number and CRM, monitors conversations and keeps improving it every month. You pay a monthly retainer rather than a licence. This is the model Webimot uses for its [WhatsApp AI](/products/whatsapp-ai) Capture system: Essential is €1,399 one-time setup plus €599/month and Pro is €999/month (3-month minimum), live within 48 hours of onboarding, managed on an ongoing basis.
+A managed service builds the agent around your procedures, prices, languages and calendar, connects it to your WhatsApp Business number and CRM, monitors conversations and keeps improving it every month. You pay a monthly retainer rather than a licence. Webimot delivers its [WhatsApp AI](/products/whatsapp-ai) Capture system as a managed service: the founder builds it around your clinic and it is managed on an ongoing basis. Pricing is quoted after a free AI audit, and the quote covers only the systems the audit shows would save you time.
 
 ### 3. Custom build (one-off project)
 
@@ -70,7 +70,7 @@ Some clinics commission a developer to build an agent on top of an AI model and 
 
 Here is the maths, with every assumption labelled so you can replace it with your own numbers.
 
-**Assumptions (illustrative, not a guarantee):**
+**Assumptions (illustrative, replace them with your own):**
 
 - Enquiries: **300 WhatsApp and web enquiries per month**
 - Current first-reply: 25% answered within an hour, the rest within 4–24 hours
@@ -79,14 +79,13 @@ Here is the maths, with every assumption labelled so you can replace it with you
 - Average treatment value: **€2,500** (a mid-range hair transplant or dental package)
 - Current monthly revenue from these enquiries: 14 × €2,500 = **€35,000**
 
-**With an AI receptionist (assumption: booking rate improves from 12% to 18% because every enquiry gets an instant, multilingual, qualified reply):**
+**What one percentage point of booking rate is worth (same assumptions):**
 
-- 300 enquiries × 18% = 54 consultations
-- 54 × 40% = about 22 patients
-- 22 × €2,500 = **€55,000 per month**
-- Uplift: roughly **€20,000 per month** before costs
+- 300 enquiries × 1% = 3 more consultations
+- 3 × 40% = about 1.2 more patients
+- 1.2 × €2,500 = roughly **€3,000 per month** for each point
 
-The 18% booking rate is an assumption for the sake of the example, not a measured result. Your numbers will differ by procedure and market; the point is to run the calculation with your own enquiry volume and the quoted retainer before you sign anything.
+How far your booking rate moves when every enquiry gets an immediate, multilingual, qualified reply is the one number nobody can promise you in advance, so we do not put a figure on it. Measure your own rate before and after. Your numbers will differ by procedure and market; the point is to run the calculation with your own enquiry volume and compare what each point is worth with the quoted cost before you sign anything.
 
 ## 7-point checklist for choosing an AI receptionist for your clinic
 
@@ -114,11 +113,11 @@ Most failures are not technical; they come from treating the agent as a gadget i
 
 ### How much does an AI receptionist for a clinic cost?
 
-It depends on the model: self-serve software is sold as a monthly subscription (often with per-minute fees for calls), managed services charge a monthly retainer, and custom builds charge a project fee plus maintenance. Webimot's WhatsApp AI is €1,399 one-time setup plus €599/month (Essential) or €999/month (Pro), with a 3-month minimum; other systems are quoted after a free AI audit so the price reflects actual enquiry volume and integrations.
+It depends on the model: self-serve software is sold as a monthly subscription (often with per-minute fees for calls), managed services charge a monthly retainer, and custom builds charge a project fee plus maintenance. Webimot quotes after a free AI audit, so the price reflects your actual enquiry volume and integrations and covers only the systems that would save you time.
 
 ### Can an AI receptionist handle phone calls as well as WhatsApp?
 
-Yes. Voice AI can answer calls, take details and book, though for international clinics the volume is overwhelmingly on WhatsApp and web chat, so most start there and add voice later. Phone handling is usually priced per minute, so check the overage terms.
+Some AI receptionist products include a voice agent that answers calls, takes details and books. Phone handling is usually priced per minute, so check the overage terms. For international clinics the volume is overwhelmingly on WhatsApp and web chat, so most start there. Webimot's Capture system answers on WhatsApp, SMS and website chat, and texts back the callers you could not pick up.
 
 ### Is an AI receptionist suitable for a dental clinic or only for hair transplant clinics?
 
@@ -126,19 +125,19 @@ It works for any clinic with repetitive, time-sensitive enquiries: dental, hair 
 
 ### Will patients know they are talking to an AI?
 
-They should. Disclose it, offer a human at any point and make the hand-off instant. In practice patients care far more about getting an accurate answer in their language within seconds than about who typed it.
+They should. Disclose it, offer a human at any point and make the hand-off instant. In practice patients care far more about getting an accurate answer in their language right away than about who typed it.
 
 ### How long does it take to go live?
 
-With a managed service the WhatsApp agent itself can be live within 48 hours: you answer questions about procedures, prices and FAQs, and the provider builds and tests it. Adding CRM, calendar and reporting integrations around it typically takes 2–4 weeks.
+It depends on the scope. With a managed service you answer questions about procedures, prices and FAQs, and the provider builds and tests the agent. One WhatsApp number connected to your calendar is a much smaller job than adding CRM and reporting integrations around it. At Webimot the timeline comes with the quote and depends on what the free AI audit finds.
 
 ## Key takeaways
 
 - An AI receptionist for clinics answers, qualifies, collects photos for the doctor and books 24/7 in 40+ languages; coordinators keep the consultations and the closing.
 - Speed is the business case: firms that contact leads within an hour are nearly seven times as likely to qualify them ([Harvard Business Review](https://hbr.org/2011/03/the-short-life-of-online-sales-leads)), and medical tourism enquiries arrive at night.
 - Three cost models — self-serve subscription, managed retainer, custom build. Judge them by cost per booked patient, not per month.
-- In the illustrative example (300 enquiries a month, €2,500 average treatment), moving the booking rate from 12% to 18% would be worth roughly €20,000 a month. Run it with your own numbers.
+- In the illustrative example (300 enquiries a month, €2,500 average treatment), each percentage point of booking rate is worth roughly €3,000 a month. Run it with your own numbers.
 - Demand native WhatsApp, language detection, photo handling, calendar/CRM write-back, hand-off rules, medical guardrails and weekly reporting.
 
-If you want to see what this would look like on your own WhatsApp number, Webimot offers a free AI audit: within 3 days you receive the top five automation opportunities for your clinic with ROI estimates, and a 30-minute demo of the Capture system running on your actual enquiries. [Book your free AI audit](/contact).
+If you want to know what this would look like for your own clinic, Webimot offers a free AI audit: within 3 days the founder sends you a written list of the top five automation opportunities for your clinic, with a plan and a quote. No credit card, no commitment. [Get your free AI audit](/contact).
 `;

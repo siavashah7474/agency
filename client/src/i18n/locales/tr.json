@@ -9,7 +9,6 @@
     "clients": "Müşteriler",
     "blog": "Blog",
     "contact": "İletişim",
-    "bookCall": "Strateji Görüşmesi",
     "ads": "Reklamlar",
     "systems": "Sistemler",
     "clinics": "Klinikler",
@@ -35,14 +34,14 @@
     "whoWeHelp": "Kimlere yardım ediyoruz"
   },
   "common": {
-    "bookFreeStrategyCall": "Ücretsiz Strateji Görüşmesi Yapın",
-    "bookStrategyCall": "Strateji Görüşmesi",
+    "bookFreeStrategyCall": "Ücretsiz yapay zekâ analizinizi alın",
+    "bookStrategyCall": "Ücretsiz analiz",
     "getStarted": "Başlayın",
     "learnMore": "Daha Fazla",
     "viewAllServices": "Tüm Hizmetleri Görüntüle",
-    "viewAllCaseStudies": "Tüm Vaka Çalışmalarını Görüntüle",
+    "viewAllCaseStudies": "Tüm çalışmalarımızı görün",
     "fullStory": "Tam Hikaye",
-    "getFreePlan": "Ücretsiz Büyüme Planınızı Alın"
+    "getFreePlan": "Ücretsiz yapay zekâ analizinizi alın"
   },
   "home": {
     "trustBadge": "Küçük ve yerel işletmeler için AI otomasyonu",
@@ -126,36 +125,15 @@
         "Yapay zekâ otomasyonu",
         "Sağlık ve hizmet işletmeleri"
       ]
-    },
-    "ads": {
-      "eyebrow": "Reklamlar",
-      "title": "Rezerve edilmiş bir konsültasyonla biten Meta ve Google reklamları.",
-      "lead": "Klinikler için Facebook, Instagram ve Google kampanyaları yürütüyor ve bunları WhatsApp AI'a bağlıyoruz; böylece tıklayan her hasta 3 saniyenin altında yanıt alır ve her konsültasyonun maliyetini görürsünüz.",
-      "meta": {
-        "name": "Meta Ads",
-        "desc": "Klinikler ve sağlık turizmi için Facebook ve Instagram kampanyaları: ülke ve dile göre hedef kitleler, form ve WhatsApp'a yönlendiren reklamlar, Meta'nın sağlık reklamı kurallarına uygun kreatifler.",
-        "link": "Klinikler için Meta Ads"
-      },
-      "google": {
-        "name": "Google Ads",
-        "desc": "Tedavinizi zaten arayan hastalar için arama kampanyaları, örneğin \"Türkiye saç ekimi fiyatı\"; her pazarın dilinde ve rezerve edilen konsültasyona kadar ölçümle.",
-        "link": "Klinikler için Google Ads"
-      },
-      "points": [
-        "5 klinik için reklam",
-        "Kendi reklam hesabınız",
-        "Haftalık rapor"
-      ],
-      "cta": "Ücretsiz reklam strateji görüşmesi planlayın"
     }
   },
   "about": {
     "badge": "AI Otomasyon Ajansı",
     "title": "Webimot Hakkında",
-    "subtitle": "Webimot, Amsterdam ve İstanbul'dan çalışan bir AI otomasyon ve dijital pazarlama ajansıdır. Klinikler ve küçük işletmeler için AI sistemleri tasarlıyor, kuruyor ve yönetiyoruz.",
-    "focusTitle": "Odak Noktamız: Müşteri Adayları & Satış",
-    "focusP1": "Biz sadece bir pazarlama ajansı değiliz. Müşteri adayı oluşturma ve satış ivmelendirme ortağıyız. Her strateji, her otomasyon, her kampanya tek bir hedefle tasarlanır: nitelikli müşteri adayları oluşturmak ve bunları müşterilere dönüştürmek.",
-    "focusP2": "Klinikler, emlak ofisleri ve küçük işletmeler çoğu zaman aynı sorunları yaşar: çok fazla manuel iş, müşteri adaylarına geç yanıt ve neyin işe yaradığına dair yetersiz görünürlük. Sistemlerimiz bu üçünü de çözmek üzere tasarlanmıştır.",
+    "subtitle": "Webimot, kurucusunun bizzat yürüttüğü, Amsterdam merkezli bir yapay zekâ otomasyon ajansıdır. Küçük işletmeler, sağlık merkezleri, emlak ofisleri ve yerel işletmeler için yapay zekâ sistemleri kuruyor ve yönetiyoruz.",
+    "focusTitle": "Odağımız: günlük işlerinizi yürüten yapay zekâ sistemleri",
+    "focusP1": "Biz bir yazılım aracı ya da genel bir pazarlama ajansı değiliz. Webimot'u kurucusu Sia Ahmadi yönetir; analizi, kurulumu ve yayına geçişi bizzat o yapar. Böylece satış temsilcisi ile teslimat ekibi arasında hiçbir şey kaybolmaz.",
+    "focusP2": "Küçük işletmeler, sağlık merkezleri, emlak ofisleri ve yerel işletmeler çoğu zaman aynı sorunları yaşar: çok fazla manuel iş, potansiyel müşterilere geç yanıt ve neyin işe yaradığını görememek. Dört sistemimiz bu üçünü de çözmek için kuruldu.",
     "deliverTitle": "Sistemlerimiz Ne Yapar",
     "deliver": [
       "Her talebi gece gündüz yanıtlamak",
@@ -163,80 +141,47 @@
       "Tekrarlayan belge ve idari işleri ekibinizin üzerinden almak",
       "Neyin işe yaradığını her hafta raporlamak"
     ],
-    "medBadge": "Birincil Odak",
-    "medTitle": "Tıp Turizmi & Klinikler",
-    "medSubtitle": "Uluslararası hastalara hizmet veren klinikler, AI otomasyonunun çok uygun olduğu kendine özgü zorluklarla karşılaşır.",
-    "specialties": [
-      {
-        "title": "Diş Klinikleri",
-        "desc": "İmplantlar, veneerler, tam ağız restorasyonu"
-      },
-      {
-        "title": "Saç Ekimi",
-        "desc": "FUE, DHI ve sakal ekimi"
-      },
-      {
-        "title": "Estetik Cerrahi",
-        "desc": "Rinoplasti, BBL, kilo kaybı cerrahisi"
-      }
-    ],
-    "challengesTitle": "Sektör Zorlukları",
-    "challenges": [
-      "Müşteri adayları farklı saat dilimlerinden 7/24 geliyor",
-      "Birden fazla dil ve iletişim engelleri",
-      "Konsültasyonlar için fotoğraf değerlendirmeleri gerekli",
-      "Sürekli takip gerektiren uzun satış döngüleri",
-      "Sürekli kapsama için yüksek personel maliyetleri"
-    ],
-    "solutionTitle": "AI Çözümümüz",
-    "solutions": [
-      "AI ajanı herhangi bir saat diliminde anında yanıt verir",
-      "40+ dilde otomatik çeviri",
-      "Vision AI hasta fotoğraflarını doktorlarınız için ön sınıflandırır (asla teşhis değildir)",
-      "Otomatik takip dizileri",
-      "Personeliniz için daha az tekrarlayan idari iş"
-    ],
-    "reBadge": "Diğer Sektörler",
-    "reTitle": "Gayrimenkul & Daha Fazlası",
-    "reSubtitle": "Aynı sistemler, yüksek değerli müşteri adaylarıyla çalışan emlak ofisleri ve hizmet işletmeleri için tasarlanmıştır.",
+    "audienceBadge": "Kime yardımcı oluyoruz",
+    "audienceTitle": "Yanıtlanacak çok şeyi olan küçük ekipler için kuruldu",
+    "audienceSubtitle": "Müşterileriniz size telefon, SMS, WhatsApp veya web siteniz üzerinden ekibinizin yanıtlayabileceğinden daha hızlı ulaşıyorsa, aynı dört sistem sizin için de geçerlidir. Sistemleri şu işletmeler için kuruyoruz.",
+    "reBadge": "Örnekler",
+    "reTitle": "Emlak ve yerel hizmetler",
+    "reSubtitle": "Aynı dört sistem, her işletmenin taleplerini alma biçimine göre kurulur.",
     "realEstate": {
-      "title": "Gayrimenkul",
-      "subtitle": "Mülk satış ve yatırım ajansları",
+      "title": "Emlak",
+      "subtitle": "Emlak ofisleri, emlak danışmanları ve mülk yöneticileri",
       "items": [
-        "Uluslararası alıcılar için WhatsApp AI ajanı",
-        "Lüks ve yatırım amaçlı mülk pazarlaması",
-        "Çok dilli müşteri adayı nitelendirme",
-        "Otomatik takipler ve görüntüleme planlaması",
-        "Mülk alıcıları için Meta & Google Reklamları"
+        "Alıcılara ve satıcılara gece gündüz hemen yanıt veren WhatsApp yapay zekâ ajanı",
+        "Birkaç nitelendirme sorusu, ardından takviminize işlenen bir yer gösterme randevusu",
+        "Başka bir dilde yazmayı tercih eden müşteriler için 40'tan fazla dilde yanıt",
+        "Randevu alana ya da vazgeçene kadar WhatsApp, e-posta ve SMS üzerinden takip",
+        "Ek hizmet olarak Meta ve Google reklam yönetimi"
       ]
     },
     "serviceB": {
-      "title": "Hizmet İşletmeleri",
-      "subtitle": "AI dijitalleştirmeye ihtiyaç duyan her işletme",
+      "title": "Yerel hizmet işletmeleri",
+      "subtitle": "Ev hizmetleri, kuaför ve güzellik salonları, oto tamir, restoranlar",
       "items": [
-        "7/24 AI müşteri adayı yönetimi ve nitelendirme",
-        "Otomatik rezervasyon ve randevu sistemleri",
-        "SEO içerik oluşturma ve yayınlama",
-        "Hedefli reklam kampanyaları ve huni otomasyonu"
+        "Açamadığınız aramalara mesajla dönülür",
+        "Sorular WhatsApp, SMS ve web sitesi sohbetinde gece gündüz yanıtlanır",
+        "İşler ve randevular takviminize işlenir",
+        "Google İşletme Profiliniz güncel tutulur; yorumlar ve mesajlar yanıtlanır"
       ]
     },
     "teamTitle": "Çalışmalarımız",
-    "teamP": "Webimot, Amsterdam ve İstanbul merkezlidir ve kurucusu Sia Ahmadi tarafından yönetilir. Bugüne kadarki çalışmalar arasında Gorkem Atsal Clinic ile süren iş birliği (web sitesi, CRM, Google Ads ve Meta Ads, sosyal medya stratejisi ve Google, Bing ve Yandex için arama optimizasyonu), Clinish için web sitesi ve dijital kurulum, Prime Hair, MSB Aesthetic ve Estetizm klinikleri için serbest çalışmalar ve Webimot'un kendi ürünü WhatsApp AI yer alır.",
-    "teamCta": "Hedeflerinizi Konuşalım",
+    "teamP": "Webimot Amsterdam merkezlidir ve kurucusu Sia Ahmadi tarafından yönetilir. Sia 2021'den beri özel kliniklerde satış ve pazarlama alanında çalışıyor; bu yüzden satışı, reklamı ve takibi işin içinden biliyor. Bu çalışmalar arasında Gorkem Atsal Clinic ile süren iş birliği (web sitesi, CRM, Google Ads ve Meta Ads, sosyal medya stratejisi ve Google, Bing ve Yandex için arama optimizasyonu), Clinish için web sitesi ve dijital kurulum ile Prime Hair, MSB Aesthetic ve Estetizm klinikleri için serbest çalışmalar yer alır. Webimot'un kendi ürünü olan WhatsApp AI'ı da o geliştirdi.",
+    "teamCta": "Ücretsiz yapay zekâ analizinizi alın",
+    "teamNote": "3 gün içinde, işletmenizdeki en önemli 5 otomasyon fırsatının yazılı listesini bir plan ve teklifle birlikte alırsınız. Kredi kartı yok, taahhüt yok.",
     "founder": {
       "badge": "Kurucu",
       "name": "Sia Ahmadi",
       "role": "Girişimci · İş geliştirme uzmanı · Yapay zekâ otomasyon uzmanı · Dijital dönüşüm danışmanı",
-      "p1": "Ben Sia Ahmadi; girişimci ve iş geliştirme uzmanıyım. Webimot'u Ocak 2025'te kliniklerin ve küçük işletmelerin büyümesine yardımcı olmak için kurdum: taleplerin, satışların ve zamanın nerede kaybedildiğini bulur, ardından bunu daha iyi satış hunileri, daha iyi reklamlar, daha fazla görünürlük ve yapay zekâ otomasyonuyla çözerim. Stratejiden kuruluma kadar işi bizzat yapıyorum: web siteleri, CRM'ler, reklam kampanyaları, arama optimizasyonu ve n8n, OpenAI API ve WhatsApp Cloud API ile geliştirdiğim yapay zekâ ajanları.",
-      "p2": "2021'den beri İstanbul'da uluslararası hastalara hizmet veren kliniklerde satış ve pazarlama alanında çalışıyorum: BHT Clinic (Tema Hastanesi), uluslararası hasta satışlarını yönettiğim Ariana Health Clinic ve Kasım 2023'ten beri serbest satış ve pazarlama uzmanı olarak çalıştığım Dr. Görkem Atsal Clinic. 2021-2024 arasında ABD merkezli sağlık girişimi WaveMed için de dijital pazarlama yaptım.",
-      "p3": "Azad Üniversitesi'nden Bilgi Teknolojileri yüksek lisansım var ve Rotterdam Business School'da Danışmanlık ve Girişimcilik yüksek lisansımı tamamlıyorum. Amsterdam ve İstanbul arasında yaşıyorum; İngilizce, Türkçe, Farsça ve Kürtçe, ayrıca temel düzeyde Felemenkçe ile çalışıyorum.",
+      "p1": "Ben Sia Ahmadi; girişimci ve iş geliştirme uzmanıyım. Webimot'u Ocak 2025'te küçük ve yerel işletmelerin, sağlık merkezlerinin ve emlak ofislerinin müşteri kazanmasına ve müşterilerini elinde tutmasına yardımcı olmak için kurdum: taleplerin, satışların ve zamanın nerede kaybedildiğini bulur, ardından bunu daha hızlı yanıtlar, daha iyi takip, daha iyi reklamlar ve yapay zekâ sistemleriyle çözerim. Analizden kuruluma kadar işi bizzat yapıyorum: web siteleri, CRM'ler, reklam kampanyaları, arama optimizasyonu ve n8n, OpenAI API ve WhatsApp Cloud API ile geliştirdiğim yapay zekâ ajanları.",
+      "p2": "2021'den beri İstanbul'daki özel kliniklerde satış ve pazarlama alanında çalışıyorum: BHT Clinic (Tema Hastanesi), uluslararası hasta satışlarını yönettiğim Ariana Health Clinic ve Kasım 2023'ten beri serbest satış ve pazarlama uzmanı olarak çalıştığım Dr. Görkem Atsal Clinic. 2021-2024 arasında ABD merkezli sağlık girişimi WaveMed için de dijital pazarlama yaptım. Satışı, pazarlamayı ve takibi işin içinden orada öğrendim.",
+      "p3": "Azad Üniversitesi'nden Bilgi Teknolojileri yüksek lisansım var ve Rotterdam Business School'da Danışmanlık ve Girişimcilik yüksek lisansımı tamamlıyorum. Amsterdam'da yaşıyorum; İngilizce, Türkçe, Farsça ve Kürtçe, ayrıca temel düzeyde Felemenkçe ile çalışıyorum.",
       "linkedin": "LinkedIn'de Sia",
       "specialtiesTitle": "Uzmanlık alanlarım",
       "specialties": [
-        {
-          "title": "Medikal ve sağlık turizmi",
-          "desc": "2021'den beri uluslararası hasta kabul eden kliniklerde satış ve pazarlama alanında çalışıyorum; bu yüzden hastanın ilk mesajdan randevuya kadar olan yolunu iyi biliyorum."
-        },
         {
           "title": "Satış hunileri",
           "desc": "Taleplerin nerede kaybolduğunu haritalar ve huniyi yeniden kurarım: hızlı yanıt, ön değerlendirme, takip ve ekibin gerçekten kullandığı bir CRM."
@@ -252,21 +197,25 @@
         {
           "title": "Yapay zekâ otomasyonu ve dijital dönüşüm",
           "desc": "WhatsApp, e-posta, belge ve tablolardaki elle yapılan işleri her gün çalışan sistemlere taşımak."
+        },
+        {
+          "title": "Sağlık ve hizmet işletmeleri",
+          "desc": "2021'den beri özel kliniklerde satış ve pazarlama alanında çalışıyorum; bu yüzden cevapsız bir aramanın veya yanıtsız bir mesajın küçük bir ekibe neye mal olduğunu biliyorum. Bu deneyimi sağlık merkezlerine, emlak ofislerine ve yerel işletmelere taşıyorum."
         }
       ]
     }
   },
   "contact": {
     "title": "İletişime Geçin",
-    "subtitle": "İşinizi AI otomasyonuyla dönüştürmeye hazır mısınız? Hedeflerinizi konuşalım.",
+    "subtitle": "Ücretsiz yapay zekâ analizi veya dört sistem hakkında sorunuz mu var? Bize yazın; kurucumuz Sia Ahmadi size dönüş yapsın.",
     "whatsapp": {
       "title": "WhatsApp",
-      "desc": "Ekibimizden anında yanıtlar alın",
+      "desc": "Bize doğrudan WhatsApp'tan yazın",
       "button": "WhatsApp'tan Yazın"
     },
     "email": {
       "title": "E-posta",
-      "desc": "Bize detaylı bir sorgu gönderin"
+      "desc": "Bize ayrıntılı bir talep gönderin"
     },
     "phone": {
       "title": "Telefon",
@@ -280,41 +229,41 @@
     "messageLabel": "Mesaj *",
     "send": "Mesaj Gönder",
     "sending": "Gönderiliyor...",
-    "successTitle": "Mesaj gönderildi!",
+    "successTitle": "Mesaj gönderildi",
     "successDesc": "24 saat içinde size geri döneceğiz.",
-    "office": "Amsterdam ve İstanbul merkezli",
+    "office": "Amsterdam, Hollanda merkezli",
     "hours": {
       "title": "Çalışma Saatleri",
       "weekdays": "Pazartesi - Cuma: 09:00 - 18:00 (CET)",
       "saturday": "Cumartesi: 10:00 - 14:00 (CET)",
       "sunday": "Pazar: Kapalı",
-      "note": "* AI sistemlerimiz kapalı olduğumuzda bile 7/24 çalışır!"
+      "note": "* Yapay zekâ sistemlerimiz biz kapalıyken bile 7/24 çalışır."
     },
-    "ctaTitle": "Başlamaya Hazır mısınız?",
-    "ctaSubtitle": "AI otomasyonunun işinizi nasıl dönüştürebileceğini konuşmak için ücretsiz 30 dakikalık bir strateji görüşmesi yapın",
-    "ctaButton": "Ücretsiz Strateji Görüşmesi Yapın"
+    "ctaTitle": "Ücretsiz bir yapay zekâ analiziyle başlayın",
+    "ctaSubtitle": "3 gün içinde, işletmenizdeki en önemli 5 otomasyon fırsatının yazılı listesini bir plan ve teklifle birlikte kurucumuzdan alırsınız. Kredi kartı yok, taahhüt yok.",
+    "ctaButton": "Ücretsiz yapay zekâ analizinizi alın"
   },
   "clients": {
     "title": "Müşterilerimiz",
     "subtitle": "Kamuya açık olarak paylaşabildiğimiz müşteri çalışmaları.",
     "successTitle": "Müşteri Çalışmaları",
-    "industriesTitle": "Hizmet Verdiğimiz Sektörler",
+    "industriesTitle": "Kime yardımcı oluyoruz",
     "ctaTitle": "İşletmenizi Bizimle Konuşun",
-    "ctaSubtitle": "Ücretsiz bir görüşme ayarlayın; ilk olarak neyi otomatikleştireceğimizi gösterelim.",
-    "ctaButton": "Ücretsiz Strateji Görüşmesi Yapın"
+    "ctaSubtitle": "Ücretsiz bir yapay zekâ analiziyle başlayın; ilk olarak neyi otomatikleştireceğimizi gösterelim.",
+    "ctaButton": "Ücretsiz yapay zekâ analizinizi alın"
   },
   "exitPopup": {
-    "title": "Bekleyin! Eli Boş Gitmeyin",
-    "desc": "Ücretsiz bir <strong>yapay zekâ analizi</strong> alın ve daha fazla müşteri adayı oluşturmanıza nasıl yardımcı olabileceğimizi keşfedin. Taahhüt gerekmez.",
-    "cta": "Ücretsiz Analizimi Alın",
-    "dismiss": "Hayır teşekkürler, ücretsiz tavsiyeleri pas geçeceğim",
+    "title": "Gitmeden önce: ücretsiz yapay zekâ analizi",
+    "desc": "Kurucumuzdan <strong>ücretsiz yapay zekâ analizi</strong> alın: 3 gün içinde, işletmenizdeki en önemli 5 otomasyon fırsatının yazılı listesi, bir plan ve teklifle birlikte.",
+    "cta": "Ücretsiz yapay zekâ analizimi alın",
+    "dismiss": "Şimdi değil, teşekkürler",
     "trust": "Kredi kartı yok. Taahhüt yok."
   },
   "caseStudies": {
-    "title": "Vaka Çalışmaları",
-    "subtitle": "Clinish kliniği için yaptıklarımız.",
-    "ctaTitle": "İşletmeniz İçin Benzerini İster misiniz?",
-    "ctaButton": "Ücretsiz Strateji Görüşmesi Yapın"
+    "title": "Çalışmalarımız",
+    "subtitle": "Kurucumuz Sia Ahmadi'nin yürüttüğü projeler. Her yazı yalnızca işin kapsamını anlatır; performans rakamı veya alıntı içermez.",
+    "ctaTitle": "İşletmeniz için benzerini ister misiniz?",
+    "ctaButton": "Ücretsiz yapay zekâ analizinizi alın"
   },
   "blog": {
     "title": "Blog",
@@ -322,10 +271,10 @@
     "filterLabel": "Filtrele:"
   },
   "bookConsultation": {
-    "title": "Ücretsiz Strateji Görüşmenizi Yapın",
-    "subtitle": "AI otomasyonunun iş operasyonlarınızı nasıl dönüştürebileceğini ve büyümeyi nasıl sağlayabileceğini konuşalım",
-    "ctaButton": "Ücretsiz Aramanızı Şimdi Yapın",
-    "noCredit": "Kredi kartı gerekmez • Yükümlülük yok"
+    "title": "Ücretsiz yapay zekâ analizinizi alın",
+    "subtitle": "3 gün içinde, işletmenizdeki en önemli 5 otomasyon fırsatının yazılı listesini bir plan ve teklifle birlikte kurucumuzdan alırsınız.",
+    "ctaButton": "Ücretsiz yapay zekâ analizimi alın",
+    "noCredit": "Kredi kartı yok • Taahhüt yok"
   },
   "notFound": {
     "title": "404 Sayfa Bulunamadı",
@@ -334,10 +283,10 @@
     "goBack": "Geri Git"
   },
   "services": {
-    "title": "İşletmenizi Dijitalleştiren ve Büyüten Hizmetler",
-    "subtitle": "AI otomasyonu, hedefli reklamlar, SEO ve dijital pazarlama — tıp turizmi klinikleri ve gayrimenkul ajansları için geliştirilmiş.",
-    "ctaTitle": "Başlamaya Hazır mısınız?",
-    "ctaSubtitle": "Ücretsiz bir görüşme ayarlayın; işletmenize hangi hizmetlerin uygun olduğunu birlikte belirleyelim."
+    "title": "Küçük ve yerel işletmeler için yapay zekâ sistemleri ve hizmetler",
+    "subtitle": "Küçük işletmeler, sağlık merkezleri, emlak ofisleri ve yerel işletmeler için yapay zekâ otomasyonu, Meta ve Google reklamları ve SEO.",
+    "ctaTitle": "Ücretsiz bir yapay zekâ analiziyle başlayın",
+    "ctaSubtitle": "Analiz, hangi sistemlerin size zaman kazandıracağını gösterir; teklif yalnızca bunları kapsar."
   },
   "ourWork": {
     "badge": "Çalışmalarımız",

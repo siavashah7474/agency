@@ -62,7 +62,7 @@ export default function Contact() {
       trackEvent("form_submission", "contact", "contact_form");
 
       toast({
-        title: t("contactPage.toast.successTitle", "Message sent!"),
+        title: t("contactPage.toast.successTitle", "Message sent"),
         description: t("contactPage.toast.successDescription", "We'll get back to you within 24 hours."),
       });
       setFormData({ name: "", email: "", phone: "", message: "", website: "" });
@@ -83,9 +83,9 @@ export default function Contact() {
   return (
     <>
       <SEO
-        title="Contact Webimot Agency — Book Your Free Strategy Call"
-        description="Book a free 30-minute strategy call with Webimot Agency. We'll map out exactly which AI automations and marketing strategies will grow your business fastest. No fluff, no hard sell."
-        keywords="contact AI automation agency, book strategy call, digital marketing consultation, AI automation consultation, free AI audit, Shopify automation consultation, eCommerce marketing help, WhatsApp AI agent setup, SEO consultation, business automation consultation"
+        title="Contact Webimot | Get Your Free AI Audit"
+        description="Contact Webimot in Amsterdam by WhatsApp, email, phone or form. Ask for a free AI audit: your top 5 automation opportunities in 3 days, with a plan and a quote."
+        keywords="contact Webimot, AI automation agency Amsterdam, free AI audit, AI automation for small business, WhatsApp AI agent setup, missed-call text-back, business automation"
         canonicalUrl="https://webimot.com/contact"
       />
       <div className="min-h-screen flex flex-col">
@@ -101,7 +101,7 @@ export default function Contact() {
                 {t("contactPage.hero.title", "Get in Touch")}
               </h1>
               <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto">
-                {t("contactPage.hero.subtitle", "Ready to transform your business with AI automation? Let's talk about your goals.")}
+                {t("contactPage.hero.subtitle", "Questions about the free AI audit or the four systems? Send a message and our founder, Sia Ahmadi, will get back to you.")}
               </p>
             </div>
           </section>
@@ -116,7 +116,7 @@ export default function Contact() {
                     </div>
                     <h3 className="font-semibold text-lg mb-2">WhatsApp</h3>
                     <p className="text-muted-foreground mb-4">
-                      {t("contactPage.whatsapp.text", "Get instant replies from our team")}
+                      {t("contactPage.whatsapp.text", "Message us directly on WhatsApp")}
                     </p>
                     <a
                       href={whatsappLink}
@@ -138,7 +138,7 @@ export default function Contact() {
                     </div>
                     <h3 className="font-semibold text-lg mb-2">{t("contactPage.email.title", "Email")}</h3>
                     <p className="text-muted-foreground mb-4">
-                      {t("contactPage.email.text", "Send us a detailed inquiry")}
+                      {t("contactPage.email.text", "Send us a detailed enquiry")}
                     </p>
                     <a
                       href="mailto:webimot.info@gmail.com"
@@ -275,7 +275,7 @@ export default function Contact() {
                           <p className="text-muted-foreground text-sm">
                             {t("contactPage.location.line1", "Based in Amsterdam, Netherlands")}
                             <br />
-                            {t("contactPage.location.line2", "and Istanbul, Turkey. We work with clients remotely.")}
+                            {t("contactPage.location.line2", "We work with clients remotely.")}
                           </p>
                           <p className="text-muted-foreground text-sm mt-3">
                             {t("contactPage.location.founder", "Webimot is run by its founder, Sia Ahmadi.")}{" "}
@@ -299,7 +299,7 @@ export default function Contact() {
                         <p>{t("contactPage.hours.sunday", "Sunday: Closed")}</p>
                       </div>
                       <p className="text-sm mt-4 opacity-90">
-                        {t("contactPage.hours.note", "* Our AI systems work 24/7, even when we are closed!")}
+                        {t("contactPage.hours.note", "* Our AI systems work 24/7, even when we are closed.")}
                       </p>
                     </CardContent>
                   </Card>
@@ -312,18 +312,18 @@ export default function Contact() {
             <div className="absolute inset-0 neural-grid pointer-events-none" />
             <div className="container mx-auto px-6 text-center text-white relative z-10">
               <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                {t("contactPage.cta.title", "Ready to Get Started?")}
+                {t("contactPage.cta.title", "Start with a free AI audit")}
               </h2>
               <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-                {t("contactPage.cta.text", "Book a free 30-minute strategy call to discuss how AI automation can transform your business")}
+                {t("contactPage.cta.text", "In 3 days you get a written list of the top 5 automation opportunities in your business, with a plan and a quote, from our founder. No credit card, no commitment.")}
               </p>
               <Button
-                data-testid="button-book-strategy-call"
+                data-testid="button-contact-audit"
                 size="lg"
                 className="bg-white text-primary hover:bg-white/90"
                 onClick={() => openModal()}
               >
-                {t("contactPage.cta.button", "Book Your Free Strategy Call")}
+                {t("contactPage.cta.button", "Get your free AI audit")}
               </Button>
             </div>
           </section>

@@ -1,51 +1,50 @@
 {
   "clinicsPage": {
-    "breadcrumb": "Klinikler",
+    "breadcrumb": "Sağlık",
     "audience": {
-      "name": "Klinikler ve sağlık",
-      "tagline": "Her hasta talebini rezerve edilmiş bir konsültasyona dönüştürün.",
-      "description": "Saç ekimi, diş, estetik cerrahi ve tüp bebek klinikleri — Almanya, Birleşik Krallık, Hollanda ve Körfez ülkelerinden gelen hastalara hizmet veren medikal turizm sağlayıcıları dahil.",
+      "name": "Sağlık merkezleri",
+      "tagline": "Her hasta talebini bir randevuya dönüştürün.",
+      "description": "Diş ve tıp muayenehaneleri, estetik ve uzmanlık klinikleri, fizyoterapi ve sağlıklı yaşam merkezleri. Yapay zekâ randevu planlamayı, hatırlatmaları ve rutin soruları üstlenir; tıbbi olan her konu personelinize aktarılır.",
       "examples": [
-        "Saç ekimi klinikleri",
-        "Diş klinikleri",
-        "Estetik cerrahi",
-        "Tüp bebek ve doğurganlık",
-        "Medikal turizm ajansları"
+        "Diş muayenehaneleri",
+        "Tıp merkezleri",
+        "Estetik klinikleri",
+        "Fizyoterapi ve sağlıklı yaşam"
       ]
     },
     "hero": {
-      "title": "Klinikler ve medikal turizm için yapay zekâ otomasyon sistemleri.",
-      "ctaPrimary": "Kendi WhatsApp'ınızda demo talep edin",
+      "title": "Sağlık merkezleri için yapay zekâ otomasyon sistemleri.",
+      "ctaPrimary": "Ücretsiz AI analizinizi alın",
       "ctaSecondary": "Dört sistemi görün",
       "stats": [
         {
-          "value": "< 3 sn",
-          "label": "Gece gündüz yanıt süresi"
+          "value": "7/24",
+          "label": "Aramalar ve mesajlar gece gündüz yanıtlanır"
+        },
+        {
+          "value": "4",
+          "label": "Kanal: WhatsApp, SMS, web sohbeti ve Google"
         },
         {
           "value": "40+",
           "label": "Yapay zekânın yanıt verebildiği dil"
         },
         {
-          "value": "48 saat",
-          "label": "Başlangıçtan WhatsApp'ınızda yayına geçişe kadar"
-        },
-        {
-          "value": "7/24",
-          "label": "Tüm saat dilimlerinde kesintisiz hizmet"
+          "value": "3 gün",
+          "label": "İlk görüşmeden ücretsiz yapay zekâ analizinize kadar"
         }
       ]
     },
     "challenges": {
       "eyebrow": "Bugün ne ters gidiyor",
-      "title": "Klinikler hastaları nerede kaybediyor",
-      "lead": "Klinikler talepleri tedavi kalitesi yüzünden değil, geç yanıtlar ve eksik takip yüzünden kaybeder. Bunların hiçbiri tıbbi bir sorun değildir.",
+      "title": "Sağlık merkezleri hastaları nerede kaybediyor",
+      "lead": "Sağlık merkezleri randevuları tedavi kalitesi yüzünden değil; cevapsız aramalar, geç yanıtlar ve eksik takip yüzünden kaybeder. Bunların hiçbiri tıbbi bir sorun değildir.",
       "items": [
-        "Hastalar gece yarısı Almanya'dan, Birleşik Krallık'tan veya Körfez'den yazıyor ve ertesi sabaha kadar yanıt alamıyor. O zamana kadar bir rakiple randevu oluşturmuş oluyorlar.",
-        "Personel, aynı WhatsApp sorularını İngilizce, Arapça, Almanca ve Rusça yanıtlamak için saatler harcıyor.",
-        "Saç ekimi, veneer ve estetik işlemler için fotoğraflar elle toplanıp sınıflandırılıyor: yavaş, tutarsız ve maliyetli.",
-        "Fiyat teklifi isteyen hastalar ikinci kez hiç haber almıyor. Tutarlı bir takip sistemi yok.",
-        "Kayıt formları, onam belgeleri ve faturalar elle giriliyor ve kaç talebin gerçekten tedaviye dönüştüğünü kimse bilmiyor."
+        "Ön büro bir hastayla ilgilenirken telefon çalıyor. Arayan kişi mesaj bırakmıyor ve randevusunu başka bir yerden alıyor.",
+        "Randevu talepleri mesai bittikten sonra WhatsApp, SMS ve web sitesi üzerinden geliyor ve ertesi sabaha kadar bekliyor.",
+        "Personel; çalışma saatleri, hizmetler ve randevuya nasıl hazırlanılacağıyla ilgili aynı soruları günde defalarca yanıtlıyor.",
+        "Bir tedavi hakkında bilgi alıp randevu oluşturmayan kişiler merkezden bir daha haber almıyor. Tutarlı bir takip yok.",
+        "Kayıt formları ve faturalar elle giriliyor ve kaç talebin gerçekten randevuya dönüştüğünü kimse bilmiyor."
       ]
     },
     "systems": {
@@ -72,99 +71,68 @@
     },
     "ladder": {
       "eyebrow": "Nasıl çalışır",
-      "title": "Dört sistem, bir kliniğe uygulandığında",
-      "lead": "WhatsApp numaranızdaki yakalama sistemiyle başlayın. O çalışmaya başladığında bir sonrakini ekleyin.",
+      "title": "Dört sistem, bir sağlık merkezine uygulandığında",
+      "lead": "Telefon numaranız, WhatsApp'ınız ve web sitenizdeki yakalama sistemiyle başlayın. O çalışmaya başladığında bir sonrakini ekleyin.",
       "items": {
         "capture": {
-          "title": "WhatsApp'taki bir hasta talebi Arapça, Almanca veya İngilizce yanıtlanır, fotoğraflar doktor için toplanır ve konsültasyon randevusu oluşturulur.",
-          "detail": "AI ajanı, kliniğinizin kendi WhatsApp Business numarasında çalışır. Dili algılar, işlemler ve fiyat aralıklarıyla ilgili sık sorulan soruları yanıtlar, hastanın gönderdiği fotoğrafları doktorlarınız için toplar ve görüntülü konsültasyonu doğrudan takviminize kaydeder. Sesli mesajlar da yazıya dökülür."
+          "title": "Cevapsız arama SMS ile geri dönüş alır, randevu talebi yanıtlanır ve ziyaret takviminize kaydedilir.",
+          "detail": "Yapay zekâ asistanı, merkezinizin kendi WhatsApp veya SMS numarasında ve web sitenizin sohbetinde çalışır. Çalışma saatleri, hizmetler ve randevuya hazırlıkla ilgili rutin soruları yanıtlar, randevunun ne için olduğunu sorar ve takviminize kaydeder. Tıbbi olan her konu personelinize aktarılır."
         },
         "convert": {
-          "title": "Fiyat teklifi isteyip randevu almayan her hasta için takip.",
-          "detail": "WhatsApp, e-posta ve SMS üzerinden, hastanın dilinde, randevu alana veya çıkış yapana kadar çok adımlı takip. CRM'inizde veya gelen kutunuzda bekleyen eski talepler kişiselleştirilmiş mesajlarla yeniden canlandırılır."
+          "title": "Bir tedavi hakkında bilgi alıp randevu oluşturmayan herkes için takip.",
+          "detail": "Kişi randevu alana veya listeden çıkana kadar WhatsApp, e-posta ve SMS üzerinden çok adımlı takip. Sisteminizde kayıtlı eski hastalara kişisel bir mesajla yeniden ulaşılabilir. Biri yanıt verdiği anda takip durur."
         },
         "operate": {
-          "title": "Kayıt formları, onam belgeleri ve faturalar ön büronuz tarafından değil, yapay zekâ tarafından işlenir.",
-          "detail": "Belgeler geldikleri gün okunur, veriler hasta sisteminize aktarılır ve ekibiniz yalnızca bir şey eksik olduğunda uyarı alır. Seyahat ve randevu hatırlatmaları otomatik olarak gönderilir."
+          "title": "Kayıt formları ve faturalar ön büronuz tarafından değil, yapay zekâ tarafından işlenir.",
+          "detail": "Belgeler geldikleri gün okunur, veriler kullandığınız sisteme aktarılır ve ekibiniz yalnızca bir şey eksik olduğunda uyarı alır. Randevu hatırlatmaları otomatik olarak gönderilir."
         },
         "measure": {
-          "title": "Talepler, konsültasyonlar ve tedaviler hakkında haftalık rapor.",
-          "detail": "Her pazartesi: ülkeye ve işleme göre kaç talep geldiği, bunların kaçının konsültasyona ve tedaviye dönüştüğü, yanıt süreleri ve bu hafta neyin düzeltilmesi gerektiği. Sade bir dille, panel yok."
+          "title": "Talepler ve randevular hakkında haftalık rapor.",
+          "detail": "Her pazartesi: kaç talebin hangi kanaldan geldiği, bunların kaçının randevuya dönüştüğü ve bu hafta neyin düzeltilmesi gerektiği. Sade bir dille, panel yok."
         }
       }
     },
-    "expect": {
-      "eyebrow": "Sonuçlar ve fiyatlar",
-      "title": "Klinikler neler bekleyebilir",
-      "lead": "WhatsApp AI yayına girdiği andan itibaren her uluslararası talep yanıt alır ve ciddi hastalar koordinatörlerinize ulaşır.",
-      "stats": [
+    "start": {
+      "eyebrow": "Nasıl başlıyoruz",
+      "title": "Ücretsiz bir yapay zekâ analiziyle başlayın",
+      "lead": "Merkeziniz için ne yapacağını ve neye mal olacağını görmeden hiçbir şey kurulmaz.",
+      "steps": [
         {
-          "value": "< 3 sn",
-          "label": "Gece gündüz yanıt süresi"
+          "title": "3 günde ücretsiz yapay zekâ analizi",
+          "desc": "Kurucumuz; aramaların, mesajların, takibin ve evrak işlerinin merkezinizde bugün nasıl yürüdüğünü inceler ve en önemli 5 otomasyon fırsatını ücretsiz olarak belirler."
         },
         {
-          "value": "7/24",
-          "label": "Saat dilimleri arasında kaçan talep yok"
+          "title": "Yazılı plan ve teklif",
+          "desc": "Her fırsat, neleri kapsadığı ve zaman planıyla birlikte gelir. Fiyat analizden sonra teklif olarak verilir ve yalnızca ekibinize zaman kazandıracak sistemleri kapsar."
         },
         {
-          "value": "40+",
-          "label": "Ayda tasarruf edilen manuel mesajlaşma saati"
-        },
-        {
-          "value": "+%60",
-          "label": "Daha fazla rezerve edilen konsültasyon"
+          "title": "Kurucu kurar ve yürütür",
+          "desc": "Analizi, kurulumu ve yayına geçişi Sia bizzat yapar ve ekibinizi kullanım için eğitir. Yalnızca plan merkeziniz için mantıklıysa devam edersiniz."
         }
       ],
-      "guarantee": "Asgari süre 3 aydır. Sistem ilk 30 gününüzde en az 3 nitelikli hasta talebi oluşturmazsa ilk ayınızı iade ederiz. Tek bir ek uluslararası rezervasyon (genellikle €3.000–€15.000) aylık ücreti karşılar.",
-      "productLink": "WhatsApp AI sayfasının tamamını görün"
-    },
-    "plans": [
-      {
-        "setup": "€1.399 tek seferlik kurulum",
-        "items": [
-          "WhatsApp numaranızda 7/24 yapay zekâ yanıtları",
-          "Otomatik hasta ön değerlendirmesi",
-          "Akıllı takip dizileri",
-          "Nitelikli taleplerin ekibinize devri",
-          "Çok dilli destek"
-        ]
-      },
-      {
-        "setup": "€1.399 tek seferlik kurulum",
-        "items": [
-          "Essential'daki her şey",
-          "3 WhatsApp numarasına kadar",
-          "Haftalık raporlama paneli",
-          "Size özel müşteri temsilcisi"
-        ]
-      }
-    ],
-    "perMonth": "/ay",
-    "founding": {
-      "badge": "Kurucu müşteri: kurulum ücreti alınmaz",
-      "spots": "Kurucu müşteri teklifi: {{spotsTotal}} yerden {{spotsLeft}} tanesi kaldı",
-      "waived": "{{setupFee}} kurulum ücreti, ilk {{spotsTotal}} WhatsApp AI kliniğimizden alınmaz."
+      "note": "Çoğu merkez WhatsApp'taki yakalama sistemiyle başlar.",
+      "productLink": "WhatsApp AI sayfasını görün"
     },
     "guardrails": {
       "eyebrow": "Tıbbi ve gizlilik güvenceleri",
       "title": "Yapay zekâ ne yapar, ne asla yapmaz",
-      "lead": "Yapay zekâ bir doktor değil, bir ön büro görevlisidir. Hastaları ekibiniz için hazırlar; her tıbbi kararı sizin tıbbi ekibiniz verir.",
+      "lead": "Yapay zekâ bir sağlık çalışanı değil, bir ön büro görevlisidir. Talepleri ekibiniz için hazırlar; her tıbbi kararı personeliniz verir.",
       "items": [
         {
-          "title": "Yalnızca ön değerlendirme ve kayıt",
-          "desc": "Pratik soruları yanıtlar; tedavi ilgisini, bütçeyi, seyahat tarihlerini ve fotoğrafları toplar ve vakayı koordinatörleriniz için hazırlar."
+          "title": "Yalnızca randevu ve rutin sorular",
+          "desc": "Pratik soruları yanıtlar, randevu taleplerini alır, hatırlatmaları gönderir ve ayrıntıları ön büronuz için hazırlar."
         },
         {
           "title": "Asla teşhis koymaz",
-          "desc": "Teşhis koymaz, tedaviye uygunluğa karar vermez ve kesin fiyat onaylamaz. Fotoğraflar doktorlarınızın kurallarına göre sınıflandırılır ve her zaman tıbbi ekibiniz tarafından incelenir."
+          "desc": "Teşhis koymaz, tedavi önermez ve bir tedavinin fiyatını onaylamaz. Tıbbi olan her konu personelinize aktarılır."
         },
         {
           "title": "İnsana devir",
-          "desc": "Tıbbi sorular, şikâyetler ve talimatlarının dışında kalan her şey bir özetle birlikte doğrudan bir kişiye iletilir. Ekibiniz istediği sohbeti devralabilir."
+          "desc": "Tıbbi sorular, şikâyetler ve talimatlarının dışında kalan her şey bir özetle birlikte doğrudan bir kişiye iletilir. Ekibiniz istediği konuşmayı devralabilir."
         },
         {
-          "title": "AB mevzuatına uygun veri işleme",
-          "desc": "GDPR'a uygun, şifreli ve asla üçüncü taraflarla paylaşılmaz. Konuşmalar kendi WhatsApp Business hesabınızda ve sistemlerinizde kalır."
+          "title": "Veri koruma",
+          "desc": "Hasta verileri AB veri koruma kurallarına (GDPR) göre işlenir ve asla üçüncü taraflarla paylaşılmaz. Konuşmalar kendi WhatsApp Business hesabınızda ve sistemlerinizde kalır."
         }
       ]
     },
@@ -172,7 +140,8 @@
       "eyebrow": "Çalışmalarımız",
       "title": "Kurucumuzun klinik çalışmaları",
       "label": "Kurucumuzun çalışması",
-      "readMore": "Proje yazısını okuyun"
+      "readMore": "Proje yazısını okuyun",
+      "lead": "Kurucumuz Sia Ahmadi, 2021'den beri özel kliniklerin satış ve pazarlamasında çalışıyor. Bunlar onun yürüttüğü projelerdir."
     },
     "caseStudies": {
       "gorkem-atsal-clinic": {
@@ -227,48 +196,48 @@
     },
     "examples": {
       "eyebrow": "Kimler için",
-      "title": "Sizinki gibi klinikler için geliştirildi",
-      "note": "Almanya, Birleşik Krallık, Hollanda ve Körfez ülkelerinden hastalar. Türkiye, Avrupa ve Orta Doğu'daki klinikler."
+      "title": "Sizinki gibi merkezler için geliştirildi",
+      "note": "Ön bürosu her şeye aynı anda yetişemeyen tek şubeli merkezler ve küçük gruplar."
     },
     "faq": {
       "badge": "SSS",
-      "title": "Kliniklerin bize sorduğu sorular"
+      "title": "Sağlık merkezlerinin bize sorduğu sorular"
     },
     "faqs": [
       {
-        "question": "Yapay zekâ kendi WhatsApp numaramızda mı çalışıyor?",
-        "answer": "Evet. Yapay zekâyı kliniğinizin mevcut WhatsApp Business numarasına bağlarız; böylece hastalar zaten bildikleri numaraya yazmaya devam eder. Ekibiniz her konuşmayı görür ve istediği an devralabilir."
+        "question": "Yapay zekâ kendi numaramızda mı çalışıyor?",
+        "answer": "Evet. Yapay zekâyı merkezinizin mevcut WhatsApp Business veya SMS numarasına ve web sitenizin sohbetine bağlarız; böylece hastalar zaten bildikleri numaraya yazmaya devam eder. Ekibiniz her konuşmayı görür ve istediği an devralabilir."
       },
       {
         "question": "Hangi dilleri destekliyor?",
-        "answer": "İlk mesajdan otomatik olarak algılanan 40+ dil. Medikal turizm klinikleri için en yaygın olanlar İngilizce, Almanca, Felemenkçe, Arapça, Fransızca, Rusça ve Türkçedir. Yanıtlar, takip mesajları ve raporların her biri farklı bir dilde olabilir."
+        "answer": "İlk mesajdan otomatik olarak algılanan 40'tan fazla dil; böylece İngilizce, Arapça, İspanyolca veya başka bir dilde yazmayı tercih eden hastalar da yanıtsız kalmaz."
       },
       {
-        "question": "Fotoğraf ön değerlendirmesi nasıl çalışır ve tıbbi açıdan güvenli midir?",
-        "answer": "Hastalar bugün olduğu gibi fotoğrafları WhatsApp'tan gönderir. Yapay zekâ bu fotoğrafları doktorlarınızın belirlediği kurallara göre (örneğin greft aralığı veya tedaviye uygunluk) sınıflandırır ve ön değerlendirmeden geçirir; böylece koordinatörleriniz ve doktorlarınız ham bir sohbet yerine hazırlanmış bir vaka görür. Asla teşhis koymaz, tedavi kararı vermez veya kesin fiyat söylemez: bunlar her zaman tıbbi ekibinizden gelir ve her tıbbi soru bir kişiye devredilir."
+        "question": "Tıbbi bir ortamda kullanmak güvenli mi?",
+        "answer": "Yapay zekâ; randevu planlamayı, hatırlatmaları ve çalışma saatleri ya da randevuya hazırlık gibi rutin soruları üstlenir. Asla teşhis koymaz, tedavi önermez veya bir tedavinin fiyatını söylemez: bunlar her zaman personelinizden gelir ve her tıbbi soru bir kişiye devredilir."
       },
       {
         "question": "Yayına girmesi ne kadar sürer?",
-        "answer": "WhatsApp AI, başlangıçtan itibaren 48 saat içinde yayında olur: işlemleriniz, fiyatlarınız ve sık sorulan sorularınız hakkında birkaç soruyu yanıtlarsınız, kurulumun tamamını biz yaparız. Takip, operasyon ve raporlama daha kapsamlı kurulumlardır ve sonraki 2–4 hafta içinde eklenir."
+        "answer": "Ücretsiz yapay zekâ analizi 3 gün sürer. Kurulumun ne kadar süreceği analizde ortaya çıkanlara bağlıdır: takviminize bağlı tek bir kanal, dört sistemin tamamından çok daha küçük bir iştir. Zaman planını, herhangi bir taahhüde girmeden önce teklifle birlikte alırsınız."
       },
       {
-        "question": "Maliyeti nedir, asgari süre var mı?",
-        "answer": "Klinikler için WhatsApp AI, €1.399 tek seferlik kurulum artı aylık €599 (Essential) ya da 3 WhatsApp numarasına kadar ve haftalık raporlama paneli içeren Pro için aylık €999'dur. Kurucu müşteri teklifi: €1.399 kurulum ücreti, yerler dolana kadar ilk 5 WhatsApp AI kliniğimizden alınmaz. Sistemin kliniğinizi öğrenmesi için zaman tanımak amacıyla 3 ay asgari süre istiyoruz. İlk 30 gününüzde en az 3 nitelikli hasta talebi oluşturmazsa ilk ayınızı iade ederiz. Diğer sistemler ücretsiz yapay zekâ analizinden sonra fiyatlandırılır."
+        "question": "Maliyeti nedir?",
+        "answer": "Fiyat, ücretsiz analizden sonra teklif olarak verilir. Analiz, dört sistemden hangilerinin ekibinize gerçekten zaman kazandıracağını gösterir; teklif yalnızca bunları kapsar, böylece karar vermeden önce toplam maliyeti görürsünüz. Analizin kendisi ücretsizdir ve devam etme zorunluluğunuz yoktur."
       },
       {
-        "question": "Hasta verileri GDPR'a uygun mu?",
-        "answer": "Evet. Konuşmalar ve fotoğraflar şifrelenir, AB veri koruma kurallarına göre işlenir ve asla üçüncü taraflarla paylaşılmaz veya herkese açık modelleri eğitmek için kullanılmaz. Hasta verileri WhatsApp Business hesabınızda ve kendi sistemlerinizde kalır."
+        "question": "Hasta verileri nasıl işleniyor?",
+        "answer": "AB veri koruma kurallarına (GDPR) göre. Konuşmalar asla üçüncü taraflarla paylaşılmaz veya herkese açık modelleri eğitmek için kullanılmaz; hasta verileri kendi WhatsApp Business hesabınızda ve sistemlerinizde kalır."
       }
     ],
     "cta": {
-      "title": "Kendi WhatsApp numaranızda demo talep edin",
-      "text": "Bize gerçek bir hasta talebi gönderin; yapay zekânın bunu hastanın dilinde yanıtlamasını, fotoğrafı doktor için toplamasını ve konsültasyon randevusunu oluşturmasını izleyin. 30 dakika, hiçbir taahhüt yok.",
+      "title": "Merkeziniz için ücretsiz bir yapay zekâ analiziyle başlayın.",
+      "text": "3 gün içinde, merkezinizdeki en önemli otomasyon fırsatlarının yazılı listesini kurucumuzdan alırsınız. Ücret yok, taahhüt yok.",
       "points": [
-        "48 saat içinde WhatsApp'ınızda yayında",
-        "30 günde 3 nitelikli talep ya da ilk ayınız iade",
-        "Ekibiniz istediği sohbeti devralabilir"
+        "3 günde ücretsiz yapay zekâ analizi",
+        "İşi satış ekibi değil, kurucu yapar",
+        "Ekibiniz istediği konuşmayı devralabilir"
       ],
-      "button": "Demo talep edin"
+      "button": "Ücretsiz yapay zekâ analizimi alın"
     }
   }
 }

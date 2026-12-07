@@ -28,8 +28,8 @@ export default function Blog() {
     <>
       <SEO
         title="AI Automation Blog — Guides for Growing Businesses"
-        description="Practical guides on AI agents, business automation, WhatsApp AI and digital transformation for clinics, real estate agencies and growing businesses."
-        keywords="medical tourism marketing blog, lead generation tips, clinic marketing strategies, AI automation blog, website design tips, SEO blog, digital marketing blog, medical tourism SEO, clinic lead generation tips, healthcare marketing blog, Turkey medical tourism blog, AI agent blog, blog generator, patient acquisition strategies, medical tourism content marketing"
+        description="Practical guides on AI automation, AI agents and WhatsApp AI for small businesses, healthcare centers, real estate agencies and local businesses."
+        keywords="AI automation blog, small business automation, AI agents for business, WhatsApp AI, clinic automation, dental practice automation, real estate lead response, local business automation, lead follow-up automation, document processing, business process automation, AI receptionist, healthcare marketing blog"
         canonicalUrl="https://webimot.com/blog"
       />
       <div className="min-h-screen flex flex-col">
@@ -49,8 +49,8 @@ export default function Blog() {
                 Blog
               </h1>
               <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto">
-                Insights on AI automation, digital marketing, and growing your
-                business
+                Practical guides on AI automation for small businesses,
+                healthcare centers, real estate agencies and local businesses
               </p>
             </div>
           </section>

@@ -8,10 +8,12 @@ These patients are research-driven and impatient. They compare several clinics b
 
 **This is where many clinics lose patients, and where [Webimot's AI receptionists](/clinics) are designed to help.**
 
-## What is [Webimot's AI Receptionist](/clinics) for Medical Tourism?
+## What is [Webimot's AI Receptionist](/clinics) for Clinics?
+
+Webimot builds AI automation for small businesses, healthcare centers, real estate agencies and local businesses. This article looks at one use of it: clinics that receive inquiries from patients abroad.
 
 [Webimot's AI receptionist](/clinics) is an intelligent, always-on system that:
-- Responds to every inquiry in under 3 seconds, in the patient's native language
+- Responds to every inquiry right away, in the patient's native language
 - Answers common questions about procedures, price ranges, recovery, and logistics, and passes medical questions to a person
 - Qualifies the patient's interest and seriousness
 - Schedules video consultations automatically
@@ -26,7 +28,7 @@ The examples below describe what an AI receptionist can do in each market. They 
 
 ### Turkey — Plastic Surgery and Hair Transplants
 Turkish clinics receive inquiries from across Europe and the Middle East. An AI receptionist can:
-- Reply to German patients asking about rhinoplasty in German in under 3 seconds
+- Reply to German patients asking about rhinoplasty in German right away
 - Send approved pricing guides and procedure information automatically
 - Book video consultations with surgeons
 - Follow up with undecided patients over the following days
@@ -85,7 +87,7 @@ Fast replies win more leads. In medical tourism, where patients are comparing se
 **A typical patient journey (illustrative):**
 1. Patient searches "hair transplant Turkey cost" at 9 PM from Amsterdam
 2. Sends the same inquiry to several clinics
-3. Some reply within seconds (AI-assisted)
+3. Some reply right away (AI-assisted)
 4. Some reply within a couple of hours (automated email)
 5. The rest reply the next morning (human staff)
 
@@ -110,25 +112,25 @@ Medical tourism patients communicate in their native language when they feel anx
 
 ## Estimating the Return of an [AI Receptionist](/clinics) for Your Clinic
 
-What clinics can expect from the WhatsApp AI is around 60% more consultations booked and 40+ hours of manual messaging saved per month. That is an expectation, not a guarantee, and we do not publish client result figures, because they depend on the clinic. To estimate the effect yourself, look at:
+We do not publish client result figures, because they depend on the clinic. To estimate the effect yourself, look at:
 
 - How many inquiries you receive per month
 - How long your first reply takes today, especially at night and on weekends
 - What share of inquiries currently turn into consultations
 - What share of consultations turn into patients
 
-The AI receptionist changes the second number directly: every inquiry gets a reply in under 3 seconds. How far that moves the third number is something you measure after go-live, comparing against your own baseline.
+The AI receptionist changes the second number directly: every inquiry gets a reply right away. How far that moves the third number is something you measure after go-live, comparing against your own baseline.
 
 ## How to Implement [Webimot's AI Receptionist](/clinics) for Your Clinic
 
 The implementation process is simpler than most clinic owners expect:
 
-1. **Discovery call** — Discuss your clinic's procedures, pricing, and target patient markets with [Webimot](/)
+1. **Free AI audit** — In 3 days [Webimot's](/) founder reviews how your clinic handles inquiries today and sends you a written list of the top 5 automation opportunities, with a plan and a quote
 2. **AI training** — [Webimot](/) trains the AI on your specific procedures, FAQs, pricing, and consultation process
 3. **Language setup** — Configure all relevant languages for your source markets
-4. **Integration** — [Webimot](/) connects to WhatsApp, website chat, email, and Instagram DMs
-5. **Go live** — Your [Webimot AI receptionist](/clinics) starts handling inquiries; the WhatsApp AI is live within 48 hours of onboarding, and a larger build across several channels and systems takes 2–4 weeks
+4. **Integration** — [Webimot](/) connects to WhatsApp, SMS, and your website chat and forms
+5. **Go live** — Your [Webimot AI receptionist](/clinics) starts handling inquiries; the timeline comes with the quote and depends on what the audit finds
 6. **Optimisation** — Ongoing refinement based on real conversation data
 
-Visit [webimot.com](/) to see exactly how our AI receptionist works and book a free demo tailored to your clinic's speciality.
+Visit [webimot.com](/) to see how our AI receptionist works, or [get your free AI audit](/contact). The founder does it himself, and there is no credit card and no commitment.
     `;

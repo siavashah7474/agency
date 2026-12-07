@@ -40,7 +40,7 @@ None of this is specific to hair transplants. Dental, aesthetic and multi-specia
 
 Consider the math with an illustrative example. A hair transplant procedure typically brings in somewhere between €2,000 and €5,000. If your clinic receives 40 WhatsApp enquiries per month and loses 40% of them to slow responses, that's 16 patients per month, potentially **€32,000–€80,000 in monthly revenue** walking out the door before you even had a chance to speak with them.
 
-Most clinic owners focus on marketing spend (Meta ads, SEO, influencers) to generate more leads. But fixing response time is often the higher-ROI lever, because it improves conversion on leads you're already paying for.
+Most clinic owners focus on marketing spend (Meta ads, SEO, influencers) to generate more leads. But fixing response time is often the more effective lever, because it improves conversion on leads you're already paying for.
 
 ## What Top-Performing Clinics Do Differently
 
@@ -57,7 +57,7 @@ Most achieve this through a combination of dedicated patient coordinators and au
 
 AI-powered WhatsApp automation allows clinics to:
 
-- Reply in under 3 seconds, in the patient's own language (40+ languages), at any hour
+- Reply right away, in the patient's own language (40+ languages), at any hour
 - Ask structured pre-qualification questions (treatment type, travel timeline, budget range)
 - Follow up automatically with leads who go quiet after the first message
 - Route qualified leads directly to coordinators with a full conversation summary
@@ -75,7 +75,7 @@ If you manage a medical tourism clinic and you're not tracking WhatsApp enquiry-
 
 The numbers are often an eye-opener. And once you see them, the path forward is clear.
 
-If you want to see how AI automation can close this gap for your clinic specifically, see how [Webimot's WhatsApp AI Agent](/products/whatsapp-ai) works: it replies 24/7 in under 3 seconds and goes live within 48 hours after onboarding. Or [book a free consultation](/contact) and we'll walk through your current enquiry flow with you.
+If you want to see how AI automation can close this gap for your clinic specifically, see how [Webimot's WhatsApp AI Agent](/products/whatsapp-ai) works: it replies right away, 24/7. Or [get your free AI audit](/contact): in 3 days the founder goes through your current enquiry flow and sends you a written list of your top 5 automation opportunities, with a plan and a quote, and no commitment.
 
 Related reading: [WhatsApp Automation for Medical Tourism](/blog/whatsapp-automation-medical-tourism) and [How to Qualify International Patients Automatically](/blog/qualify-international-patients-automatically).
 `;

@@ -1,10 +1,10 @@
-import { Bot, CheckCheck, Stethoscope } from "lucide-react";
+import { Bot, Building2, CheckCheck } from "lucide-react";
 
 export interface ChatMockupTexts {
   ariaLabel: string;
-  clinicName: string;
+  businessName: string;
   online: string;
-  patientMsg: string;
+  customerMsg: string;
   aiMsg1: string;
   aiMsg2: string;
   aiTyping: string;
@@ -13,17 +13,17 @@ export interface ChatMockupTexts {
 }
 
 // Illustrative WhatsApp conversation for the WhatsApp AI hero, in the agency's surface-card style.
-// All texts come in already translated; the clinic is a made-up example, not a client.
+// All texts come in already translated; the business is a made-up example, not a client.
 export default function ChatMockup({ texts }: { texts: ChatMockupTexts }) {
   return (
     <figure className="mx-auto w-full max-w-sm">
       <div className="surface-card overflow-hidden p-0" role="img" aria-label={texts.ariaLabel}>
         <div className="flex items-center gap-3 bg-slate-900 px-4 py-3 text-white">
           <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-white/10" aria-hidden="true">
-            <Stethoscope className="h-5 w-5 text-secondary" />
+            <Building2 className="h-5 w-5 text-secondary" />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold">{texts.clinicName}</p>
+            <p className="truncate text-sm font-semibold">{texts.businessName}</p>
             <p className="flex items-center gap-1.5 text-xs text-white/60">
               <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
               {texts.online}
@@ -33,7 +33,7 @@ export default function ChatMockup({ texts }: { texts: ChatMockupTexts }) {
         <div className="space-y-3 bg-slate-50 px-4 py-5" aria-hidden="true">
           <div className="flex justify-end">
             <div className="max-w-[85%] rounded-2xl rounded-se-sm bg-emerald-100 px-4 py-2 text-slate-900">
-              <p className="text-sm leading-relaxed">{texts.patientMsg}</p>
+              <p className="text-sm leading-relaxed">{texts.customerMsg}</p>
               <p className="mt-1 flex items-center justify-end gap-1 text-[10px] text-slate-500">
                 {texts.time} <CheckCheck className="h-3 w-3 text-blue-600" />
               </p>

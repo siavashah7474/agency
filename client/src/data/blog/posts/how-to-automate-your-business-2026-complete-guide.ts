@@ -15,9 +15,9 @@ Before jumping into tactics, understand that business automation in 2026 falls i
 ### Pillar 1: Lead Response Automation
 **The problem it solves:** You're losing leads to competitors who respond faster.
 
-Fast replies win more leads. Many businesses take hours to respond to a new inquiry. An AI agent can respond in under 3 seconds.
+Fast replies win more leads. Many businesses take hours to respond to a new inquiry. An AI agent can respond right away.
 
-Lead response automation means every new inquiry — from WhatsApp, your website contact form, Instagram DM, email, or any other channel — gets an immediate, intelligent, personalised response that begins qualifying the lead before any human is involved.
+Lead response automation means every new inquiry — from WhatsApp, SMS, your website chat or your contact form — gets an immediate, intelligent, personalised response that begins qualifying the lead before any human is involved.
 
 ### Pillar 2: Follow-Up Automation
 **The problem it solves:** Leads go cold because your team forgets to follow up.
@@ -59,7 +59,7 @@ This exercise takes a few hours and usually reveals several obvious gaps where l
 
 ### Step 2 — Start With Lead Response (Week 1–2)
 
-Lead response automation is the closest to revenue. Deploy it first. (If Webimot sets it up, the WhatsApp AI on its own is live within 48 hours of onboarding; the week ranges in this guide describe the larger build across all four pillars.)
+Lead response automation is the closest to revenue. Deploy it first. (The week ranges in this guide are a rough order for a build across all four pillars, not a promise. If Webimot sets it up, the timeline comes with the quote and depends on what the audit finds.)
 
 What you're building:
 - An AI agent connected to your primary lead channel (usually WhatsApp or web chat)
@@ -69,7 +69,7 @@ What you're building:
 - It creates a CRM record automatically
 
 What should change:
-- Response time drops from hours to under 3 seconds
+- Response time drops from hours to a reply right away
 - Routine inquiries are qualified and booked without manual handling
 - Your team spends their time on complex leads and delivery, not inbox management
 
@@ -142,9 +142,9 @@ Every AI agent should have clear escalation logic. Emotionally sensitive convers
 
 ## How to Get Started This Week
 
-A good first step is a free 30-minute strategy call where you map your current lead pipeline and identify the 2–3 automation opportunities most worth pursuing.
+A good first step is a free AI audit: a review of how calls, messages, follow-up and admin work run in your business today, ending in a written list of the top 5 automation opportunities.
 
-[Webimot Agency](https://webimot.com) offers this for free. No commitment required. The aim is that you leave with a clear automation roadmap you can act on.
+[Webimot Agency](https://webimot.com) offers this for free. The founder does it himself in 3 days, and the list comes with a plan and a quote. No credit card, no commitment.
 
-[Book your free strategy call here](https://webimot.com/contact).
+[Get your free AI audit here](https://webimot.com/contact).
     `;

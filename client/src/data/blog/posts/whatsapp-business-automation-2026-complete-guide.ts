@@ -28,7 +28,7 @@ What works in 2026 is **AI-native WhatsApp automation** — systems built on lar
 
 ### Workflow 1: First Response and Lead Qualification
 
-Every new WhatsApp message deserves a fast response — in under 3 seconds, 24/7, in the language the lead is using.
+Every new WhatsApp message deserves a fast response — right away, 24/7, in the language the lead is using.
 
 Your AI agent's first job is qualification. Within the first 2–3 messages, it should establish:
 - What the lead is looking for (procedure, product, service)
@@ -41,7 +41,7 @@ This qualification data gets stored automatically in your CRM, scored, and used 
 
 **Without automation:** Team member reads message → thinks about response → types reply → waits for response → asks follow-up questions → creates CRM entry manually. That is a lot of staff time per lead.
 
-**With automation:** The first reply lands in under 3 seconds and all of the above happens automatically within the same conversation, whether it's 2 PM or 2 AM.
+**With automation:** The first reply lands right away and all of the above happens automatically within the same conversation, whether it's 2 PM or 2 AM.
 
 ### Workflow 2: Photo and Document Pre-Qualification
 
@@ -135,7 +135,7 @@ Here is an example scenario (illustrative, not a client result). A hair transpla
 
 After a full WhatsApp automation stack is in place with [Webimot Agency](https://webimot.com):
 
-- Every enquiry gets a reply in under 3 seconds
+- Every enquiry gets a reply right away
 - Coordinators handle complex cases and confirmed bookings instead of first-contact questions
 - Coverage is 24/7 in Arabic, German, English, Russian, and Dutch
 
@@ -149,15 +149,15 @@ The fastest way to get your WhatsApp pipeline automated:
 
 **Step 1:** Audit your current WhatsApp volume, response times, and conversion rates. Identify your top 10 most common enquiry types.
 
-**Step 2:** Set up and test your AI agent with those 10 enquiry types and go live. With Webimot's WhatsApp AI this happens within 48 hours of onboarding, with no technical work on your side.
+**Step 2:** Set up and test your AI agent with those 10 enquiry types and go live. With Webimot's WhatsApp AI this needs no technical work on your side.
 
 **First weeks after go-live:** Monitor conversations, refine responses, connect your calendar and CRM where needed, and add the nurture and follow-up sequences.
 
 **Month 2 onwards:** Run your first reactivation campaign on your existing contact database.
 
-Target time: the WhatsApp AI alone is live within 48 hours of onboarding. Allow 2–4 weeks only for a larger build that connects several systems or needs custom integrations.
+How long this takes depends on how many systems are connected and whether you need custom integrations. With Webimot the timeline comes with the quote and depends on what the free AI audit finds.
 
 If you want this built, configured, and managed for your business — without your team having to learn new tools or manage the technical setup — [Webimot Agency](https://webimot.com) handles it end to end.
 
-[Book a free 30-minute strategy call](https://webimot.com/contact) — we'll map your current pipeline, and show you what can be automated before you commit to anything.
+[Get your free AI audit](https://webimot.com/contact). In 3 days the founder maps your current pipeline and sends you a written list of the top 5 automation opportunities, with a plan and a quote, before you commit to anything.
     `;

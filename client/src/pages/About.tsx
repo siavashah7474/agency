@@ -4,12 +4,13 @@ import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import {
   Target, Users, Zap, Globe, Award, TrendingUp,
-  Stethoscope, Building, ShoppingCart, ArrowRight, Heart, Sparkles,
+  Building, Wrench, ArrowRight,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 import { useDir } from "@/i18n/useDir";
 import { useBookingModal } from "@/hooks/use-booking-modal";
+import { useLocalizedSystemsData } from "@/data/systemsData";
 
 const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/sia-ahmadi/";
 
@@ -23,7 +24,7 @@ const founderSchema = {
     name: "Sia Ahmadi",
     jobTitle: "Founder, entrepreneur and AI automation specialist",
     description:
-      "Entrepreneur, business developer, AI automation specialist and digital transformation consultant, specialised in medical and health tourism, sales funnels, ads optimisation and business visibility.",
+      "Entrepreneur, business developer, AI automation specialist and digital transformation consultant who builds AI automation for small and local businesses. Background in sales and marketing for private clinics since 2021, sales funnels, ads optimisation and business visibility.",
     hasOccupation: [
       { "@type": "Occupation", name: "Entrepreneur" },
       { "@type": "Occupation", name: "Business developer" },
@@ -31,8 +32,8 @@ const founderSchema = {
       { "@type": "Occupation", name: "Digital transformation consultant" },
     ],
     knowsAbout: [
-      "Medical tourism",
-      "Health tourism",
+      "Healthcare marketing",
+      "Local business marketing",
       "Sales funnels",
       "Meta Ads optimisation",
       "Google Ads optimisation",
@@ -43,10 +44,7 @@ const founderSchema = {
     ],
     image: "https://webimot.com/sia-ahmadi-1200.jpg",
     worksFor: { "@id": "https://webimot.com/#organization" },
-    homeLocation: [
-      { "@type": "City", name: "Amsterdam" },
-      { "@type": "City", name: "Istanbul" },
-    ],
+    homeLocation: { "@type": "City", name: "Amsterdam" },
     alumniOf: [
       { "@type": "CollegeOrUniversity", name: "Rotterdam Business School" },
       { "@type": "CollegeOrUniversity", name: "Azad University" },
@@ -60,20 +58,17 @@ export default function About() {
   const { t } = useTranslation();
   const dir = useDir();
   const { openModal } = useBookingModal();
+  const { homeAudiences } = useLocalizedSystemsData();
   const deliver = t("about.deliver", { returnObjects: true }) as string[];
-  const specialties = t("about.specialties", { returnObjects: true }) as Array<{ title: string; desc: string }>;
-  const specialtyIcons = [Heart, Sparkles, Users];
-  const challenges = t("about.challenges", { returnObjects: true }) as string[];
-  const solutions = t("about.solutions", { returnObjects: true }) as string[];
   const realEstateItems = t("about.realEstate.items", { returnObjects: true }) as string[];
   const serviceBItems = t("about.serviceB.items", { returnObjects: true }) as string[];
 
   return (
     <>
       <SEO
-        title="About Webimot | AI Automation Agency"
-        description="Webimot is an AI automation and digital marketing agency founded by Sia Ahmadi, based in Amsterdam and Istanbul. AI systems for clinics and small businesses."
-        keywords="AI consultant agency, digital transformation agency, AI consultancy medical tourism, real estate AI consultant, small business digital transformation, AI automation consultancy, Webimot Agency about, AI business transformation"
+        title="About Webimot | Founder-Led AI Automation Agency"
+        description="Webimot is a founder-led AI automation agency in Amsterdam. We build AI systems for small businesses, healthcare centers, real estate and local businesses."
+        keywords="AI automation agency Amsterdam, AI automation for small business, AI for healthcare centers, AI for real estate agencies, AI for local businesses, founder-led AI agency, Sia Ahmadi, about Webimot"
         canonicalUrl="https://webimot.com/about"
         schema={founderSchema}
       />
@@ -175,54 +170,47 @@ export default function About() {
             </div>
           </section>
 
-          {/* Medical Tourism */}
-          <section className="py-16 md:py-24 bg-[#020817] relative overflow-hidden">
+          {/* Who we help: the four audiences, shared with the home page (systemsData) */}
+          <section className="py-16 md:py-24 bg-[#020817] relative overflow-hidden" aria-labelledby="about-audience-heading">
             <div className="absolute inset-0 neural-grid pointer-events-none opacity-60" />
             <div className="container mx-auto px-6 relative z-10">
               <div className="text-center mb-12">
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full text-sm font-semibold mb-4">
-                  <Stethoscope className="h-4 w-4" />
-                  {t("about.medBadge")}
+                  <Users className="h-4 w-4" aria-hidden="true" />
+                  {t("about.audienceBadge")}
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">{t("about.medTitle")}</h2>
-                <p className="text-lg text-white/50 max-w-3xl mx-auto">{t("about.medSubtitle")}</p>
+                <h2 id="about-audience-heading" className="text-3xl md:text-4xl font-bold mb-4 text-white">{t("about.audienceTitle")}</h2>
+                <p className="text-lg text-white/50 max-w-3xl mx-auto">{t("about.audienceSubtitle")}</p>
               </div>
-              <div className="grid lg:grid-cols-3 gap-6 max-w-5xl mx-auto mb-12">
-                {specialties.map((s, i) => {
-                  const Icon = specialtyIcons[i];
-                  return (
-                    <div key={i} className="bg-white/4 border border-white/8 rounded-2xl p-6 text-center hover:border-emerald-500/25 transition-colors">
-                      <div className="h-14 w-14 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center mx-auto mb-4">
-                        <Icon className="h-7 w-7 text-white" />
-                      </div>
-                      <h3 className="font-semibold text-lg mb-2 text-white">{s.title}</h3>
-                      <p className="text-sm text-white/50">{s.desc}</p>
-                    </div>
-                  );
-                })}
-              </div>
-              <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-                <div className="bg-white/4 border border-red-500/15 rounded-2xl p-6">
-                  <h3 className="font-semibold text-lg mb-3 text-red-400">{t("about.challengesTitle")}</h3>
-                  <ul className="space-y-2 text-sm text-white/55">
-                    {challenges.map((c, i) => (
-                      <li key={i} className="flex items-start gap-2"><span className="text-red-400 mt-0.5">•</span>{c}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="bg-emerald-500/8 border border-emerald-500/20 rounded-2xl p-6">
-                  <h3 className="font-semibold text-lg mb-3 text-emerald-400">{t("about.solutionTitle")}</h3>
-                  <ul className="space-y-2 text-sm text-white/55">
-                    {solutions.map((s, i) => (
-                      <li key={i} className="flex items-start gap-2"><span className="text-emerald-400 mt-0.5">✓</span>{s}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+              <ul className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                {homeAudiences.map((audience) => (
+                  <li key={audience.id} className="flex">
+                    <Link
+                      href={audience.href}
+                      className="group flex w-full flex-col bg-white/4 border border-white/8 rounded-2xl p-6 hover:border-emerald-500/25 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                      data-testid={`card-about-audience-${audience.id}`}
+                    >
+                      <span className="text-3xl leading-none mb-4" aria-hidden="true">{audience.emoji}</span>
+                      <h3 dir="auto" className="font-semibold text-lg mb-2 text-white">{audience.name}</h3>
+                      <p dir="auto" className="text-sm font-medium text-white/80 mb-2">{audience.tagline}</p>
+                      <p dir="auto" className="text-sm text-white/50 mb-4">{audience.description}</p>
+                      <ul className="mb-5 flex flex-wrap gap-2" aria-label={t("home.audience.examplesLabel")}>
+                        {audience.examples.map((example, i) => (
+                          <li key={i} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/70">{example}</li>
+                        ))}
+                      </ul>
+                      <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 group-hover:text-emerald-300">
+                        {t(`home.audience.links.${audience.id}`)}
+                        <ArrowRight className="h-4 w-4 flex-shrink-0 rtl:rotate-180" aria-hidden="true" />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
 
-          {/* Other Industries */}
+          {/* Examples: real estate and local service businesses */}
           <section className="py-16 md:py-24 bg-slate-950 relative overflow-hidden">
             <div className="absolute inset-0 neural-grid-dark pointer-events-none" />
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-secondary/30 to-transparent" />
@@ -253,7 +241,7 @@ export default function About() {
                 <div className="bg-white/4 border border-white/8 rounded-2xl p-6 hover:border-purple-500/25 transition-colors">
                   <div className="flex items-center gap-4 mb-4">
                     <div className="h-14 w-14 rounded-xl bg-gradient-to-br from-purple-500 to-violet-600 flex items-center justify-center flex-shrink-0">
-                      <ShoppingCart className="h-7 w-7 text-white" />
+                      <Wrench className="h-7 w-7 text-white" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-xl text-white">{t("about.serviceB.title")}</h3>
@@ -284,6 +272,7 @@ export default function About() {
                   {t("about.teamCta")}
                   <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" />
                 </Button>
+                <p className="mt-5 text-sm text-white/50">{t("about.teamNote")}</p>
               </div>
             </div>
           </section>

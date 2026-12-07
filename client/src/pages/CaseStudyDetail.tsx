@@ -174,9 +174,9 @@ export default function CaseStudyDetail() {
 
                   <Card className="bg-primary text-primary-foreground">
                     <CardContent className="pt-6">
-                      <h3 className="font-semibold mb-2">Need something similar?</h3>
+                      <h3 className="font-semibold mb-2">Start with a free AI audit</h3>
                       <p className="text-sm opacity-90 mb-4">
-                        Tell us about your business and we will say plainly what we can build for you.
+                        In 3 days you get a written list of the top 5 automation opportunities in your business, with a plan and a quote. No credit card, no commitment.
                       </p>
                       <Button
                         variant="secondary"
@@ -184,7 +184,7 @@ export default function CaseStudyDetail() {
                         data-testid="button-case-study-cta"
                         onClick={() => openModal()}
                       >
-                        Book a free call
+                        Get your free AI audit
                         <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
                     </CardContent>

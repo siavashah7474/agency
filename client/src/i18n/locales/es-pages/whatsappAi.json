@@ -4,60 +4,60 @@
       "systems": "Sistemas"
     },
     "cta": {
-      "book": "Reserva una demo",
+      "audit": "Solicita tu auditoría de IA gratuita",
       "whatsapp": "Escríbenos por WhatsApp"
     },
     "hero": {
       "partOf": "Parte del sistema de captación",
-      "eyebrow": "WhatsApp AI para clínicas · Ámsterdam · Estambul",
-      "title": "Deja de perder consultas de pacientes internacionales por",
-      "titleHighlight": "responder tarde",
-      "lead": "El sistema de WhatsApp con IA, construido y gestionado para ti, que responde a las consultas de pacientes internacionales en menos de 3 segundos, califica los leads y reserva más consultas, 24/7 y en más de 40 idiomas.",
+      "eyebrow": "WhatsApp AI · Para pequeñas empresas y negocios locales",
+      "title": "Deja de perder clientes por",
+      "titleHighlight": "mensajes de WhatsApp sin responder",
+      "lead": "Un asistente de IA en tu propio número de WhatsApp Business. Responde enseguida, de día o de noche y en más de 40 idiomas, hace las preguntas de calificación que harías tú, reserva la cita en tu calendario y pasa la conversación a una persona cuando hace falta. Nuestro fundador lo construye y lo gestiona por ti, empezando por una auditoría de IA gratuita.",
       "trust": [
-        "Activo en tu WhatsApp en 48 horas",
-        "Respuestas en menos de 3 segundos",
-        "Más de 40 idiomas",
-        "Conforme al RGPD"
+        "Auditoría de IA gratis en 3 días",
+        "Lo construye y lo gestiona el fundador",
+        "Respuestas en más de 40 idiomas",
+        "En tu propio número de WhatsApp Business"
       ],
       "trustLabel": "Datos clave",
       "seeHow": "Mira cómo funciona",
       "chat": {
-        "ariaLabel": "Ejemplo de conversación de WhatsApp: un paciente pregunta por un trasplante capilar a las 03:42 y la IA responde al instante.",
-        "clinicName": "Clínica Capilar Estambul",
+        "ariaLabel": "Ejemplo de conversación de WhatsApp: un cliente pide a una consulta dental una cita de revisión a las 21:42 y la IA responde enseguida.",
+        "businessName": "Consulta Dental Ejemplo",
         "online": "En línea",
-        "patientMsg": "Hola, me interesa un trasplante capilar. ¿Cuánto cuesta?",
-        "aiMsg1": "¡Hola! Gracias por escribirnos. Soy el asistente de IA de Clínica Capilar Estambul.",
-        "aiMsg2": "Nuestro equipo médico confirma el precio después de revisar tu caso. Para prepararlo, ¿puedo hacerte unas preguntas rápidas?",
-        "aiTyping": "La IA responde al instante...",
-        "time": "03:42",
-        "caption": "Ejemplo ilustrativo. La clínica no es un cliente real."
+        "customerMsg": "Hola, ¿puedo pedir cita para una revisión esta semana? Si puede ser, después de las 17:00.",
+        "aiMsg1": "Hola, gracias por tu mensaje. Soy el asistente de IA de Consulta Dental Ejemplo.",
+        "aiMsg2": "¿Es tu primera visita con nosotros? Tengo hueco el jueves a las 17:30 o el viernes a las 17:15, y puedo reservártela ahora.",
+        "aiTyping": "La IA responde enseguida...",
+        "time": "21:42",
+        "caption": "Ejemplo ilustrativo, no es un cliente real."
       }
     },
     "problem": {
       "eyebrow": "El problema",
-      "title": "Por qué las clínicas pierden consultas de pacientes internacionales",
-      "lead": "Gestionar leads de pacientes internacionales es una carrera contra el reloj. Cuando los pacientes escriben desde otras zonas horarias, tu clínica suele estar cerrada.",
+      "title": "Por qué las pequeñas empresas pierden consultas por WhatsApp",
+      "lead": "Los clientes escriben cuando les viene bien: por la tarde, el fin de semana o mientras atiendes a otra persona. Si nadie responde, prueban con el siguiente negocio.",
       "items": [
         {
-          "title": "Zonas horarias",
-          "description": "Las consultas pasan horas sin respuesta mientras tu equipo duerme."
+          "title": "Mensajes fuera de horario",
+          "description": "Las consultas que llegan por la noche o el fin de semana esperan hasta que alguien vuelve al trabajo."
         },
         {
           "title": "Respuestas tardías",
-          "description": "Responder tarde convierte a pacientes interesados en leads fríos."
+          "description": "Para cuando respondes, el cliente puede haber reservado ya con otro."
         },
         {
-          "title": "Coordinadores saturados",
-          "description": "Tu equipo pierde tiempo valioso filtrando a mano consultas no calificadas en lugar de centrarse en los pacientes serios."
+          "title": "Un equipo que ya va cargado",
+          "description": "Tu equipo responde a mano las mismas preguntas sobre precios, horarios y disponibilidad, entre otras tareas."
         },
         {
           "title": "Seguimientos perdidos",
-          "description": "Sin automatización, los pacientes potenciales se pierden por el camino."
+          "description": "Alguien pregunta, respondes, deja de contestar y nadie tiene tiempo de volver a escribirle."
         }
       ],
       "paragraphs": [
-        "WhatsApp es el canal principal de los pacientes en muchos mercados, como Turquía, el Golfo y gran parte de Europa. Pero atender WhatsApp 24/7 con personal es caro, y cada mensaje perdido es un paciente perdido.",
-        "Un paciente que escribe a las 23:00 y no recibe respuesta hasta la mañana siguiente muchas veces ya ha contactado con otras clínicas. Normalmente, la primera clínica en responder se queda con la conversación."
+        "Para muchos clientes, enviar un mensaje de WhatsApp es más fácil que llamar. Pero un equipo pequeño no puede estar pendiente del teléfono día y noche, y un mensaje sin responder es una consulta que quizá no vuelva.",
+        "Quien escribe a las 23:00 y no recibe respuesta hasta la mañana siguiente muchas veces ya ha contactado con otro negocio. Una primera respuesta útil, enviada enseguida, mantiene la conversación contigo."
       ],
       "quote": "No es un fallo de tu equipo. Es una",
       "quoteHighlight": "limitación del sistema",
@@ -65,47 +65,47 @@
     },
     "solution": {
       "eyebrow": "La solución",
-      "title": "Automatiza la captación de pacientes en WhatsApp",
-      "lead": "Instalamos un sistema de WhatsApp con IA dedicado, diseñado para el turismo médico. Gestiona cada mensaje en cuanto llega, en el idioma del paciente y a cualquier hora.",
+      "title": "Un asistente de IA en tu propio número de WhatsApp",
+      "lead": "Conectamos un asistente de IA a tu número de WhatsApp Business y lo configuramos según tus servicios, tus precios y tu horario. Atiende cada mensaje en cuanto llega, en el idioma del cliente, de día o de noche.",
       "items": [
         {
-          "title": "Responde al instante",
-          "description": "Respuesta 24/7 a cada consulta en menos de 3 segundos, sea cual sea la zona horaria."
+          "title": "Responde enseguida",
+          "description": "Cada mensaje recibe respuesta enseguida, de día o de noche, también por la tarde, los fines de semana y los festivos."
         },
         {
-          "title": "Calificación automática",
-          "description": "Clasifica a los pacientes por tratamiento, presupuesto y plazos, y puntúa cada lead."
+          "title": "Responde las preguntas habituales",
+          "description": "Precios, horarios, servicios, ubicación: responde con la información que nos das."
         },
         {
-          "title": "Seguimiento inteligente",
-          "description": "Vuelve a contactar automáticamente con los pacientes que dejan de responder."
+          "title": "Hace tus preguntas de calificación",
+          "description": "Pregunta lo que preguntarías tú antes de dar una cita: qué necesita el cliente, cuándo le viene bien y cualquier detalle propio de tu negocio."
         },
         {
-          "title": "Derivación de los leads de valor",
-          "description": "Solo los pacientes serios y calificados pasan al equipo de tu clínica."
+          "title": "Reserva la cita",
+          "description": "Las revisiones, las visitas y los trabajos se reservan directamente en tu calendario."
         },
         {
-          "title": "Preselección de fotos con Vision AI",
-          "description": "Las fotos de los pacientes se clasifican según las reglas de tus médicos y quedan listas para su revisión. Nunca un diagnóstico."
+          "title": "Hace seguimiento cuando la conversación se enfría",
+          "description": "Si un cliente deja de responder, vuelve a escribirle. Se detiene en cuanto contesta o reserva."
         },
         {
-          "title": "Traspaso a una persona",
-          "description": "Las preguntas médicas, las quejas y todo lo que quede fuera de sus instrucciones pasan a una persona, con un resumen."
+          "title": "Pasa la conversación a una persona",
+          "description": "Las quejas, las peticiones poco habituales y todo lo que quede fuera de sus instrucciones pasan a tu equipo, con un resumen de la conversación."
         }
       ],
       "extrasTitle": "También incluye",
       "extras": [
         {
-          "title": "Detecta el idioma del paciente",
-          "description": "Responde en el idioma en que escribe el paciente, entre más de 40 idiomas."
+          "title": "Responde en el idioma del cliente",
+          "description": "Detecta el idioma en que escribe el cliente y responde en ese idioma, entre más de 40."
         },
         {
           "title": "Entiende notas de voz",
           "description": "Las notas de voz se transcriben y se responden como cualquier otro mensaje."
         },
         {
-          "title": "Citas en tu calendario",
-          "description": "Las consultas se reservan directamente en tu calendario."
+          "title": "Configurado a la medida de tu negocio",
+          "description": "Se configura según tus servicios, tus precios y tu horario, y lo gestionamos por ti después del lanzamiento."
         },
         {
           "title": "Todas las conversaciones a la vista",
@@ -114,20 +114,20 @@
       ]
     },
     "guardrails": {
-      "eyebrow": "Garantías médicas y de privacidad",
+      "eyebrow": "Límites y privacidad",
       "title": "Lo que hace la IA, y lo que nunca hace",
-      "lead": "La IA es una recepción, no un médico. Prepara a los pacientes para tu equipo; tu equipo médico toma todas las decisiones médicas.",
+      "lead": "La IA funciona como una recepción. Responde, pregunta y reserva dentro de las reglas que tú marcas. Las decisiones siguen siendo de tu equipo.",
       "items": [
         {
-          "title": "Solo precalificación y admisión",
-          "description": "Responde preguntas prácticas, recoge el interés en el tratamiento, el presupuesto, las fechas de viaje y las fotos, y prepara el caso para tus coordinadores."
+          "title": "Solo respuestas, admisión y reservas",
+          "description": "Responde preguntas prácticas, recoge los datos que necesita tu equipo y reserva la cita. Trabaja solo con la información y las reglas que tú le das."
         },
         {
-          "title": "Nunca un diagnóstico",
-          "description": "Nunca da un diagnóstico, nunca decide si alguien es candidato y nunca confirma un precio final. Las fotos se clasifican según las reglas de tus médicos y siempre las revisa tu equipo médico."
+          "title": "En salud, nunca un diagnóstico",
+          "description": "En consultas dentales y médicas, clínicas y centros de bienestar, la IA se ocupa de las citas, los recordatorios y las preguntas rutinarias. Nunca diagnostica y nunca da consejos médicos."
         },
         {
-          "title": "Las preguntas médicas van a una persona",
+          "title": "Todo lo médico pasa a tu personal",
           "description": "Las preguntas médicas, las quejas y todo lo que quede fuera de sus instrucciones pasan directamente a una persona, con un resumen. Tu equipo puede tomar cualquier conversación."
         },
         {
@@ -141,113 +141,66 @@
       "title": "Un proceso sencillo en 4 pasos",
       "steps": [
         {
-          "title": "Lo construimos por ti",
-          "description": "Conectamos tu número de WhatsApp Business y configuramos y entrenamos todo el sistema en 48 horas tras la incorporación. No necesitas conocimientos técnicos."
+          "title": "Auditoría de IA gratuita",
+          "description": "Sia Ahmadi, nuestro fundador, revisa cómo se atienden hoy tus llamadas y tus mensajes. En 3 días recibes una lista por escrito de tus 5 principales oportunidades de automatización, con un plan y un presupuesto."
         },
         {
-          "title": "Un paciente escribe",
-          "description": "Un paciente internacional envía un mensaje a tu clínica por WhatsApp, a cualquier hora."
+          "title": "Sia lo construye por ti",
+          "description": "Conecta tu número de WhatsApp Business y configura la IA según tus servicios, tus precios y tu horario. El calendario de trabajo llega con el presupuesto y depende de lo que revele la auditoría. No necesitas conocimientos técnicos."
         },
         {
-          "title": "La IA responde y califica",
-          "description": "La IA responde en menos de 3 segundos, contesta las preguntas clave, clasifica las fotos y recoge los datos de calificación."
+          "title": "Un cliente te escribe",
+          "description": "A cualquier hora, la IA responde enseguida, contesta las preguntas habituales y hace las preguntas de calificación que harías tú."
         },
         {
-          "title": "Traspaso a tu equipo",
-          "description": "Los pacientes calificados pasan a tus coordinadores para reservar la consulta. Tu equipo ve todas las conversaciones y puede intervenir cuando quiera."
+          "title": "Cita reservada, o traspaso a tu equipo",
+          "description": "La cita queda en tu calendario. Todo lo que necesita a una persona pasa a tu equipo con un resumen, y tu equipo puede intervenir cuando quiera."
         }
       ]
     },
     "whoIsItFor": {
       "eyebrow": "Para quién es",
-      "title": "¿Es WhatsApp AI adecuado para tu clínica?",
+      "title": "¿Es WhatsApp AI adecuado para tu negocio?",
       "designedForTitle": "Pensado para",
       "notForTitle": "No es para",
       "designedFor": [
-        "Clínicas de turismo médico que atienden activamente a pacientes internacionales",
-        "Clínicas que reciben muchas consultas por WhatsApp",
-        "Propietarios de clínicas que quieren un sistema de calificación de leads totalmente gestionado, sin contratar más personal"
+        "Negocios cuyos clientes ya les escriben por WhatsApp",
+        "Equipos pequeños que no pueden responder a todos los mensajes durante el día, por la tarde y el fin de semana",
+        "Propietarios que quieren que se lo construyan y se lo gestionen, sin contratar más personal"
       ],
       "notFor": [
-        "Clínicas que no atienden a pacientes internacionales",
-        "Clínicas que no quieren implantar una automatización estructurada"
+        "Negocios cuyos clientes no usan WhatsApp. Los SMS, la respuesta a llamadas perdidas y el chat web son otras partes del sistema de captación.",
+        "Negocios que quieren que cada respuesta la escriba una persona"
       ],
       "other": {
-        "title": "¿No eres una clínica? El mismo WhatsApp AI también funciona para",
+        "title": "Cómo lo usan distintos negocios",
         "link": "Cómo ayudamos a las pequeñas empresas",
         "items": [
           {
-            "industry": "Inmobiliarias",
-            "useCase": "Responde al instante a cada consulta sobre una propiedad y agenda las visitas automáticamente."
+            "industry": "Centros de salud",
+            "useCase": "Una consulta dental reserva las revisiones y responde las preguntas rutinarias. Todo lo médico pasa al personal."
           },
           {
-            "industry": "Tiendas online",
-            "useCase": "Gestiona preguntas sobre pedidos, devoluciones y soporte de producto en WhatsApp a cualquier hora."
+            "industry": "Agencias inmobiliarias",
+            "useCase": "Un agente inmobiliario responde las consultas sobre una propiedad, pregunta por el presupuesto y los plazos, y reserva la visita."
           },
           {
-            "industry": "Cualquier negocio en WhatsApp",
-            "useCase": "Convierte cada mensaje de WhatsApp en un lead calificado sin contratar más personal."
+            "industry": "Negocios locales",
+            "useCase": "Un fontanero o una peluquería responde mientras el equipo está en un trabajo o atendiendo a un cliente, y reserva la cita."
           }
         ]
       }
     },
-    "results": {
-      "eyebrow": "Resultados",
-      "title": "Resultados que las clínicas pueden esperar",
-      "lead": "Desde el momento en que WhatsApp AI se activa, cada consulta internacional recibe respuesta y los pacientes serios llegan a tus coordinadores.",
-      "stats": [
-        {
-          "value": "< 3s",
-          "label": "Tiempo de respuesta",
-          "description": "Cada paciente recibe respuesta al instante, de día o de noche"
-        },
-        {
-          "value": "24/7",
-          "label": "Siempre activo",
-          "description": "Sin leads perdidos por zonas horarias u horario de oficina"
-        },
-        {
-          "value": "40+",
-          "label": "Horas ahorradas al mes",
-          "description": "Menos mensajes manuales para tu equipo"
-        },
-        {
-          "value": "+60%",
-          "label": "Más consultas reservadas",
-          "description": "Lo que las clínicas pueden esperar cuando los leads calificados pasan directamente a la reserva"
-        }
-      ],
-      "note": "Las cifras muestran lo que las clínicas pueden esperar una vez que el sistema está activo; no son resultados garantizados."
-    },
     "pricing": {
       "eyebrow": "Precios",
-      "title": "Precios transparentes",
-      "recommended": "Recomendado",
-      "setup": "€1.399 de configuración única",
-      "perMonth": "/mes",
-      "everythingInEssential": "Todo lo de Essential",
-      "essentialFeatures": [
-        "Respuestas de IA 24/7 en tu número de WhatsApp",
-        "Calificación automática de pacientes",
-        "Secuencias de seguimiento inteligentes",
-        "Traspaso de leads calificados",
-        "Respuestas en más de 40 idiomas"
+      "title": "El precio se presupuesta después de la auditoría de IA gratuita",
+      "lead": "La auditoría muestra qué sistemas te ahorrarían tiempo de verdad, y el presupuesto incluye solo esos. Ves el precio completo antes de decidir.",
+      "points": [
+        "Auditoría de IA gratis en 3 días, hecha por Sia Ahmadi, nuestro fundador",
+        "Una lista por escrito de tus 5 principales oportunidades de automatización, con un plan y un presupuesto",
+        "Sin tarjeta de crédito, sin compromiso"
       ],
-      "proFeatures": [
-        "Hasta 3 números de WhatsApp",
-        "Panel de informes semanal",
-        "Gestor de cuenta dedicado"
-      ],
-      "guarantee": "Mínimo de 3 meses, para que el sistema tenga tiempo de conocer tu clínica. Si no genera al menos 3 leads de pacientes calificados en tus primeros 30 días, te devolvemos el primer mes, sin preguntas.",
-      "roi": "Una sola reserva adicional de un paciente internacional cubre toda la cuota mensual.",
-      "roiSub": "Valor habitual de un procedimiento de turismo médico: €3.000–€15.000.",
-      "note": "El sistema funciona 24/7 por una fracción de lo que cuesta contratar a un coordinador de pacientes más.",
       "setupNote": "Construimos y configuramos todo el sistema por ti. No necesitas conocimientos técnicos."
-    },
-    "founding": {
-      "badge": "Cliente fundador: sin cuota de configuración",
-      "spots": "Oferta para clientes fundadores: quedan {{spotsLeft}} de {{spotsTotal}} plazas",
-      "waived": "La cuota de configuración de {{setupFee}} no se cobra a nuestras primeras {{spotsTotal}} clínicas de WhatsApp AI."
     },
     "work": {
       "eyebrow": "Nuestro trabajo",
@@ -269,8 +222,8 @@
     "founder": {
       "imageAlt": "Sia Ahmadi, fundador de Webimot Agency",
       "eyebrow": "Conoce al fundador",
-      "title": "Creado por alguien que ha respondido consultas de pacientes en primera persona",
-      "bio": "Fundé Webimot en enero de 2025 y hago el trabajo yo mismo: webs, CRM, campañas publicitarias, posicionamiento en buscadores y los agentes de IA, que construyo con n8n, la API de OpenAI y la WhatsApp Cloud API. Desde 2021 trabajo en ventas y marketing para clínicas de Estambul que atienden a pacientes internacionales, y desde noviembre de 2023 con la clínica del Dr. Görkem Atsal como especialista freelance en ventas y marketing. El WhatsApp AI de Webimot es lo que me habría gustado tener cuando gestionaba esas consultas yo mismo.",
+      "title": "Creado por alguien que ha respondido consultas en primera persona",
+      "bio": "Fundé Webimot en enero de 2025 y hago el trabajo yo mismo: la auditoría, la implementación y el lanzamiento. Construyo los agentes de IA con n8n, la API de OpenAI y la WhatsApp Cloud API. Desde 2021 trabajo en ventas y marketing para clínicas privadas de Estambul, y desde noviembre de 2023 con la clínica del Dr. Görkem Atsal como especialista freelance en ventas y marketing. WhatsApp AI es lo que me habría gustado tener cuando respondía esas consultas yo mismo.",
       "facts": [
         {
           "label": "Ventas y marketing para clínicas desde 2021",
@@ -298,43 +251,43 @@
       "items": [
         {
           "question": "¿Qué hace exactamente WhatsApp AI?",
-          "answer": "El WhatsApp AI de Webimot es un agente de IA para clínicas de turismo médico, construido y gestionado por nosotros. Responde a cada consulta de pacientes en WhatsApp en menos de 3 segundos, 24/7, califica los leads por tratamiento, presupuesto y plazos, y deriva a los pacientes serios directamente a tu equipo, para que no pierdas ninguna reserva."
+          "answer": "Es un asistente de IA en tu propio número de WhatsApp Business, que Webimot construye y gestiona por ti. Responde a cada mensaje enseguida, de día o de noche, contesta las preguntas habituales, hace las preguntas de calificación que harías tú, reserva la cita en tu calendario y pasa la conversación a una persona cuando hace falta."
         },
         {
           "question": "¿La IA funciona con nuestro propio número de WhatsApp?",
-          "answer": "Sí. Conectamos la IA al número de WhatsApp Business que ya tiene tu clínica, así los pacientes siguen escribiendo al número que ya conocen. Tu equipo ve todas las conversaciones y puede intervenir en cualquier momento."
+          "answer": "Sí. Conectamos la IA al número de WhatsApp Business que ya tienes, así tus clientes siguen escribiendo al número que ya conocen. Tu equipo ve todas las conversaciones y puede intervenir en cualquier momento."
         },
         {
           "question": "¿Con qué rapidez podemos empezar?",
-          "answer": "WhatsApp AI está activo en 48 horas tras la incorporación. Nosotros hacemos toda la configuración: tú solo respondes unas preguntas sobre tu clínica, tus procedimientos, tus precios y tus preguntas frecuentes."
+          "answer": "Todo empieza con la auditoría de IA gratuita, que lleva 3 días. Lo que tarde la implementación depende de lo que revele la auditoría, así que recibes el calendario de trabajo junto con el presupuesto, antes de comprometerte a nada. Nosotros hacemos la configuración: tú solo respondes unas preguntas sobre tus servicios, tus precios, tu horario y tus preguntas frecuentes."
         },
         {
           "question": "¿Qué idiomas maneja?",
-          "answer": "Más de 40 idiomas, detectados automáticamente desde el primer mensaje. En las clínicas de turismo médico los más habituales son inglés, alemán, neerlandés, árabe, francés, ruso y turco. Los pacientes escriben en su idioma y reciben una respuesta natural y precisa."
+          "answer": "Más de 40 idiomas, detectados automáticamente desde el primer mensaje. Los clientes escriben en su idioma y reciben una respuesta natural en ese mismo idioma."
         },
         {
-          "question": "¿Cómo funciona la calificación de pacientes?",
-          "answer": "La IA hace preguntas de seguimiento estructuradas sobre el tratamiento que busca el paciente, su rango de presupuesto y sus plazos de viaje. Solo los pacientes que cumplen tus criterios pasan a tu equipo, lo que ahorra horas de mensajes manuales."
+          "question": "¿Cómo funciona la calificación?",
+          "answer": "La IA hace las preguntas que harías tú antes de dar una cita. Un agente inmobiliario puede preguntar por el presupuesto y los plazos, un fontanero por el trabajo y la dirección, una consulta dental si es la primera visita. Tu equipo recibe las respuestas junto con la reserva, y así se ahorra el ir y venir de mensajes."
         },
         {
-          "question": "¿Cómo funciona la preselección de fotos y es segura desde el punto de vista médico?",
-          "answer": "Los pacientes envían sus fotos por WhatsApp como ya lo hacen hoy. La IA las clasifica y precalifica según las reglas que definen tus médicos (por ejemplo, el rango de injertos), para que tus coordinadores y médicos vean un caso preparado y no un chat sin ordenar. Nunca da un diagnóstico, nunca decide si alguien es candidato y nunca confirma un precio final: eso siempre lo hace tu equipo médico."
+          "question": "¿Cómo funcionan las reservas?",
+          "answer": "La IA está conectada a tu calendario. Ofrece los horarios que has marcado como libres y reserva la cita ahí. Si una solicitud no encaja con tus reglas, pasa a tu equipo."
         },
         {
-          "question": "¿La IA da consejos médicos?",
-          "answer": "No. La IA es una recepción, no un médico. Gestiona preguntas prácticas, recoge el interés en el tratamiento, el presupuesto, las fechas de viaje y las fotos, y prepara el caso para tus coordinadores. Las preguntas médicas pasan a una persona, con un resumen."
+          "question": "Somos un centro de salud. ¿La IA da consejos médicos?",
+          "answer": "No. En salud, la IA se ocupa de las citas, los recordatorios y las preguntas rutinarias. Todo lo médico pasa a tu personal, con un resumen de la conversación. Nunca diagnostica."
         },
         {
-          "question": "¿Los datos de nuestros pacientes están seguros y cumplen el RGPD?",
-          "answer": "Sí. Las conversaciones y las fotos se cifran, se tratan según las normas europeas de protección de datos (RGPD) y nunca se comparten con terceros ni se usan para entrenar modelos públicos. Los datos de los pacientes se quedan en tu cuenta de WhatsApp Business y en tus propios sistemas."
+          "question": "¿Los datos de nuestros clientes están seguros y cumplen el RGPD?",
+          "answer": "Sí. Las conversaciones se cifran, se tratan según las normas europeas de protección de datos (RGPD) y nunca se comparten con terceros ni se usan para entrenar modelos públicos. Los datos de los clientes se quedan en tu cuenta de WhatsApp Business y en tus propios sistemas."
         },
         {
           "question": "¿Cuánto cuesta?",
-          "answer": "Essential cuesta €1.399 de configuración única más €599 al mes. Pro, con hasta 3 números de WhatsApp, un panel de informes semanal y un gestor de cuenta dedicado, cuesta €999 al mes. Oferta para clientes fundadores: la cuota de configuración de {{setupFee}} no se cobra a nuestras primeras {{spotsTotal}} clínicas de WhatsApp AI (quedan {{spotsLeft}} de {{spotsTotal}} plazas). Una sola reserva internacional adicional (normalmente €3.000–€15.000) cubre la cuota mensual."
+          "answer": "El precio se presupuesta después de la auditoría de IA gratuita. La auditoría muestra qué sistemas te ahorrarían tiempo de verdad, y el presupuesto incluye solo esos, de modo que ves el coste total antes de decidir. La auditoría en sí es gratuita y no te obliga a seguir adelante."
         },
         {
-          "question": "¿Hay un compromiso mínimo y qué pasa si no funciona?",
-          "answer": "Pedimos un mínimo de 3 meses para que el sistema tenga tiempo de conocer tu clínica. Si no genera al menos 3 leads de pacientes calificados en tus primeros 30 días, te devolvemos el primer mes."
+          "question": "¿Quién hace el trabajo?",
+          "answer": "Sia Ahmadi, el fundador de Webimot. Él mismo hace la auditoría, la implementación y el lanzamiento, y sigue siendo tu contacto después, así que tratas con una sola persona que conoce tu negocio."
         }
       ]
     },
@@ -346,38 +299,38 @@
       "lang": "Los artículos están en inglés.",
       "posts": [
         {
-          "category": "Gestión de leads",
-          "title": "Por qué las clínicas de trasplante capilar pierden leads internacionales (y cómo solucionarlo)",
-          "description": "Los pacientes internacionales escriben a varias clínicas antes de elegir una. Si tu clínica no responde en minutos, el lead se pierde. Aquí está la solución."
+          "category": "Salud",
+          "title": "IA para clínicas dentales en 2026: cómo automatizar el recorrido del paciente, de la consulta a la revisión periódica",
+          "description": "Qué puede automatizar una consulta dental, desde la primera consulta por WhatsApp hasta la cita y el aviso de la siguiente revisión."
         },
         {
-          "category": "Automatización para clínicas",
-          "title": "Automatización de WhatsApp para turismo médico: cómo las clínicas reservan más consultas sin más personal",
-          "description": "Cómo las clínicas de turismo médico usan la automatización de WhatsApp para calificar leads, hacer seguimiento 24/7 y convertir más consultas en citas."
+          "category": "Inmobiliarias",
+          "title": "IA para agentes inmobiliarios en 2026: la prueba del lead de portal de las 21:40",
+          "description": "Qué pasa con una consulta sobre una propiedad que llega a las 21:40, con y sin un asistente de IA que responde, califica al comprador y reserva la visita."
         },
         {
-          "category": "Operaciones",
-          "title": "Cómo calificar pacientes internacionales automáticamente (sin contratar más personal)",
-          "description": "Un enfoque sistemático para calificar automáticamente las consultas de pacientes internacionales, para que tus coordinadores solo hablen con pacientes serios."
+          "category": "Pequeñas empresas",
+          "title": "Automatización con IA para pequeñas empresas en 2026: 10 tareas que automatizar primero",
+          "description": "Por dónde puede empezar una pequeña empresa con la automatización con IA: primero las respuestas a los leads, el seguimiento y las facturas, y qué conviene dejar fuera."
         }
       ]
     },
     "demo": {
       "eyebrow": "Empieza",
-      "title": "Profesionaliza tu comunicación con pacientes internacionales",
-      "text": "Elimina los leads perdidos y las respuestas tardías. Reserva una demo de 30 minutos en tu propio número de WhatsApp: envía una consulta real de un paciente y mira cómo la IA la responde en su idioma. Sin compromiso.",
+      "title": "Empieza con una auditoría de IA gratuita",
+      "text": "En 3 días, Sia Ahmadi, nuestro fundador, revisa cómo se atienden hoy tus llamadas y tus mensajes y te envía una lista por escrito de tus 5 principales oportunidades de automatización, con un plan y un presupuesto. Sin tarjeta de crédito, sin compromiso.",
       "benefits": [
         {
-          "title": "Configuración rápida",
-          "description": "Activo en tu WhatsApp en 48 horas"
+          "title": "Auditoría de IA gratis en 3 días",
+          "description": "Tus 5 principales oportunidades de automatización, por escrito"
         },
         {
-          "title": "Sin conocimientos técnicos",
-          "description": "Nos encargamos de toda la configuración"
+          "title": "Trabajas con el fundador",
+          "description": "Sia hace él mismo la auditoría, la implementación y el lanzamiento"
         },
         {
-          "title": "Conforme al RGPD",
-          "description": "Los datos de tus pacientes están seguros y protegidos"
+          "title": "Sin tarjeta de crédito, sin compromiso",
+          "description": "Ves el plan y el presupuesto antes de decidir"
         }
       ]
     },
@@ -386,7 +339,8 @@
       "playLabel": "Reproducir el video de demostración de WhatsApp AI (carga YouTube)",
       "closeLabel": "Cerrar el video",
       "iframeTitle": "Video de demostración de WhatsApp AI",
-      "regionLabel": "Video de demostración"
+      "regionLabel": "Video de demostración",
+      "caption": "El video de demostración muestra el ejemplo de una clínica. Tu asistente se configura según tu propio negocio."
     }
   }
 }

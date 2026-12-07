@@ -24,8 +24,9 @@ export default function AuthorBox() {
           Entrepreneur · Business developer · AI automation specialist · Digital transformation consultant
         </p>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
-          Sia founded Webimot in January 2025 and does the client work himself, from sales funnels and ads to AI agents.
-          Since 2021 he has worked in sales and marketing for clinics in Istanbul that treat international patients.
+          Sia founded Webimot in January 2025 and does the client work himself, from the audit to the build: sales funnels,
+          ads and AI agents for small and local businesses. Since 2021 he has worked in sales and marketing for private
+          clinics, so he knows sales and follow-up from the inside.
         </p>
         <Link
           href="/sia-ahmadi"

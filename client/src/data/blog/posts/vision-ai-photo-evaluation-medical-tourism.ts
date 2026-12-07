@@ -23,7 +23,7 @@ It never gives a diagnosis, never decides whether someone is a candidate, never 
 ## How It Works
 
 ### 1. Photo Submission
-Patient submits photos via WhatsApp, website, or email.
+Patient submits photos via WhatsApp or the website.
 
 ### 2. AI Photo Check
 Vision AI checks the images for:
@@ -33,7 +33,7 @@ Vision AI checks the images for:
 - Medical questions that need to go to a person
 
 ### 3. Instant Response
-Within seconds, patient receives:
+Right away, the patient receives:
 - Confirmation that the photos have arrived
 - A request for any missing or unclear photos
 - The clinic's general price range, where the clinic has set one (the final price comes after the doctor's review)
@@ -96,7 +96,7 @@ AI can collect and organise:
 ## Benefits for Patients
 
 ### Immediate Answers
-No more waiting days to hear whether the photos were even received. Patients get an acknowledgement and clear next steps in seconds.
+No more waiting days to hear whether the photos were even received. Patients get an acknowledgement and clear next steps right away.
 
 ### Accurate Expectations
 Patients know from the start that the doctor reviews their photos and confirms the plan and the final price.
@@ -144,5 +144,5 @@ The AI is a tool that makes doctors more efficient, not obsolete. It introduces 
 
 [Webimot's AI photo pre-qualification](/clinics) is something we can set up as part of a clinic's inquiry flow, with your doctors defining what the AI may and may not say.
 
-Interested in adding [Webimot AI](/systems) to your clinic? [Visit webimot.com](/) to see how it could work for your specific procedures.
+Interested in adding [Webimot AI](/systems) to your clinic? [Get your free AI audit](/contact): in 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote. No credit card, no commitment.
     `;

@@ -26,19 +26,19 @@ const HOW_WE_WORK = [
     icon: Search,
     step: "1",
     title: "Free AI audit in 3 days",
-    description: "We map how enquiries, follow-up, paperwork and reporting run today and hand you the five automations we think are worth doing first.",
+    description: "Our founder maps how calls, messages, follow-up, paperwork and reporting run today and sends you the five automations worth doing first, with a plan and a quote.",
   },
   {
     icon: Wrench,
     step: "2",
-    title: "Build and deploy in 2–4 weeks",
-    description: "We connect your WhatsApp number, calendar, CRM and documents, train the AI on your services and go live system by system.",
+    title: "Build and launch, one system at a time",
+    description: "We connect your phone number, WhatsApp, website, calendar, CRM and documents, set the AI up around your services and go live system by system. The timeline comes with the quote.",
   },
   {
     icon: LineChart,
     step: "3",
-    title: "Monthly management",
-    description: "We watch the numbers, tune the AI as your business changes and add new automations every month. You get a weekly report.",
+    title: "Ongoing management",
+    description: "We watch the numbers, adjust the AI as your business changes and add the next system when you are ready. You get a weekly report.",
   },
 ];
 
@@ -52,7 +52,7 @@ export default function Systems() {
     description: t(`systemsPage.howWeWork.steps.${i}.description`, step.description),
   }));
   const learnMore = t("systemsPage.learnMore", "Learn more");
-  const auditCta = t("systemsPage.auditCta", "Book a free AI audit");
+  const auditCta = t("systemsPage.auditCta", "Get your free AI audit");
 
   // wouter doesn't scroll to URL hashes, so /systems#capture would land at the top.
   useEffect(() => {
@@ -68,7 +68,7 @@ export default function Systems() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "AI automation systems for clinics and small businesses",
+    name: "AI automation systems for small and local businesses",
     description: PROMISE.subline,
     url: CANONICAL,
     serviceType: "AI Automation",
@@ -94,8 +94,8 @@ export default function Systems() {
     <>
       <SEO
         title="AI Automation Systems for Daily Work | Webimot"
-        description="Four AI systems for clinics and small businesses: capture every lead, follow up automatically, process documents and get a weekly report. Managed by Webimot."
-        keywords="AI automation systems, WhatsApp AI agent, lead follow-up automation, document processing AI, weekly business report, clinic automation, small business automation"
+        description="Four AI systems for small and local businesses, healthcare centers and real estate agencies: capture every lead, follow up, process documents, report weekly."
+        keywords="AI automation systems, WhatsApp AI agent, missed call text back, lead follow-up automation, document processing AI, weekly business report, small business automation, local business automation, healthcare center automation"
         canonicalUrl={CANONICAL}
         schema={schema}
       />
@@ -276,7 +276,7 @@ export default function Systems() {
                 id="how-title"
                 eyebrow={t("systemsPage.howWeWork.eyebrow", "How we work")}
                 title={t("systemsPage.howWeWork.title", "Audit, build, manage")}
-                lead={t("systemsPage.howWeWork.lead", "No long project. We start with the system that pays back fastest and add the next one once it runs.")}
+                lead={t("systemsPage.howWeWork.lead", "No long project. We start with the system that saves you the most time and add the next one once it runs.")}
                 className="mb-12"
               />
               <ol className="grid gap-6 md:grid-cols-3">
@@ -304,7 +304,7 @@ export default function Systems() {
             <div className="container relative z-10 mx-auto max-w-3xl px-6 text-center">
               <h2 className="mb-4 text-3xl font-bold tracking-tight text-white md:text-4xl">{t("systemsPage.cta.title", "Not sure which system to start with?")}</h2>
               <p className="mx-auto mb-8 max-w-2xl text-lg text-white/70">
-                {t("systemsPage.cta.text", "Book a free AI audit. In 3 days you get the five automations we think are worth doing first for your business, and a plan to deploy the first one in 2–4 weeks.")}
+                {t("systemsPage.cta.text", "In 3 days our founder sends you a written list of the top 5 automation opportunities in your business, with a plan and a quote. No cost, no commitment.")}
               </p>
               <Button size="lg" className="rounded-full bg-white px-7 text-slate-900 hover:bg-white/90 focus-visible:ring-offset-[#020817]" onClick={() => openModal()}>
                 {auditCta} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />

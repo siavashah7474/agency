@@ -9,7 +9,6 @@
     "clients": "Clients",
     "blog": "Blog",
     "contact": "Contact",
-    "bookCall": "Book Strategy Call",
     "ads": "Ads",
     "systems": "Systems",
     "clinics": "Clinics",
@@ -35,14 +34,14 @@
     "whoWeHelp": "Who we help"
   },
   "common": {
-    "bookFreeStrategyCall": "Book Your Free Strategy Call",
-    "bookStrategyCall": "Book Strategy Call",
+    "bookFreeStrategyCall": "Get your free AI audit",
+    "bookStrategyCall": "Free AI audit",
     "getStarted": "Get Started",
     "learnMore": "Learn More",
     "viewAllServices": "View All Services",
-    "viewAllCaseStudies": "View All Case Studies",
+    "viewAllCaseStudies": "See all our work",
     "fullStory": "Full Story",
-    "getFreePlan": "Get Your Free Growth Plan"
+    "getFreePlan": "Get your free AI audit"
   },
   "home": {
     "trustBadge": "AI automation for small and local businesses",
@@ -126,36 +125,15 @@
         "AI automation",
         "Healthcare and service businesses"
       ]
-    },
-    "ads": {
-      "eyebrow": "Paid ads",
-      "title": "Meta and Google ads that end in a booked consultation.",
-      "lead": "We run Facebook, Instagram and Google campaigns for clinics, then connect them to the WhatsApp AI, so every patient who clicks gets an answer in under 3 seconds and you can see what each consultation cost.",
-      "meta": {
-        "name": "Meta Ads",
-        "desc": "Facebook and Instagram campaigns for clinics and medical tourism: audiences by country and language, lead forms and click-to-WhatsApp ads, creatives that pass Meta's health ad rules.",
-        "link": "See Meta Ads for clinics"
-      },
-      "google": {
-        "name": "Google Ads",
-        "desc": "Search campaigns for patients already looking for your treatment, such as \"hair transplant Turkey price\", in each market's language, with tracking all the way to the booked consultation.",
-        "link": "See Google Ads for clinics"
-      },
-      "points": [
-        "Ads run for 5 clinics",
-        "Your own ad account",
-        "Weekly report"
-      ],
-      "cta": "Book a free ads strategy call"
     }
   },
   "about": {
     "badge": "AI Automation Agency",
     "title": "About Webimot",
-    "subtitle": "Webimot is an AI automation and digital marketing agency working from Amsterdam and Istanbul. We design, build and run AI systems for clinics and small businesses.",
-    "focusTitle": "Our Focus: Digital Transformation Through AI",
-    "focusP1": "We're not a SaaS tool or a generic marketing agency. We're AI consultants who design, build, and manage complete digital transformation systems tailored to your specific industry, workflows, and growth goals.",
-    "focusP2": "Clinics, real estate agencies and small businesses often share the same problems: too much manual work, slow replies to leads, and little visibility into what is working. Our systems are designed to address all three.",
+    "subtitle": "Webimot is a founder-led AI automation agency based in Amsterdam. We build and run AI systems for small businesses, healthcare centers, real estate agencies and local businesses.",
+    "focusTitle": "Our focus: AI systems that run your daily work",
+    "focusP1": "We are not a software tool or a general marketing agency. Webimot is led by its founder, Sia Ahmadi, who does the audit, the build and the launch himself, so nothing gets lost between a salesperson and a delivery team.",
+    "focusP2": "Small businesses, healthcare centers, real estate agencies and local businesses often share the same problems: too much manual work, slow replies to leads, and little visibility into what is working. Our four systems are built to address all three.",
     "deliverTitle": "What Our Systems Do",
     "deliver": [
       "Answer every enquiry, day or night",
@@ -163,87 +141,54 @@
       "Take repetitive document and admin work off your team",
       "Report each week on what is working"
     ],
-    "medBadge": "Primary Focus",
-    "medTitle": "Medical Tourism & Clinics",
-    "medSubtitle": "Clinics that serve international patients face specific challenges that AI automation is well suited to.",
-    "specialties": [
-      {
-        "title": "Dental Clinics",
-        "desc": "Implants, veneers, full mouth restoration"
-      },
-      {
-        "title": "Hair Transplant",
-        "desc": "FUE, DHI, and beard transplants"
-      },
-      {
-        "title": "Cosmetic Surgery",
-        "desc": "Rhinoplasty, BBL, weight loss surgery"
-      }
-    ],
-    "challengesTitle": "The Industry Challenges",
-    "challenges": [
-      "Leads come in 24/7 from different time zones",
-      "Multiple languages and communication barriers",
-      "Photo evaluations needed for consultations",
-      "Long sales cycles requiring constant follow-up",
-      "High staff costs for round-the-clock coverage"
-    ],
-    "solutionTitle": "Our AI Solution",
-    "solutions": [
-      "AI agent responds instantly in any time zone",
-      "Automatic translation in 40+ languages",
-      "Vision AI pre-sorts patient photos for your doctors (never a diagnosis)",
-      "Automated follow-up sequences",
-      "Less repetitive admin work for your staff"
-    ],
-    "reBadge": "Other Industries",
-    "reTitle": "Real Estate & Beyond",
-    "reSubtitle": "The same systems are designed for real estate agencies and service businesses that handle high-value leads.",
+    "audienceBadge": "Who we help",
+    "audienceTitle": "Built for small teams with too much to answer",
+    "audienceSubtitle": "If customers reach you by phone, text, WhatsApp or your website faster than your team can reply, the same four systems apply. These are the businesses we build for.",
+    "reBadge": "Examples",
+    "reTitle": "Real estate and local services",
+    "reSubtitle": "The same four systems, set up around the way each business gets its enquiries.",
     "realEstate": {
-      "title": "Real Estate",
-      "subtitle": "Property sales & investment agencies",
+      "title": "Real estate",
+      "subtitle": "Agencies, brokers and property managers",
       "items": [
-        "WhatsApp AI agent for international buyers",
-        "Luxury and investment property marketing",
-        "Multi-language lead qualification",
-        "Automated follow-ups and viewing scheduling",
-        "Meta & Google Ads for property buyers"
+        "WhatsApp AI agent that answers buyers and sellers right away, day or night",
+        "A few qualifying questions, then a viewing booked into your calendar",
+        "Replies in 40+ languages for clients who prefer another language",
+        "Follow-up across WhatsApp, email and SMS until they book or opt out",
+        "Meta and Google ads management as an add-on"
       ]
     },
     "serviceB": {
-      "title": "Service Businesses",
-      "subtitle": "Any business that needs AI digitalization",
+      "title": "Local service businesses",
+      "subtitle": "Home services, salons and studios, auto repair, restaurants",
       "items": [
-        "24/7 AI lead handling and qualification",
-        "Automated booking and appointment systems",
-        "SEO content generation and publishing",
-        "Targeted ad campaigns and funnel automation"
+        "Callers you could not pick up get a text back",
+        "Questions answered on WhatsApp, SMS and website chat, day or night",
+        "Jobs and appointments booked into your calendar",
+        "Google Business Profile kept up to date, with reviews and messages answered"
       ]
     },
     "teamTitle": "Our Work",
-    "teamP": "Webimot is based in Amsterdam and Istanbul and led by its founder, Sia Ahmadi. Work to date includes an ongoing engagement with Gorkem Atsal Clinic (website, CRM, Google Ads and Meta Ads, social media strategy and search optimisation for Google, Bing and Yandex), the website and online set-up for Clinish, freelance engagements with the clinics Prime Hair, MSB Aesthetic and Estetizm, and Webimot's own WhatsApp AI product.",
-    "teamCta": "Let's Discuss Your Goals",
+    "teamP": "Webimot is based in Amsterdam and led by its founder, Sia Ahmadi. Since 2021 he has worked in sales and marketing for private clinics, so he knows sales, ads and follow-up from the inside. That work includes an ongoing engagement with Gorkem Atsal Clinic (website, CRM, Google Ads and Meta Ads, social media strategy and search optimisation for Google, Bing and Yandex), the website and online set-up for Clinish, and freelance engagements with the clinics Prime Hair, MSB Aesthetic and Estetizm. He also built Webimot's own WhatsApp AI product.",
+    "teamCta": "Get your free AI audit",
+    "teamNote": "In 3 days you get a written list of the top 5 automation opportunities in your business, with a plan and a quote. No credit card, no commitment.",
     "founder": {
       "badge": "Founder",
       "name": "Sia Ahmadi",
       "role": "Entrepreneur · Business developer · AI automation specialist · Digital transformation consultant",
-      "p1": "I'm Sia Ahmadi, an entrepreneur and business developer. I founded Webimot in January 2025 to help clinics and small businesses grow: I find where enquiries, sales and time are being lost, then fix it with better sales funnels, better ads, more visibility and AI automation. I do the work myself, from the strategy to the build: websites, CRMs, ad campaigns, search optimisation and AI agents, which I build with n8n, the OpenAI API and the WhatsApp Cloud API.",
-      "p2": "Since 2021 I have worked in sales and marketing for clinics in Istanbul that treat international patients: BHT Clinic (Tema Hospital), Ariana Health Clinic, where I led international patient sales, and since November 2023 Dr. Görkem Atsal Clinic, where I work as a freelance sales and marketing specialist. From 2021 to 2024 I also did digital marketing for WaveMed, a US healthcare startup.",
-      "p3": "I hold an MSc in Information Technology from Azad University and I am completing an MSc in Consultancy and Entrepreneurship at Rotterdam Business School. I live between Amsterdam and Istanbul and work in English, Turkish, Persian and Kurdish, with basic Dutch.",
+      "p1": "I'm Sia Ahmadi, an entrepreneur and business developer. I founded Webimot in January 2025 to help small and local businesses, healthcare centers and real estate agencies win and keep customers: I find where enquiries, sales and time are being lost, then fix it with faster replies, better follow-up, better ads and AI systems. I do the work myself, from the audit to the build: websites, CRMs, ad campaigns, search optimisation and AI agents, which I build with n8n, the OpenAI API and the WhatsApp Cloud API.",
+      "p2": "Since 2021 I have worked in sales and marketing for private clinics in Istanbul: BHT Clinic (Tema Hospital), Ariana Health Clinic, where I led international patient sales, and since November 2023 Dr. Görkem Atsal Clinic, where I work as a freelance sales and marketing specialist. From 2021 to 2024 I also did digital marketing for WaveMed, a US healthcare startup. That is where I learned sales, marketing and follow-up from the inside.",
+      "p3": "I hold an MSc in Information Technology from Azad University and I am completing an MSc in Consultancy and Entrepreneurship at Rotterdam Business School. I live in Amsterdam and work in English, Turkish, Persian and Kurdish, with basic Dutch.",
       "linkedin": "Sia on LinkedIn",
       "specialtiesTitle": "What I specialise in",
       "specialties": [
-        {
-          "title": "Medical and health tourism",
-          "desc": "Since 2021 I have worked in sales and marketing for clinics that treat international patients, so I know the patient's path from the first message to the booked consultation."
-        },
         {
           "title": "Sales funnels",
           "desc": "I map where enquiries drop out and rebuild the funnel: fast replies, qualification, follow-up and a CRM the team actually uses."
         },
         {
           "title": "Ads optimisation",
-          "desc": "Meta and Google campaigns measured by booked consultations and sales, not by clicks or cheap leads."
+          "desc": "Meta and Google campaigns measured by booked appointments and sales, not by clicks or cheap leads."
         },
         {
           "title": "Business visibility",
@@ -252,21 +197,25 @@
         {
           "title": "AI automation and digital transformation",
           "desc": "Moving manual work on WhatsApp, email, documents and spreadsheets into systems that run every day."
+        },
+        {
+          "title": "Healthcare and service businesses",
+          "desc": "Since 2021 I have worked in sales and marketing for private clinics, so I know what a missed call or an unanswered message costs a small team. I bring that experience to healthcare centers, real estate agencies and local businesses."
         }
       ]
     }
   },
   "contact": {
     "title": "Get in Touch",
-    "subtitle": "Ready to transform your business with AI automation? Let's talk about your goals.",
+    "subtitle": "Questions about the free AI audit or the four systems? Send a message and our founder, Sia Ahmadi, will get back to you.",
     "whatsapp": {
       "title": "WhatsApp",
-      "desc": "Get instant replies from our team",
+      "desc": "Message us directly on WhatsApp",
       "button": "Chat on WhatsApp"
     },
     "email": {
       "title": "Email",
-      "desc": "Send us a detailed inquiry"
+      "desc": "Send us a detailed enquiry"
     },
     "phone": {
       "title": "Phone",
@@ -280,41 +229,41 @@
     "messageLabel": "Message *",
     "send": "Send Message",
     "sending": "Sending...",
-    "successTitle": "Message sent!",
+    "successTitle": "Message sent",
     "successDesc": "We'll get back to you within 24 hours.",
-    "office": "Based in Amsterdam and Istanbul",
+    "office": "Based in Amsterdam, Netherlands",
     "hours": {
       "title": "Business Hours",
       "weekdays": "Monday - Friday: 9:00 AM - 6:00 PM (CET)",
       "saturday": "Saturday: 10:00 AM - 2:00 PM (CET)",
       "sunday": "Sunday: Closed",
-      "note": "* Our AI systems work 24/7, even when we are closed!"
+      "note": "* Our AI systems work 24/7, even when we are closed."
     },
-    "ctaTitle": "Ready to Get Started?",
-    "ctaSubtitle": "Book a free 30-minute strategy call to discuss how AI automation can transform your business",
-    "ctaButton": "Book Your Free Strategy Call"
+    "ctaTitle": "Start with a free AI audit",
+    "ctaSubtitle": "In 3 days you get a written list of the top 5 automation opportunities in your business, with a plan and a quote, from our founder. No credit card, no commitment.",
+    "ctaButton": "Get your free AI audit"
   },
   "clients": {
     "title": "Our Clients",
     "subtitle": "The client work we can share publicly.",
     "successTitle": "Client Work",
-    "industriesTitle": "Industries We Serve",
+    "industriesTitle": "Who we help",
     "ctaTitle": "Talk to Us About Your Business",
-    "ctaSubtitle": "Book a free call and we'll show you what we would automate first.",
-    "ctaButton": "Book Your Free Strategy Call"
+    "ctaSubtitle": "Start with a free AI audit and we'll show you what we would automate first.",
+    "ctaButton": "Get your free AI audit"
   },
   "exitPopup": {
-    "title": "Wait! Don't Leave Empty-Handed",
-    "desc": "Get a <strong>free AI audit</strong> and discover how we can help you generate more leads. No commitment required.",
-    "cta": "Get My Free Audit",
-    "dismiss": "No thanks, I'll pass on free advice",
+    "title": "Before you go: a free AI audit",
+    "desc": "Get a <strong>free AI audit</strong> from our founder: in 3 days, a written list of the top 5 automation opportunities in your business, with a plan and a quote.",
+    "cta": "Get my free AI audit",
+    "dismiss": "No thanks, not now",
     "trust": "No credit card. No commitment."
   },
   "caseStudies": {
-    "title": "Case Studies",
-    "subtitle": "What we built for the Clinish clinic.",
-    "ctaTitle": "Want Something Similar for Your Business?",
-    "ctaButton": "Book Your Free Strategy Call"
+    "title": "Our work",
+    "subtitle": "Projects delivered by our founder, Sia Ahmadi. Each write-up sets out the scope of work, without performance figures or quotes.",
+    "ctaTitle": "Want something similar for your business?",
+    "ctaButton": "Get your free AI audit"
   },
   "blog": {
     "title": "Blog",
@@ -322,10 +271,10 @@
     "filterLabel": "Filter by:"
   },
   "bookConsultation": {
-    "title": "Book Your Free Strategy Call",
-    "subtitle": "Let's discuss how AI automation can transform your business operations and drive growth",
-    "ctaButton": "Book Your Free Call Now",
-    "noCredit": "No credit card required • No obligation"
+    "title": "Get your free AI audit",
+    "subtitle": "In 3 days you get a written list of the top 5 automation opportunities in your business, with a plan and a quote, from our founder.",
+    "ctaButton": "Get my free AI audit",
+    "noCredit": "No credit card • No commitment"
   },
   "notFound": {
     "title": "404 Page Not Found",
@@ -334,10 +283,10 @@
     "goBack": "Go Back"
   },
   "services": {
-    "title": "Services That Digitalize & Grow Your Business",
-    "subtitle": "AI automation, targeted ads, SEO, and digital marketing — built for medical tourism clinics and real estate agencies.",
-    "ctaTitle": "Ready to Get Started?",
-    "ctaSubtitle": "Book a free call and we'll map out which services fit your business."
+    "title": "AI systems and services for small and local businesses",
+    "subtitle": "AI automation, Meta and Google ads, and SEO for small businesses, healthcare centers, real estate agencies and local businesses.",
+    "ctaTitle": "Start with a free AI audit",
+    "ctaSubtitle": "The audit shows which systems would save you time, and the quote covers only those."
   },
   "ourWork": {
     "badge": "Our work",

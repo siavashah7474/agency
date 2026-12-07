@@ -1,33 +1,34 @@
 {
   "aria": {
     "dialogLabel": "Chatea con Aria",
-    "subtitle": "Asistente de Webimot · Reserva una demo en un minuto",
+    "subtitle": "Asistente de Webimot · Solicita tu auditoría de IA gratuita",
     "close": "Cerrar chat",
     "open": "Chatea con Aria",
-    "welcome": "¡Hola! Soy Aria. Responde tres preguntas rápidas y nuestro equipo te mostrará la IA de WhatsApp funcionando con las consultas de tu propia clínica.",
+    "welcome": "Hola, soy Aria. Responde tres preguntas rápidas sobre las consultas que recibes y solicita tu auditoría de IA gratuita. La hace Sia, nuestro fundador, en persona.",
     "questions": [
       {
-        "text": "¿Qué tipo de clínica tienes?",
+        "text": "¿Qué tipo de negocio tienes?",
         "options": [
-          "Trasplante capilar",
-          "Dental",
-          "Cirugía estética",
-          "FIV / fertilidad",
-          "Otra"
+          "Consulta dental o médica",
+          "Clínica estética o centro de bienestar",
+          "Agencia inmobiliaria",
+          "Servicios para el hogar",
+          "Salón o estudio",
+          "Otro"
         ]
       },
       {
-        "text": "¿Cuál es tu mayor reto con las consultas de pacientes internacionales?",
+        "text": "¿Cuál es tu mayor reto con las consultas de clientes?",
         "options": [
           "Respuestas lentas",
-          "Demasiados leads no calificados",
+          "Demasiadas consultas no calificadas",
           "Sin seguimiento",
-          "Demasiados idiomas",
+          "Mensajes fuera de horario",
           "Otra cosa"
         ]
       },
       {
-        "text": "¿Cuántas consultas internacionales recibes al mes, aproximadamente?",
+        "text": "¿Cuántas consultas recibes al mes, aproximadamente?",
         "options": [
           "Menos de 50",
           "50–200",
@@ -36,23 +37,23 @@
         ]
       }
     ],
-    "askContact": "Gracias. ¿Dónde podemos contactarte? Respondemos en pocas horas con horarios para una demo de 30 minutos.",
+    "askContact": "Gracias. ¿Dónde podemos contactarte? Sia te escribirá con los siguientes pasos de tu auditoría de IA gratuita.",
     "form": {
       "name": "Tu nombre *",
-      "clinic": "Nombre de la clínica",
+      "clinic": "Nombre del negocio",
       "email": "Correo electrónico *",
       "phone": "Número de WhatsApp (con prefijo del país)",
-      "submit": "Solicitar mi demo"
+      "submit": "Solicitar mi auditoría de IA gratuita"
     },
     "error": "No se pudo enviar. Inténtalo de nuevo o escríbenos por WhatsApp.",
-    "sent": "¡Recibido, gracias! Tenemos tus datos y te escribiremos por correo en pocas horas. ¿Quieres una respuesta más rápida? Continúa por WhatsApp.",
+    "sent": "Recibido, gracias. Tenemos tus datos y Sia te escribirá por correo sobre tu auditoría de IA gratuita. ¿Quieres una respuesta más rápida? Continúa por WhatsApp.",
     "sentBadge": "Solicitud enviada",
     "continueWhatsapp": "Continuar por WhatsApp",
     "skipToWhatsapp": "O escríbenos ahora por WhatsApp",
     "privacy": "Solo usamos tus datos para responder a esta solicitud.",
     "general": {
-      "subtitle": "Asistente de Webimot · Auditoría de IA gratis en un minuto",
-      "welcome": "¡Hola! Soy Aria. Responde tres preguntas rápidas y nuestro equipo te dirá qué sistema se amortizaría antes en tu negocio.",
+      "subtitle": "Asistente de Webimot · Solicita tu auditoría de IA gratuita",
+      "welcome": "Hola, soy Aria. Responde tres preguntas rápidas y solicita tu auditoría de IA gratuita. La hace Sia, nuestro fundador, en persona.",
       "questions": [
         {
           "text": "¿Qué tipo de negocio tienes?",
@@ -84,10 +85,10 @@
           ]
         }
       ],
-      "askContact": "Gracias. ¿Dónde podemos contactarte? Respondemos en pocas horas con horarios para una llamada gratuita de 30 minutos.",
+      "askContact": "Gracias. ¿Dónde podemos contactarte? Sia te escribirá con los siguientes pasos de tu auditoría de IA gratuita.",
       "form": {
         "clinic": "Nombre del negocio",
-        "submit": "Solicitar mi llamada gratuita"
+        "submit": "Solicitar mi auditoría de IA gratuita"
       }
     }
   }

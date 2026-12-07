@@ -92,7 +92,7 @@ A medical tourism clinic running a multi-agent system might have:
 
 Each agent is specialised and fast, and together they cover routine pipeline work around the clock, with people stepping in for the cases that need judgment.
 
-This is the kind of architecture [Webimot Agency](https://webimot.com) builds for clinics and service businesses.
+This is the kind of architecture [Webimot Agency](https://webimot.com) builds for small businesses, healthcare centers, real estate agencies and local businesses.
 
 ---
 
@@ -105,7 +105,7 @@ This is the kind of architecture [Webimot Agency](https://webimot.com) builds fo
 
 **Use an AI agent if:**
 - You receive more leads than your team can respond to instantly
-- You're losing leads to slow response times (many businesses take hours to reply; the goal is seconds)
+- You're losing leads to slow response times (many businesses take hours to reply; the goal is a reply right away)
 - You want to automate booking, CRM updates, and follow-up sequences
 - You operate in multiple time zones or serve international customers
 - You want to grow revenue without growing headcount
@@ -138,5 +138,5 @@ An AI agent works around the clock, converses in many languages, and does not fo
 
 **If your current "AI" only answers questions and your team still does everything else manually, you have a chatbot problem — not an AI solution.**
 
-[Book a free strategy call with Webimot Agency](https://webimot.com/contact) to see what an AI agent built specifically for your business would look like.
+[Get your free AI audit from Webimot Agency](https://webimot.com/contact) to see where an AI agent would take work off your team. In 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote. No credit card, no commitment.
     `;

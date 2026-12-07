@@ -114,16 +114,16 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "webimot-whatsapp-ai",
-    title: "Webimot WhatsApp AI: an AI agent for clinic enquiries",
+    title: "Webimot WhatsApp AI: an AI agent for customer enquiries",
     client: "Webimot WhatsApp AI",
     category: "Product",
-    summary: "Webimot's own product, designed and built by founder Sia Ahmadi: an AI agent on WhatsApp for clinics, now presented on its own product page on this site.",
+    summary: "Webimot's own product, designed and built by founder Sia Ahmadi: an AI agent on WhatsApp for small and local businesses and healthcare centers.",
     cardSummary: "Webimot's own product, designed and built by the founder: an AI agent that answers on WhatsApp, asks qualifying questions and hands over to a person.",
-    about: "Webimot WhatsApp AI is Webimot's own product: an AI agent on WhatsApp for medical tourism clinics. It was designed and built by Webimot's founder, Sia Ahmadi, and draws on several years of first-hand experience handling patient enquiries for clinics.",
+    about: "Webimot WhatsApp AI is Webimot's own product: an AI agent on WhatsApp for small and local businesses and healthcare centers. It was designed and built by Webimot's founder, Sia Ahmadi, and draws on several years of first-hand experience handling enquiries for private clinics. In healthcare it handles scheduling, reminders and routine questions, and passes anything medical to staff.",
     workDone: [
       {
         title: "WhatsApp AI agent",
-        description: "Design of an AI agent that answers enquiries on WhatsApp, asks qualifying questions and passes qualified leads to a clinic's sales team, so that staff time goes to prospects who are ready to talk.",
+        description: "Design of an AI agent that answers enquiries on WhatsApp, asks qualifying questions and hands qualified leads over to the business's own team, so that staff time goes to people who are ready to talk.",
       },
       {
         title: "Workflows and integrations",

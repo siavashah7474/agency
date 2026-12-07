@@ -33,8 +33,8 @@ export default function CaseStudies() {
     <>
       <SEO
         title="Our Work: Projects by Our Founder | Webimot"
-        description="Work by Webimot's founder, Sia Ahmadi, for clinics: websites, a CRM, ad campaigns, social media and search optimisation."
-        keywords="Webimot founder work, Sia Ahmadi projects, Gorkem Atsal Clinic, Clinish, website development project, Meta ads setup, Google Search Console optimisation"
+        description="Projects by Webimot's founder, Sia Ahmadi: websites, a CRM, ad campaigns, social media, search optimisation and Webimot's own WhatsApp AI. Scope of work only."
+        keywords="Webimot founder work, Sia Ahmadi projects, Gorkem Atsal Clinic, Clinish, Webimot WhatsApp AI, website development project, Meta ads setup, Google Search Console optimisation"
         canonicalUrl={CANONICAL}
         schema={schema}
       />
@@ -55,7 +55,7 @@ export default function CaseStudies() {
                 Our work
               </h1>
               <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto">
-                Projects delivered by our founder, Sia Ahmadi, for clinics and other clients. Each write-up sets out the scope of work, without performance figures or quotes.
+                Projects delivered by our founder, Sia Ahmadi. Most come from his years in sales and marketing for private clinics, the experience he now brings to small and local businesses. Each write-up sets out the scope of work, without performance figures or quotes.
               </p>
             </div>
           </section>
@@ -127,13 +127,13 @@ export default function CaseStudies() {
           <section className="py-16 md:py-24 bg-muted/30">
             <div className="container mx-auto px-6 text-center">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                Have a project in mind?
+                Start with a free AI audit
               </h2>
               <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-                Tell us what you need and we will tell you plainly what we can build for you.
+                In 3 days you get a written list of the top 5 automation opportunities in your business, with a plan and a quote, from our founder. No credit card, no commitment.
               </p>
               <Button data-testid="button-case-studies-cta" size="lg" onClick={() => openModal()}>
-                Book a free call
+                Get your free AI audit
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </div>

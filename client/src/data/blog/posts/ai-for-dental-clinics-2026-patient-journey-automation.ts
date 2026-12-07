@@ -1,6 +1,6 @@
 // Article body (markdown) for /blog/ai-for-dental-clinics-2026-patient-journey-automation. Title, date and excerpt live in ../index.ts.
 export default `
-AI for dental clinics works best when it follows the patient journey rather than sitting in one department: it answers the first WhatsApp enquiry in seconds, collects the patient's photos for the dentist and shares a price range, books the consultation, prepares the treatment-plan and insurance paperwork, and brings the patient back for recall and reviews. Each of those steps is a repetitive, time-critical task that a two-chair clinic currently does by hand between patients, which is why the front desk, not the surgery, is the natural place for dental practice AI to start. This guide maps the journey stage by stage, shows what to automate and what to keep human, and gives a realistic week-by-week timeline.
+AI for dental clinics works best when it follows the patient journey rather than sitting in one department: it answers the first WhatsApp enquiry right away, collects the patient's photos for the dentist and shares a price range, books the consultation, prepares the treatment-plan and insurance paperwork, and brings the patient back for recall and reviews. Each of those steps is a repetitive, time-critical task that a two-chair clinic currently does by hand between patients, which is why the front desk, not the surgery, is the natural place for dental practice AI to start. This guide maps the journey stage by stage, shows what to automate and what to keep human, and gives a realistic week-by-week timeline.
 
 ## Why AI for dental clinics is now a front-desk decision, not a clinical one
 
@@ -12,19 +12,19 @@ The American Dental Association's Health Policy Institute reported in mid-2026 t
 
 Every dental patient, local or flying in, moves through the same five stages; dental clinic automation removes the waiting time between them.
 
-1. **Enquiry.** "How much are veneers?" or "I have a broken molar, can you see me this week?" on WhatsApp, Instagram or the website.
+1. **Enquiry.** "How much are veneers?" or "I have a broken molar, can you see me this week?" on WhatsApp, by text message or through the website.
 2. **Photo and quote.** A photo or X-ray, and the question of whether they are a candidate and roughly what it costs.
 3. **Booking and arrival.** A consultation scheduled, confirmed, reminded and attended.
 4. **Treatment plan and paperwork.** The dentist's plan, then consent forms, cost breakdowns and insurance documents.
 5. **Recall, reviews and reactivation.** Hygiene recalls, check-ups, a review request and a reason to come back for patients who went quiet.
 
-## Stage 1: Dental patient enquiries on WhatsApp, answered in seconds
+## Stage 1: Dental patient enquiries on WhatsApp, answered right away
 
 Speed decides this stage. Harvard Business Review's audit of 2,241 companies found that those contacting a lead within an hour were nearly seven times as likely to qualify it as those that waited even one hour longer ([Harvard Business Review](https://hbr.org/2011/03/the-short-life-of-online-sales-leads)). Dental enquiries behave the same way: the patient with a chipped tooth or a veneer budget messages three clinics and books with the one that answers properly first. With WhatsApp past **3 billion monthly users** ([TechCrunch](https://techcrunch.com/2025/05/01/whatsapp-now-has-more-than-3-billion-users/)), that first message almost always arrives there, often outside opening hours.
 
 What AI automates:
 
-- Replies to every WhatsApp, web chat and Instagram enquiry in under 3 seconds, 24/7, in the patient's language (40+ languages detected automatically)
+- Replies to every WhatsApp, SMS and web chat enquiry right away, 24/7, in the patient's language (40+ languages detected automatically)
 - Answers the questions your receptionist answers twenty times a day: treatments, what a package includes, number of visits, length of stay for international patients, payment methods
 - Asks the qualifying questions: which teeth, the goal, any pain, previous dental work, timeline, city
 - Routes emergencies (swelling, trauma, severe pain) straight to a named person by phone, and creates the patient record in your CRM without anyone copying details
@@ -102,9 +102,9 @@ This is the Follow-up system in our ladder: follow-up sequences for the timed me
 
 ## A realistic timeline for a two-chair dental clinic
 
-The honest answer for a managed deployment: the WhatsApp AI that covers the first stage is live within 48 hours of onboarding, then one more stage every few weeks.
+The honest answer for a managed deployment: start with the WhatsApp AI that covers the first stage, then add one more stage every few weeks. Treat the weeks below as an example order, not a promise. The timeline for your own clinic depends on what the audit finds and comes with the quote.
 
-**Week 1: Onboarding and go-live for Stages 1 and 3.** Collect the treatment list with price ranges, package inclusions, opening hours, the twenty questions patients ask most, your photo rules (what the AI may and may not say) and the hand-off rules. Connect the WhatsApp Business number and Google Calendar. Record your current first-reply time and consultation booking rate so you can prove the change. The agent is built on your knowledge base and is live on your real WhatsApp number within 48 hours of onboarding, with no technical work from the clinic.
+**Week 1: Onboarding and setup for Stages 1 and 3.** Collect the treatment list with price ranges, package inclusions, opening hours, the twenty questions patients ask most, your photo rules (what the AI may and may not say) and the hand-off rules. Connect the WhatsApp Business number and Google Calendar. Record your current first-reply time and consultation booking rate so you can prove the change. The agent is built on your knowledge base and connected to your real WhatsApp number, with no technical work from the clinic.
 
 **Week 2: Test and tune.** The team tests it with realistic messages in each language you serve, including awkward ones ("Is it painful?", "Can you do it cheaper?", "My tooth fell out just now"). Fix the knowledge base, not the prompts.
 
@@ -122,7 +122,7 @@ The honest answer for a managed deployment: the WhatsApp AI that covers the firs
 
 ### What can AI actually do in a dental clinic?
 
-In 2026 AI is most useful in the hours around the chair: answering WhatsApp and web enquiries instantly in any language, collecting photos for the dentist and sharing a price range, booking and reminding, drafting treatment plans and insurance paperwork from the dentist's notes, and running recalls and review requests. Clinical diagnosis and treatment decisions remain with the dentist, which is also where the ADA survey shows dentists want the line drawn.
+In 2026 AI is most useful in the hours around the chair: answering WhatsApp and web enquiries right away in the patient's language, collecting photos for the dentist and sharing a price range, booking and reminding, drafting treatment plans and insurance paperwork from the dentist's notes, and running recalls and review requests. Clinical diagnosis and treatment decisions remain with the dentist, which is also where the ADA survey shows dentists want the line drawn.
 
 ### Will an AI agent give patients a dental diagnosis or a fixed price?
 
@@ -130,7 +130,7 @@ It should not, and a well-configured one is prevented from doing so. The agent c
 
 ### How quickly can a dental clinic go live with AI?
 
-The WhatsApp AI that covers the enquiry and booking stages is live within 48 hours of onboarding, with no technical work from the clinic, followed by a few supervised weeks of testing and tuning. Photo handling, paperwork automation and recall sequences are added over the following weeks once the first stage is stable.
+It depends on how many stages you automate. The WhatsApp AI that covers the enquiry and booking stages comes first and needs no technical work from the clinic, followed by a few supervised weeks of testing and tuning. Photo handling, paperwork automation and recall sequences are added once the first stage is stable. At Webimot the timeline comes with the quote and depends on what the free AI audit finds.
 
 ### Does this work for a small two-chair clinic or only for large dental groups?
 
@@ -143,9 +143,9 @@ Pick the numbers before you start: first-reply time, enquiries per month, consul
 ## Key takeaways
 
 - 43.3% of dentists already use AI ([ADA Health Policy Institute](https://www.ada.org/resources/research/health-policy-institute/dental-practice-research/dentists-ai-usage-and-attitudes)), and the growth is administrative: insurance verification, charting and front desk, not treatment decisions.
-- Reply to dental patient enquiries on WhatsApp in under 3 seconds in the patient's language; patients message several clinics at once, so the first proper reply matters.
+- Reply to dental patient enquiries on WhatsApp right away in the patient's language; patients message several clinics at once, so the first proper reply matters.
 - Keep clinical assessment, final quotes, consent and complaints human; let AI draft, remind, file and follow up.
-- Expect the first stage live within 48 hours of onboarding and the full journey in about two months, measured weekly against a baseline recorded before you start.
+- Start with the first stage and add the others one at a time, measured weekly against a baseline recorded before you start.
 
-If you would like to know which of the five stages would pay back fastest for your own clinic, Webimot's free AI audit maps your current patient journey and returns the top automation opportunities with ROI estimates within 3 days, followed by a demo on your own enquiries. [Book your free AI audit](/contact).
+If you would like to know which of the five stages would pay back fastest for your own clinic, Webimot's free AI audit maps your current patient journey and, within 3 days, returns a written list of your top 5 automation opportunities, with a plan and a quote. The founder does it himself, and there is no commitment. [Get your free AI audit](/contact).
 `;

@@ -10,90 +10,91 @@
     "whatIs": "{{title}} nedir?",
     "whyTitle": "Neden önemli?",
     "sidebar": {
-      "title": "Başlamaya hazır mısınız?",
-      "desc": "Ücretsiz bir konsültasyon görüşmesi planlayın"
+      "title": "Ücretsiz bir yapay zekâ analiziyle başlayın",
+      "desc": "3 günde, kurucumuzdan. Kredi kartı yok, taahhüt yok."
     },
     "cta": {
-      "book": "Ücretsiz strateji görüşmesi planlayın",
+      "book": "Ücretsiz yapay zekâ analizinizi alın",
       "whatsapp": "WhatsApp'tan yazın"
     },
     "benefitsTitle": "Temel faydalar",
     "includedTitle": "Neler dahil",
     "processTitle": "Sürecimiz",
     "custom": {
-      "badge": "Size özel çözümler",
-      "title": "Her işletme farklıdır",
-      "lead": "Herkese uyan tek tip çözümlere inanmıyoruz. Ücretsiz bir strateji görüşmesi planlayın; ihtiyaçlarınıza ve hedeflerinize göre size özel bir plan hazırlayalım.",
-      "listTitle": "Ücretsiz strateji görüşmesinde neler alacaksınız",
+      "badge": "Ücretsiz yapay zekâ analizi",
+      "title": "Karar vermeden önce planı görün",
+      "lead": "Her iş birliği, kurucumuz Sia Ahmadi'nin yaptığı ücretsiz bir yapay zekâ analiziyle başlar. Analizi, kurulumu ve yayına geçişi bizzat o yapar; böylece işletmenizi tanıyan tek bir kişiyle çalışırsınız.",
+      "listTitle": "Ücretsiz yapay zekâ analizinden neler alırsınız",
       "list": [
-        "Mevcut durumunuzun size özel değerlendirmesi",
-        "İşletmenize göre hazırlanmış öneriler",
-        "Hedeflerinize ulaşmak için net bir yol haritası",
-        "Dürüst tavsiye - baskı yok, yükümlülük yok"
+        "Aramaların, mesajların, takibin ve idari işlerin bugün nasıl yürüdüğünün incelemesi",
+        "En önemli 5 otomasyon fırsatınızın yazılı listesi",
+        "Bir plan ve bir teklif; karar vermeden önce toplam maliyeti görürsünüz",
+        "Kredi kartı yok, taahhüt yok"
       ],
-      "cardTitle": "Ücretsiz görüşmenizi planlayın",
-      "cardDesc": "Ekibimizle 30 dakikalık strateji görüşmesi"
+      "cardTitle": "3 günde ücretsiz yapay zekâ analizi",
+      "cardDesc": "Fiyat analizden sonra teklif olarak verilir ve yalnızca analizin size zaman kazandıracağını gösterdiği işleri kapsar."
     },
     "faqTitle": "Sıkça sorulan sorular",
     "finalCta": {
-      "title": "İşletmenizi dönüştürmeye hazır mısınız?",
-      "lead": "{{title}} hizmetinin hedeflerinize ulaşmanıza nasıl yardımcı olabileceğini konuşmak için ücretsiz 30 dakikalık bir strateji görüşmesi planlayın",
-      "button": "Ücretsiz strateji görüşmenizi planlayın"
+      "title": "Ücretsiz bir yapay zekâ analiziyle başlayın.",
+      "lead": "Kurucumuz 3 gün içinde en önemli 5 otomasyon fırsatınızın yazılı listesini, bir plan ve bir teklifle birlikte gönderir. {{title}} işletmenize uygunsa bu planın bir parçası olur. Kredi kartı yok, taahhüt yok.",
+      "button": "Ücretsiz yapay zekâ analizinizi alın"
     },
     "services": {
       "ai-ops-autopilot": {
         "title": "Yapay Zekâ Operasyon Otopilotu",
         "tagline": "İç operasyonlarınızı planlayın, koordine edin ve otomatikleştirin",
-        "what": "Yapay Zekâ Operasyon Otopilotu, ekibinizin her gün zamanını alan tekrarlayan işleri üstlenen uçtan uca bir iç otomasyon sistemidir. Fatura e-postalarını ve ödeme hatırlatmalarını otomatik göndermekten İK işe alım kontrol listelerini yönetmeye, iç toplantıları planlamaktan geciken görevleri işaretlemeye kadar sistem, arka ofis operasyonlarınızı günün her saatinde koordine eder. Mevcut araçlarınızla (e-posta, Google Workspace, Notion, Slack, İK platformları) entegre olur ve hiçbir son tarihi kaçırmayan, yorulmak bilmeyen bir operasyon koordinatörü gibi çalışır.",
-        "why": "Ekipler her hafta saatlerini öngörülebilir bir düzende ilerleyen idari işlere harcar: faturaların peşine düşmek, hatırlatma e-postaları göndermek, tekrarlayan görevleri atamak, tabloları güncellemek ve geciken işleri elle üst kademeye iletmek. Bu işler muhakeme değil, tutarlılık gerektirir. Yapay zekâmız bunları otomatik olarak üstlenmek için tasarlandı; ekibiniz de işi gerçekten ileri taşıyan konulara odaklanabilir.",
+        "what": "Yapay Zekâ Operasyon Otopilotu, Operasyon sisteminin, ekibinizin her gün elle yaptığı tekrarlayan idari işleri devralan parçasıdır. Fatura e-postalarını ve ödeme hatırlatmalarını gönderir, İK işe alım kontrol listelerini yürütür, iç toplantıları planlar ve geciken görevleri işaretler. E-posta, Google Workspace, Notion, Slack ve İK platformları gibi zaten kullandığınız araçların içinde çalışır; insan kararı gerektiren her konu ekibinizde kalır.",
+        "why": "Ekipler her hafta saatlerini öngörülebilir bir düzende ilerleyen idari işlere harcar: faturaların peşine düşmek, hatırlatma e-postaları göndermek, tekrarlayan görevleri atamak, tabloları güncellemek ve geciken işleri elle üst kademeye iletmek. Bu işler muhakeme değil, tutarlılık gerektirir. Yapay zekâ ajanları bunları otomatik olarak üstlenir; ekibiniz de zamanını müşterilere ayırabilir.",
         "benefits": [
-          "Otomatik fatura oluşturma ve ödeme hatırlatma e-postaları",
+          "Fatura e-postaları ve ödeme hatırlatmaları otomatik gönderilir",
           "İK görevlerinin otomasyonu: işe alım kontrol listeleri, sözleşme hatırlatmaları, izin takibi",
-          "Yapay zekânın öncelik ve son tarih atadığı iç görev planlaması",
-          "Üst kademeye iletme akışları: geciken işler otomatik olarak yöneticilere bildirilir",
+          "Öncelik ve son tarihlerle planlanan iç görevler",
+          "Geciken işler otomatik olarak ilgili yöneticiye bildirilir",
           "Tekrarlayan idari işler, elle müdahale olmadan planlandığı gibi yürütülür",
           "Toplantı planlama ve gündem hazırlığının otomasyonu",
-          "Haftalık iç durum raporları otomatik olarak hazırlanır ve dağıtılır"
+          "Haftalık iç durum raporu otomatik olarak hazırlanır ve gönderilir"
         ],
         "deliverables": [
-          "İş operasyonları analizi ve iş akışı haritalaması",
+          "Operasyon incelemesi ve iş akışı haritalaması",
           "Takip dizileriyle otomatik fatura e-postası sistemi",
           "İK otomasyon akışları (işe alım, hatırlatmalar, belge toplama)",
-          "Öncelik puanlamalı iç görev yönetimi otomasyonu",
+          "Öncelik puanlamalı iç görev otomasyonu",
           "Geciken işler için üst kademeye iletme ve bildirim sistemi",
           "Tekrarlayan görev planlayıcı (günlük, haftalık, aylık)",
           "Toplantı ve planlama otomasyonu (gündemler, özetler, aksiyon maddeleri)",
-          "Haftalık iç rapor hazırlama ve dağıtımı",
+          "Haftalık iç raporun hazırlanması ve dağıtımı",
           "E-posta, Slack, Notion, Google Workspace veya benzeri araçlarla entegrasyon",
-          "Eğitim dokümantasyonu ve 30 gün optimizasyon desteği"
+          "Canlıya geçiş desteği ve ekibiniz için devir eğitimi"
         ],
         "process": [
-          { "title": "Operasyon analizi", "description": "Ekibinizin elle yaptığı her tekrarlayan işi haritalarız: e-postalar, raporlar, hatırlatmalar, kontrol listeleri ve üst kademeye iletmeler" },
-          { "title": "İş akışı tasarımı", "description": "Her görev için tetikleyicileri, koşulları ve çıktı aksiyonlarını tanımlayan otomasyon akışları tasarlarız" },
-          { "title": "Yapay zekâ yapılandırması", "description": "Yapay zekâyı; iletişimleri ve görevleri sizin üslubunuz ve şablonlarınızla taslaklayacak, gönderecek ve takip edecek şekilde yapılandırırız" },
-          { "title": "Araç entegrasyonu", "description": "E-postanızı, Slack'i, İK platformunuzu, proje yönetimi araçlarınızı ve muhasebe yazılımınızı bağlarız" },
+          { "title": "Operasyon analizi", "description": "Ekibinizin elle yaptığı tekrarlayan işleri haritalarız: e-postalar, raporlar, hatırlatmalar, kontrol listeleri ve üst kademeye iletmeler. Süreç ücretsiz yapay zekâ analiziyle başlar" },
+          { "title": "İş akışı tasarımı", "description": "Her görev için bir otomasyon tasarlarız: tetikleyici, koşullar ve aksiyon" },
+          { "title": "Yapay zekâ kurulumu", "description": "Yapay zekâyı; mesajları ve görevleri sizin üslubunuz ve şablonlarınızla taslaklayacak, gönderecek ve takip edecek şekilde kurarız" },
+          { "title": "Araç entegrasyonu", "description": "E-postanızı, Slack'i, İK platformunuzu, proje araçlarınızı ve muhasebe yazılımınızı bağlarız" },
           { "title": "Test ve devir", "description": "Her akışı gerçek senaryolarla test eder, tam devirden önce ekibinizle paralel çalıştırırız" },
-          { "title": "Sürekli optimizasyon", "description": "Operasyonlarınız büyüdükçe ve değiştikçe yeni otomasyonlar eklemek için aylık değerlendirmeler" }
+          { "title": "Sürekli optimizasyon", "description": "Operasyonlarınız değiştikçe yeni otomasyonlar eklemek için düzenli değerlendirmeler" }
         ],
         "faqs": [
-          { "question": "Hangi tür görevleri otomatikleştirebilir?", "answer": "Tekrarlanabilir bir düzeni olan her şeyi: fatura e-postaları, ödeme takipleri, İK işe alım adımları, sözleşme yenileme hatırlatmaları, tekrarlayan toplantı hazırlıkları, iç durum güncellemeleri, görev atama, son tarih bildirimleri ve daha fazlası." },
-          { "question": "Hangi araçlarla entegre olur?", "answer": "Gmail, Outlook, Google Workspace, Slack, Notion, Trello, Asana, ClickUp, QuickBooks, Xero, HubSpot ve API ya da otomasyon ara katmanı üzerinden yaygın iş araçlarının çoğuyla entegre oluyoruz." },
+          { "question": "Hangi tür görevleri otomatikleştirebilir?", "answer": "Tekrarlanabilir bir düzeni olan her şeyi: fatura e-postaları, ödeme hatırlatmaları, İK işe alım adımları, sözleşme yenileme hatırlatmaları, tekrarlayan toplantı hazırlıkları, iç durum güncellemeleri, görev atama ve son tarih bildirimleri." },
+          { "question": "Hangi araçlarla entegre olur?", "answer": "Gmail, Outlook, Google Workspace, Slack, Notion, Trello, Asana, ClickUp, QuickBooks, Xero, HubSpot ve API sunan ya da otomasyon ara katmanıyla çalışan diğer iş araçlarının çoğu." },
           { "question": "Mevcut çalışma şeklimizi değiştirmemiz gerekir mi?", "answer": "Hayır. Otomasyonları mevcut araçlarınız ve iş akışlarınız etrafında kurarız. Ekibiniz aynı platformları kullanmaya devam eder; yapay zekâ yalnızca tekrarlayan kısımları arka planda halleder." },
-          { "question": "Kurulum ne kadar sürer?", "answer": "Genellikle ilk yayına giren otomasyonlar fatura ve hatırlatma otomasyonlarıdır. Tüm iş akışlarının tam otomasyonunu yaklaşık 3-4 haftada planlıyoruz." },
-          { "question": "Yapay zekâ finans, İK ve operasyon gibi farklı departmanları yönetebilir mi?", "answer": "Evet. Departmanlara özel iş akışları kurarız. Finans fatura ve ödeme otomasyonu, İK işe alım ve uyum hatırlatmaları, operasyon ise görev koordinasyonu ve üst kademeye iletme akışları alır; hepsi paralel çalışır." }
+          { "question": "Kurulum ne kadar sürer?", "answer": "Ücretsiz yapay zekâ analizinde ortaya çıkanlara bağlıdır. Tek bir fatura hatırlatma akışı; finans, İK ve operasyonun birlikte otomatikleştirilmesinden çok daha küçük bir iştir. Zaman planını, herhangi bir taahhüde girmeden önce teklifle birlikte alırsınız." },
+          { "question": "Yapay zekâ finans, İK ve operasyon gibi farklı departmanları yönetebilir mi?", "answer": "Evet. Her departman için ayrı iş akışları kurarız. Finans fatura ve ödeme otomasyonu, İK işe alım ve uyum hatırlatmaları, operasyon ise görev koordinasyonu ve üst kademeye iletme akışları alır; hepsi yan yana çalışır." },
+          { "question": "Maliyeti nedir?", "answer": "Fiyat, ücretsiz yapay zekâ analizinden sonra teklif olarak verilir. Analiz, hangi sistem ve hizmetlerin size gerçekten zaman kazandıracağını gösterir; teklif yalnızca bunları kapsar, böylece karar vermeden önce toplam maliyeti görürsünüz. Analizin kendisi ücretsizdir ve devam etme zorunluluğunuz yoktur." }
         ]
       },
       "website-development": {
         "title": "Web Sitesi Geliştirme",
-        "tagline": "Hızlı, şık ve dönüşüm odaklı web siteleri",
-        "what": "Göz alıcı görünen ve ziyaretçileri müşteriye dönüştüren modern, duyarlı web siteleri geliştiriyoruz. En güncel teknolojiler ve en iyi uygulamalarla; hızlı yüklenen, mobil uyumlu, arama motorları ve kullanıcı deneyimi için optimize edilmiş siteler oluşturuyoruz. Basit açılış sayfalarından kapsamlı çok sayfalı sitelere kadar.",
-        "why": "Web siteniz çoğu zaman müşterilerin işletmeniz hakkındaki ilk izlenimidir. Yavaş, eski ya da karmaşık bir site müşterileri uzaklaştırır. Dönüşüm odaklı yaklaşımımız, sitenizin yalnızca profesyonel görünmesini değil, gerçekten iş sonucu üretmesini sağlar.",
+        "tagline": "Ziyaretçileri talebe dönüştüren hızlı, anlaşılır web siteleri",
+        "what": "Küçük ve yerel işletmeler için modern, duyarlı web siteleri geliştiriyoruz. Her site hızlı yüklenir, tüm cihazlarda çalışır, arama motorlarına uygun yapılandırılır ve ziyaretçinin aramasını, mesaj yazmasını ya da randevu almasını kolaylaştırır. Tek bir açılış sayfasından kapsamlı çok sayfalı sitelere kadar her ölçekte site kuruyoruz.",
+        "why": "Web siteniz çoğu zaman müşterilerin işletmeniz hakkındaki ilk izlenimidir. Yavaş, eski ya da karmaşık bir site onları başka yere yönlendirir. Her sayfayı, ziyaretçinin atmasını istediğiniz bir sonraki adıma göre tasarlarız. Web sitesi sohbeti ve iletişim formları Yakalama sistemine bağlanabilir; böylece her talep hemen yanıt alır.",
         "benefits": [
           "Profesyonel, modern tasarım",
           "Tüm cihazlarda mobil uyumlu",
-          "Hızlı yükleme (< 3 saniye)",
-          "SEO uyumlu yapı",
-          "Dönüşüm odaklı yerleşim",
+          "Mobilde ve masaüstünde hızlı yükleme",
+          "SEO'ya hazır yapı",
+          "Her sayfada net bir sonraki adım",
           "Kolay içerik yönetimi",
           "Güvenlik ve SSL dahil",
           "Analitik entegrasyonu"
@@ -106,45 +107,46 @@
           "Google Analytics kurulumu",
           "SEO optimizasyonu",
           "SSL sertifikası",
-          "Bir ay güncelleme",
-          "Eğitim dokümantasyonu",
+          "Canlıya geçiş desteği",
+          "Ekibiniz için devir eğitimi",
           "Kaynak kod ve dosyalar"
         ],
         "process": [
-          { "title": "Keşif", "description": "İşletmenizi, hedeflerinizi ve hedef kitlenizi anlarız" },
-          { "title": "Tasarım", "description": "Size özel taslaklar hazırlar ve onayınızı alırız" },
+          { "title": "Keşif", "description": "İşletmenizi, hedeflerinizi ve müşterilerinizi tanırız" },
+          { "title": "Tasarım", "description": "Size özel taslaklar hazırlar ve onayınıza sunarız" },
           { "title": "Geliştirme", "description": "Sitenizi temiz ve modern kodla geliştiririz" },
-          { "title": "İçerik", "description": "Tüm içerikleri, görselleri ve metinleri ekleriz" },
-          { "title": "Test", "description": "Kalite için tüm cihaz ve tarayıcılarda test ederiz" },
-          { "title": "Yayın", "description": "Sitenizi yayına alır ve eğitim veririz" }
+          { "title": "İçerik", "description": "İçerikleri, görselleri ve metinleri ekleriz" },
+          { "title": "Test", "description": "Tüm cihaz ve tarayıcılarda test ederiz" },
+          { "title": "Yayın", "description": "Sitenizi yayına alır ve ekibinize eğitim veririz" }
         ],
         "faqs": [
-          { "question": "Ne kadar sürer?", "answer": "Açılış sayfaları 2 hafta, kurumsal siteler 4-6 hafta sürer; özel projelerin süresi karmaşıklığa göre değişir." },
-          { "question": "Web sitesini kendim güncelleyebilir miyim?", "answer": "Evet, kullanımı kolay bir içerik yönetim sistemi sunuyor ve güncellemeleri rahatça yapabilmeniz için eğitim veriyoruz." },
-          { "question": "Barındırma (hosting) dahil mi?", "answer": "Barındırma ayrıdır, ancak güvenilir sağlayıcılar önerebilir ya da ek ücret karşılığında barındırmayı sizin için yönetebiliriz." },
-          { "question": "Web sitem mobil uyumlu olacak mı?", "answer": "Kesinlikle. Tüm web siteleri tamamen duyarlıdır ve mobil cihazlar için optimize edilir." },
-          { "question": "Yayından sonra değişiklik gerekirse ne olur?", "answer": "Tüm paketlere yayın sonrası destek dahildir. Ek değişiklikler standart saatlik ücretimizle ya da bir bakım paketiyle yapılabilir." }
+          { "question": "Ne kadar sürer?", "answer": "Sitenin büyüklüğüne bağlıdır: tek bir açılış sayfası, kapsamlı çok sayfalı bir siteden çok daha küçük bir iştir. Zaman planını, herhangi bir taahhüde girmeden önce teklifle birlikte alırsınız." },
+          { "question": "Web sitesini kendim güncelleyebilir miyim?", "answer": "Evet. Site bir içerik yönetim sistemiyle teslim edilir ve güncellemeleri kendiniz yapabilmeniz için eğitim veririz." },
+          { "question": "Barındırma (hosting) dahil mi?", "answer": "Barındırma ayrıdır. Güvenilir sağlayıcılar önerebilir ya da barındırmayı sizin için yönetebiliriz. Yönetmemizi isterseniz bu da teklife dahil edilir." },
+          { "question": "Web sitem mobil uyumlu olacak mı?", "answer": "Evet. Tüm web siteleri tamamen duyarlıdır ve mobil cihazlar için optimize edilir." },
+          { "question": "Yayından sonra değişiklik gerekirse ne olur?", "answer": "Her lansmanda canlıya geçiş desteği ve devir eğitimi vardır. Süregelen değişiklikler ve bakım teklife dahil edilebilir." },
+          { "question": "Maliyeti nedir?", "answer": "Fiyat, ücretsiz yapay zekâ analizinden sonra teklif olarak verilir. Analiz, hangi sistem ve hizmetlerin size gerçekten zaman kazandıracağını gösterir; teklif yalnızca bunları kapsar, böylece karar vermeden önce toplam maliyeti görürsünüz. Analizin kendisi ücretsizdir ve devam etme zorunluluğunuz yoktur." }
         ]
       },
       "content-creation": {
         "title": "Sosyal Medya İçerik Üretimi",
-        "tagline": "Sonuç getiren ilgi çekici içerikler",
-        "what": "Profesyonel sosyal medya içerik üretimi ve yönetimi hizmetleri. Sosyal medya kanallarınız için etkileyici gönderiler, grafikler, videolar ve hikâyeler hazırlıyoruz. Stratejiden üretime ve planlamaya kadar her şeyi üstlenerek markanızı çevrimiçi ortamda aktif ve ilgi çekici tutuyoruz.",
-        "why": "Düzenli ve kaliteli sosyal medya içeriği, marka bilinirliği oluşturmak ve müşterilerle etkileşim kurmak için şarttır. Ancak her gün içerik üretmek zaman alır. Ekibimiz, kitlenizle bağ kuran ve etkileşim getiren profesyonel içeriklerle kanallarınızın aktif kalmasını sağlar.",
+        "tagline": "Günlük uğraş olmadan düzenli, markanıza uygun paylaşımlar",
+        "what": "Sosyal medya kanallarınızın içeriğini planlıyor, üretiyor ve zamanlıyoruz: gönderiler, grafikler, kısa videolar ve hikâyeler. Herhangi bir şey paylaşılmadan önce içerik takvimini siz onaylarsınız; biz de profillerinizi aktif ve tutarlı tutarız.",
+        "why": "Müşteriler aramadan önce sosyal medya profillerinize bakar. Aylardır sessiz kalan bir profil, işletmeyi kapalı gibi gösterir. Her hafta içerik üretmek, çoğu küçük ekibin ayıramadığı bir zaman ister; bu işi biz üstleniriz.",
         "benefits": [
-          "Profesyonel, markanıza uygun içerik",
+          "Markanızın tarzında profesyonel içerik",
           "Düzenli paylaşım takvimi",
-          "Daha yüksek etkileşim",
-          "Zaman tasarrufu",
-          "Çoklu platform yönetimi",
+          "Müşterilerinizin sorduğu konulara göre hazırlanan içerik",
+          "Ekibinize zaman kalır",
+          "Birden fazla platform tek elden yönetilir",
           "Hashtag araştırması",
-          "Topluluk yönetimi",
-          "Performans analitiği"
+          "Topluluk yönetimi (isteğe bağlı)",
+          "Aylık performans raporu"
         ],
         "deliverables": [
           "İçerik stratejisi",
           "Aylık içerik takvimi",
-          "Ayda 15-30 gönderi",
+          "Birlikte belirlenen aylık takvime göre gönderiler",
           "Size özel grafikler",
           "Metin yazarlığı",
           "Hashtag araştırması",
@@ -154,34 +156,35 @@
           "Strateji ayarlamaları"
         ],
         "process": [
-          { "title": "Marka analizi", "description": "Markanızı, kitlenizi ve hedeflerinizi anlarız" },
-          { "title": "Strateji geliştirme", "description": "İçerik temalarını ve paylaşım takvimini oluştururuz" },
-          { "title": "İçerik üretimi", "description": "Grafikleri tasarlar ve etkileyici metinler yazarız" },
-          { "title": "Onay", "description": "İçerikleri planlamadan önce inceleyip onaylarsınız" },
-          { "title": "Planlama", "description": "Gönderileri en yüksek etkileşim saatlerine planlarız" },
-          { "title": "Yönetim", "description": "Performansı izler ve kitleyle etkileşim kurarız" }
+          { "title": "Marka analizi", "description": "Markanızı, müşterilerinizi ve hedeflerinizi tanırız" },
+          { "title": "Strateji", "description": "İçerik temalarını ve paylaşım takvimini belirleriz" },
+          { "title": "İçerik üretimi", "description": "Grafikleri tasarlar ve metinleri yazarız" },
+          { "title": "Onay", "description": "İçerikleri planlanmadan önce inceleyip onaylarsınız" },
+          { "title": "Planlama", "description": "Gönderileri kitlenizin çevrimiçi olduğu saatlere planlarız" },
+          { "title": "Yönetim", "description": "Performansı izler ve planı buna göre ayarlarız" }
         ],
         "faqs": [
-          { "question": "Hangi platformları yönetiyorsunuz?", "answer": "Paketinize bağlı olarak Instagram, Facebook, LinkedIn, Twitter/X, TikTok ve YouTube'u yönetiyoruz." },
-          { "question": "İçerikleri paylaşılmadan önce inceleyebilir miyim?", "answer": "Evet, herhangi bir şeyi planlamadan önce onayınız için içerik takvimleri sunuyoruz." },
-          { "question": "Yorumlara yanıt veriyor musunuz?", "answer": "Topluluk yönetimi Growth ve Scale planlarına dahildir. Starter planına ek ücretle eklenebilir." },
-          { "question": "Video içerik ne olacak?", "answer": "Growth planları basit video düzenlemeyi içerir. Scale planları profesyonel video prodüksiyonunu içerir." },
-          { "question": "Başarıyı nasıl ölçüyorsunuz?", "answer": "Etkileşim oranını, takipçi artışını, erişimi ve web sitesi tıklamalarını takip ediyoruz. Aylık raporlar tüm temel metrikleri gösterir." }
+          { "question": "Hangi platformları yönetiyorsunuz?", "answer": "Instagram, Facebook, LinkedIn, Twitter/X, TikTok ve YouTube. Hangilerinin zamanınıza değeceğini sizinle birlikte belirleriz." },
+          { "question": "İçerikleri paylaşılmadan önce inceleyebilir miyim?", "answer": "Evet. Herhangi bir şey planlanmadan önce içerik takvimi onayınıza sunulur." },
+          { "question": "Yorumlara yanıt veriyor musunuz?", "answer": "İsterseniz evet. Topluluk yönetimi isteğe bağlıdır ve talep ettiğinizde teklife dahil edilir." },
+          { "question": "Video içerik ne olacak?", "answer": "Video düzenleme ve video prodüksiyonu hizmetin parçası olabilir. Neye ihtiyacınız olduğunu söyleyin, teklife dahil edelim." },
+          { "question": "Başarıyı nasıl ölçüyorsunuz?", "answer": "Etkileşim oranını, takipçi artışını, erişimi ve web sitesi tıklamalarını takip ediyoruz. Aylık rapor tüm temel metrikleri gösterir." },
+          { "question": "Maliyeti nedir?", "answer": "Fiyat, ücretsiz yapay zekâ analizinden sonra teklif olarak verilir. Analiz, hangi sistem ve hizmetlerin size gerçekten zaman kazandıracağını gösterir; teklif yalnızca bunları kapsar, böylece karar vermeden önce toplam maliyeti görürsünüz. Analizin kendisi ücretsizdir ve devam etme zorunluluğunuz yoktur." }
         ]
       },
       "branding": {
         "title": "Marka ve Kurumsal Kimlik",
-        "tagline": "Akılda kalan ve öne çıkan bir marka oluşturun",
-        "what": "Logo tasarımı, renk paleti, tipografi, marka kılavuzu ve görsel materyalleri kapsayan eksiksiz marka kimliği geliştirme hizmetleri. Hedef kitlenizle bağ kuran ve sizi rakiplerinizden ayıran tutarlı, profesyonel bir marka oluşturmanıza yardımcı oluyoruz.",
-        "why": "Markanız bir logodan fazlasıdır; müşterilerin işletmenizi nasıl algıladığıdır. Güçlü bir marka güven oluşturur, premium fiyatlandırmayı mümkün kılar ve pazarlamayı daha etkili hâle getirir. Stratejik yaklaşımımız, markanızın değerlerinizi doğru yansıtmasını ve ideal müşterilerinize hitap etmesini sağlar.",
+        "tagline": "Müşterilerinizin tanıdığı net ve tutarlı bir marka",
+        "what": "Eksiksiz marka kimliği geliştirme: logo tasarımı, renk paleti, tipografi, marka kılavuzu ve görsel materyaller. Müşterilerinize uygun, sizi rakiplerinizden ayıran tutarlı ve profesyonel bir markanız olur.",
+        "why": "Markanız bir logodan fazlasıdır. Kapınızdaki tabeladan web sitenize ve WhatsApp profilinize kadar, müşterilerin işletmenizi nasıl gördüğüdür. Net ve tutarlı bir marka güven oluşturur ve pazarlamanızın tanınmasını kolaylaştırır.",
         "benefits": [
           "Profesyonel, akılda kalıcı marka kimliği",
-          "Rakiplerinizden ayrışma",
-          "Müşteri güveni oluşturma",
-          "Tutarlı marka varlığı",
-          "Premium konumlandırma",
+          "Rakiplerinizden net biçimde ayrışma",
+          "Müşteri güveni oluşturan bir marka",
+          "Her kanalda aynı görünüm",
+          "Net konumlandırma",
           "Pazarlamada netlik",
-          "Ölçeklenebilir görsel sistem",
+          "Sizinle birlikte büyüyen görsel sistem",
           "Tutarlılık için marka kılavuzu"
         ],
         "deliverables": [
@@ -197,32 +200,33 @@
           "Kullanım kılavuzu"
         ],
         "process": [
-          { "title": "Keşif", "description": "İşletmenizi, değerlerinizi ve hedef kitlenizi derinlemesine inceleriz" },
+          { "title": "Keşif", "description": "İşletmenizi, değerlerinizi ve müşterilerinizi tanırız" },
           { "title": "Araştırma", "description": "Rakipleri ve pazar konumlandırmasını analiz ederiz" },
           { "title": "Konseptler", "description": "Birden fazla logo ve marka konsepti oluştururuz" },
           { "title": "İyileştirme", "description": "Seçilen konsepti geri bildirimlerinize göre geliştiririz" },
           { "title": "Sistem geliştirme", "description": "Eksiksiz görsel kimlik sistemini oluştururuz" },
-          { "title": "Kılavuz", "description": "Kapsamlı bir marka kılavuzu hazırlarız" }
+          { "title": "Kılavuz", "description": "Marka kılavuzunu hazırlarız" }
         ],
         "faqs": [
-          { "question": "Marka çalışması ne kadar sürer?", "answer": "Başlangıçtan teslimata kadar Starter paketi 2 hafta, Growth 4 hafta, Scale ise 6 hafta sürer." },
-          { "question": "Tasarımları beğenmezsem ne olur?", "answer": "Birden fazla revizyon hakkı sunuyor ve sonuçtan tamamen memnun kalana kadar sizinle yakından çalışıyoruz." },
-          { "question": "Marka dosyalarının sahibi ben miyim?", "answer": "Evet, son ödemeyle birlikte tüm kaynak dosyaları ve marka varlıklarınızın tam mülkiyetini alırsınız." },
-          { "question": "Mevcut markamı yenileyebilir misiniz?", "answer": "Kesinlikle. Mevcut markanızı tanınırlığını koruyarak modernleştirebilir ya da tamamen yeni bir kimlik oluşturabiliriz." },
-          { "question": "Marka tescili ne olacak?", "answer": "Özgün logolar tasarlıyor ve temel uygunluk kontrolü yapıyoruz; ancak marka tescili ayrı bir süreçtir ve hukuk profesyonelleri tarafından yürütülür." }
+          { "question": "Marka çalışması ne kadar sürer?", "answer": "Kapsama bağlıdır: bir logo ve renk paleti, kılavuz ve şablonları olan eksiksiz bir kimlikten daha küçük bir iştir. Zaman planını, herhangi bir taahhüde girmeden önce teklifle birlikte alırsınız." },
+          { "question": "Tasarımları beğenmezsem ne olur?", "answer": "Süreçte revizyon turları vardır ve sonuç doğru olana kadar sizinle yakından çalışırız." },
+          { "question": "Marka dosyalarının sahibi ben miyim?", "answer": "Evet. Tüm kaynak dosyaları ve marka varlıklarınızın tam mülkiyetini alırsınız." },
+          { "question": "Mevcut markamı yenileyebilir misiniz?", "answer": "Evet. Mevcut markanızı tanınırlığını koruyarak modernleştirebilir ya da tamamen yeni bir kimlik oluşturabiliriz." },
+          { "question": "Marka tescili ne olacak?", "answer": "Özgün logolar tasarlıyor ve temel uygunluk kontrolü yapıyoruz; ancak marka tescili ayrı bir süreçtir ve hukuk profesyonelleri tarafından yürütülür." },
+          { "question": "Maliyeti nedir?", "answer": "Fiyat, ücretsiz yapay zekâ analizinden sonra teklif olarak verilir. Analiz, hangi sistem ve hizmetlerin size gerçekten zaman kazandıracağını gösterir; teklif yalnızca bunları kapsar, böylece karar vermeden önce toplam maliyeti görürsünüz. Analizin kendisi ücretsizdir ve devam etme zorunluluğunuz yoktur." }
         ]
       },
       "funnel-automation": {
         "title": "Satış Hunisi Otomasyonu",
-        "tagline": "Daha fazla ziyaretçiyi müşteriye dönüştürün",
-        "what": "Eksiksiz satış hunisi geliştirme ve otomasyonu. Potansiyel müşterileri ilk tıklamadan ödeme yapan müşteriye kadar yönlendiren, yüksek dönüşümlü açılış sayfaları, e-posta dizileri ve otomasyon akışları kuruyoruz. CRM, e-posta pazarlaması ve ödeme sistemleriyle entegrasyon dahildir.",
-        "why": "Web sitesi ziyaretçilerinin çoğu hiçbir işlem yapmadan ayrılır ve birçok işletmenin işlem yapanlar için bile bir takip sistemi yoktur. Otomatik huniler, her potansiyel müşterinin beslenmesini, bilgilendirilmesini ve satın almaya yönlendirilmesini sağlar; siz uyurken bile.",
+        "tagline": "İlk tıklamadan randevulu müşteriye net bir yol",
+        "what": "Eksiksiz satış hunisi geliştirme ve otomasyonu. Potansiyel müşteriyi ilk tıklamadan randevuya ya da satın almaya götüren açılış sayfalarını, e-posta dizilerini ve otomasyon akışlarını kuruyoruz. CRM, e-posta pazarlaması ve ödeme entegrasyonları dahildir.",
+        "why": "Web sitesi ziyaretçilerinin çoğu hiçbir işlem yapmadan ayrılır ve birçok işletmenin işlem yapanlar için bile bir takip sistemi yoktur. Otomatik bir huni, her potansiyel müşterinin yanıt almasını ve randevu alana ya da vazgeçene kadar WhatsApp, e-posta ve SMS üzerinden takip edilmesini sağlar; gece gündüz.",
         "benefits": [
           "İlk tıklamadan satın almaya net bir yol",
           "Otomatik takip dizileri",
-          "Otomatik pilotta potansiyel müşteri besleme",
+          "İlk mesajdan sonra hiçbir potansiyel müşteri unutulmaz",
           "Daha iyi potansiyel müşteri değerlendirmesi",
-          "Ölçeklenebilir satış süreci",
+          "Hafızaya bağlı olmayan bir satış süreci",
           "Ayrıntılı dönüşüm takibi"
         ],
         "deliverables": [
@@ -235,38 +239,39 @@
           "Ödeme entegrasyonu",
           "Analitik ve takip",
           "A/B test kurulumu",
-          "30 gün optimizasyon desteği"
+          "Yayın sonrası optimizasyon"
         ],
         "process": [
           { "title": "Strateji", "description": "Müşteri yolculuğunuzu ve huni aşamalarını haritalarız" },
-          { "title": "Açılış sayfaları", "description": "Yüksek dönüşümlü açılış sayfaları tasarlar ve geliştiririz" },
-          { "title": "E-posta dizileri", "description": "Her aşama için ikna edici e-posta dizileri yazarız" },
+          { "title": "Açılış sayfaları", "description": "Açılış sayfalarını tasarlar ve geliştiririz" },
+          { "title": "E-posta dizileri", "description": "Her aşama için e-posta dizilerini yazarız" },
           { "title": "Entegrasyon", "description": "CRM, e-posta, ödeme ve diğer araçları bağlarız" },
           { "title": "Test", "description": "Huninin tüm akışını test eder, sorunları gideririz" },
           { "title": "Optimizasyon", "description": "Yayına alır ve dönüşüm verilerine göre optimize ederiz" }
         ],
         "faqs": [
-          { "question": "Hunileri hangi platformlarda kuruyorsunuz?", "answer": "İhtiyaçlarınıza göre ClickFunnels, Unbounce, WordPress ve özel çözümler dahil yaygın platformların çoğuyla çalışıyoruz." },
-          { "question": "E-posta metinlerini siz mi yazıyorsunuz?", "answer": "Evet, tüm paketlere profesyonel e-posta metin yazarlığı dahildir." },
-          { "question": "CRM'ime entegre edebilir misiniz?", "answer": "Evet, HubSpot, Salesforce, Pipedrive ve diğer yaygın CRM'lerle entegrasyon yapıyoruz." },
-          { "question": "Sonuçları ne zaman görürüm?", "answer": "Huni yayına girdiği anda veri toplamaya başlar. Bu veriler geldikçe 30-60 günlük bir optimizasyon dönemi planlıyoruz. Sonuçlar trafiğinize ve teklifinize bağlıdır." },
-          { "question": "Hunim dönüşüm getirmezse ne olur?", "answer": "Bir optimizasyon dönemi dahildir. Verileri sizinle birlikte inceler, insanların nerede ayrıldığını bulur ve sayfaları ve e-postaları buna göre değiştiririz." }
+          { "question": "Hunileri hangi platformlarda kuruyorsunuz?", "answer": "İhtiyaçlarınıza göre ClickFunnels, Unbounce ve WordPress dahil yaygın platformların çoğuyla ve özel çözümlerle çalışıyoruz." },
+          { "question": "E-posta metinlerini siz mi yazıyorsunuz?", "answer": "Evet. E-postaların yazımı hizmetin bir parçasıdır." },
+          { "question": "CRM'ime entegre edebilir misiniz?", "answer": "Evet. HubSpot, Salesforce, Pipedrive ve diğer yaygın CRM'lerle entegrasyon yapıyoruz." },
+          { "question": "Sonuçları ne zaman görürüm?", "answer": "Huni yayına girdiği anda veri toplamaya başlar; bu veriler geldikçe optimizasyona devam ederiz. Sonuçlar trafiğinize ve müşteriye sunduğunuz teklife bağlıdır." },
+          { "question": "Hunim dönüşüm getirmezse ne olur?", "answer": "Yayın sonrası optimizasyon işin bir parçasıdır. Verileri sizinle birlikte inceler, insanların nerede ayrıldığını bulur ve sayfaları ve e-postaları buna göre değiştiririz." },
+          { "question": "Maliyeti nedir?", "answer": "Fiyat, ücretsiz yapay zekâ analizinden sonra teklif olarak verilir. Analiz, hangi sistem ve hizmetlerin size gerçekten zaman kazandıracağını gösterir; teklif yalnızca bunları kapsar, böylece karar vermeden önce toplam maliyeti görürsünüz. Analizin kendisi ücretsizdir ve devam etme zorunluluğunuz yoktur." }
         ]
       },
       "reputation-management": {
         "title": "İtibar Yönetimi",
-        "tagline": "Çevrimiçi itibarınızı izleyin ve güçlendirin",
-        "what": "Kapsamlı çevrimiçi itibar izleme ve yönetimi. Markanızdan bahsedilen yerleri yorum siteleri, sosyal medya ve web genelinde takip ediyoruz. Yorumlara yanıt verir, olumsuz geri bildirimleri ele alır ve yeni müşteriler çeken olumlu bir çevrimiçi varlık oluştururuz.",
+        "tagline": "Her yorum izlenir, yanıtlanır ve takip edilir",
+        "what": "Çevrimiçi itibar izleme ve yönetimi. İşletmeniz hakkında yorum sitelerinde, sosyal medyada ve web genelinde söylenenleri takip eder, yorumlara yanıt verir, olumsuz geri bildirimleri ele alır ve müşterilerinizden yorum bırakmalarını isteriz. Yakalama sistemiyle birlikte çalışır; orada Google İşletme Profilinizi yönetiriz, böylece Google üzerinden gelen yorumlar ve mesajlar da yanıt alır.",
         "why": "İnsanlar bir işletmeyi seçmeden önce çevrimiçi yorumları okur ve yanıtsız kalmış olumsuz bir yorum onları vazgeçirebilir. İtibar yönetimimiz, çevrimiçi varlığınızın hizmetinizin kalitesini yansıtmasını sağlamak için tasarlandı.",
         "benefits": [
           "Her yorum izlenir ve yanıtlanır",
-          "Memnun müşterilere düzenli yorum talepleri",
+          "Müşterilerinize otomatik gönderilen yorum talepleri",
           "Olumsuz geri bildirimlere hızlı yanıt",
-          "Artan müşteri güveni",
-          "Arama motorlarında daha iyi görünürlük",
-          "Rekabet avantajı",
-          "Kriz yönetimine hazırlık",
-          "Yorum toplama sistemi"
+          "Sizin üslubunuzla yazılan yanıtlar",
+          "Google İşletme Profili yorumları dahil",
+          "Puanlar ve yorumlar hakkında tek bir aylık rapor",
+          "Ciddi bir şikâyet için hazır bir plan",
+          "Sahte ya da politikaları ihlal eden yorumların bildirilmesi"
         ],
         "deliverables": [
           "İtibar analizi",
@@ -277,46 +282,47 @@
           "Sosyal medya izleme",
           "Aylık itibar raporları",
           "Kriz yönetim planı",
-          "Yorum toplama kampanyaları",
+          "Yorum talebi kampanyaları",
           "Sürekli optimizasyon"
         ],
         "process": [
           { "title": "Analiz", "description": "Tüm platformlardaki mevcut çevrimiçi itibarınızı analiz ederiz" },
-          { "title": "Strateji", "description": "Puanları iyileştirmek ve yorum toplamak için bir plan geliştiririz" },
-          { "title": "İzleme", "description": "Tüm yorum sitelerinin otomatik izlenmesini kurarız" },
-          { "title": "Yanıt", "description": "Tüm yorumlara profesyonelce yanıt veririz" },
-          { "title": "Yorum toplama", "description": "Yeni olumlu yorumlar toplamak için bir sistem kurarız" },
-          { "title": "Sürdürme", "description": "Sürekli izleme ve itibar geliştirme" }
+          { "title": "Strateji", "description": "Yorumları yanıtlamak ve yeni yorumlar toplamak için bir plan hazırlarız" },
+          { "title": "İzleme", "description": "Yorum sitelerinin otomatik izlenmesini kurarız" },
+          { "title": "Yanıt", "description": "Her yoruma profesyonelce yanıt veririz" },
+          { "title": "Yorum talepleri", "description": "Müşterilerinizden yorum isteyen bir sistem kurarız" },
+          { "title": "Sürdürme", "description": "Sürekli izleme ve raporlama" }
         ],
         "faqs": [
-          { "question": "Olumsuz yorumları kaldırabilir misiniz?", "answer": "Gerçek yorumları kaldıramayız; ancak endişeleri ele almanıza, profesyonelce yanıt vermenize yardımcı olabilir ve bazı durumlarda sahte ya da politikaları ihlal eden yorumların kaldırılmasını talep edebiliriz." },
-          { "question": "Olumlu yorumları nasıl topluyorsunuz?", "answer": "Memnun müşterilerden yorum bırakmalarını isteyen otomatik e-posta ve SMS kampanyaları kuruyoruz. Doğrudan bağlantılar ve takip hatırlatmalarıyla bunu kolaylaştırıyoruz." },
-          { "question": "Hangi platformları izliyorsunuz?", "answer": "Google, Facebook, Yelp, TripAdvisor, Trustpilot ve işletmenizle ilgili sektöre özel yorum siteleri." },
-          { "question": "Yorumlara yanıt veriyor musunuz?", "answer": "Evet, tüm yorumlara (olumlu ve olumsuz) markanıza uygun, profesyonel yanıtlar veriyoruz." },
-          { "question": "Puanım ne zaman iyileşir?", "answer": "Duruma göre değişir. Puanlar yeni yorumlar geldikçe değişir; bu nedenle kaç müşteriye hizmet verdiğinize ve kaçının yorum taleplerine yanıt verdiğine bağlıdır." }
+          { "question": "Olumsuz yorumları kaldırabilir misiniz?", "answer": "Gerçek yorumları kaldıramayız. Endişeyi ele almanıza ve profesyonelce yanıt vermenize yardımcı olabilir, bazı durumlarda sahte ya da politikaları ihlal eden yorumların kaldırılmasını talep edebiliriz." },
+          { "question": "Yeni yorumları nasıl topluyorsunuz?", "answer": "Müşterilerinizden yorum bırakmalarını isteyen otomatik e-posta ve SMS mesajları kuruyoruz; doğrudan bir bağlantı ve bir takip hatırlatmasıyla." },
+          { "question": "Hangi platformları izliyorsunuz?", "answer": "Google, Facebook, Yelp, TripAdvisor, Trustpilot ve sektörünüze özel yorum siteleri." },
+          { "question": "Yorumlara yanıt veriyor musunuz?", "answer": "Evet. Olumlu ya da olumsuz her yoruma sizin üslubunuzla yanıt veriyoruz." },
+          { "question": "Puanım ne zaman iyileşir?", "answer": "Duruma göre değişir. Puanlar yeni yorumlar geldikçe değişir; bu nedenle kaç müşteriye hizmet verdiğinize ve kaçının yorum taleplerine yanıt verdiğine bağlıdır." },
+          { "question": "Maliyeti nedir?", "answer": "Fiyat, ücretsiz yapay zekâ analizinden sonra teklif olarak verilir. Analiz, hangi sistem ve hizmetlerin size gerçekten zaman kazandıracağını gösterir; teklif yalnızca bunları kapsar, böylece karar vermeden önce toplam maliyeti görürsünüz. Analizin kendisi ücretsizdir ve devam etme zorunluluğunuz yoktur." }
         ]
       },
       "shopify-ecommerce-automation": {
         "title": "Shopify ve E-ticaret Otomasyonu",
-        "tagline": "Kazandıran ürünleri bulun, operasyonları otomatikleştirin, geliri büyütün",
-        "what": "Shopify ve e-ticaret mağazaları için uçtan uca yapay zekâ otomasyon sistemleri kuruyoruz: kârlı ürünleri rakiplerinizden önce bulmaktan stok, fiyatlandırma, e-posta akışları ve sipariş karşılamayı otomatik pilotta yürütmeye kadar. İster yeni bir mağaza açıyor ister mevcut mağazanızı büyütüyor olun, e-ticaret operasyonunuzu kendi kendine çalışan bir makineye dönüştürüyoruz.",
-        "why": "Birçok e-ticaret mağazası sahibi zamanının çoğunu bir makinenin yapabileceği işlere harcar: stok yenilemek, ürün açıklamaları yazmak, terk edilen sepetlerin peşine düşmek, rakip fiyatlarını izlemek. Otomasyon sistemlerimiz bu işleri üstlenmek için tasarlandı; mağazanız günün her saatinde çalışmaya devam ederken siz zamanınızı geri kazanırsınız.",
+        "tagline": "Ürün araştırması, stok, fiyatlandırma ve sipariş takibi otomatik yürür",
+        "what": "Shopify ve diğer e-ticaret mağazaları için yapay zekâ otomasyonu kuruyoruz: ürün araştırması, stok, fiyatlandırma, e-posta akışları ve sipariş karşılama. İster yeni bir mağaza açıyor ister mevcut mağazanızı yürütüyor olun, rutin işler otomatik yürür; kararlar sizde kalır.",
+        "why": "Birçok mağaza sahibi zamanının çoğunu bir makinenin yapabileceği işlere harcar: stok yenilemek, ürün açıklamaları yazmak, terk edilen sepetlerin peşine düşmek ve rakip fiyatlarını izlemek. Otomasyonlarımız bu işleri devralır; mağazanız gece gündüz çalışmaya devam ederken size zaman kalır.",
         "benefits": [
-          "Trend olan ürünleri erkenden ortaya çıkaran yapay zekâ destekli ürün araştırması",
-          "Otomatik stok yönetimi: ürünler tükenmeden yeniden sipariş tetiklenir",
-          "Rakip verilerine göre gerçek zamanlı ayarlanan dinamik fiyatlandırma",
-          "Terk edilen sepet akışları alışveriş yapanlarla otomatik olarak iletişime geçer",
-          "Toplu yapay zekâ ürün açıklamaları: 100 ürün haftalar değil, saatler içinde",
-          "Kâr marjı analizi içeren tedarikçi bulma otomasyonu",
+          "Talebi artan ürünleri işaretleyen yapay zekâ destekli ürün araştırması",
+          "Ürünler tükenmeden yeniden siparişi tetikleyen stok kuralları",
+          "Rakip verilerine göre ayarlanan fiyatlandırma",
+          "Alışveriş yapanlara otomatik dönüş yapan terk edilen sepet akışları",
+          "Yapay zekânın toplu olarak taslakladığı ürün açıklamaları",
+          "Kâr marjı analizi içeren tedarikçi bulma",
           "Elle müdahale olmadan sipariş yönlendirme ve karşılama",
-          "Doğrudan gelen kutunuza haftalık gelir panoları"
+          "Gelen kutunuza haftalık gelir raporu"
         ],
         "deliverables": [
-          "Yapay zekâ ürün araştırma sistemi (trend + rekabet + marj analizi)",
-          "Shopify mağaza analizi ve dönüşüm oranı optimizasyonu",
-          "Yeniden sipariş kurallarıyla stok yönetimi otomasyonu",
-          "Rakip takibiyle dinamik fiyatlandırma motoru",
-          "Terk edilen sepet ve satın alma sonrası e-posta/SMS akışları",
+          "Yapay zekâ ürün araştırma sistemi (trend, rekabet ve marj analizi)",
+          "Shopify mağaza analizi ve dönüşüm incelemesi",
+          "Yeniden sipariş kurallarıyla stok otomasyonu",
+          "Rakip takibiyle dinamik fiyatlandırma",
+          "Terk edilen sepet ve satın alma sonrası e-posta ve SMS akışları",
           "Toplu yapay zekâ ürün açıklaması oluşturucu",
           "Kâr marjı hesaplayıcılı tedarikçi bulma akışı",
           "Sipariş karşılama ve dropshipping otomasyonu",
@@ -324,20 +330,21 @@
           "Haftalık gelir ve performans panosu"
         ],
         "process": [
-          { "title": "Mağaza analizi", "description": "Mevcut mağazanızı inceler, gelir kayıplarını tespit eder ve en etkili otomasyon fırsatlarını haritalarız" },
-          { "title": "Ürün araştırması kurulumu", "description": "TikTok, Amazon, AliExpress ve rakip mağazalardaki trend ürünleri her gün tarayan yapay zekâ araçlarını devreye alırız" },
-          { "title": "Otomasyon kurulumu", "description": "Stok kurallarını, fiyatlandırma motorunu, e-posta akışlarını ve sipariş yönlendirmeyi işletmenize göre kurarız" },
-          { "title": "Yapay zekâ içerik motoru", "description": "Tüm kataloğunuz için SEO uyumlu ürün başlıkları, açıklamaları ve meta etiketleri oluştururuz" },
-          { "title": "Yayın ve test", "description": "Tüm otomasyonlar çalışır hâlde yayına geçer, uç durumları test eder ve 2 hafta boyunca yakından izleriz" },
-          { "title": "Büyüme", "description": "Aylık performans değerlendirmeleri; büyüdükçe yeni otomasyonlar eklenir, reklam feed'leri ve ürün karması optimize edilir" }
+          { "title": "Mağaza analizi", "description": "Mağazanızı inceler, satışların nerede kaybedildiğini bulur ve önce kurulmaya değer otomasyonları listeleriz" },
+          { "title": "Ürün araştırması kurulumu", "description": "TikTok, Amazon, AliExpress ve rakip mağazalardaki trend ürünleri her gün tarayan yapay zekâ araçlarını kurarız" },
+          { "title": "Otomasyon kurulumu", "description": "Stok kurallarını, fiyatlandırmayı, e-posta akışlarını ve sipariş yönlendirmeyi mağazanıza göre kurarız" },
+          { "title": "Yapay zekâ içerik motoru", "description": "Kataloğunuz için arama motorlarına uygun ürün başlıkları, açıklamaları ve meta etiketleri oluştururuz" },
+          { "title": "Yayın ve test", "description": "Her şey yayına girer; uç durumları test eder ve yayın sonrasında yakından izleriz" },
+          { "title": "Değerlendirme", "description": "Aylık değerlendirmeler, büyüdükçe yeni otomasyonlar, reklam feed'leri ve ürün karmasında ayarlamalar" }
         ],
         "faqs": [
-          { "question": "Dropshipping mağazaları için de çalışır mı?", "answer": "Evet. Dropshipping mağazaları, ürün araştırma ve sipariş yönlendirme otomasyonlarımız için çok uygundur. Tedarikçilerinize doğrudan bağlanır ve sipariş karşılama zincirinin tamamını otomatikleştiririz." },
-          { "question": "Yapay zekâ kazandıran ürünleri nasıl buluyor?", "answer": "Yapay zekâyı kullanarak trend hashtag'leri, TikTok reklamlarını, Amazon çok satanlar listesindeki hareketleri, AliExpress sipariş hacimlerini ve rakip mağaza güncellemelerini her gün izliyoruz. Talebi artan ve rekabeti düşük ürünler, marj analiziyle birlikte size sunulur." },
+          { "question": "Dropshipping mağazaları için de çalışır mı?", "answer": "Evet. Dropshipping mağazaları, ürün araştırma ve sipariş yönlendirme otomasyonları için uygundur. Tedarikçilerinize bağlanır ve sipariş karşılama zincirini otomatikleştiririz." },
+          { "question": "Yapay zekâ ürünleri nasıl buluyor?", "answer": "Trend hashtag'leri, TikTok reklamlarını, Amazon çok satanlar listesindeki hareketleri, AliExpress sipariş hacimlerini ve rakip mağaza güncellemelerini her gün izler. Talebi artan ve rekabeti düşük ürünler marj analiziyle birlikte size sunulur. Ne satacağınıza siz karar verirsiniz." },
           { "question": "Hangi platformları destekliyorsunuz?", "answer": "Ağırlıklı olarak Shopify ve Shopify Plus ile, ayrıca WooCommerce ve özel mağazalarla çalışıyoruz." },
-          { "question": "Mevcut mağazalara mı yoksa yalnızca yeni mağazalara mı yardımcı oluyorsunuz?", "answer": "Her ikisine de. Mevcut mağazalarda neyin işe yaradığını inceler, dönüşümü öldüren sorunları giderir ve otomasyonları üzerine ekleriz. Yeni mağazalarda ise ilk günden doğru temeli kurarız." },
+          { "question": "Mevcut mağazalara mı yoksa yalnızca yeni mağazalara mı yardımcı oluyorsunuz?", "answer": "Her ikisine de. Mevcut bir mağazada neyin işe yaradığını inceler, satışı engelleyen sorunları giderir ve otomasyonları üzerine ekleriz. Yeni bir mağazada ise baştan doğru temeli kurarız." },
           { "question": "Sonuçları ne zaman görürüm?", "answer": "Terk edilen sepet akışları ve e-posta dizileri yayına girdiği anda çalışmaya başlar. Ürün araştırması ve fiyatlandırma otomasyonunun etkisini göstermesi daha uzun sürer. Sonuçlar trafiğinize, ürünlerinize ve marjlarınıza bağlıdır." },
-          { "question": "Kod bilmem gerekir mi?", "answer": "Hayır. Tüm teknik kurulumu biz yaparız. Bir pano ve haftalık raporlar alırsınız; kod yok, kendiniz yönetmeniz gereken karmaşık araçlar yok." }
+          { "question": "Kod bilmem gerekir mi?", "answer": "Hayır. Teknik kurulumu biz yaparız. Bir pano ve haftalık raporlar alırsınız." },
+          { "question": "Maliyeti nedir?", "answer": "Fiyat, ücretsiz yapay zekâ analizinden sonra teklif olarak verilir. Analiz, hangi sistem ve hizmetlerin size gerçekten zaman kazandıracağını gösterir; teklif yalnızca bunları kapsar, böylece karar vermeden önce toplam maliyeti görürsünüz. Analizin kendisi ücretsizdir ve devam etme zorunluluğunuz yoktur." }
         ]
       }
     }

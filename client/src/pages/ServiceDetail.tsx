@@ -29,7 +29,7 @@ import {
   Package,
   ListChecks,
   HelpCircle,
-  Phone,
+  ClipboardCheck,
   Calendar,
   CheckCircle2,
   TrendingDown,
@@ -168,13 +168,9 @@ export default function ServiceDetail() {
       "WhatsApp AI agent",
       "AI assistant",
       "WhatsApp automation",
-      "medical tourism AI system",
-      "AI agent for clinics",
-      "clinic AI system",
-      "medical tourism marketing",
-      "AI receptionist for clinics",
-      "clinic WhatsApp automation",
-      "AI patient intake system"
+      "WhatsApp AI for small business",
+      "AI receptionist",
+      "appointment booking on WhatsApp"
     );
   }
   if (slug.includes("seo") && slug.includes("blog")) {
@@ -182,25 +178,22 @@ export default function ServiceDetail() {
       "SEO blog generator",
       "AI blog generator",
       "content marketing",
-      "SEO services",
-      "medical tourism marketing",
-      "clinic SEO automation"
+      "SEO services"
     );
   } else if (slug.includes("seo")) {
     serviceKeywords.push(
-      "SEO optimization",
-      "search engine optimization",
-      "medical tourism SEO",
-      "medical tourism marketing"
+      "SEO optimisation",
+      "search engine optimisation",
+      "local SEO",
+      "Google Business Profile"
     );
   }
   if (slug.includes("ai-ops") || slug.includes("autopilot")) {
     serviceKeywords.push(
-      "clinic AI system",
-      "medical tourism AI system",
-      "AI agent for clinics",
-      "clinic automation software",
-      "medical tourism marketing"
+      "AI agents for daily tasks",
+      "back-office automation",
+      "invoice reminder automation",
+      "HR automation"
     );
   }
   if (slug.includes("ai-marketing")) {
@@ -223,31 +216,28 @@ export default function ServiceDetail() {
   }
   if (slug.includes("website")) {
     serviceKeywords.push(
-      "website designing",
+      "website design",
       "website development",
-      "clinic website design"
+      "small business website"
     );
+  }
+  if (slug.includes("shopify")) {
+    serviceKeywords.push("Shopify automation", "eCommerce automation");
   }
 
   const seoKeywords = [
     service.title.toLowerCase(),
-    "AI automation agency",
-    "digital marketing agency",
-    "lead generation",
-    "business automation",
-    "Shopify automation",
-    "eCommerce automation",
     `${service.title.toLowerCase()} service`,
-    "marketing automation",
-    "AI marketing",
     ...serviceKeywords,
-    "digital marketing services",
-    "medical tourism marketing",
-    "medical tourism AI system",
-    "AI agent for clinics",
-    "clinic AI system",
-    "real estate marketing",
+    "AI automation agency",
+    "AI automation for small business",
+    "local business automation",
+    "healthcare center automation",
+    "real estate agency automation",
+    "business automation",
   ].join(", ");
+
+  const audience = "Small businesses, healthcare centers, real estate agencies and local businesses";
 
   return (
     <>
@@ -268,6 +258,7 @@ export default function ServiceDetail() {
           },
           "url": `https://webimot.com/services/${slug}`,
           "areaServed": "Worldwide",
+          "audience": { "@type": "Audience", "audienceType": audience },
         }}
       />
       <div className="min-h-screen flex flex-col">
@@ -343,10 +334,10 @@ export default function ServiceDetail() {
                           <Icon className="h-7 w-7 text-white" />
                         </div>
                         <h3 className="font-bold text-lg">
-                          {t("servicesPage.sidebar.title", "Ready to Get Started?")}
+                          {t("servicesPage.sidebar.title", "Start with a free AI audit")}
                         </h3>
                         <p className="text-sm text-muted-foreground mt-1">
-                          {t("servicesPage.sidebar.desc", "Book a free consultation call")}
+                          {t("servicesPage.sidebar.desc", "In 3 days, by our founder. No credit card, no commitment.")}
                         </p>
                       </div>
                       <Button
@@ -355,7 +346,7 @@ export default function ServiceDetail() {
                         size="lg"
                         onClick={() => openModal(bookingService)}
                       >
-                        {t("servicesPage.cta.book", "Book Free Strategy Call")}
+                        {t("servicesPage.cta.book", "Get your free AI audit")}
                         <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
                     </CardContent>
@@ -454,16 +445,16 @@ export default function ServiceDetail() {
               <div className="max-w-4xl mx-auto">
                 <div className="text-center mb-12">
                   <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-semibold mb-4">
-                    <Phone className="h-4 w-4" />
-                    {t("servicesPage.custom.badge", "Personalized Solutions")}
+                    <ClipboardCheck className="h-4 w-4" />
+                    {t("servicesPage.custom.badge", "Free AI audit")}
                   </div>
                   <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                    {t("servicesPage.custom.title", "Every Business is Unique")}
+                    {t("servicesPage.custom.title", "See the plan before you decide")}
                   </h2>
                   <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                     {t(
                       "servicesPage.custom.lead",
-                      "We don't believe in one-size-fits-all solutions. Book a free strategy call and we'll create a custom plan tailored to your specific needs and goals.",
+                      "Every engagement starts with a free AI audit by our founder, Sia Ahmadi. He does the audit, the build and the launch himself, so you deal with one person who knows your business.",
                     )}
                   </p>
                 </div>
@@ -473,29 +464,29 @@ export default function ServiceDetail() {
                     <div className="grid md:grid-cols-2 gap-8 items-center">
                       <div className="min-w-0">
                         <h3 className="text-2xl font-bold mb-4">
-                          {t("servicesPage.custom.listTitle", "What You'll Get in Your Free Strategy Call")}
+                          {t("servicesPage.custom.listTitle", "What you get from the free AI audit")}
                         </h3>
                         <ul className="space-y-3">
                           <li className="flex items-start gap-3">
                             <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                             <span>
-                              {t("servicesPage.custom.list.0", "Personalized assessment of your current situation")}
+                              {t("servicesPage.custom.list.0", "A review of how calls, messages, follow-up and admin work run today")}
                             </span>
                           </li>
                           <li className="flex items-start gap-3">
                             <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                             <span>
-                              {t("servicesPage.custom.list.1", "Custom recommendations tailored to your business")}
+                              {t("servicesPage.custom.list.1", "A written list of your top 5 automation opportunities")}
                             </span>
                           </li>
                           <li className="flex items-start gap-3">
                             <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                            <span>{t("servicesPage.custom.list.2", "Clear roadmap for achieving your goals")}</span>
+                            <span>{t("servicesPage.custom.list.2", "A plan and a quote, so you see the full cost before you decide")}</span>
                           </li>
                           <li className="flex items-start gap-3">
                             <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                             <span>
-                              {t("servicesPage.custom.list.3", "Honest advice - no pressure, no obligations")}
+                              {t("servicesPage.custom.list.3", "No credit card, no commitment")}
                             </span>
                           </li>
                         </ul>
@@ -504,10 +495,10 @@ export default function ServiceDetail() {
                         <div className="bg-white dark:bg-muted rounded-2xl p-5 sm:p-6 shadow-lg">
                           <Calendar className="h-12 w-12 text-primary mx-auto mb-4" />
                           <h4 className="text-xl font-bold mb-2">
-                            {t("servicesPage.custom.cardTitle", "Book Your Free Call")}
+                            {t("servicesPage.custom.cardTitle", "Free AI audit in 3 days")}
                           </h4>
                           <p className="text-sm text-muted-foreground mb-6">
-                            {t("servicesPage.custom.cardDesc", "30-minute strategy session with our team")}
+                            {t("servicesPage.custom.cardDesc", "Pricing is quoted after the audit and covers only what the audit shows would save you time.")}
                           </p>
                           <Button
                             data-testid="button-book-strategy-section"
@@ -515,7 +506,7 @@ export default function ServiceDetail() {
                             className="w-full mb-3"
                             onClick={() => openModal(bookingService)}
                           >
-                            {t("servicesPage.cta.book", "Book Free Strategy Call")}
+                            {t("servicesPage.cta.book", "Get your free AI audit")}
                             <ArrowRight className="ml-2 h-4 w-4" />
                           </Button>
                           <a
@@ -588,10 +579,10 @@ export default function ServiceDetail() {
                 <Icon className="h-8 w-8 text-white" />
               </div>
               <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                {t("servicesPage.finalCta.title", "Ready to Transform Your Business?")}
+                {t("servicesPage.finalCta.title", "Start with a free AI audit.")}
               </h2>
               <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-                {t("servicesPage.finalCta.lead", "Book a free 30-minute strategy call to discuss how {{title}} can help you achieve your goals", { title: view.title })}
+                {t("servicesPage.finalCta.lead", "In 3 days our founder sends you a written list of your top 5 automation opportunities, with a plan and a quote. If {{title}} fits your business, it is part of that plan. No credit card, no commitment.", { title: view.title })}
               </p>
               <Button
                 data-testid="button-footer-cta"
@@ -599,7 +590,7 @@ export default function ServiceDetail() {
                 className="bg-white text-primary hover:bg-white/90"
                 onClick={() => openModal(bookingService)}
               >
-                {t("servicesPage.finalCta.button", "Book Your Free Strategy Call")}
+                {t("servicesPage.finalCta.button", "Get your free AI audit")}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </div>

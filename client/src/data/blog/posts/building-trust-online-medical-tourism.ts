@@ -175,5 +175,5 @@ Track these indicators:
 
 Building online trust is a strategic process, not a one-time project. It requires planning, consistent effort, and ongoing management.
 
-Want help developing a trust-building strategy for your clinic? [Webimot](/) pairs reputation management with an [AI WhatsApp agent](/products/whatsapp-ai) that responds so quickly, patients feel attended to from the very first message — which is itself the strongest trust signal. [Visit webimot.com](/) to discuss your current situation and opportunities for improvement.
+Want help with the communication side of trust? [Webimot](/) keeps your Google Business Profile up to date, with reviews answered, and pairs it with an [AI WhatsApp agent](/products/whatsapp-ai) that replies right away, so patients feel attended to from the very first message. That is a strong trust signal in itself. [Get your free AI audit](/contact): in 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote. No credit card, no commitment.
     `;

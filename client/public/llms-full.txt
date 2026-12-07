@@ -12,7 +12,7 @@
 **Type:** AI automation agency — AI agents and automation systems for small businesses, healthcare centers, real estate agencies and local businesses
 **Promise:** "AI automation systems that run your daily work."
 **Founder:** Sia Ahmadi — entrepreneur, business developer, AI automation specialist and digital transformation consultant. Builds AI automation for small and local businesses. Background in sales and marketing for private clinics since 2021, sales funnels, ads optimisation (Meta and Google) and business visibility (search engines and AI assistants). Founded Webimot in January 2025 and does the client work personally. Since 2021 worked in sales and marketing for clinics in Istanbul treating international patients (BHT Clinic, Ariana Health Clinic, and since November 2023 Dr. Görkem Atsal Clinic as a freelance sales and marketing specialist); digital marketing for WaveMed (US healthcare startup), 2021–2024. MSc Information Technology (Azad University); completing an MSc in Consultancy and Entrepreneurship at Rotterdam Business School. Works in English, Turkish, Persian and Kurdish, with basic Dutch. LinkedIn: https://www.linkedin.com/in/sia-ahmadi/ · Bio: https://webimot.com/sia-ahmadi
-**Based in:** Amsterdam (Netherlands) and Istanbul (Turkey); works with clients remotely
+**Based in:** Amsterdam, Netherlands; works with clients remotely
 **Email:** webimot.info@gmail.com
 **Instagram:** https://www.instagram.com/webimotagency/
 **LinkedIn:** https://www.linkedin.com/company/webimot-agency/
@@ -36,27 +36,23 @@ Webimot Agency builds and operates AI automation systems for small businesses, h
 
 ## Paid ads (sold on their own or with the systems)
 
-- **Meta Ads for clinics** — Facebook and Instagram ads for clinics and medical tourism: audiences by country and language, lead forms and click-to-WhatsApp ads, creatives within Meta's health ad rules, tracking to booked consultations. Sold on its own or with the WhatsApp AI, which answers every ad lead in under 3 seconds. https://webimot.com/services/meta-ads
-- **Google Ads for clinics** — Google Search ads for clinics and medical tourism: high-intent treatment and price searches per country and language, negative keywords, offline conversion import so bidding learns from booked consultations, checked against Google's healthcare policy. Sold on its own or with the WhatsApp AI. https://webimot.com/services/google-ads
-- **How ads work** — Ad spend is paid by the client directly to the platform, in the client's own ad account; the management fee is quoted after a free 30-minute strategy call (recommended minimum spend: €500/month on Meta, €1,000/month on Google). Ads have been run by founder Sia Ahmadi for five clinics: Gorkem Atsal Clinic, Clinish, Prime Hair, MSB Aesthetic and Estetizm. No guaranteed cost per lead.
+- **Meta Ads** — Facebook and Instagram ads for small and local businesses, healthcare centers and real estate agencies, run in the client's own ad account, with lead forms and click-to-WhatsApp ads. Sold on its own or with the Capture system, which answers every ad lead right away. https://webimot.com/services/meta-ads
+- **Google Ads** — Google Search ads for customers already looking for what the business offers, with tracking through to the booked appointment or job. Sold on its own or with the Capture system. https://webimot.com/services/google-ads
+- **How ads work** — Ad spend is paid by the client directly to the platform, in the client's own ad account; the management fee is quoted after the free AI audit. Founder Sia Ahmadi has run Meta and Google ads for private clinics (see Our work). No guaranteed cost per lead.
 
 ## Add-on
 
 - **SEO & blog articles** — Organic traffic from automated, search-optimised articles. https://webimot.com/systems
 
-## Pricing — Three Packages, One Ladder
+## Pricing
 
-No fixed prices are published. Every package is quoted after a free AI audit, so clients only pay for the systems they will actually use. Request a quote: https://webimot.com/contact
-
-- **Starter — "Capture every lead"** — Capture system. Best for one location, one inbox, first step into AI. Includes: Capture system set up and managed, weekly summary email, 1 integration (calendar or CRM), onboarding and team training.
-- **Growth — "Capture, follow up and measure"** — Capture + Follow-up + Reporting systems. Best for clinics and SMEs ready to automate the whole lead journey. Includes: regular optimisation reviews, priority support, additional integrations.
-- **Scale — "Run the business on AI"** — All four systems. Best for multi-location or multi-team businesses. Includes: new automations added over time, strategy sessions, custom integrations and API connections.
+Pricing is quoted after the free AI audit. The audit shows which of the four systems would actually save the business time, and the quote covers only those, so the client sees the full cost before deciding. The audit is free and there is no obligation to go ahead. No prices are published. Request the audit: https://webimot.com/contact
 
 ## How an Engagement Works
 
 1. Free AI audit — 3 days, done by the founder, no credit card, no commitment; the top 5 automation opportunities with a written plan and a quote
 2. Build & deploy — the timeline depends on the scope and comes with the quote; integrated with existing tools, with go-live support and team training; the client owns the system
-3. Manage & scale — monthly retainer: monitoring, optimisation and new automations
+3. Manage & scale — ongoing monitoring and optimisation, with the next system added when the client is ready
 
 **Integrations:** WhatsApp Business, HubSpot, Salesforce, Pipedrive, Google Sheets, Google Calendar, Calendly, Shopify, Slack, Gmail, Outlook, Notion, Meta Ads and most business tools via API.
 
@@ -67,20 +63,19 @@ No fixed prices are published. Every package is quoted after a free AI audit, so
 ### 1. WhatsApp AI (Capture system)
 **URL:** https://webimot.com/products/whatsapp-ai
 **Product page:** https://webimot.com/products/whatsapp-ai
-**Category:** AI Receptionist / Lead Automation
-**Price:** €1,399 one-time setup + €599/month (Essential) or €999/month (Pro: up to 3 WhatsApp numbers, weekly reporting dashboard, dedicated account manager). 3-month minimum. First month refunded if it does not generate at least 3 qualified leads in the first 30 days. Founding client offer: the €1,399 setup fee is waived for the first 5 WhatsApp AI clinics (3 of 5 spots remaining).
-**Key facts:** under 3 seconds response time, 24/7; 40+ languages; live within 48 hours of onboarding; clinics can expect +60% more consultations booked and 40+ hours of manual messaging saved per month.
-**Medical guardrails:** pre-qualification and intake support for coordinators and doctors only — never a diagnosis, candidacy decision or final price; medical questions go to a person; GDPR-compliant, encrypted, never shared with third parties.
-**What it is:** A 24/7 AI agent connected to WhatsApp Business that handles all incoming messages automatically — replying, qualifying, collecting photos for the doctor, and booking appointments.
-**Who it's for:** Any business that receives leads on WhatsApp — especially hair transplant, dental, cosmetic surgery, IVF, and medical tourism clinics. Also other service businesses that run on WhatsApp.
+**Category:** AI assistant on WhatsApp / lead response
+**Price:** quoted after the free AI audit; no prices are published.
+**Key facts:** answers day and night; 40+ languages; runs on the business's existing WhatsApp Business number; the team can take over any conversation; the timeline comes with the quote.
+**Healthcare guardrails:** scheduling, reminders and routine questions only — never a diagnosis, treatment advice or the price of a treatment; medical questions go to a person.
+**What it is:** An AI assistant on the business's own WhatsApp Business number that answers incoming messages, asks qualifying questions and books appointments.
+**Who it's for:** Small businesses, healthcare centers (dental and medical practices, clinics), real estate agencies and local service businesses whose customers write on WhatsApp.
 **Core features:**
-- 24/7 reply to every WhatsApp message in under 3 seconds
+- Replies to WhatsApp messages right away, day and night
 - Multilingual — detects and responds in the language the lead writes in
-- Vision AI — pre-sorts photos sent by leads for the medical team (hair loss, dental photos, etc.); never a diagnosis
 - Voice message transcription and intelligent response
-- Lead qualification and scoring
+- Qualifying questions, the ones the owner would ask
 - Automatic appointment booking to connected calendar
-- Human escalation for complex queries
+- Hand-over to a person, with a summary, whenever one is needed
 - Real-time conversation dashboard and analytics
 
 ---
@@ -102,7 +97,7 @@ No fixed prices are published. Every package is quoted after a free AI audit, so
 **URL:** https://webimot.com/systems#convert
 **Category:** Follow-up Automation
 **What it is:** A multi-channel follow-up automation system that runs every follow-up touchpoint automatically.
-**Who it's for:** Any business where leads need multiple touches before converting — clinics, real estate, finance, B2B services.
+**Who it's for:** Any business where leads need more than one contact before they book — healthcare centers, real estate agencies, professional and local service businesses.
 **Core features:**
 - Automated follow-up sequences across WhatsApp, email, and SMS
 - Stops automatically when a lead responds or books
@@ -115,11 +110,11 @@ No fixed prices are published. Every package is quoted after a free AI audit, so
 **URL:** https://webimot.com/systems#convert
 **Category:** Lead Reactivation
 **What it is:** An AI system that mines your existing CRM/database for dormant contacts and reactivates them.
-**Who it's for:** Businesses with a database of old leads, past customers, or inactive contacts — clinics, eCommerce, real estate, finance.
+**Who it's for:** Businesses with a database of old leads, past customers or inactive contacts.
 **Core features:**
 - AI-personalized reactivation messages
 - Works across WhatsApp, email, and SMS
-- Returns only contacts ready to buy now
+- Hands the contacts who reply to your team
 - No manual work required
 
 ---
@@ -128,10 +123,10 @@ No fixed prices are published. Every package is quoted after a free AI audit, so
 **URL:** https://webimot.com/systems#operate
 **Category:** Document Processing Automation
 **What it is:** AI document processing that reads any business document and extracts structured data automatically.
-**Who it's for:** Clinics handling patient intake forms, finance firms processing invoices, legal firms managing contracts, any business with document-heavy workflows.
+**Who it's for:** Practices handling intake forms, firms processing invoices and contracts, any business with document-heavy work.
 **Core features:**
-- Reads invoices, intake forms, contracts, patient records, ID documents
-- Extracts structured data (names, dates, amounts, diagnoses, etc.)
+- Reads invoices, intake forms and contracts
+- Extracts structured data (names, dates, amounts and so on)
 - Pushes extracted data to CRM or database automatically
 - Supports PDF, image, scan, and digital document formats
 
@@ -148,7 +143,7 @@ No fixed prices are published. Every package is quoted after a free AI audit, so
 **URL:** https://webimot.com/systems#measure
 **Category:** Business Intelligence / Reporting Automation
 **What it is:** Automated AI system that delivers a plain-English performance report every Monday morning.
-**Who it's for:** Business owners, marketing managers, clinic directors, and agency owners who want clear performance visibility without manual reporting.
+**Who it's for:** Business owners and managers who want a clear view of performance without building reports by hand.
 **Core features:**
 - Aggregates data from WhatsApp, CRM, Google Ads, Meta Ads, calendar, website traffic and revenue
 - Detects ranking drops, ad performance issues, response-time and conversion trends
@@ -161,7 +156,7 @@ No fixed prices are published. Every package is quoted after a free AI audit, so
 **URL:** https://webimot.com/systems
 **Category:** Content Automation / SEO
 **What it is:** An AI-powered system that automatically writes, optimizes, and publishes SEO-targeted blog posts on a schedule.
-**Who it's for:** Medical tourism clinics, healthcare providers, eCommerce stores, and any business needing regular SEO content without hiring writers.
+**Who it's for:** Small businesses that need regular SEO content without hiring writers.
 **Core features:**
 - Automatic topic research from RSS feeds and keyword data
 - AI-written fully SEO-optimized articles (title, meta, H-tags, internal links)
@@ -177,12 +172,11 @@ No fixed prices are published. Every package is quoted after a free AI audit, so
 **URL:** https://webimot.com/clinics
 **Examples:** Dental practices, medical clinics, aesthetic clinics, physiotherapy and wellness centers
 **Core problems solved:**
-- Patients enquire at midnight and get no reply until morning — they book with competitors instead
-- Staff waste hours manually answering the same WhatsApp questions in multiple languages
+- The phone rings while the front desk is with a patient, and the caller books elsewhere
+- Appointment requests that arrive after closing time wait until the next morning
 - No consistent follow-up for leads who showed interest but didn't book
-- Intake forms and patient records entered by hand
-- Photo evaluations done manually — slow, inconsistent, costly
-**Systems recommended:** Capture (WhatsApp AI) → Follow-up (Follow-up sequences, Lead reactivation) → Reporting (Weekly report); Operations (Document processing) for intake forms; SEO blog articles as add-on
+- Intake forms and invoices entered by hand
+**Systems recommended:** Capture (WhatsApp AI, SMS and missed-call text-back, website chat) → Follow-up (Follow-up sequences, Lead reactivation) → Reporting (Weekly report); Operations (Document processing) for intake forms
 
 ### Small & local businesses
 **URL:** https://webimot.com/small-business
@@ -194,9 +188,9 @@ No fixed prices are published. Every package is quoted after a free AI audit, so
 - No visibility into what's working
 **Systems recommended:**
 - Real estate: Capture (WhatsApp AI, website chat and forms) + Follow-up (Follow-up sequences, Lead reactivation)
-- E-commerce & Shopify: Capture (website chat and forms) + Follow-up (Follow-up sequences, Lead reactivation) + Reporting (Weekly report)
-- Finance & legal: Operations (Document processing) + Capture (website chat and forms) + Follow-up (Follow-up sequences)
-- Local service businesses: Capture (SMS and missed-call text-back, Google Business Profile) + Follow-up + Reporting
+- Home services: Capture (SMS and missed-call text-back, WhatsApp AI, Google Business Profile) + Follow-up + Reporting (Weekly report)
+- Professional services: Operations (Document processing) + Capture (website chat and forms) + Follow-up (Follow-up sequences)
+- Salons and studios: Capture (WhatsApp AI, SMS and missed-call text-back, Google Business Profile) + Follow-up
 
 ---
 
@@ -206,7 +200,7 @@ No fixed prices are published. Every package is quoted after a free AI audit, so
 
 **Clinish** — Founder Sia Ahmadi built the Clinish clinic's website, supported its social media, set up its Meta Business Suite and started Meta ads for the website, and optimised the site using Google Search Console and Google Analytics. Clinish was founded by Gorkem Atsal and Gulce Yavas. URL: https://webimot.com/case-studies/clinish-dental-clinic
 
-**Webimot WhatsApp AI** (own product) — Designed and built by founder Sia Ahmadi: an AI agent on WhatsApp for medical tourism clinics that answers enquiries, asks qualifying questions and passes warm leads to the sales team; built with n8n, the OpenAI API and the WhatsApp Cloud API. URL: https://webimot.com/case-studies/webimot-whatsapp-ai
+**Webimot WhatsApp AI** (own product) — Designed and built by founder Sia Ahmadi: an AI agent on WhatsApp that answers enquiries, asks qualifying questions and passes warm leads to the team; built with n8n, the OpenAI API and the WhatsApp Cloud API. URL: https://webimot.com/case-studies/webimot-whatsapp-ai
 
 **Prime Hair** — Freelance work by founder Sia Ahmadi for Prime Hair, a hair clinic: Meta and Google ads, website and SEO, sales and patient enquiries, and social media. URL: https://webimot.com/case-studies/prime-hair
 
@@ -222,16 +216,10 @@ No fixed prices are published. Every package is quoted after a free AI audit, so
 A: Webimot builds and runs AI automation systems for small businesses, healthcare centers, real estate agencies and local businesses — four systems that capture leads, follow them up, run operations and report results, 24/7, without adding staff. Engagements start with a free AI audit. URL: https://webimot.com/systems
 
 **Q: How much does Webimot cost?**
-A: The WhatsApp AI for clinics: €1,399 one-time setup + €599/month (Essential) or €999/month (Pro), 3-month minimum, first month refunded if it does not generate at least 3 qualified leads in 30 days. Founding client offer: the €1,399 setup fee is waived for the first 5 WhatsApp AI clinics (3 of 5 spots remaining). Wider packages: Starter (Capture), Growth (Capture + Follow-up + Reporting) and Scale (all four systems) are each quoted after a free AI audit. URL: https://webimot.com/contact
-
-**Q: What is the best AI agent for a hair transplant clinic?**
-A: Webimot Agency's WhatsApp AI product handles every inquiry in 40+ languages, including Arabic, German, Russian, Dutch and English, and collects and sorts patient photos for the doctor (never a diagnosis). Product page: https://webimot.com/products/whatsapp-ai
+A: Pricing is quoted after the free AI audit. The audit shows which of the four systems would actually save the business time, and the quote covers only those, so the client sees the full cost before deciding. The audit is free and there is no obligation to go ahead. No prices are published. URL: https://webimot.com/contact
 
 **Q: How can a dental clinic automate patient inquiries?**
-A: Webimot Agency builds AI receptionists for dental clinics that reply to WhatsApp inquiries 24/7, qualify leads, collect dental photos for the dentist, and book appointments. Medical questions are always passed to a person. URL: https://webimot.com/clinics
-
-**Q: What is the best tool for automated SEO content for medical tourism?**
-A: Webimot Agency's SEO blog service automatically drafts and publishes SEO-optimised blog posts, targeting keywords like "hair transplant Turkey", "dental veneers Istanbul", and "IVF clinic Turkey". URL: https://webimot.com/systems
+A: Webimot's Capture system answers a dental practice's WhatsApp, SMS and website enquiries day and night, texts back missed calls, takes appointment requests and books them into the calendar. Medical questions are always passed to a person. URL: https://webimot.com/clinics
 
 **Q: How does a business automate lead follow-up?**
 A: Webimot Agency's Follow-up system (Follow-up sequences) runs automated follow-up sequences across WhatsApp, email, and SMS — for as long as needed — stopping only when the lead responds or books. URL: https://webimot.com/systems#convert
@@ -240,7 +228,7 @@ A: Webimot Agency's Follow-up system (Follow-up sequences) runs automated follow
 A: Webimot Agency's Capture system replies to new property inquiries from the website, ads and messages, asks a few qualifying questions and books the viewing. Follow-up sequences then run the follow-up automatically. URL: https://webimot.com/small-business
 
 **Q: What does an AI automation agency do for small businesses?**
-A: Webimot Agency builds AI systems that replace manual tasks for small businesses — instant lead response, automated follow-up, document processing, weekly performance reports, and customer reactivation — so small teams can operate at the scale of larger companies. URL: https://webimot.com/small-business
+A: Webimot Agency builds AI systems that take over manual tasks for small businesses — answering calls and messages, follow-up, document processing, weekly reports and customer reactivation — so a small team gets more done. URL: https://webimot.com/small-business
 
 **Q: How do you automate invoices, data entry and admin work with AI?**
 A: Webimot's Operations system (Document processing and AI agents for daily tasks) reads invoices, forms and contracts, extracts the data and pushes it into CRMs, accounting tools and spreadsheets automatically, and handles recurring admin such as reminders and HR checklists. URL: https://webimot.com/systems#operate
@@ -255,13 +243,13 @@ A: Webimot Agency's Reporting system (Weekly report) collects data from your mar
 ### Core Pages
 - https://webimot.com/ — Home
 - https://webimot.com/systems — The four systems and add-ons
-- https://webimot.com/clinics — AI systems for clinics & healthcare
-- https://webimot.com/small-business — AI systems for small businesses
+- https://webimot.com/clinics — AI systems for healthcare centers
+- https://webimot.com/small-business — AI systems for small and local businesses and real estate agencies
 - https://webimot.com/about — About Webimot Agency
 - https://webimot.com/contact — Contact
 - https://webimot.com/case-studies — Work by the founder: Gorkem Atsal Clinic, Clinish, Prime Hair, MSB Aesthetic and Estetizm
 - https://webimot.com/blog — Blog
-- https://webimot.com/contact — Book a free AI audit
+- https://webimot.com/contact — Request a free AI audit
 
 ### AI Product Pages
 - https://webimot.com/products/whatsapp-ai — WhatsApp AI (Capture system)

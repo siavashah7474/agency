@@ -70,13 +70,13 @@ The sequence stops the moment the patient replies or books, and any medical ques
 
 Added up across all three follow-up stages, a share of the leads that would otherwise have been lost come back into the conversation, without any additional marketing spend, without hiring additional staff, and without manual effort from coordinators.
 
-Together with an instant first reply, clinics can expect around 60% more consultations booked from the same enquiry volume (an expectation, not a guarantee). For a medical tourism clinic where a single booked procedure can represent €3,000–€15,000 in revenue, the return can be significant.
+For a medical tourism clinic where a single booked procedure can represent €3,000–€15,000 in revenue, even a few recovered leads matter. How many come back depends on the clinic, so measure your own enquiry-to-consultation rate before and after.
 
 ## What Coordinators Do Instead
 
 A common concern among clinic managers considering AI follow-up is whether it will make coordinators feel redundant or undermine the human relationship they've built with patients. In practice, the opposite tends to happen.
 
-When coordinators are freed from routine follow-up (40+ hours of manual messaging per month), they spend more time on the things that actually require a human: medical questions passed on to the doctors, emotional support for nervous patients, treatment planning conversations with the medical team, and high-value patient relationship management.
+When coordinators are freed from routine follow-up, they spend more time on the things that actually require a human: medical questions passed on to the doctors, emotional support for nervous patients, treatment planning conversations with the medical team, and high-value patient relationship management.
 
 The result is not just more consultations booked, but better relationships with the patients who do book, because every human interaction gets more time and attention.
 
@@ -87,11 +87,11 @@ Setting up AI follow-up sequences is not a complex technical project. For clinic
 - An onboarding call to define qualification criteria and follow-up timing preferences
 - Review of follow-up message templates (customised to the clinic's tone and brand)
 - Integration with the clinic's existing WhatsApp Business number
-- Go-live within 48 hours after onboarding
+- Go-live, on the timeline that comes with the quote
 
 No technical work is required from the clinic team. The provider configures, deploys, and maintains the system.
 
-Webimot's WhatsApp AI Agent handles first response, pre-qualification, follow-up, and lead handoff: fully managed, replying in under 3 seconds, live within 48 hours after onboarding. [See how Webimot's WhatsApp AI Agent works](/products/whatsapp-ai) or [book a free consultation](/contact) and see how many leads you're currently leaving on the table.
+Webimot's WhatsApp AI Agent handles first response, pre-qualification, follow-up, and lead handoff: fully managed, replying right away, day or night. [See how Webimot's WhatsApp AI Agent works](/products/whatsapp-ai) or [get your free AI audit](/contact): in 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote, and no commitment.
 
 Related reading: [AI Automation in Medical Tourism](/blog/ai-automation-medical-tourism-clinics), [How AI Assistants Guide International Patients](/blog/ai-assistant-medical-tourism-patient-journey) and [Why Hair Transplant Clinics Lose International Leads](/blog/why-clinics-lose-international-leads).
 `;

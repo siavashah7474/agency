@@ -20,7 +20,7 @@ There's a lot of confusion about what "WhatsApp automation" means. Here's the pl
 
 ### 1. Instant response to every enquiry
 
-When a patient messages your clinic's WhatsApp number, they receive a response in under 3 seconds, not minutes or hours. The response is personalised to their message, not a generic "we'll be in touch" reply.
+When a patient messages your clinic's WhatsApp number, they receive a response right away, not hours later. The response is personalised to their message, not a generic "we'll be in touch" reply.
 
 This single capability is responsible for much of the conversion improvement clinics see. Speed signals reliability. A patient who gets a helpful reply at 2am trusts that clinic more than one that went silent until 9am.
 
@@ -62,15 +62,15 @@ All of this happens before anyone on the team is awake. The assistant collects w
 
 Compare that with a human-only WhatsApp team on the same night: the message waits until morning, the answer depends on which coordinator picks it up, and if twenty enquiries arrived overnight, some of them wait until the afternoon.
 
-## The Numbers Behind the ROI
+## The Numbers Behind the Business Case
 
 The case for WhatsApp automation in medical tourism is straightforward when you do the math. The figures below are an illustrative example, not client results.
 
 A clinic receiving 60 WhatsApp enquiries per month, converting 20% into booked consultations, and closing 30% of consultations into procedures is generating about 3–4 procedures per month from WhatsApp alone. At an average procedure value of €3,000, that's €9,000–€12,000 per month.
 
-With 24/7 instant response and automated pre-qualification, clinics can expect around 60% more consultations booked from the same enquiry volume (an expectation, not a guarantee). For our example clinic, that would be roughly 2 additional procedures per month, **about €6,000 in additional monthly revenue** from the same enquiry volume.
+With 24/7 replies and automated pre-qualification, the number that moves is the share of enquiries that become consultations. For our example clinic, each additional booked consultation is worth about €900 on average (30% of €3,000), and each additional procedure is worth €3,000. How many more consultations you book depends on how many enquiries currently go unanswered or wait until morning, so measure that first.
 
-A WhatsApp automation system costs a fraction of hiring even one additional coordinator, and it saves 40+ hours of manual messaging per month. Unlike a coordinator, it's available every hour of every day, never gets sick, and handles many conversations simultaneously.
+Unlike a coordinator, a WhatsApp automation system is available every hour of every day, never gets sick, and handles many conversations simultaneously. Compare its quoted cost with what those extra consultations would be worth to your clinic.
 
 ## What to Look for in a WhatsApp Automation Solution
 
@@ -103,7 +103,7 @@ The fastest way to see whether WhatsApp automation makes sense for your clinic i
 
 If you're receiving more than 20 enquiries per month and don't have 24/7 coverage, you're leaving patients, and revenue, on the table.
 
-[Webimot's WhatsApp AI Agent](/products/whatsapp-ai) is live within 48 hours after onboarding. See how it works, or [book a free consultation](/contact).
+See how [Webimot's WhatsApp AI Agent](/products/whatsapp-ai) works, or [get your free AI audit](/contact): in 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote, and no commitment.
 
 Related reading: [Why Hair Transplant Clinics Lose International Leads](/blog/why-clinics-lose-international-leads) and [How to Qualify International Patients Automatically](/blog/qualify-international-patients-automatically). Not a clinic? The general guide to [WhatsApp Business automation](/blog/whatsapp-business-automation-2026-complete-guide) covers the six workflows and the technical setup for any business.
 `;

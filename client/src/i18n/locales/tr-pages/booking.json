@@ -1,7 +1,7 @@
 {
   "bookingModal": {
     "title": "Ücretsiz Yapay Zekâ Analizinizi Planlayın",
-    "description": "Formu doldurun — ücretsiz 30 dakikalık strateji görüşmeniz için uygun saatlerle birkaç saat içinde size dönüş yapalım.",
+    "description": "Formu doldurun; kurucumuz kısa bir ilk görüşme için uygun saatlerle size dönüş yapsın. Ücretsiz yapay zekâ analiziniz bu görüşmeden sonraki 3 gün içinde gelir.",
     "fields": {
       "name": "Ad Soyad *",
       "namePlaceholder": "Adınız",
@@ -12,7 +12,7 @@
       "servicePlaceholder": "Bir hizmet seçin",
       "message": "En büyük zorluğunuz nedir?",
       "optional": "(isteğe bağlı)",
-      "messagePlaceholder": "örn. Facebook reklamlarından talep alıyoruz ama geç yanıt verdiğimiz için onları rakiplere kaptırıyoruz..."
+      "messagePlaceholder": "örn. Müşterilerle ilgilenirken aramaları kaçırıyoruz ve kimsenin takip yapacak vakti olmuyor..."
     },
     "services": {
       "capture": "Yakalama sistemi (WhatsApp · SMS · Web sohbeti · Google İşletme Profili)",
@@ -31,12 +31,12 @@
     },
     "toast": {
       "successTitle": "Talebiniz alındı!",
-      "successDescription": "Size bir onay e-postası gönderdik; görüşmeniz için uygun saatlerle birkaç saat içinde dönüş yapacağız.",
+      "successDescription": "Size bir onay e-postası gönderdik; ilk görüşmeniz için uygun saatlerle dönüş yapacağız.",
       "errorTitle": "Hata",
       "errorDescription": "Bir şeyler ters gitti. Lütfen tekrar deneyin veya bizimle doğrudan iletişime geçin."
     },
     "cancel": "İptal",
     "submitting": "Gönderiliyor...",
-    "submit": "Strateji Görüşmesi Planlayın"
+    "submit": "Ücretsiz analiz talep edin"
   }
 }

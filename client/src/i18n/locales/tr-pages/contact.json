@@ -2,10 +2,10 @@
   "contactPage": {
     "hero": {
       "title": "Bize Ulaşın",
-      "subtitle": "İşletmenizi yapay zekâ otomasyonuyla dönüştürmeye hazır mısınız? Hedeflerinizi konuşalım."
+      "subtitle": "Ücretsiz yapay zekâ analizi veya dört sistem hakkında sorunuz mu var? Bize yazın, kurucumuz Sia Ahmadi size dönüş yapsın."
     },
     "whatsapp": {
-      "text": "Ekibimizden anında yanıt alın",
+      "text": "Bize doğrudan WhatsApp'tan yazın",
       "button": "WhatsApp'tan yazın"
     },
     "email": {
@@ -28,15 +28,15 @@
     },
     "toast": {
       "failed": "Mesaj gönderilemedi",
-      "successTitle": "Mesajınız gönderildi!",
+      "successTitle": "Mesajınız gönderildi",
       "successDescription": "24 saat içinde size dönüş yapacağız.",
       "errorTitle": "Hata",
       "errorDescription": "Bir şeyler ters gitti. Lütfen tekrar deneyin veya bizimle doğrudan iletişime geçin."
     },
     "location": {
       "title": "Nerede çalışıyoruz",
-      "line1": "Amsterdam, Hollanda",
-      "line2": "ve İstanbul, Türkiye merkezliyiz. Müşterilerimizle uzaktan çalışıyoruz.",
+      "line1": "Amsterdam, Hollanda merkezliyiz",
+      "line2": "Müşterilerimizle uzaktan çalışıyoruz.",
       "founder": "Webimot, kurucusu Sia Ahmadi tarafından yönetilmektedir.",
       "founderLink": "Kurucunun biyografisini okuyun"
     },
@@ -45,12 +45,12 @@
       "weekdays": "Pazartesi - Cuma: 09:00 - 18:00 (CET)",
       "saturday": "Cumartesi: 10:00 - 14:00 (CET)",
       "sunday": "Pazar: Kapalı",
-      "note": "* Yapay zekâ sistemlerimiz biz kapalıyken bile 7/24 çalışır!"
+      "note": "* Yapay zekâ sistemlerimiz biz kapalıyken bile 7/24 çalışır."
     },
     "cta": {
-      "title": "Başlamaya Hazır mısınız?",
-      "text": "Yapay zekâ otomasyonunun işletmenizi nasıl dönüştürebileceğini konuşmak için ücretsiz 30 dakikalık bir strateji görüşmesi planlayın",
-      "button": "Ücretsiz Strateji Görüşmenizi Planlayın"
+      "title": "Ücretsiz yapay zekâ analiziyle başlayın",
+      "text": "3 gün içinde, işletmenizdeki en önemli 5 otomasyon fırsatının yazılı listesini bir plan ve teklifle birlikte kurucumuzdan alırsınız. Kredi kartı yok, taahhüt yok.",
+      "button": "Ücretsiz yapay zekâ analizinizi alın"
     }
   }
 }

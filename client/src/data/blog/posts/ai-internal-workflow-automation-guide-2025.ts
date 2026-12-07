@@ -128,13 +128,13 @@ Not all automations are equal. Use this rough framework to decide where to start
 | IT Help Desk | High | Medium | Yes |
 | Contract Routing | Medium | Very High | Yes |
 
-**Start with reporting automation** — it is usually the least complex, the results are visible straight away, and it builds confidence for larger projects. [Webimot](/systems) aims to have a first reporting automation live within about two weeks.
+**Start with reporting automation** — it is usually the least complex, the results are visible straight away, and it builds confidence for larger projects. With [Webimot](/systems), the timeline for your own build comes with the quote, after the free AI audit.
 
 ## Estimating the Return
 
 To estimate the return for your own business:
 - **Current state:** add up the hours per week your team spends on the tasks above and multiply by your payroll cost per hour
-- **After [Webimot automation](/systems):** most of those hours can shift to more valuable work
+- **After [Webimot automation](/systems):** part of those hours can shift to more valuable work; how large a part depends on the workflow
 
 Compare that with the cost of building and running the automation. The payback period depends on how many hours you free up and what the build costs, so work it out with your own numbers.
 
@@ -142,5 +142,5 @@ Compare that with the cost of building and running the automation. The payback p
 
 The biggest mistake businesses make is trying to automate everything at once. Start with one workflow, measure the results, then expand.
 
-Want to identify which internal workflows in your specific business are worth automating first? [Book a free strategy call with Webimot](/contact) — we will map your current processes and design an automation roadmap tailored to your team size, tools, and goals. [Start at webimot.com](/contact).
+Want to identify which internal workflows in your specific business are worth automating first? [Get your free AI audit from Webimot](/contact). In 3 days the founder maps your current processes and sends you a written list of the top 5 automation opportunities, with a plan and a quote tailored to your team size, tools, and goals. No credit card, no commitment.
     `;

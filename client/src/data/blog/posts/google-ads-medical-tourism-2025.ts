@@ -136,5 +136,5 @@ Start with manual CPC to gather data. Understand your costs before automating.
 
 Google Ads can be complex and expensive if not managed properly. Common first-timer mistakes can waste a lot of budget before generating any bookings.
 
-Want expert guidance on your Google Ads strategy? Book a consultation to discuss your specific situation and goals.
+Want to know what happens to your ad leads after the click? [Get your free AI audit](/contact) from Webimot. In 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote. No credit card, no commitment. Webimot also manages [Google Ads](/services/google-ads) campaigns.
     `;

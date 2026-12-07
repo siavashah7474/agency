@@ -15,9 +15,9 @@ const CANONICAL = "https://webimot.com/small-business";
 const audience = AUDIENCES[1];
 
 const CHALLENGES = [
-  "You cannot staff WhatsApp, email and phone around the clock, so evening and weekend enquiries wait until Monday.",
+  "You cannot answer the phone, WhatsApp and the website around the clock, so evening and weekend enquiries wait until Monday.",
+  "Calls you miss while you are with a customer or out on a job go to whoever picks up next.",
   "Leads go cold because nobody has time to follow up a second and third time.",
-  "Old contacts and past clients sit in a spreadsheet or CRM, unused.",
   "Admin eats hours every week: reminders, invoices, data entry, reports.",
   "There is no clear picture of what is working across sales and marketing, so decisions are made on gut feeling.",
 ];
@@ -25,8 +25,8 @@ const CHALLENGES = [
 // The four systems, applied to a small business.
 const LADDER: Record<SystemId, { title: string; detail: string }> = {
   capture: {
-    title: "Every enquiry from WhatsApp, your website and your ads answered in seconds.",
-    detail: "An AI agent on your WhatsApp Business number and web chat answers questions, qualifies the lead by budget and timing and books a call or viewing straight into your calendar. Evenings and weekends included.",
+    title: "Every call, text and message answered right away, evenings and weekends included.",
+    detail: "An AI assistant on your WhatsApp or SMS number and your website chat answers questions, texts back the callers you missed, asks the qualifying questions you would ask and books the call, job or viewing straight into your calendar.",
   },
   convert: {
     title: "Follow-up for the leads that did not answer, and reactivation of the ones you already have.",
@@ -38,7 +38,7 @@ const LADDER: Record<SystemId, { title: string; detail: string }> = {
   },
   measure: {
     title: "One weekly report on leads, sales and team performance instead of five dashboards.",
-    detail: "Every Monday morning: enquiries by channel, response times, conversion, revenue and what to fix this week. Pulled from your tools and written in plain English.",
+    detail: "Every Monday morning: enquiries by channel, response times, conversion and what to fix this week. Pulled from your tools and written in plain English.",
   },
 };
 
@@ -47,41 +47,41 @@ const EXAMPLES: { emoji: string; name: string; tagline: string; automations: str
   {
     emoji: "🏠",
     name: "Real estate agencies",
-    tagline: "Contact every property lead in seconds and book viewings on autopilot.",
+    tagline: "Answer every buyer and seller while they are still looking.",
     automations: [
-      "Portal, website and WhatsApp enquiries answered in seconds, buyers qualified by budget and timeline, viewings booked into the agent's calendar",
-      "Multi-month follow-up for long sales cycles, plus reactivation of cold buyer and seller databases",
-      "Weekly report on which listings, ads and channels generate leads",
-    ],
-  },
-  {
-    emoji: "🛒",
-    name: "E-commerce & Shopify stores",
-    tagline: "Recover lost revenue and reactivate past customers without more staff.",
-    automations: [
-      "Abandoned-cart and post-purchase follow-up across WhatsApp, email and SMS",
-      "Reactivation campaigns to past customers, personalised per segment",
-      "Monday report pulled from Shopify, ad accounts and analytics: what sold, what to cut",
-    ],
-  },
-  {
-    emoji: "⚖️",
-    name: "Finance & legal firms",
-    tagline: "Automate documents, qualify enquiries instantly and follow up like clockwork.",
-    automations: [
-      "Contracts, invoices and intake forms read by AI, data entered into your CRM, missing items flagged",
-      "New enquiries qualified and routed to the right advisor within a minute",
-      "Follow-up sequences for every prospect who did not convert on the first call",
+      "Website, ad and WhatsApp enquiries answered right away, buyers asked about budget and timing, viewings booked into the agent's calendar",
+      "Follow-up over the months a sale takes, plus a fresh message to buyers and sellers who went quiet",
+      "Weekly report on which listings, ads and channels bring in leads",
     ],
   },
   {
     emoji: "🧰",
-    name: "Service businesses",
-    tagline: "Run like a bigger company without hiring like one.",
+    name: "Home services",
+    tagline: "Stop losing jobs to missed calls.",
     automations: [
-      "Quote requests answered and appointments booked 24/7 on WhatsApp",
-      "Payment reminders, appointment reminders and review requests sent automatically",
-      "Weekly summary of jobs, revenue and response times",
+      "Callers you miss while on a job get a text back, the job details are taken and the visit is booked",
+      "Quote follow-ups, appointment reminders and review requests sent automatically",
+      "Weekly summary of enquiries, booked jobs and the channel each one came from",
+    ],
+  },
+  {
+    emoji: "💇",
+    name: "Salons and studios",
+    tagline: "Keep the diary full without picking up the phone mid-appointment.",
+    automations: [
+      "Booking questions answered on WhatsApp, SMS and web chat while you are with a client",
+      "Reminders before appointments and a message to clients who have not been back in a while",
+      "Your Google Business Profile kept up to date, with reviews and messages answered",
+    ],
+  },
+  {
+    emoji: "⚖️",
+    name: "Professional services",
+    tagline: "Less admin, and every enquiry followed up.",
+    automations: [
+      "Contracts, invoices and intake forms read by AI, the data entered into your CRM, missing items flagged",
+      "New enquiries answered, asked the right questions and passed to the right person",
+      "Follow-up for every prospect who did not go ahead after the first call",
     ],
   },
 ];
@@ -89,19 +89,19 @@ const EXAMPLES: { emoji: string; name: string; tagline: string; automations: str
 const FAQS = [
   {
     question: "We are a small team. Is this not built for bigger companies?",
-    answer: "It is built for teams of 2 to 50 people who live on WhatsApp, email and spreadsheets. You can start with one system, the capture system, and add the next one once it runs. No IT department needed.",
+    answer: "It is built for small teams that run on phone calls, messages, email and spreadsheets. You can start with one system, the capture system, and add the next one once it runs. No IT department needed.",
   },
   {
     question: "Which tools does it connect to?",
-    answer: "WhatsApp Business, your website forms, Meta and Google Ads leads, Google or Outlook calendars, common CRMs (HubSpot, Pipedrive, Zoho and others), Shopify, Google Sheets, accounting tools and email. If you use something unusual we connect it through its API or Zapier.",
+    answer: "WhatsApp Business, your SMS number, your website chat and forms, Google Business Profile, Meta and Google Ads leads, Google or Outlook calendars, common CRMs (HubSpot, Pipedrive, Zoho and others), Shopify, Google Sheets, accounting tools and email. If you use something unusual, we look at how to connect it during the audit.",
   },
   {
     question: "What happens when the AI cannot answer something?",
-    answer: "It hands the conversation to a person on your team with a summary of what was said, and tells the customer someone will follow up. You can take over any chat at any time from your normal WhatsApp.",
+    answer: "It hands the conversation to a person on your team with a summary of what was said, and tells the customer someone will follow up. You can take over any conversation at any time.",
   },
   {
     question: "How quickly does it go live and what does it cost?",
-    answer: "We aim to have the capture system live within 1 to 2 weeks and the full set within 2 to 4 weeks. Pricing is a monthly fee per tier based on which systems you run; we quote after the free AI audit so you only pay for what you need.",
+    answer: "The free AI audit takes 3 days. How long the build takes depends on what the audit finds, and you get a timeline together with the quote. Pricing is quoted after the audit and covers only the systems that would save you time, so you see the full cost before you decide.",
   },
 ];
 
@@ -121,12 +121,12 @@ export default function SmallBusiness() {
     "@graph": [
       {
         "@type": "Service",
-        name: "AI automation systems for small businesses",
+        name: "AI automation systems for small and local businesses",
         description: audience.description,
         url: CANONICAL,
         serviceType: "AI Automation",
         areaServed: "Worldwide",
-        audience: { "@type": "Audience", audienceType: "Small and medium-sized businesses: real estate, e-commerce, finance, legal and service businesses" },
+        audience: { "@type": "Audience", audienceType: "Small and local businesses: real estate agencies, home services, salons and studios, professional services" },
         provider: { "@type": "Organization", name: "Webimot Agency", url: "https://webimot.com" },
         hasOfferCatalog: {
           "@type": "OfferCatalog",
@@ -149,8 +149,8 @@ export default function SmallBusiness() {
     <>
       <SEO
         title="AI Automation Systems for Small Businesses | Webimot"
-        description="AI systems for real estate, e-commerce, finance, legal and service businesses: leads answered in under a minute, automatic follow-up and a weekly report."
-        keywords="small business AI automation, SMB automation, WhatsApp AI for small business, lead follow-up automation, real estate AI, Shopify automation, document processing AI, weekly business report"
+        description="AI systems for small and local businesses and real estate agencies: calls and messages answered day or night, automatic follow-up and a weekly report."
+        keywords="small business AI automation, local business automation, missed call text back, WhatsApp AI for small business, lead follow-up automation, real estate AI, AI for home services, AI for salons, document processing AI, weekly business report"
         canonicalUrl={CANONICAL}
         schema={schema}
       />
@@ -169,13 +169,13 @@ export default function SmallBusiness() {
                     as="h1"
                     align="left"
                     eyebrow={<><span aria-hidden="true">{audience.emoji}</span> {t("smallBusinessPage.audience.name", audience.name)}</>}
-                    title={t("smallBusinessPage.hero.title", "AI automation systems for small businesses.")}
+                    title={t("smallBusinessPage.hero.title", "AI automation systems for small and local businesses.")}
                     lead={`${t("smallBusinessPage.audience.tagline", audience.tagline)} ${t("smallBusinessPage.audience.description", audience.description)}`}
                     className="max-w-3xl"
                   />
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                     <Button size="lg" className="rounded-full bg-slate-900 px-7 text-white hover:bg-slate-800" onClick={() => openModal()}>
-                      {t("smallBusinessPage.hero.ctaPrimary", "Book a free AI audit")} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                      {t("smallBusinessPage.hero.ctaPrimary", "Get your free AI audit")} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                     </Button>
                     <Link href="/systems" className="inline-flex">
                       <Button size="lg" variant="outline" className="w-full rounded-full border-slate-300 bg-white/70 px-7 text-slate-900 hover:bg-white sm:w-auto">
@@ -187,8 +187,8 @@ export default function SmallBusiness() {
                 <div className="min-w-0 lg:col-span-5">
                   <dl className="grid grid-cols-2 gap-4">
                     {[
-                      { value: "< 60s", label: "Target lead response time" },
                       { value: "24/7", label: "Evenings and weekends covered" },
+                      { value: "3 days", label: "To your free AI audit" },
                       { value: "4", label: "Systems, added one at a time" },
                       { value: "Weekly", label: "Report written for you" },
                     ].map((s, i) => ({ value: t(`smallBusinessPage.hero.stats.${i}.value`, s.value), label: t(`smallBusinessPage.hero.stats.${i}.label`, s.label) })).map((s) => (
@@ -233,7 +233,7 @@ export default function SmallBusiness() {
                 id="ladder-title"
                 eyebrow={t("smallBusinessPage.ladder.eyebrow", "How it works")}
                 title={t("smallBusinessPage.ladder.title", "The four systems, applied to a small business")}
-                lead={t("smallBusinessPage.ladder.lead", "Start with the system that pays back fastest. Add the next one once it runs.")}
+                lead={t("smallBusinessPage.ladder.lead", "Start with the system that saves you the most time. Add the next one once it runs.")}
                 className="mb-12"
               />
               <ol className="grid gap-6 md:grid-cols-2">
@@ -325,17 +325,17 @@ export default function SmallBusiness() {
             <div className="container relative z-10 mx-auto max-w-3xl px-6 text-center">
               <h2 className="mb-4 text-3xl font-bold tracking-tight text-white md:text-4xl">{t("smallBusinessPage.cta.title", "Find out what to automate first")}</h2>
               <p className="mx-auto mb-8 max-w-2xl text-lg text-white/70">
-                {t("smallBusinessPage.cta.text", "Book a free AI audit. In 3 days you get the five automations with the biggest return for your business and a plan to deploy the first one in 2–4 weeks.")}
+                {t("smallBusinessPage.cta.text", "In 3 days our founder sends you a written list of the top 5 automation opportunities in your business, with a plan and a quote. No cost, no commitment.")}
               </p>
               <ul className="mx-auto mb-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-white/60">
-                {["Free audit, no credit card", "Live in 2–4 weeks", "Managed for you every month"].map((item, i) => t(`smallBusinessPage.cta.points.${i}`, item)).map((item) => (
+                {["Free audit, no credit card", "Done by the founder, not a sales team", "You own what we build"].map((item, i) => t(`smallBusinessPage.cta.points.${i}`, item)).map((item) => (
                   <li key={item} className="flex items-center gap-1.5">
                     <Check className="h-4 w-4 text-secondary" aria-hidden="true" /> {item}
                   </li>
                 ))}
               </ul>
               <Button size="lg" className="rounded-full bg-white px-7 text-slate-900 hover:bg-white/90 focus-visible:ring-offset-[#020817]" onClick={() => openModal()}>
-                {t("smallBusinessPage.cta.button", "Book a free AI audit")} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                {t("smallBusinessPage.cta.button", "Get my free AI audit")} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
               </Button>
             </div>
           </section>

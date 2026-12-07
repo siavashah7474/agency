@@ -4,60 +4,60 @@
       "systems": "Sistemler"
     },
     "cta": {
-      "book": "Demo talep edin",
+      "audit": "Ücretsiz AI analizinizi alın",
       "whatsapp": "WhatsApp'tan yazın"
     },
     "hero": {
       "partOf": "Yakalama sisteminin bir parçası",
-      "eyebrow": "Klinikler için WhatsApp AI · Amsterdam · İstanbul",
-      "title": "Uluslararası hasta taleplerini",
-      "titleHighlight": "geciken yanıtlar yüzünden kaybetmeyin",
-      "lead": "Sizin için kurulan ve yönetilen, yapay zekâ destekli WhatsApp sistemi: uluslararası hasta taleplerini 3 saniyenin altında yanıtlar, nitelikli talepleri ayırır ve 7/24, 40+ dilde daha fazla konsültasyon randevusu oluşturur.",
+      "eyebrow": "WhatsApp AI · Küçük ve yerel işletmeler için",
+      "title": "Müşterilerinizi",
+      "titleHighlight": "yanıtsız kalan WhatsApp mesajları yüzünden kaybetmeyin",
+      "lead": "Kendi WhatsApp Business numaranızda çalışan bir yapay zekâ asistanı. Gece gündüz, 40+ dilde hemen yanıt verir, sizin soracağınız nitelendirme sorularını sorar, randevuyu takviminize kaydeder ve gerektiğinde konuşmayı bir kişiye devreder. Kurucumuz sistemi sizin için kurar ve yönetir; ilk adım ücretsiz bir yapay zekâ analizidir.",
       "trust": [
-        "48 saat içinde WhatsApp'ınızda yayında",
-        "3 saniyenin altında yanıt",
-        "40+ dil",
-        "GDPR'a uygun"
+        "3 günde ücretsiz yapay zekâ analizi",
+        "Kurucu tarafından kurulur ve yönetilir",
+        "40+ dilde yanıt",
+        "Kendi WhatsApp Business numaranızda"
       ],
       "trustLabel": "Temel bilgiler",
       "seeHow": "Nasıl çalıştığını görün",
       "chat": {
-        "ariaLabel": "Örnek WhatsApp konuşması: bir hasta saat 03:42'de saç ekimini soruyor ve yapay zekâ anında yanıt veriyor.",
-        "clinicName": "İstanbul Saç Kliniği",
+        "ariaLabel": "Örnek WhatsApp konuşması: bir müşteri saat 21:42'de bir diş muayenehanesinden kontrol randevusu istiyor ve yapay zekâ hemen yanıt veriyor.",
+        "businessName": "Örnek Diş Muayenehanesi",
         "online": "Çevrimiçi",
-        "patientMsg": "Merhaba, saç ekimiyle ilgileniyorum. Fiyatı nedir?",
-        "aiMsg1": "Merhaba! Bize ulaştığınız için teşekkürler. Ben İstanbul Saç Kliniği'nin yapay zekâ asistanıyım.",
-        "aiMsg2": "Fiyatı, vakanızı inceledikten sonra tıbbi ekibimiz netleştirir. Bunu hazırlamak için birkaç kısa soru sorabilir miyim?",
-        "aiTyping": "Yapay zekâ anında yanıt veriyor...",
-        "time": "03:42",
-        "caption": "Temsili örnektir. Klinik gerçek bir müşterimiz değildir."
+        "customerMsg": "Merhaba, bu hafta kontrol randevusu alabilir miyim? Mümkünse 17:00'den sonra.",
+        "aiMsg1": "Merhaba, mesajınız için teşekkürler. Ben Örnek Diş Muayenehanesi'nin yapay zekâ asistanıyım.",
+        "aiMsg2": "Bize ilk gelişiniz mi? Perşembe 17:30 veya cuma 17:15 boş; isterseniz randevunuzu hemen oluşturabilirim.",
+        "aiTyping": "Yapay zekâ hemen yanıt veriyor...",
+        "time": "21:42",
+        "caption": "Temsili örnektir, gerçek bir müşteri değildir."
       }
     },
     "problem": {
       "eyebrow": "Sorun",
-      "title": "Klinikler uluslararası hasta taleplerini neden kaybediyor",
-      "lead": "Uluslararası hasta taleplerini yönetmek zamana karşı bir yarıştır. Hastalar başka saat dilimlerinden yazdığında kliniğiniz çoğu zaman kapalıdır.",
+      "title": "Küçük işletmeler WhatsApp'tan gelen talepleri neden kaybediyor",
+      "lead": "Müşteriler kendilerine uygun olduğunda yazar: akşam, hafta sonu ya da siz başka biriyle ilgilenirken. Yanıt alamazlarsa bir sonraki işletmeye yazarlar.",
       "items": [
         {
-          "title": "Saat dilimi engelleri",
-          "description": "Ekibiniz uyurken talepler saatlerce yanıtsız bekler."
+          "title": "Mesai dışı mesajlar",
+          "description": "Akşam veya hafta sonu gelen talepler, biri işe dönene kadar bekler."
         },
         {
           "title": "Geciken yanıtlar",
-          "description": "Geciken yanıtlar, ilgili hastaları soğuk taleplere dönüştürür."
+          "description": "Siz yanıt verene kadar müşteri başka bir yerden randevu almış olabilir."
         },
         {
-          "title": "Koordinatörlerin aşırı yükü",
-          "description": "Ekibiniz ciddi hastalara odaklanmak yerine nitelikli olmayan talepleri elle ayıklamaya değerli zaman harcar."
+          "title": "Zaten yoğun bir ekip",
+          "description": "Ekibiniz fiyat, çalışma saatleri ve müsaitlikle ilgili aynı soruları başka işlerin arasında tek tek elle yanıtlar."
         },
         {
           "title": "Kaçırılan takipler",
-          "description": "Otomasyon olmadan potansiyel hastalar gözden kaçar."
+          "description": "Biri sorar, siz yanıtlarsınız, karşı taraf sessizleşir ve kimsenin yeniden yazacak vakti olmaz."
         }
       ],
       "paragraphs": [
-        "WhatsApp, Türkiye, Körfez ülkeleri ve Avrupa'nın birçok yeri dahil pek çok pazarda hastaların kullandığı ana kanaldır. Ancak WhatsApp'a 7/24 personel ayırmak pahalıdır ve kaçırılan her mesaj, kaçırılan bir hasta demektir.",
-        "Gece 23:00'te yazıp ertesi sabaha kadar yanıt alamayan bir hasta, çoğu zaman çoktan başka kliniklere de ulaşmıştır. Genellikle ilk yanıt veren klinik konuşmayı kazanır."
+        "Birçok müşteri için WhatsApp'tan yazmak aramaktan daha kolaydır. Ancak küçük bir ekip telefonu gece gündüz takip edemez ve yanıtsız kalan bir mesaj, geri gelmeyebilecek bir taleptir.",
+        "Gece 23:00'te yazıp ertesi sabaha kadar yanıt alamayan biri, çoğu zaman o arada başka bir işletmeye de yazmıştır. Hemen gönderilen, işe yarar bir ilk yanıt konuşmayı sizde tutar."
       ],
       "quote": "Bu bir personel hatası değil. Bu bir",
       "quoteHighlight": "sistem sınırlaması",
@@ -65,47 +65,47 @@
     },
     "solution": {
       "eyebrow": "Çözüm",
-      "title": "WhatsApp'ta hasta kazanımını otomatikleştirin",
-      "lead": "Medikal turizm için tasarlanmış, yapay zekâ destekli özel bir WhatsApp sistemi kuruyoruz. Gelen her mesajı ulaştığı anda, hastanın dilinde ve günün her saatinde yönetir.",
+      "title": "Kendi WhatsApp numaranızda bir yapay zekâ asistanı",
+      "lead": "WhatsApp Business numaranıza bir yapay zekâ asistanı bağlar ve onu hizmetlerinize, fiyatlarınıza ve çalışma saatlerinize göre kurarız. Gelen her mesajı ulaştığı anda, müşterinin dilinde, gece gündüz yanıtlar.",
       "items": [
         {
-          "title": "Anında yanıt verir",
-          "description": "Saat dilimi ne olursa olsun her talebe 7/24, 3 saniyenin altında yanıt."
+          "title": "Hemen yanıt verir",
+          "description": "Her mesaj gece gündüz hemen yanıt alır; akşamlar, hafta sonları ve tatiller dahil."
         },
         {
-          "title": "Otomatik ön değerlendirme",
-          "description": "Hastaları tedavi türüne, bütçeye ve zamanlamaya göre ayırır ve her talebi puanlar."
+          "title": "Sık sorulan soruları yanıtlar",
+          "description": "Fiyatlar, çalışma saatleri, hizmetler, adres: bize verdiğiniz bilgilere göre yanıtlanır."
         },
         {
-          "title": "Akıllı takip",
-          "description": "Yanıt vermeyi bırakan hastalarla otomatik olarak yeniden iletişime geçer."
+          "title": "Sizin nitelendirme sorularınızı sorar",
+          "description": "Randevu vermeden önce sizin soracaklarınızı sorar: müşterinin neye ihtiyacı olduğunu, hangi zamanın uygun olduğunu ve işletmenize özgü diğer ayrıntıları."
         },
         {
-          "title": "Değerli taleplerin yönlendirilmesi",
-          "description": "Yalnızca ciddi, nitelikli hastalar klinik ekibinize aktarılır."
+          "title": "Randevuyu oluşturur",
+          "description": "Kontroller, yer gösterme randevuları ve işler doğrudan takviminize kaydedilir."
         },
         {
-          "title": "Görsel yapay zekâ ile fotoğraf ön sınıflandırması",
-          "description": "Hasta fotoğrafları doktorlarınızın kurallarına göre sınıflandırılır ve incelemeye alınır. Asla teşhis koymaz."
+          "title": "Sohbet sessizleşince takip eder",
+          "description": "Müşteri yanıt vermeyi bırakırsa yeniden yazar. Müşteri yanıt verdiği veya randevu aldığı anda durur."
         },
         {
-          "title": "İnsana devir",
-          "description": "Tıbbi sorular, şikâyetler ve talimatlarının dışında kalan her şey bir özetle birlikte bir kişiye aktarılır."
+          "title": "Bir kişiye devreder",
+          "description": "Şikâyetler, alışılmadık talepler ve talimatlarının dışında kalan her şey, konuşmanın özetiyle birlikte ekibinize aktarılır."
         }
       ],
       "extrasTitle": "Ayrıca dahil",
       "extras": [
         {
-          "title": "Hastanın dilini algılar",
-          "description": "40+ dil arasından hastanın yazdığı dilde yanıt verir."
+          "title": "Müşterinin dilinde yanıt verir",
+          "description": "Müşterinin yazdığı dili algılar ve 40+ dil arasından o dilde yanıt verir."
         },
         {
           "title": "Sesli mesajları anlar",
           "description": "Sesli mesajlar yazıya dökülür ve diğer mesajlar gibi yanıtlanır."
         },
         {
-          "title": "Randevular takviminizde",
-          "description": "Konsültasyon randevuları doğrudan takviminize eklenir."
+          "title": "İşletmenize göre kurulur",
+          "description": "Hizmetlerinize, fiyatlarınıza ve çalışma saatlerinize göre kurulur; yayına girdikten sonra da sizin için yönetilir."
         },
         {
           "title": "Her konuşma görünür",
@@ -114,21 +114,21 @@
       ]
     },
     "guardrails": {
-      "eyebrow": "Tıbbi ve gizlilik güvenceleri",
+      "eyebrow": "Sınırlar ve gizlilik",
       "title": "Yapay zekâ ne yapar, ne asla yapmaz",
-      "lead": "Yapay zekâ bir doktor değil, bir ön büro görevlisidir. Hastaları ekibiniz için hazırlar; her tıbbi kararı sizin tıbbi ekibiniz verir.",
+      "lead": "Yapay zekâ bir ön büro gibi çalışır. Sizin belirlediğiniz kurallar içinde yanıtlar, sorar ve randevu oluşturur. Kararlar ekibinizde kalır.",
       "items": [
         {
-          "title": "Yalnızca ön değerlendirme ve kayıt",
-          "description": "Pratik soruları yanıtlar; tedavi ilgisini, bütçeyi, seyahat tarihlerini ve fotoğrafları toplar ve vakayı koordinatörleriniz için hazırlar."
+          "title": "Yalnızca yanıt, ön kayıt ve randevu",
+          "description": "Pratik soruları yanıtlar, ekibinizin ihtiyaç duyduğu bilgileri toplar ve randevuyu oluşturur. Yalnızca sizin verdiğiniz bilgi ve kurallarla çalışır."
         },
         {
-          "title": "Asla teşhis koymaz",
-          "description": "Asla teşhis koymaz, tedaviye uygunluğa karar vermez ve kesin fiyat söylemez. Fotoğraflar doktorlarınızın kurallarına göre sınıflandırılır ve her zaman tıbbi ekibiniz tarafından incelenir."
+          "title": "Sağlık alanında asla teşhis koymaz",
+          "description": "Diş ve tıp muayenehanelerinde, kliniklerde ve sağlıklı yaşam merkezlerinde yapay zekâ randevu planlamayı, hatırlatmaları ve rutin soruları üstlenir. Asla teşhis koymaz, asla tıbbi tavsiye vermez."
         },
         {
-          "title": "Tıbbi sorular bir kişiye gider",
-          "description": "Tıbbi sorular, şikâyetler ve talimatlarının dışında kalan her şey bir özetle birlikte doğrudan bir kişiye iletilir. Ekibiniz istediği sohbeti devralabilir."
+          "title": "Tıbbi olan her konu personelinize gider",
+          "description": "Tıbbi sorular, şikâyetler ve talimatlarının dışında kalan her şey bir özetle birlikte doğrudan bir kişiye iletilir. Ekibiniz istediği konuşmayı devralabilir."
         },
         {
           "title": "GDPR ve AB mevzuatına uygun veri işleme",
@@ -141,113 +141,66 @@
       "title": "4 adımlı basit bir süreç",
       "steps": [
         {
-          "title": "Sizin için kuruyoruz",
-          "description": "WhatsApp Business numaranızı bağlıyor, tüm sistemi başlangıçtan itibaren 48 saat içinde kurup eğitiyoruz. Sizin tarafınızda teknik bilgi gerekmez."
+          "title": "Ücretsiz yapay zekâ analizi",
+          "description": "Kurucumuz Sia Ahmadi, aramalarınızın ve mesajlarınızın bugün nasıl karşılandığını inceler. 3 gün içinde en önemli 5 otomasyon fırsatınızın yazılı listesini, bir plan ve bir teklifle birlikte alırsınız."
         },
         {
-          "title": "Hasta yazar",
-          "description": "Uluslararası bir hasta, günün herhangi bir saatinde kliniğinize WhatsApp'tan mesaj gönderir."
+          "title": "Sia sizin için kurar",
+          "description": "WhatsApp Business numaranızı bağlar ve yapay zekâyı hizmetlerinize, fiyatlarınıza ve çalışma saatlerinize göre kurar. Zaman planı teklifle birlikte gelir ve analizde ortaya çıkanlara bağlıdır. Sizin tarafınızda teknik bilgi gerekmez."
         },
         {
-          "title": "Yapay zekâ yanıtlar ve değerlendirir",
-          "description": "Yapay zekâ 3 saniyenin altında yanıt verir, temel soruları cevaplar, fotoğrafları sınıflandırır ve ön değerlendirme bilgilerini toplar."
+          "title": "Müşteri size yazar",
+          "description": "Günün hangi saati olursa olsun yapay zekâ hemen yanıt verir, sık sorulan soruları cevaplar ve sizin soracağınız nitelendirme sorularını sorar."
         },
         {
-          "title": "Ekibinize devir",
-          "description": "Nitelikli hastalar, konsültasyon randevusunu oluşturmak üzere koordinatörlerinize aktarılır. Ekibiniz her konuşmayı görür ve istediği an devreye girebilir."
+          "title": "Randevu oluşur ya da ekibinize devredilir",
+          "description": "Randevu takviminize kaydedilir. Bir kişinin ilgilenmesi gereken her konu özetle birlikte ekibinize aktarılır; ekibiniz istediği an devreye girebilir."
         }
       ]
     },
     "whoIsItFor": {
       "eyebrow": "Kimler için",
-      "title": "WhatsApp AI kliniğiniz için uygun mu?",
+      "title": "WhatsApp AI işletmeniz için uygun mu?",
       "designedForTitle": "Kimler için tasarlandı",
       "notForTitle": "Kimler için uygun değil",
       "designedFor": [
-        "Uluslararası hastalara aktif olarak hizmet veren medikal turizm klinikleri",
-        "WhatsApp'tan yoğun hasta talebi alan klinikler",
-        "Ek personel almadan, tamamen yönetilen bir hasta talebi değerlendirme sistemi isteyen klinik sahipleri"
+        "Müşterileri zaten WhatsApp'tan yazan işletmeler",
+        "Gün içinde, akşam ve hafta sonu gelen her mesaja yetişemeyen küçük ekipler",
+        "Ek personel almadan, sistemin kendileri için kurulup yönetilmesini isteyen işletme sahipleri"
       ],
       "notFor": [
-        "Uluslararası hastalarla çalışmayan klinikler",
-        "Yapılandırılmış otomasyon kullanmak istemeyen klinikler"
+        "Müşterileri WhatsApp kullanmayan işletmeler. SMS, cevapsız aramaya mesajla dönüş ve web sitesi sohbeti Yakalama sisteminin diğer parçalarıdır.",
+        "Her yanıtın bir kişi tarafından yazılmasını isteyen işletmeler"
       ],
       "other": {
-        "title": "Klinik değil misiniz? Aynı WhatsApp AI şu işletmelerde de çalışır",
+        "title": "Farklı işletmeler nasıl kullanıyor",
         "link": "Küçük işletmelere nasıl yardımcı oluyoruz",
         "items": [
           {
+            "industry": "Sağlık merkezleri",
+            "useCase": "Bir diş muayenehanesi kontrol randevularını oluşturur ve rutin soruları yanıtlar. Tıbbi olan her konu personele aktarılır."
+          },
+          {
             "industry": "Emlak ofisleri",
-            "useCase": "Her mülk talebine anında yanıt verin ve gösterimleri otomatik olarak planlayın."
+            "useCase": "Bir emlak danışmanı ilan taleplerini yanıtlar, bütçeyi ve zamanlamayı sorar ve yer gösterme randevusunu oluşturur."
           },
           {
-            "industry": "E-ticaret mağazaları",
-            "useCase": "Sipariş sorularını, iadeleri ve ürün desteğini WhatsApp'ta günün her saatinde yönetin."
-          },
-          {
-            "industry": "WhatsApp kullanan her işletme",
-            "useCase": "Ek personel olmadan her WhatsApp mesajını nitelikli bir talebe dönüştürün."
+            "industry": "Yerel işletmeler",
+            "useCase": "Bir tesisatçı ya da kuaför, ekip sahadayken veya müşteriyle ilgilenirken gelen mesajları yanıtlar ve randevuyu oluşturur."
           }
         ]
       }
     },
-    "results": {
-      "eyebrow": "Sonuçlar",
-      "title": "Kliniklerin bekleyebileceği sonuçlar",
-      "lead": "WhatsApp AI yayına girdiği andan itibaren her uluslararası talep yanıt alır ve ciddi hastalar koordinatörlerinize ulaşır.",
-      "stats": [
-        {
-          "value": "< 3 sn",
-          "label": "Yanıt süresi",
-          "description": "Her hasta gece ya da gündüz anında yanıt alır"
-        },
-        {
-          "value": "7/24",
-          "label": "Her zaman açık",
-          "description": "Saat dilimleri veya çalışma saatleri yüzünden kaçan talep yok"
-        },
-        {
-          "value": "40+",
-          "label": "Ayda kazanılan saat",
-          "description": "Ekibiniz için daha az manuel mesajlaşma"
-        },
-        {
-          "value": "+%60",
-          "label": "Daha fazla konsültasyon randevusu",
-          "description": "Nitelikli talepler doğrudan randevuya ilerlediğinde kliniklerin bekleyebileceği artış"
-        }
-      ],
-      "note": "Rakamlar, sistem yayına girdikten sonra kliniklerin bekleyebileceği sonuçları gösterir; garanti edilen sonuçlar değildir."
-    },
     "pricing": {
       "eyebrow": "Fiyatlar",
-      "title": "Şeffaf fiyatlandırma",
-      "recommended": "Önerilen",
-      "setup": "€1.399 tek seferlik kurulum",
-      "perMonth": "/ay",
-      "everythingInEssential": "Essential'daki her şey",
-      "essentialFeatures": [
-        "WhatsApp numaranızda 7/24 yapay zekâ yanıtları",
-        "Otomatik hasta ön değerlendirmesi",
-        "Akıllı takip dizileri",
-        "Nitelikli taleplerin ekibinize devri",
-        "40+ dilde yanıt"
+      "title": "Fiyat, ücretsiz yapay zekâ analizinden sonra teklif olarak verilir",
+      "lead": "Analiz, hangi sistemlerin size gerçekten zaman kazandıracağını gösterir; teklif yalnızca bunları kapsar. Karar vermeden önce toplam fiyatı görürsünüz.",
+      "points": [
+        "3 günde ücretsiz yapay zekâ analizi; kurucumuz Sia Ahmadi bizzat yapar",
+        "En önemli 5 otomasyon fırsatınızın yazılı listesi, bir plan ve bir teklifle birlikte",
+        "Kredi kartı yok, taahhüt yok"
       ],
-      "proFeatures": [
-        "3 WhatsApp numarasına kadar",
-        "Haftalık raporlama paneli",
-        "Size özel müşteri temsilcisi"
-      ],
-      "guarantee": "Sistemin kliniğinizi öğrenmesi için asgari süre 3 aydır. İlk 30 gününüzde en az 3 nitelikli hasta talebi oluşturmazsa ilk ayınızın ücretini, hiçbir soru sormadan iade ederiz.",
-      "roi": "Tek bir ek uluslararası hasta rezervasyonu aylık ücretin tamamını karşılar.",
-      "roiSub": "Medikal turizmde tipik işlem değeri: €3.000–€15.000.",
-      "note": "Sistem, tek bir ek hasta koordinatörü işe almanın maliyetinin çok altında 7/24 çalışır.",
       "setupNote": "Tüm sistemi sizin için kurar ve yapılandırırız. Teknik bilgi gerekmez."
-    },
-    "founding": {
-      "badge": "Kurucu müşteri: kurulum ücreti alınmaz",
-      "spots": "Kurucu müşteri teklifi: {{spotsTotal}} yerden {{spotsLeft}} tanesi kaldı",
-      "waived": "{{setupFee}} kurulum ücreti, ilk {{spotsTotal}} WhatsApp AI kliniğimizden alınmaz."
     },
     "work": {
       "eyebrow": "Çalışmalarımız",
@@ -269,8 +222,8 @@
     "founder": {
       "imageAlt": "Webimot Agency'nin kurucusu Sia Ahmadi",
       "eyebrow": "Kurucuyla tanışın",
-      "title": "Hasta taleplerini bizzat yanıtlamış biri tarafından geliştirildi",
-      "bio": "Webimot'u Ocak 2025'te kurdum ve işi kendim yapıyorum: web siteleri, CRM'ler, reklam kampanyaları, arama optimizasyonu ve n8n, OpenAI API ve WhatsApp Cloud API ile geliştirdiğim yapay zekâ ajanları. 2021'den beri İstanbul'da uluslararası hasta tedavi eden kliniklerde satış ve pazarlama alanında çalışıyorum; Kasım 2023'ten beri de Dr. Görkem Atsal Kliniği'nde serbest satış ve pazarlama uzmanı olarak görev yapıyorum. Webimot'un WhatsApp AI'ı, bu talepleri bizzat yanıtlarken keşke olsaydı dediğim çözüm.",
+      "title": "Talepleri bizzat yanıtlamış biri tarafından geliştirildi",
+      "bio": "Webimot'u Ocak 2025'te kurdum ve işi kendim yapıyorum: analizi, kurulumu ve yayına geçişi. Yapay zekâ ajanlarını n8n, OpenAI API ve WhatsApp Cloud API ile geliştiriyorum. 2021'den beri İstanbul'daki özel kliniklerde satış ve pazarlama alanında çalışıyorum; Kasım 2023'ten beri de Dr. Görkem Atsal Kliniği'nde serbest satış ve pazarlama uzmanı olarak görev yapıyorum. WhatsApp AI, bu talepleri bizzat yanıtlarken keşke olsaydı dediğim çözüm.",
       "facts": [
         {
           "label": "2021'den beri klinik satış ve pazarlama",
@@ -298,43 +251,43 @@
       "items": [
         {
           "question": "WhatsApp AI tam olarak ne yapar?",
-          "answer": "Webimot'un WhatsApp AI'ı, medikal turizm klinikleri için sizin adınıza kurulan ve yönetilen bir yapay zekâ ajanıdır. WhatsApp'tan gelen her hasta talebine 7/24, 3 saniyenin altında yanıt verir, talepleri tedavi türüne, bütçeye ve zamanlamaya göre değerlendirir ve ciddi hastaları doğrudan ekibinize yönlendirir; böylece hiçbir randevu kaçmaz."
+          "answer": "Kendi WhatsApp Business numaranızda çalışan, Webimot'un sizin için kurduğu ve yönettiği bir yapay zekâ asistanıdır. Her mesaja gece gündüz hemen yanıt verir, sık sorulan soruları cevaplar, sizin soracağınız nitelendirme sorularını sorar, randevuyu takviminize kaydeder ve gerektiğinde konuşmayı bir kişiye devreder."
         },
         {
           "question": "Yapay zekâ kendi WhatsApp numaramızda mı çalışıyor?",
-          "answer": "Evet. Yapay zekâyı kliniğinizin mevcut WhatsApp Business numarasına bağlarız; böylece hastalar zaten bildikleri numaraya yazmaya devam eder. Ekibiniz her konuşmayı görür ve istediği an devralabilir."
+          "answer": "Evet. Yapay zekâyı mevcut WhatsApp Business numaranıza bağlarız; böylece müşterileriniz zaten bildikleri numaraya yazmaya devam eder. Ekibiniz her konuşmayı görür ve istediği an devralabilir."
         },
         {
           "question": "Ne kadar hızlı başlayabiliriz?",
-          "answer": "WhatsApp AI, başlangıçtan itibaren 48 saat içinde yayında olur. Kurulumun tamamını biz yaparız: siz yalnızca kliniğiniz, işlemleriniz, fiyatlarınız ve sık sorulan sorularınız hakkında birkaç soruyu yanıtlarsınız."
+          "answer": "Süreç, 3 gün süren ücretsiz yapay zekâ analiziyle başlar. Kurulumun ne kadar süreceği analizde ortaya çıkanlara bağlıdır; bu yüzden zaman planını, herhangi bir taahhüde girmeden önce teklifle birlikte alırsınız. Kurulumu biz yaparız: siz yalnızca hizmetleriniz, fiyatlarınız, çalışma saatleriniz ve sık sorulan sorularınız hakkında birkaç soruyu yanıtlarsınız."
         },
         {
           "question": "Hangi dilleri destekliyor?",
-          "answer": "İlk mesajdan otomatik olarak algılanan 40+ dil. Medikal turizm klinikleri için en yaygın olanlar İngilizce, Almanca, Felemenkçe, Arapça, Fransızca, Rusça ve Türkçedir. Hastalar kendi dillerinde yazar ve doğal, doğru bir yanıt alır."
+          "answer": "İlk mesajdan otomatik olarak algılanan 40+ dil. Müşterileriniz kendi dillerinde yazar ve aynı dilde doğal bir yanıt alır."
         },
         {
-          "question": "Hasta ön değerlendirmesi nasıl çalışır?",
-          "answer": "Yapay zekâ, hastanın istediği tedavi, bütçe aralığı ve seyahat zamanlaması hakkında yapılandırılmış takip soruları sorar. Yalnızca kriterlerinizi karşılayan hastalar ekibinize iletilir; bu da saatlerce süren manuel yazışmayı ortadan kaldırır."
+          "question": "Nitelendirme nasıl çalışır?",
+          "answer": "Yapay zekâ, randevu vermeden önce sizin soracağınız soruları sorar. Bir emlak danışmanı bütçeyi ve zamanlamayı, bir tesisatçı işi ve adresi, bir diş muayenehanesi ilk geliş olup olmadığını sorabilir. Yanıtlar randevuyla birlikte ekibinize ulaşır; böylece karşılıklı yazışma azalır."
         },
         {
-          "question": "Fotoğraf ön değerlendirmesi nasıl çalışır ve tıbbi açıdan güvenli midir?",
-          "answer": "Hastalar bugün olduğu gibi fotoğraflarını WhatsApp'tan gönderir. Yapay zekâ bu fotoğrafları doktorlarınızın belirlediği kurallara göre (örneğin greft aralığı) sınıflandırır ve ön değerlendirmeden geçirir; böylece koordinatörleriniz ve doktorlarınız ham bir sohbet yerine hazırlanmış bir vaka görür. Asla teşhis koymaz, tedaviye uygunluğa karar vermez ve kesin fiyat söylemez: bunlar her zaman tıbbi ekibinizden gelir."
+          "question": "Randevu oluşturma nasıl çalışır?",
+          "answer": "Yapay zekâ takviminize bağlıdır. Müsait olarak işaretlediğiniz saatleri önerir ve randevuyu takvime kaydeder. Bir talep kurallarınıza uymuyorsa ekibinize aktarılır."
         },
         {
-          "question": "Yapay zekâ tıbbi tavsiye veriyor mu?",
-          "answer": "Hayır. Yapay zekâ bir doktor değil, bir ön büro görevlisidir. Pratik soruları yanıtlar; tedavi ilgisini, bütçeyi, seyahat tarihlerini ve fotoğrafları toplar ve vakayı koordinatörleriniz için hazırlar. Tıbbi sorular bir özetle birlikte bir kişiye devredilir."
+          "question": "Bir sağlık merkeziyiz. Yapay zekâ tıbbi tavsiye veriyor mu?",
+          "answer": "Hayır. Sağlık alanında yapay zekâ randevu planlamayı, hatırlatmaları ve rutin soruları üstlenir. Tıbbi olan her konu, konuşmanın özetiyle birlikte personelinize aktarılır. Asla teşhis koymaz."
         },
         {
-          "question": "Hasta verilerimiz güvende ve GDPR'a uygun mu?",
-          "answer": "Evet. Konuşmalar ve fotoğraflar şifrelenir, AB veri koruma kurallarına (GDPR) göre işlenir ve asla üçüncü taraflarla paylaşılmaz veya herkese açık modelleri eğitmek için kullanılmaz. Hasta verileri WhatsApp Business hesabınızda ve kendi sistemlerinizde kalır."
+          "question": "Müşteri verilerimiz güvende ve GDPR'a uygun mu?",
+          "answer": "Evet. Konuşmalar şifrelenir, AB veri koruma kurallarına (GDPR) göre işlenir ve asla üçüncü taraflarla paylaşılmaz veya herkese açık modelleri eğitmek için kullanılmaz. Müşteri verileri WhatsApp Business hesabınızda ve kendi sistemlerinizde kalır."
         },
         {
           "question": "Maliyeti nedir?",
-          "answer": "Essential, €1.399 tek seferlik kurulum artı aylık €599'dur. 3 WhatsApp numarasına kadar, haftalık raporlama paneli ve size özel müşteri temsilcisi içeren Pro ise aylık €999'dur. Kurucu müşteri teklifi: {{setupFee}} kurulum ücreti, ilk {{spotsTotal}} WhatsApp AI kliniğimizden alınmaz ({{spotsTotal}} yerden {{spotsLeft}} tanesi kaldı). Tek bir ek uluslararası rezervasyon (genellikle €3.000–€15.000) aylık ücreti karşılar."
+          "answer": "Fiyat, ücretsiz yapay zekâ analizinden sonra teklif olarak verilir. Analiz, hangi sistemlerin size gerçekten zaman kazandıracağını gösterir; teklif yalnızca bunları kapsar, böylece karar vermeden önce toplam maliyeti görürsünüz. Analizin kendisi ücretsizdir ve devam etme zorunluluğunuz yoktur."
         },
         {
-          "question": "Asgari süre var mı, sistem işe yaramazsa ne olur?",
-          "answer": "Sistemin kliniğinizi öğrenmesi için zaman tanımak amacıyla 3 ay asgari süre istiyoruz. İlk 30 gününüzde en az 3 nitelikli hasta talebi oluşturmazsa ilk ayınızın ücretini iade ederiz."
+          "question": "İşi kim yapıyor?",
+          "answer": "Webimot'un kurucusu Sia Ahmadi. Analizi, kurulumu ve yayına geçişi bizzat yapar ve sonrasında da muhatabınız o olur; böylece işletmenizi tanıyan tek bir kişiyle çalışırsınız."
         }
       ]
     },
@@ -346,38 +299,38 @@
       "lang": "Yazılar İngilizcedir.",
       "posts": [
         {
-          "category": "Talep yönetimi",
-          "title": "Saç Ekimi Klinikleri Uluslararası Talepleri Neden Kaybediyor (ve Nasıl Çözülür)",
-          "description": "Uluslararası hastalar bir klinik seçmeden önce birçok kliniğe yazar. Kliniğiniz dakikalar içinde yanıt vermezse talep kaybolur. Çözümü burada."
+          "category": "Sağlık",
+          "title": "2026'da Diş Klinikleri için Yapay Zekâ: Hasta Yolculuğunu İlk Talepten Kontrol Çağrısına Kadar Otomatikleştirmek",
+          "description": "Bir diş muayenehanesinin ilk WhatsApp talebinden randevuya ve kontrol çağrısına kadar neleri otomatikleştirebileceği."
         },
         {
-          "category": "Klinik otomasyonu",
-          "title": "Medikal Turizm için WhatsApp Otomasyonu: Klinikler Daha Fazla Personel Olmadan Nasıl Daha Fazla Konsültasyon Alır",
-          "description": "Medikal turizm kliniklerinin WhatsApp otomasyonuyla talepleri nasıl değerlendirdiği, 7/24 takip yaptığı ve daha fazla talebi konsültasyona dönüştürdüğü."
+          "category": "Emlak",
+          "title": "2026'da Emlak Danışmanları için Yapay Zekâ: 21:40'ta Gelen Portal Talebi Testi",
+          "description": "Saat 21:40'ta gelen bir ilan talebine, yanıt veren, alıcıyı nitelendiren ve yer gösterme randevusunu oluşturan bir yapay zekâ asistanı varken ve yokken ne olduğu."
         },
         {
-          "category": "Operasyon",
-          "title": "Uluslararası Hastalar Otomatik Olarak Nasıl Değerlendirilir (Daha Fazla Personel Almadan)",
-          "description": "Uluslararası hasta taleplerini otomatik olarak değerlendirmek için sistematik bir yaklaşım; böylece koordinatörleriniz yalnızca ciddi hastalarla konuşur."
+          "category": "Küçük işletme",
+          "title": "2026'da Küçük İşletmeler için Yapay Zekâ Otomasyonu: İlk Otomatikleştirilecek 10 İş",
+          "description": "Küçük bir işletme yapay zekâ otomasyonuna nereden başlayabilir: önce taleplere yanıt, takip ve faturalar; ayrıca nelerin atlanabileceği."
         }
       ]
     },
     "demo": {
       "eyebrow": "Başlayın",
-      "title": "Uluslararası hasta iletişiminizi profesyonelleştirin",
-      "text": "Kaçırılan talepleri ve geciken yanıtları ortadan kaldırın. Kendi WhatsApp numaranızda 30 dakikalık bir demo talep edin: gerçek bir hasta talebi gönderin ve yapay zekânın bunu hastanın dilinde yanıtlamasını izleyin. Hiçbir taahhüt yok.",
+      "title": "Ücretsiz bir yapay zekâ analiziyle başlayın",
+      "text": "Kurucumuz Sia Ahmadi, 3 gün içinde aramalarınızın ve mesajlarınızın bugün nasıl karşılandığını inceler ve size en önemli 5 otomasyon fırsatınızın yazılı listesini, bir plan ve bir teklifle birlikte gönderir. Kredi kartı yok, taahhüt yok.",
       "benefits": [
         {
-          "title": "Hızlı kurulum",
-          "description": "48 saat içinde WhatsApp'ınızda yayında"
+          "title": "3 günde ücretsiz yapay zekâ analizi",
+          "description": "En önemli 5 otomasyon fırsatınız, yazılı olarak"
         },
         {
-          "title": "Teknik bilgi gerekmez",
-          "description": "Kurulumun tamamını sizin için biz yaparız"
+          "title": "Kurucuyla çalışırsınız",
+          "description": "Analizi, kurulumu ve yayına geçişi Sia bizzat yapar"
         },
         {
-          "title": "GDPR'a uygun",
-          "description": "Hasta verileriniz güvende ve korunur"
+          "title": "Kredi kartı yok, taahhüt yok",
+          "description": "Karar vermeden önce planı ve teklifi görürsünüz"
         }
       ]
     },
@@ -386,7 +339,8 @@
       "playLabel": "WhatsApp AI demo videosunu oynat (YouTube yüklenir)",
       "closeLabel": "Videoyu kapat",
       "iframeTitle": "WhatsApp AI demo videosu",
-      "regionLabel": "Demo videosu"
+      "regionLabel": "Demo videosu",
+      "caption": "Demo videosu bir klinik örneğini gösterir. Asistanınız kendi işletmenize göre kurulur."
     }
   }
 }

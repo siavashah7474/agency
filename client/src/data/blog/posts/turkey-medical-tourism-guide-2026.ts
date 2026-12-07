@@ -71,7 +71,7 @@ The volume of international enquiries is a gift, but it creates an operational p
 - Most enquiries require the same qualification questions before a consultation can be offered
 - A large share of enquiries are low-intent and need filtering before coordinator time is spent
 
-Clinics that solve this, typically through AI-powered WhatsApp automation, can expect around 60% more booked consultations without adding staff (not guaranteed), simply because they stop losing leads to slow responses and language barriers.
+Clinics that solve this, typically through AI-powered WhatsApp automation, stop losing leads to slow responses and language barriers, without adding staff.
 
 ## What the Best Turkish Clinics Are Doing to Win
 
@@ -85,7 +85,7 @@ The top-performing clinics in Istanbul share a consistent operational playbook:
 
 If your clinic is receiving international enquiries but not converting them at the rate you expect, the problem is very often in the response layer, not marketing.
 
-Webimot helps Turkish medical tourism clinics automate WhatsApp responses, pre-qualify leads in 40+ languages, and hand off only serious patients to your coordinators. The AI replies in under 3 seconds, passes every medical question to your team, and is live within 48 hours after onboarding, with no technical work from your team. [See how Webimot's WhatsApp AI Agent works](/products/whatsapp-ai) or [book a free consultation](/contact).
+Webimot builds AI automation for small businesses, healthcare centers, real estate agencies and local businesses. For a clinic like the ones in this guide, its WhatsApp AI answers WhatsApp messages, pre-qualifies leads in 40+ languages, and hands off only serious patients to your coordinators. The AI replies right away, passes every medical question to your team, and needs no technical work from your side. [See how Webimot's WhatsApp AI Agent works](/products/whatsapp-ai) or [get your free AI audit](/contact): in 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote, and no commitment.
 
 Related reading: [Turkey vs Thailand vs Dubai: Best Medical Tourism Destinations in 2026](/blog/best-medical-tourism-destinations-turkey-thailand-dubai), [Why Hair Transplant Clinics Lose International Leads](/blog/why-clinics-lose-international-leads), [WhatsApp Automation for Medical Tourism](/blog/whatsapp-automation-medical-tourism) and, for the procedure-by-procedure view, [AI Assistants for Plastic Surgery and Hair Transplant Clinics in Turkey](/blog/ai-assistant-plastic-surgery-turkey-guide).
 `;

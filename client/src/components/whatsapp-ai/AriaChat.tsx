@@ -4,10 +4,11 @@ import { useTranslation } from "react-i18next";
 import { useDir } from "@/i18n/useDir";
 
 // Aria: the site's one chat, a guided lead chat (no AI, no API key). Three quick questions,
-// then contact details. The lead is emailed to the team through the same /api/contact endpoint
-// as the contact form, and the visitor can continue on WhatsApp with their answers prefilled.
-// Clinic pages ask the clinic questions ("clinic"); every other page asks about the business
-// in general ("general").
+// then contact details, to request the free AI audit. The lead is emailed to the team through
+// the same /api/contact endpoint as the contact form, and the visitor can continue on WhatsApp
+// with their answers prefilled. The WhatsApp AI and clinics pages ask about enquiries on
+// WhatsApp and the phone (variant "clinic", the name App.tsx passes); every other page asks
+// about the business in general ("general").
 
 const WHATSAPP_NUMBER = "31628753175";
 
@@ -19,27 +20,31 @@ const SCRIPTS = {
   clinic: {
     // Translation keys stay where they were before the general script existed.
     keys: "aria",
-    welcome: "Hi! I'm Aria. Answer three quick questions and our team will show you the WhatsApp AI working on your own clinic's enquiries.",
+    welcome: "Hi, I'm Aria. Answer three quick questions about your enquiries to request your free AI audit. Sia, our founder, does the audit himself.",
     questions: [
-      { id: "clinic", text: "What kind of clinic do you run?", options: ["Hair transplant", "Dental", "Cosmetic surgery", "IVF / fertility", "Other"] },
+      {
+        id: "clinic",
+        text: "What kind of business do you run?",
+        options: ["Dental or medical practice", "Aesthetic clinic or wellness center", "Real estate agency", "Home services", "Salon or studio", "Other"],
+      },
       {
         id: "challenge",
-        text: "What is your biggest challenge with international patient enquiries?",
-        options: ["Slow replies", "Too many unqualified leads", "No follow-up", "Too many languages", "Something else"],
+        text: "What is your biggest challenge with customer enquiries?",
+        options: ["Slow replies", "Too many unqualified enquiries", "No follow-up", "Messages outside opening hours", "Something else"],
       },
-      { id: "volume", text: "Roughly how many international enquiries do you get per month?", options: VOLUME_OPTIONS },
+      { id: "volume", text: "Roughly how many enquiries do you get per month?", options: VOLUME_OPTIONS },
     ],
     // English labels are what the team receives; the visitor sees the translated ones.
-    summaryLabels: ["Clinic type", "Biggest challenge", "Enquiries per month"],
-    askContact: "Thanks. Where can we reach you? We reply within a few hours with times for a 30-minute demo.",
-    company: "Clinic name",
-    submit: "Request my demo",
-    leadTitle: "Lead from the Aria chat (clinic questions)",
-    whatsappIntro: "Hi, I'd like a demo of the WhatsApp AI.",
+    summaryLabels: ["Business type", "Biggest challenge", "Enquiries per month"],
+    askContact: "Thanks. Where can we reach you? Sia will reply with the next steps for your free AI audit.",
+    company: "Business name",
+    submit: "Request my free AI audit",
+    leadTitle: "Lead from the Aria chat (WhatsApp AI and clinics pages)",
+    whatsappIntro: "Hi, I'd like a free AI audit. I'm interested in the WhatsApp AI.",
   },
   general: {
     keys: "aria.general",
-    welcome: "Hi! I'm Aria. Answer three quick questions and our team will tell you which system would pay back fastest for your business.",
+    welcome: "Hi, I'm Aria. Answer three quick questions to request your free AI audit. Sia, our founder, does the audit himself.",
     questions: [
       { id: "business", text: "What kind of business do you run?", options: ["Clinic or healthcare", "Real estate", "Service business", "Online shop", "Other"] },
       {
@@ -50,9 +55,9 @@ const SCRIPTS = {
       { id: "volume", text: "Roughly how many enquiries do you get per month?", options: VOLUME_OPTIONS },
     ],
     summaryLabels: ["Business type", "Wants to fix", "Enquiries per month"],
-    askContact: "Thanks. Where can we reach you? We reply within a few hours with times for a free 30-minute call.",
+    askContact: "Thanks. Where can we reach you? Sia will reply with the next steps for your free AI audit.",
     company: "Business name",
-    submit: "Request my free call",
+    submit: "Request my free AI audit",
     leadTitle: "Lead from the Aria chat (general questions)",
     whatsappIntro: "Hi, I'd like a free AI audit for my business.",
   },
@@ -185,7 +190,7 @@ export default function AriaChat({ variant = "general" }: { variant?: Variant })
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold leading-none">Aria</p>
-              <p className="mt-1 text-xs opacity-80">{t(`${script.keys}.subtitle`, variant === "clinic" ? "Webimot assistant · Book a demo in a minute" : "Webimot assistant · Free AI audit in a minute")}</p>
+              <p className="mt-1 text-xs opacity-80">{t(`${script.keys}.subtitle`, "Webimot assistant · Request your free AI audit")}</p>
             </div>
             <button
               type="button"
@@ -312,7 +317,7 @@ export default function AriaChat({ variant = "general" }: { variant?: Variant })
             {status === "sent" && (
               <div className="flex flex-col gap-3">
                 <AssistantLine>
-                  {t("aria.sent", "Got it, thank you! We have your details and will email you within a few hours. Want a faster answer? Continue on WhatsApp.")}
+                  {t("aria.sent", "Got it, thank you. We have your details and Sia will email you about your free AI audit. Want a faster answer? Continue on WhatsApp.")}
                 </AssistantLine>
                 <div className="flex flex-col gap-2 ps-9">
                   <p className="flex items-center gap-1.5 text-xs font-medium text-green-700">

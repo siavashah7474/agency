@@ -11,64 +11,70 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { useBookingModal } from "@/hooks/use-booking-modal";
 import { AUDIENCES, SYSTEMS, type SystemId } from "@/data/systemsData";
 import { caseStudies } from "@/data/caseStudiesData";
-import { FOUNDING_OFFER, foundingOfferBadge, foundingOfferSpots } from "@/data/foundingOffer";
 
 const CANONICAL = "https://webimot.com/clinics";
 const audience = AUDIENCES[0];
 
 const CHALLENGES = [
-  "Patients enquire at midnight from Germany, the UK or the Gulf and get no reply until the next morning. By then they have booked with a competitor.",
-  "Staff spend hours answering the same WhatsApp questions in English, Arabic, German and Russian.",
-  "Photos for hair transplants, veneers and cosmetic procedures are collected and sorted by hand: slow, inconsistent and costly.",
-  "Patients who asked for a quote never hear back a second time. There is no consistent follow-up system.",
-  "Intake forms, consent documents and invoices are typed in manually, and nobody knows how many enquiries actually became treatments.",
+  "The phone rings while the front desk is with a patient. The caller does not leave a message and books somewhere else.",
+  "Appointment requests arrive by WhatsApp, text and the website after closing time and wait until the next morning.",
+  "Staff answer the same questions about opening hours, services and how to prepare for a visit many times a day.",
+  "People who asked about a treatment and did not book never hear from the practice again. There is no consistent follow-up.",
+  "Intake forms and invoices are typed in by hand, and nobody knows how many enquiries actually became appointments.",
 ];
 
-// The four systems, applied to a clinic.
+// The four systems, applied to a healthcare center.
 const LADDER: Record<SystemId, { title: string; detail: string }> = {
   capture: {
-    title: "A patient enquiry on WhatsApp answered in Arabic, German or English, with photos collected for the doctor and the consultation booked.",
-    detail: "The AI agent runs on your clinic's own WhatsApp Business number. It detects the language, answers common questions about procedures and price ranges, collects the photos the patient sends for your doctors and books a video consultation straight into your calendar. Voice notes are transcribed too.",
+    title: "A missed call gets a text back, the appointment request is answered and the visit is booked into your calendar.",
+    detail: "The AI assistant runs on your practice's own WhatsApp or SMS number and on your website chat. It answers routine questions about opening hours, services and how to prepare for a visit, asks what the appointment is for and books it into your calendar. Anything medical goes to your staff.",
   },
   convert: {
-    title: "Follow-up for every patient who asked for a quote but did not book.",
-    detail: "Multi-step follow-up across WhatsApp, email and SMS, in the patient's language, until they book or opt out. Past enquiries already in your CRM or inbox are reactivated with personalised messages.",
+    title: "Follow-up for everyone who asked about a treatment and did not book.",
+    detail: "Multi-step follow-up across WhatsApp, email and SMS until the person books or opts out. Past patients already in your system can be contacted again with a personal message. It stops the moment someone replies.",
   },
   operate: {
-    title: "Intake forms, consent documents and invoices processed by AI, not by your front desk.",
-    detail: "Documents are read the day they arrive, the data goes into your patient system and your team gets a flag only when something is missing. Travel and appointment reminders go out automatically.",
+    title: "Intake forms and invoices processed by AI, not by your front desk.",
+    detail: "Documents are read the day they arrive, the data goes into your practice system and your team gets a flag only when something is missing. Appointment reminders go out automatically.",
   },
   measure: {
-    title: "A weekly report on enquiries, consultations and treatments.",
-    detail: "Every Monday: how many enquiries came in, by country and procedure, how many became consultations and treatments, response times and what to fix this week. Plain English, no dashboards.",
+    title: "A weekly report on enquiries and appointments.",
+    detail: "Every Monday: how many enquiries came in and through which channel, how many became appointments and what to fix this week. Plain English, no dashboards.",
   },
 };
 
 const FAQS = [
   {
-    question: "Does the AI run on our own WhatsApp number?",
-    answer: "Yes. We connect the AI to your clinic's existing WhatsApp Business number, so patients keep writing to the number they already know. Your team sees every conversation and can take over at any point.",
+    question: "Does the AI run on our own number?",
+    answer: "Yes. We connect it to your practice's existing WhatsApp Business or SMS number and your website chat, so patients keep writing to the number they already know. Your team sees every conversation and can take over at any point.",
   },
   {
     question: "Which languages does it handle?",
-    answer: "40+ languages, detected automatically from the first message. For medical tourism clinics the most common are English, German, Dutch, Arabic, French, Russian and Turkish. Replies, follow-ups and reports can each use a different language.",
+    answer: "40+ languages, detected automatically from the first message, so patients who prefer Spanish, Turkish, Arabic or another language are covered too.",
   },
   {
-    question: "How does photo pre-qualification work, and is it medically safe?",
-    answer: "Patients send photos on WhatsApp as they do today. The AI sorts and pre-qualifies them against rules your doctors define (for example graft range or treatment candidacy) so your coordinators and doctors see a prepared case, not a raw chat. It never gives a diagnosis, a treatment decision or a final price: those always come from your medical team, and any medical question is handed to a person.",
+    question: "Is it safe to use in a medical setting?",
+    answer: "The AI handles scheduling, reminders and routine questions such as opening hours and how to prepare for a visit. It never gives a diagnosis, treatment advice or the price of a treatment: those always come from your staff, and any medical question is handed to a person.",
   },
   {
     question: "How long does it take to go live?",
-    answer: "The WhatsApp AI is live within 48 hours of onboarding: you answer a few questions about your procedures, prices and FAQs and we do the full setup. Follow-up, operations and reporting are larger builds, added over the following 2–4 weeks.",
+    answer: "The free AI audit takes 3 days. How long the build takes depends on what the audit finds: one channel connected to your calendar is a much smaller job than all four systems. You get a timeline together with the quote, before you commit to anything.",
   },
   {
-    question: "What does it cost, and is there a minimum term?",
-    answer: "The WhatsApp AI for clinics is €1,399 one-time setup plus €599 a month (Essential), or €999 a month for Pro with up to 3 WhatsApp numbers and a weekly reporting dashboard. Founding client offer: the €1,399 setup fee is waived for our first 5 WhatsApp AI clinics, while spots last. We ask for a 3-month minimum so the system has time to learn your clinic. If it does not generate at least 3 qualified patient leads in your first 30 days, we refund your first month. The other systems are quoted after the free AI audit.",
+    question: "What does it cost?",
+    answer: "Pricing is quoted after the free audit. The audit shows which of the four systems would actually save your team time, and the quote covers only those, so you see the full cost before you decide. The audit itself is free and there is no obligation to go ahead.",
   },
   {
-    question: "Is patient data GDPR-compliant?",
-    answer: "Yes. Conversations and photos are encrypted, handled under EU data protection rules and never shared with third parties or used to train public models. Patient data stays in your WhatsApp Business account and your own systems.",
+    question: "How is patient data handled?",
+    answer: "Under EU data protection rules (GDPR). Conversations are never shared with third parties or used to train public models, and patient data stays in your own WhatsApp Business account and systems.",
   },
+];
+
+// How an engagement starts: the free audit, then a plan and a quote.
+const START_STEPS = [
+  { title: "A free AI audit in 3 days", desc: "Our founder reviews how calls, messages, follow-up and paperwork run in your practice today and names the top 5 automation opportunities, free of charge." },
+  { title: "A written plan and a quote", desc: "Each opportunity comes with what it involves and a timeline. Pricing is quoted after the audit and covers only the systems that would save your team time." },
+  { title: "Built and run by the founder", desc: "Sia does the audit, the build and the launch himself, and trains your team to use it. You only go ahead if the plan makes sense for your practice." },
 ];
 
 // Client projects for clinics. Only confirmed work is listed in caseStudiesData.
@@ -76,10 +82,7 @@ const clinicProjects = caseStudies.filter((cs) => cs.category === "Clinic");
 
 export default function Clinics() {
   const { openModal } = useBookingModal();
-  const { t, i18n } = useTranslation();
-  const isTr = (i18n.resolvedLanguage || i18n.language || "").startsWith("tr");
-  // Turkish writes €1,399 as €1.399; the number itself comes from FOUNDING_OFFER.
-  const setupFee = isTr ? FOUNDING_OFFER.setupFee.replace(/,/g, ".") : FOUNDING_OFFER.setupFee;
+  const { t } = useTranslation();
   const sysName = (id: SystemId, name: string) => t(`clinicsPage.systems.${id}.name`, name);
   const faqs = FAQS.map((f, i) => ({ ...f, question: t(`clinicsPage.faqs.${i}.question`, f.question), answer: t(`clinicsPage.faqs.${i}.answer`, f.answer) }));
 
@@ -88,16 +91,16 @@ export default function Clinics() {
     "@graph": [
       {
         "@type": "Service",
-        name: "AI automation systems for clinics and medical tourism",
+        name: "AI automation systems for healthcare centers",
         description: audience.description,
         url: CANONICAL,
         serviceType: "AI Automation",
         areaServed: "Worldwide",
-        audience: { "@type": "Audience", audienceType: "Clinics, hair transplant, dental, cosmetic surgery, IVF and medical tourism providers" },
+        audience: { "@type": "Audience", audienceType: "Dental and medical practices, aesthetic and specialist clinics, physiotherapy and wellness centers" },
         provider: { "@type": "Organization", name: "Webimot Agency", url: "https://webimot.com" },
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Four AI automation systems for clinics",
+          name: "Four AI automation systems for healthcare centers",
           itemListElement: SYSTEMS.map((s) => ({
             "@type": "Offer",
             position: s.step,
@@ -115,9 +118,9 @@ export default function Clinics() {
   return (
     <>
       <SEO
-        title="AI Automation for Clinics & Medical Tourism | Webimot"
-        description="AI systems for hair transplant, dental, cosmetic and IVF clinics: WhatsApp enquiries answered in under 3 seconds in 40+ languages, photo pre-qualification, follow-up and weekly reports. Live in 48 hours."
-        keywords="AI agent for clinics, medical tourism AI, clinic WhatsApp AI, AI receptionist for clinics, hair transplant clinic AI, dental clinic automation, patient enquiry automation, clinic automation software"
+        title="AI Automation for Healthcare Centers | Webimot"
+        description="AI systems for dental and medical practices, clinics and wellness centers: appointment requests answered day or night, follow-up sent, paperwork handled. Free AI audit."
+        keywords="AI for healthcare centers, AI receptionist for dental practices, AI receptionist for clinics, clinic appointment automation, missed call text back for clinics, patient follow-up automation, WhatsApp AI for clinics, medical practice automation"
         canonicalUrl={CANONICAL}
         schema={schema}
       />
@@ -129,20 +132,20 @@ export default function Clinics() {
             <div className="absolute top-0 right-0 h-[500px] w-[500px] rounded-full bg-secondary/10 blur-3xl animate-float-orb pointer-events-none" />
             <div className="absolute inset-0 neural-grid-adaptive pointer-events-none" />
             <div className="container relative z-10 mx-auto px-6">
-              <Breadcrumbs items={[{ label: t("clinicsPage.breadcrumb", "Clinics") }]} />
+              <Breadcrumbs items={[{ label: t("clinicsPage.breadcrumb", "Healthcare") }]} />
               <div className="grid items-center gap-12 lg:grid-cols-12">
                 <div className="min-w-0 lg:col-span-7">
                   <SectionHeader
                     as="h1"
                     align="left"
                     eyebrow={<><span aria-hidden="true">{audience.emoji}</span> {t("clinicsPage.audience.name", audience.name)}</>}
-                    title={t("clinicsPage.hero.title", "AI automation systems for clinics and medical tourism.")}
+                    title={t("clinicsPage.hero.title", "AI automation systems for healthcare centers.")}
                     lead={`${t("clinicsPage.audience.tagline", audience.tagline)} ${t("clinicsPage.audience.description", audience.description)}`}
                     className="max-w-3xl"
                   />
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                     <Button size="lg" className="rounded-full bg-slate-900 px-7 text-white hover:bg-slate-800" onClick={() => openModal()}>
-                      {t("clinicsPage.hero.ctaPrimary", "Book a demo on your WhatsApp")} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                      {t("clinicsPage.hero.ctaPrimary", "Get your free AI audit")} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                     </Button>
                     <Link href="/systems" className="inline-flex">
                       <Button size="lg" variant="outline" className="w-full rounded-full border-slate-300 bg-white/70 px-7 text-slate-900 hover:bg-white sm:w-auto">
@@ -154,10 +157,10 @@ export default function Clinics() {
                 <div className="min-w-0 lg:col-span-5">
                   <dl className="grid grid-cols-2 gap-4">
                     {[
-                      { value: "< 3s", label: "Reply time, day and night" },
+                      { value: "24/7", label: "Calls and messages answered, day and night" },
+                      { value: "4", label: "Channels: WhatsApp, SMS, web chat and Google" },
                       { value: "40+", label: "Languages the AI can reply in" },
-                      { value: "48h", label: "From onboarding to live on your WhatsApp" },
-                      { value: "24/7", label: "Coverage across time zones" },
+                      { value: "3 days", label: "From first call to your free AI audit" },
                     ].map((s, i) => ({ value: t(`clinicsPage.hero.stats.${i}.value`, s.value), label: t(`clinicsPage.hero.stats.${i}.label`, s.label) })).map((s) => (
                       <div key={s.label} className="surface-card flex flex-col p-5">
                         <dt className="order-2 text-sm text-slate-600">{s.label}</dt>
@@ -178,8 +181,8 @@ export default function Clinics() {
                 id="challenges-title"
                 tone="dark"
                 eyebrow={t("clinicsPage.challenges.eyebrow", "What goes wrong today")}
-                title={t("clinicsPage.challenges.title", "Where clinics lose patients")}
-                lead={t("clinicsPage.challenges.lead", "Clinics lose enquiries to slow replies and missing follow-up — not to the quality of care. None of it is a medical problem.")}
+                title={t("clinicsPage.challenges.title", "Where practices lose patients")}
+                lead={t("clinicsPage.challenges.lead", "Practices lose appointments to missed calls, slow replies and missing follow-up, not to the quality of care. None of it is a medical problem.")}
                 className="mb-10"
               />
               <ul className="space-y-3">
@@ -193,14 +196,14 @@ export default function Clinics() {
             </div>
           </section>
 
-          {/* The four systems, applied to a clinic */}
+          {/* The four systems, applied to a healthcare center */}
           <section className="bg-white py-16 md:py-24" aria-labelledby="ladder-title">
             <div className="container mx-auto px-6">
               <SectionHeader
                 id="ladder-title"
                 eyebrow={t("clinicsPage.ladder.eyebrow", "How it works")}
-                title={t("clinicsPage.ladder.title", "The four systems, applied to a clinic")}
-                lead={t("clinicsPage.ladder.lead", "Start with the capture system on your WhatsApp number. Add the next one once it runs.")}
+                title={t("clinicsPage.ladder.title", "The four systems, applied to a healthcare center")}
+                lead={t("clinicsPage.ladder.lead", "Start with the capture system on your phone number, WhatsApp and website. Add the next one once it runs.")}
                 className="mb-12"
               />
               <ol className="grid gap-6 md:grid-cols-2">
@@ -225,58 +228,28 @@ export default function Clinics() {
             </div>
           </section>
 
-          {/* What clinics can expect, pricing and guarantee (same figures as the WhatsApp AI page) */}
-          <section className="bg-slate-50 py-16 md:py-24" aria-labelledby="expect-title">
+          {/* How it starts: the free audit, then a plan and a quote */}
+          <section className="bg-slate-50 py-16 md:py-24" aria-labelledby="start-title">
             <div className="container mx-auto max-w-5xl px-6">
               <SectionHeader
-                id="expect-title"
-                eyebrow={t("clinicsPage.expect.eyebrow", "Results and pricing")}
-                title={t("clinicsPage.expect.title", "What clinics can expect")}
-                lead={t("clinicsPage.expect.lead", "From the moment the WhatsApp AI goes live, every international enquiry gets an answer and the serious patients reach your coordinators.")}
+                id="start-title"
+                eyebrow={t("clinicsPage.start.eyebrow", "How we start")}
+                title={t("clinicsPage.start.title", "Start with a free AI audit")}
+                lead={t("clinicsPage.start.lead", "Nothing is built until you have seen what it would do for your practice and what it would cost.")}
                 className="mb-10"
               />
-              <dl className="mb-10 grid grid-cols-2 gap-4 md:grid-cols-4">
-                {[
-                  { value: "< 3s", label: "Response time, day or night" },
-                  { value: "24/7", label: "No missed leads across time zones" },
-                  { value: "40+", label: "Hours of manual messaging saved per month" },
-                  { value: "+60%", label: "More consultations booked" },
-                ].map((s, i) => ({ value: t(`clinicsPage.expect.stats.${i}.value`, s.value), label: t(`clinicsPage.expect.stats.${i}.label`, s.label) })).map((s) => (
-                  <div key={s.label} className="surface-card flex flex-col p-5 text-center">
-                    <dt className="order-2 text-sm text-slate-600">{s.label}</dt>
-                    <dd className="order-1 text-3xl font-bold text-slate-900">{s.value}</dd>
-                  </div>
+              <ol className="grid gap-6 md:grid-cols-3">
+                {START_STEPS.map((step, i) => ({ title: t(`clinicsPage.start.steps.${i}.title`, step.title), desc: t(`clinicsPage.start.steps.${i}.desc`, step.desc) })).map((step, i) => (
+                  <li key={step.title} className="surface-card flex flex-col p-6 md:p-7">
+                    <span className="mb-4 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-slate-900 font-mono text-sm font-bold text-white">{i + 1}</span>
+                    <h3 className="text-lg font-bold text-slate-900">{step.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.desc}</p>
+                  </li>
                 ))}
-              </dl>
-              <div className="grid gap-6 md:grid-cols-2">
-                {[
-                  { name: "Essential", setup: "€1,399 one-time setup", monthly: "€599", items: ["24/7 AI replies on your WhatsApp number", "Automated patient qualification", "Smart follow-up sequences", "Qualified lead handoff", "Multi-language support"] },
-                  { name: "Pro", setup: "€1,399 one-time setup", monthly: "€999", items: ["Everything in Essential", "Up to 3 WhatsApp numbers", "Weekly reporting dashboard", "Dedicated account manager"] },
-                ].map((plan, p) => ({ ...plan, setup: t(`clinicsPage.plans.${p}.setup`, plan.setup), items: plan.items.map((item, i) => t(`clinicsPage.plans.${p}.items.${i}`, item)) })).map((plan) => (
-                  <div key={plan.name} className="surface-card flex flex-col p-6 md:p-7">
-                    <h3 className="text-lg font-bold text-slate-900">{plan.name}</h3>
-                    <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500">
-                      <span className="line-through decoration-slate-400">{plan.setup}</span>
-                      <span className="rounded-full border border-amber-300 bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">{t("clinicsPage.founding.badge", foundingOfferBadge)}</span>
-                    </p>
-                    <p className="mt-3 text-4xl font-bold text-slate-900">{plan.monthly}<span className="text-base font-normal text-slate-500">{t("clinicsPage.plans.perMonth", "/month")}</span></p>
-                    <ul className="mt-5 space-y-2">
-                      {plan.items.map((item) => (
-                        <li key={item} className="flex items-start gap-2 text-sm text-slate-700">
-                          <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-blue-700" aria-hidden="true" /> {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-              <p className="mx-auto mt-6 max-w-3xl text-center text-sm font-semibold text-amber-800" data-testid="text-founding-offer">
-                {t("clinicsPage.founding.spots", foundingOfferSpots, { spotsLeft: FOUNDING_OFFER.spotsLeft, spotsTotal: FOUNDING_OFFER.spotsTotal })}.{" "}
-                {t("clinicsPage.founding.waived", "The {{setupFee}} setup fee is waived for our first {{spotsTotal}} WhatsApp AI clinics.", { setupFee, spotsTotal: FOUNDING_OFFER.spotsTotal })}
-              </p>
-              <p className="mx-auto mt-4 max-w-3xl text-center text-sm leading-relaxed text-slate-600">
-                {t("clinicsPage.expect.guarantee", "3-month minimum. If the system does not generate at least 3 qualified patient leads in your first 30 days, we refund your first month. One extra international booking (typically €3,000–€15,000) covers the monthly fee.")}{" "}
-                <Link href="/products/whatsapp-ai" className="font-medium text-blue-700 underline-offset-2 hover:underline">{t("clinicsPage.expect.productLink", "See the full WhatsApp AI page")}</Link>.
+              </ol>
+              <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-slate-600">
+                {t("clinicsPage.start.note", "Most practices start with the capture system on WhatsApp.")}{" "}
+                <Link href="/products/whatsapp-ai" className="font-medium text-blue-700 underline-offset-2 hover:underline">{t("clinicsPage.start.productLink", "See the WhatsApp AI page")}</Link>.
               </p>
             </div>
           </section>
@@ -288,15 +261,15 @@ export default function Clinics() {
                 id="guardrails-title"
                 eyebrow={t("clinicsPage.guardrails.eyebrow", "Medical and privacy guardrails")}
                 title={t("clinicsPage.guardrails.title", "What the AI does, and what it never does")}
-                lead={t("clinicsPage.guardrails.lead", "The AI is a front desk, not a doctor. It prepares patients for your team; your medical team makes every medical decision.")}
+                lead={t("clinicsPage.guardrails.lead", "The AI is a front desk, not a clinician. It prepares requests for your team; your staff make every medical decision.")}
                 className="mb-10"
               />
               <ul className="grid gap-4 md:grid-cols-2">
                 {[
-                  { title: "Pre-qualification and intake only", desc: "It answers practical questions, collects treatment interest, budget, travel dates and photos, and prepares the case for your coordinators." },
-                  { title: "Never a diagnosis", desc: "It does not diagnose, decide candidacy or confirm a final price. Photos are sorted against your doctors' rules and always reviewed by your medical team." },
-                  { title: "Human handoff", desc: "Medical questions, complaints and anything outside its instructions go straight to a person, with a summary. Your team can take over any chat." },
-                  { title: "EU-compliant data handling", desc: "GDPR-compliant, encrypted, never shared with third parties. Conversations stay in your own WhatsApp Business account and systems." },
+                  { title: "Scheduling and routine questions only", desc: "It answers practical questions, takes appointment requests, sends reminders and prepares the details for your front desk." },
+                  { title: "Never a diagnosis", desc: "It does not diagnose, advise on treatment or confirm the price of a treatment. Anything medical is passed to your staff." },
+                  { title: "Human handoff", desc: "Medical questions, complaints and anything outside its instructions go straight to a person, with a summary. Your team can take over any conversation." },
+                  { title: "Data protection", desc: "Patient data is handled under EU data protection rules (GDPR) and never shared with third parties. Conversations stay in your own WhatsApp Business account and systems." },
                 ].map((g, i) => ({ title: t(`clinicsPage.guardrails.items.${i}.title`, g.title), desc: t(`clinicsPage.guardrails.items.${i}.desc`, g.desc) })).map((g) => (
                   <li key={g.title} className="surface-card flex items-start gap-3 p-5">
                     <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-blue-700" aria-hidden="true" />
@@ -318,6 +291,7 @@ export default function Clinics() {
                   id="work-title"
                   eyebrow={t("clinicsPage.work.eyebrow", "Our work")}
                   title={t("clinicsPage.work.title", "Clinic work by our founder")}
+                  lead={t("clinicsPage.work.lead", "Since 2021 our founder, Sia Ahmadi, has worked in sales and marketing for private clinics. These are projects he delivered.")}
                   className="mb-10"
                 />
                 <div className="grid gap-6 md:grid-cols-2">
@@ -349,7 +323,7 @@ export default function Clinics() {
           {/* Who it's for */}
           <section className="bg-white py-16 md:py-24" aria-labelledby="examples-title">
             <div className="container mx-auto max-w-3xl px-6 text-center">
-              <SectionHeader id="examples-title" eyebrow={t("clinicsPage.examples.eyebrow", "Who it's for")} title={t("clinicsPage.examples.title", "Built for clinics like yours")} className="mb-8" />
+              <SectionHeader id="examples-title" eyebrow={t("clinicsPage.examples.eyebrow", "Who it's for")} title={t("clinicsPage.examples.title", "Built for practices like yours")} className="mb-8" />
               <ul className="flex flex-wrap justify-center gap-2.5">
                 {audience.examples.map((e, i) => t(`clinicsPage.audience.examples.${i}`, e)).map((e) => (
                   <li key={e} className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700">
@@ -357,7 +331,7 @@ export default function Clinics() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 text-sm text-slate-500">{t("clinicsPage.examples.note", "Patients from Germany, the UK, the Netherlands and the Gulf. Clinics in Turkey, Europe and the Middle East.")}</p>
+              <p className="mt-6 text-sm text-slate-500">{t("clinicsPage.examples.note", "Single practices and small groups whose front desk cannot answer everything at once.")}</p>
             </div>
           </section>
 
@@ -369,7 +343,7 @@ export default function Clinics() {
                   <HelpCircle className="h-4 w-4" aria-hidden="true" />
                   <span className="text-sm font-medium">{t("clinicsPage.faq.badge", "FAQ")}</span>
                 </div>
-                <h2 id="faq-title" className="text-3xl font-bold md:text-4xl">{t("clinicsPage.faq.title", "Questions clinics ask us")}</h2>
+                <h2 id="faq-title" className="text-3xl font-bold md:text-4xl">{t("clinicsPage.faq.title", "Questions practices ask us")}</h2>
               </div>
               <Accordion type="single" collapsible className="w-full">
                 {faqs.map((faq, i) => (
@@ -387,19 +361,19 @@ export default function Clinics() {
             <div className="absolute inset-0 neural-grid pointer-events-none" />
             <div className="absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-3xl pointer-events-none" />
             <div className="container relative z-10 mx-auto max-w-3xl px-6 text-center">
-              <h2 className="mb-4 text-3xl font-bold tracking-tight text-white md:text-4xl">{t("clinicsPage.cta.title", "Book a demo on your own WhatsApp number")}</h2>
+              <h2 className="mb-4 text-3xl font-bold tracking-tight text-white md:text-4xl">{t("clinicsPage.cta.title", "Start with a free AI audit of your practice.")}</h2>
               <p className="mx-auto mb-8 max-w-2xl text-lg text-white/70">
-                {t("clinicsPage.cta.text", "Send us a real patient enquiry and watch the AI answer it in the patient's language, collect the photo for the doctor and book the consultation. 30 minutes, no commitment.")}
+                {t("clinicsPage.cta.text", "In 3 days you get a written list of the top automation opportunities in your practice, from our founder. No cost, no commitment.")}
               </p>
               <ul className="mx-auto mb-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-white/60">
-                {["Live on your WhatsApp in 48 hours", "3 qualified leads in 30 days or your first month back", "Your team can take over any chat"].map((item, i) => t(`clinicsPage.cta.points.${i}`, item)).map((item) => (
+                {["Free AI audit in 3 days", "Done by the founder, not a sales team", "Your team can take over any conversation"].map((item, i) => t(`clinicsPage.cta.points.${i}`, item)).map((item) => (
                   <li key={item} className="flex items-center gap-1.5">
                     <Check className="h-4 w-4 text-secondary" aria-hidden="true" /> {item}
                   </li>
                 ))}
               </ul>
               <Button size="lg" className="rounded-full bg-white px-7 text-slate-900 hover:bg-white/90 focus-visible:ring-offset-[#020817]" onClick={() => openModal()}>
-                {t("clinicsPage.cta.button", "Book a demo")} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                {t("clinicsPage.cta.button", "Get my free AI audit")} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
               </Button>
             </div>
           </section>

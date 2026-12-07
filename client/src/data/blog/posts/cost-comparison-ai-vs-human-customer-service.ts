@@ -35,18 +35,18 @@ To cover all hours with human agents, you need:
 [Webimot's AI automation platform](/systems) is built to take over routine inquiry handling so your team can focus on the conversations that need a person.
 
 ### Implementation
-- Setup and customization: One-time fee
-- Training the AI on your procedures: Included
-- Integration with existing systems: Included
+- Setup and customization around your clinic
+- Training the AI on your procedures
+- Integration with existing systems
 
 ### Ongoing Costs
-- A monthly fee: the WhatsApp AI is €599/month on Essential (after a €1,399 one-time setup) or €999/month on Pro, with a 3-month minimum; other systems are quoted after a free AI audit
+- Running and maintaining the system. Pricing is quoted after the free AI audit, and the quote covers only the systems the audit shows would save you time
 - All 40+ supported languages included
 - No extra shifts to pay for at night or on weekends
 
 ### What [Webimot AI](/systems) Gets You
 - 24/7 availability
-- Fast first responses (designed to reply in under 3 seconds)
+- First replies sent right away, day or night
 - Conversations in 40+ languages
 - Consistent answers based on your approved information
 - Capacity that does not depend on headcount
@@ -65,7 +65,7 @@ The comparison is rarely just cost against cost. An AI setup usually changes cov
 
 | Aspect | Human Team | [Webimot AI Automation](/systems) |
 |--------|------------|---------------|
-| Response time | Depends on staffing and time of day | Designed to reply in under 3 seconds |
+| Response time | Depends on staffing and time of day | Replies right away |
 | Availability | Working hours or shifts | 24/7 |
 | Languages | Those your staff speak | 40+ |
 | Consistency | Varies by person | Same approved information every time |
@@ -89,5 +89,5 @@ Whether [Webimot AI automation](/systems) pays off for your clinic depends on yo
 - Leads captured during off-hours
 - A more consistent patient experience
 
-Want to work through the comparison for your specific clinic? [Book a free strategy call with Webimot](/contact) to discuss your numbers.
+Want to work through the comparison for your specific clinic? [Get your free AI audit from Webimot](/contact). In 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote you can put next to your own numbers. No credit card, no commitment.
     `;

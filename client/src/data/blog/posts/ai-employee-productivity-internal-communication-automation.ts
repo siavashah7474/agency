@@ -141,17 +141,19 @@ Repeat the same log a couple of months after go-live. The difference, multiplied
 
 ## [Webimot](/) Implementation Roadmap
 
-### Month 1: Communication Foundation
+The order below is typical. The timeline for your own team depends on what the audit finds and comes with the quote.
+
+### Phase 1: Communication Foundation
 - Deploy [Webimot AI](/systems) meeting assistant for all internal meetings
 - Set up email AI routing for shared inboxes
 - Integrate [Webimot AI](/systems) task creation from Slack/Teams
 
-### Month 2: Project Intelligence
+### Phase 2: Project Intelligence
 - Connect [Webimot AI automation](/systems) to your project management tools for automatic updates
 - Deploy deadline monitoring and proactive alerting
 - Automate work routing for incoming requests
 
-### Month 3: Knowledge Layer
+### Phase 3: Knowledge Layer
 - Index existing documentation into [Webimot's](/) AI-searchable knowledge base
 - Set up automated documentation generation from meeting transcripts
 - Deploy [Webimot AI](/systems) writing assistant for common internal document types
@@ -173,5 +175,5 @@ The best starting point is a systematic audit of where your team actually spends
 
 Once you know where the friction is, [Webimot's AI solutions](/systems) become obvious.
 
-Want a free internal productivity audit for your business? [Book a call with Webimot](/contact) — we will map your current workflows, identify the highest-impact automation opportunities, and design a 90-day implementation plan tailored to your tools and team size. [Start at webimot.com](/contact).
+Want to know where your team's time goes? [Get your free AI audit from Webimot](/contact). In 3 days the founder maps your current workflows and sends you a written list of the top 5 automation opportunities, with a plan and a quote tailored to your tools and team size. No credit card, no commitment.
     `;

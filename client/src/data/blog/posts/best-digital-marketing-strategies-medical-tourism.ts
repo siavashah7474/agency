@@ -75,5 +75,5 @@ Track these key metrics:
 
 The best marketing strategy depends on your clinic's unique situation—your procedures, target markets, budget, and competitive landscape.
 
-Want a personalized marketing plan for your clinic? Schedule a free strategy consultation to discuss your goals.
+Want to know where AI automation would help your clinic's marketing and follow-up? [Get your free AI audit](/contact) from Webimot. In 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote. No credit card, no commitment.
     `;

@@ -9,7 +9,6 @@
     "clients": "Klanten",
     "blog": "Blog",
     "contact": "Contact",
-    "bookCall": "Strategiegesprek",
     "ads": "Advertenties",
     "systems": "Systemen",
     "clinics": "Klinieken",
@@ -35,14 +34,14 @@
     "whoWeHelp": "Voor wie"
   },
   "common": {
-    "bookFreeStrategyCall": "Boek uw gratis strategiegesprek",
-    "bookStrategyCall": "Strategiegesprek",
+    "bookFreeStrategyCall": "Vraag uw gratis AI-audit aan",
+    "bookStrategyCall": "Gratis AI-audit",
     "getStarted": "Aan de slag",
     "learnMore": "Meer weten",
     "viewAllServices": "Alle diensten bekijken",
-    "viewAllCaseStudies": "Alle casestudies bekijken",
+    "viewAllCaseStudies": "Bekijk al ons werk",
     "fullStory": "Volledig verhaal",
-    "getFreePlan": "Ontvang uw gratis groeiplan"
+    "getFreePlan": "Vraag uw gratis AI-audit aan"
   },
   "home": {
     "trustBadge": "AI-automatisering voor kleine en lokale bedrijven",
@@ -126,36 +125,15 @@
         "AI-automatisering",
         "Zorg en dienstverlening"
       ]
-    },
-    "ads": {
-      "eyebrow": "Advertenties",
-      "title": "Meta- en Google-advertenties die eindigen in een geboekt consult.",
-      "lead": "We draaien Facebook-, Instagram- en Google-campagnes voor klinieken en koppelen ze aan de WhatsApp AI, zodat elke patiënt die klikt binnen 3 seconden antwoord krijgt en u ziet wat elk consult heeft gekost.",
-      "meta": {
-        "name": "Meta Ads",
-        "desc": "Facebook- en Instagram-campagnes voor klinieken en medisch toerisme: doelgroepen per land en taal, leadformulieren en click-to-WhatsApp-advertenties, creatives die voldoen aan Meta's regels voor zorgadvertenties.",
-        "link": "Meta Ads voor klinieken"
-      },
-      "google": {
-        "name": "Google Ads",
-        "desc": "Zoekcampagnes voor patiënten die al naar uw behandeling zoeken, zoals \"haartransplantatie Turkije prijs\", in de taal van elke markt, met meting tot aan het geboekte consult.",
-        "link": "Google Ads voor klinieken"
-      },
-      "points": [
-        "Advertenties voor 5 klinieken",
-        "Uw eigen advertentieaccount",
-        "Wekelijks rapport"
-      ],
-      "cta": "Plan een gratis advertentiegesprek"
     }
   },
   "about": {
     "badge": "AI-automatiseringsbureau",
     "title": "Over Webimot",
-    "subtitle": "Webimot is een bureau voor AI-automatisering en digitale marketing dat werkt vanuit Amsterdam en Istanbul. Wij ontwerpen, bouwen en beheren AI-systemen voor klinieken en kleine bedrijven.",
-    "focusTitle": "Onze focus: Leads & Verkoop",
-    "focusP1": "We zijn niet zomaar een marketingbureau. We zijn een leadgeneratie- en verkoopversnellingspartner. Elke strategie, elke automatisering, elke campagne is ontworpen met één doel: gekwalificeerde leads genereren en deze omzetten in klanten.",
-    "focusP2": "Klinieken, makelaars en kleine bedrijven hebben vaak dezelfde problemen: te veel handmatig werk, trage reacties op leads en weinig zicht op wat werkt. Onze systemen zijn ontworpen om alle drie aan te pakken.",
+    "subtitle": "Webimot is een AI-automatiseringsbureau in Amsterdam waar de oprichter het werk zelf doet. Wij bouwen en beheren AI-systemen voor kleine bedrijven, zorgpraktijken, makelaarskantoren en lokale bedrijven.",
+    "focusTitle": "Onze focus: AI-systemen die uw dagelijkse werk draaiend houden",
+    "focusP1": "Wij zijn geen softwaretool en geen algemeen marketingbureau. Webimot wordt geleid door de oprichter, Sia Ahmadi. Hij doet de audit, de bouw en de livegang zelf, zodat er niets verloren gaat tussen een verkoper en een uitvoerend team.",
+    "focusP2": "Kleine bedrijven, zorgpraktijken, makelaarskantoren en lokale bedrijven hebben vaak dezelfde problemen: te veel handmatig werk, trage reacties op leads en weinig zicht op wat werkt. Onze vier systemen zijn gebouwd om alle drie aan te pakken.",
     "deliverTitle": "Wat onze systemen doen",
     "deliver": [
       "Elke aanvraag beantwoorden, dag en nacht",
@@ -163,87 +141,54 @@
       "Repetitief document- en administratiewerk bij uw team weghalen",
       "Wekelijks rapporteren wat werkt"
     ],
-    "medBadge": "Primaire focus",
-    "medTitle": "Medisch toerisme & klinieken",
-    "medSubtitle": "Klinieken die internationale patiënten behandelen, hebben specifieke uitdagingen waarvoor AI-automatisering goed geschikt is.",
-    "specialties": [
-      {
-        "title": "Tandheelkundige klinieken",
-        "desc": "Implantaten, veneers, volledige mondrestauratie"
-      },
-      {
-        "title": "Haartransplantatie",
-        "desc": "FUE, DHI en baardtransplantaties"
-      },
-      {
-        "title": "Cosmetische chirurgie",
-        "desc": "Rhinoplastiek, BBL, gewichtsverlieschirurgie"
-      }
-    ],
-    "challengesTitle": "De uitdagingen in de sector",
-    "challenges": [
-      "Leads komen 24/7 binnen vanuit verschillende tijdzones",
-      "Meerdere talen en communicatiebarrières",
-      "Fotoevaluaties nodig voor consultaties",
-      "Lange verkoopcycli die constante follow-up vereisen",
-      "Hoge personeelskosten voor continue dekking"
-    ],
-    "solutionTitle": "Onze AI-oplossing",
-    "solutions": [
-      "AI-agent reageert direct in elke tijdzone",
-      "Automatische vertaling in 40+ talen",
-      "Vision AI sorteert patiëntfoto's voor uw artsen (nooit een diagnose)",
-      "Geautomatiseerde follow-up sequences",
-      "Minder repetitief administratief werk voor uw personeel"
-    ],
-    "reBadge": "Andere sectoren",
-    "reTitle": "Vastgoed & meer",
-    "reSubtitle": "Dezelfde systemen zijn ontworpen voor makelaars en dienstverleners die met waardevolle leads werken.",
+    "audienceBadge": "Voor wie we werken",
+    "audienceTitle": "Gebouwd voor kleine teams die te veel te beantwoorden hebben",
+    "audienceSubtitle": "Bereiken klanten u via telefoon, sms, WhatsApp of uw website sneller dan uw team kan reageren? Dan zijn dezelfde vier systemen ook voor u geschikt. Voor deze bedrijven bouwen wij.",
+    "reBadge": "Voorbeelden",
+    "reTitle": "Vastgoed en lokale dienstverlening",
+    "reSubtitle": "Dezelfde vier systemen, ingericht rond de manier waarop elk bedrijf zijn aanvragen binnenkrijgt.",
     "realEstate": {
       "title": "Vastgoed",
-      "subtitle": "Vastgoed verkoop & investeringsbureaus",
+      "subtitle": "Makelaarskantoren, zelfstandige makelaars en vastgoedbeheerders",
       "items": [
-        "WhatsApp AI-agent voor internationale kopers",
-        "Luxe en investeringsvastgoed marketing",
-        "Meertalige leadkwalificatie",
-        "Geautomatiseerde follow-ups en bezichtigingsplanning",
-        "Meta & Google Ads voor vastgoedkopers"
+        "WhatsApp AI-agent die kopers en verkopers meteen antwoord geeft, dag en nacht",
+        "Een paar kwalificatievragen en daarna een bezichtiging in uw agenda",
+        "Antwoorden in meer dan 40 talen voor klanten die liever in een andere taal schrijven",
+        "Opvolging via WhatsApp, e-mail en sms tot ze boeken of zich afmelden",
+        "Beheer van Meta- en Google-advertenties als aanvullende dienst"
       ]
     },
     "serviceB": {
-      "title": "Servicebedrijven",
-      "subtitle": "Elk bedrijf dat AI-digitalisering nodig heeft",
+      "title": "Lokale dienstverleners",
+      "subtitle": "Installatie- en klusbedrijven, salons en studio's, autogarages, restaurants",
       "items": [
-        "24/7 AI-leadafhandeling en -kwalificatie",
-        "Geautomatiseerde boekings- en afsprakensystemen",
-        "SEO-contentgeneratie en -publicatie",
-        "Gerichte advertentiecampagnes en funnelautomatisering"
+        "Bellers die u mist krijgen een sms terug",
+        "Vragen worden dag en nacht beantwoord via WhatsApp, sms en de chat op uw website",
+        "Klussen en afspraken worden in uw agenda gezet",
+        "Uw Google Bedrijfsprofiel blijft actueel, en reviews en berichten krijgen een antwoord"
       ]
     },
     "teamTitle": "Ons werk",
-    "teamP": "Webimot is gevestigd in Amsterdam en Istanbul en wordt geleid door de oprichter, Sia Ahmadi. Het werk tot nu toe omvat een lopende samenwerking met Gorkem Atsal Clinic (website, CRM, Google Ads en Meta Ads, socialemediastrategie en zoekoptimalisatie voor Google, Bing en Yandex), de website en online inrichting voor Clinish, freelance opdrachten voor de klinieken Prime Hair, MSB Aesthetic en Estetizm, en Webimots eigen product WhatsApp AI.",
-    "teamCta": "Laten we uw doelen bespreken",
+    "teamP": "Webimot is gevestigd in Amsterdam en wordt geleid door de oprichter, Sia Ahmadi. Sinds 2021 werkt hij in sales en marketing voor privéklinieken. Daardoor kent hij sales, advertenties en opvolging van binnenuit. Dat werk omvat een lopende samenwerking met Gorkem Atsal Clinic (website, CRM, Google Ads en Meta Ads, socialemediastrategie en zoekoptimalisatie voor Google, Bing en Yandex), de website en online inrichting voor Clinish, en freelance opdrachten voor de klinieken Prime Hair, MSB Aesthetic en Estetizm. Hij bouwde ook Webimots eigen product, WhatsApp AI.",
+    "teamCta": "Vraag uw gratis AI-audit aan",
+    "teamNote": "Binnen 3 dagen ontvangt u een schriftelijk overzicht van de 5 belangrijkste automatiseringskansen in uw bedrijf, met een plan en een offerte. Geen creditcard, geen verplichtingen.",
     "founder": {
       "badge": "Oprichter",
       "name": "Sia Ahmadi",
       "role": "Ondernemer · Business developer · AI-automatiseringsspecialist · Consultant digitale transformatie",
-      "p1": "Ik ben Sia Ahmadi, ondernemer en business developer. Ik heb Webimot in januari 2025 opgericht om klinieken en kleine bedrijven te helpen groeien: ik zoek uit waar aanvragen, omzet en tijd verloren gaan en los dat op met betere salesfunnels, betere advertenties, meer zichtbaarheid en AI-automatisering. Ik doe het werk zelf, van strategie tot bouw: websites, CRM's, advertentiecampagnes, zoekmachineoptimalisatie en AI-agents, die ik bouw met n8n, de OpenAI API en de WhatsApp Cloud API.",
-      "p2": "Sinds 2021 werk ik in sales en marketing voor klinieken in Istanbul die internationale patiënten behandelen: BHT Clinic (Tema Hospital), Ariana Health Clinic, waar ik de internationale patiëntensales leidde, en sinds november 2023 Dr. Görkem Atsal Clinic, waar ik als freelance sales- en marketingspecialist werk. Van 2021 tot 2024 deed ik ook digitale marketing voor WaveMed, een Amerikaanse zorgstartup.",
-      "p3": "Ik heb een MSc in Informatietechnologie van de Azad Universiteit en rond een MSc in Consultancy en Entrepreneurship af aan de Rotterdam Business School. Ik woon afwisselend in Amsterdam en Istanbul en werk in het Engels, Turks, Perzisch en Koerdisch, met basiskennis Nederlands.",
+      "p1": "Ik ben Sia Ahmadi, ondernemer en business developer. Ik heb Webimot in januari 2025 opgericht om kleine en lokale bedrijven, zorgpraktijken en makelaarskantoren te helpen klanten te winnen en te behouden: ik zoek uit waar aanvragen, omzet en tijd verloren gaan en los dat op met snellere reacties, betere opvolging, betere advertenties en AI-systemen. Ik doe het werk zelf, van de audit tot de bouw: websites, CRM's, advertentiecampagnes, zoekmachineoptimalisatie en AI-agents, die ik bouw met n8n, de OpenAI API en de WhatsApp Cloud API.",
+      "p2": "Sinds 2021 werk ik in sales en marketing voor privéklinieken in Istanbul: BHT Clinic (Tema Hospital), Ariana Health Clinic, waar ik de internationale patiëntensales leidde, en sinds november 2023 Dr. Görkem Atsal Clinic, waar ik als freelance sales- en marketingspecialist werk. Van 2021 tot 2024 deed ik ook digitale marketing voor WaveMed, een Amerikaanse zorgstartup. Daar heb ik sales, marketing en opvolging van binnenuit geleerd.",
+      "p3": "Ik heb een MSc in Informatietechnologie van de Azad Universiteit en rond een MSc in Consultancy en Entrepreneurship af aan de Rotterdam Business School. Ik woon in Amsterdam en werk in het Engels, Turks, Perzisch en Koerdisch, met basiskennis Nederlands.",
       "linkedin": "Sia op LinkedIn",
       "specialtiesTitle": "Waarin ik gespecialiseerd ben",
       "specialties": [
-        {
-          "title": "Medisch en gezondheidstoerisme",
-          "desc": "Sinds 2021 werk ik in sales en marketing voor klinieken die internationale patiënten behandelen. Ik ken dus de weg van de patiënt, van het eerste bericht tot het geboekte consult."
-        },
         {
           "title": "Salesfunnels",
           "desc": "Ik breng in kaart waar aanvragen afhaken en bouw de funnel opnieuw op: snelle reacties, kwalificatie, opvolging en een CRM dat het team echt gebruikt."
         },
         {
           "title": "Advertentie-optimalisatie",
-          "desc": "Meta- en Google-campagnes die worden afgerekend op geboekte consulten en omzet, niet op klikken of goedkope leads."
+          "desc": "Meta- en Google-campagnes die worden afgerekend op geboekte afspraken en omzet, niet op klikken of goedkope leads."
         },
         {
           "title": "Zichtbaarheid van bedrijven",
@@ -252,16 +197,20 @@
         {
           "title": "AI-automatisering en digitale transformatie",
           "desc": "Handmatig werk in WhatsApp, e-mail, documenten en spreadsheets onderbrengen in systemen die elke dag draaien."
+        },
+        {
+          "title": "Zorg en dienstverlening",
+          "desc": "Sinds 2021 werk ik in sales en marketing voor privéklinieken. Daardoor weet ik wat een gemist telefoontje of een onbeantwoord bericht een klein team kost. Die ervaring neem ik mee naar zorgpraktijken, makelaarskantoren en lokale bedrijven."
         }
       ]
     }
   },
   "contact": {
     "title": "Neem contact op",
-    "subtitle": "Klaar om uw bedrijf te transformeren met AI-automatisering? Laten we het over uw doelen hebben.",
+    "subtitle": "Vragen over de gratis AI-audit of de vier systemen? Stuur een bericht en onze oprichter, Sia Ahmadi, neemt contact met u op.",
     "whatsapp": {
       "title": "WhatsApp",
-      "desc": "Ontvang directe antwoorden van ons team",
+      "desc": "Stuur ons rechtstreeks een WhatsApp-bericht",
       "button": "Chat op WhatsApp"
     },
     "email": {
@@ -280,41 +229,41 @@
     "messageLabel": "Bericht *",
     "send": "Bericht versturen",
     "sending": "Verzenden...",
-    "successTitle": "Bericht verzonden!",
+    "successTitle": "Bericht verzonden",
     "successDesc": "We nemen binnen 24 uur contact met u op.",
-    "office": "Gevestigd in Amsterdam en Istanbul",
+    "office": "Gevestigd in Amsterdam, Nederland",
     "hours": {
       "title": "Openingstijden",
       "weekdays": "Maandag - vrijdag: 9:00 - 18:00 (CET)",
       "saturday": "Zaterdag: 10:00 - 14:00 (CET)",
       "sunday": "Zondag: Gesloten",
-      "note": "* Onze AI-systemen werken 24/7, ook wanneer wij gesloten zijn!"
+      "note": "* Onze AI-systemen werken 24/7, ook wanneer wij gesloten zijn."
     },
-    "ctaTitle": "Klaar om te beginnen?",
-    "ctaSubtitle": "Boek een gratis 30-minuten strategiegesprek om te bespreken hoe AI-automatisering uw bedrijf kan transformeren",
-    "ctaButton": "Boek uw gratis strategiegesprek"
+    "ctaTitle": "Begin met een gratis AI-audit",
+    "ctaSubtitle": "Binnen 3 dagen ontvangt u van onze oprichter een schriftelijk overzicht van de 5 belangrijkste automatiseringskansen in uw bedrijf, met een plan en een offerte. Geen creditcard, geen verplichtingen.",
+    "ctaButton": "Vraag uw gratis AI-audit aan"
   },
   "clients": {
     "title": "Onze klanten",
     "subtitle": "Het klantwerk dat we openbaar kunnen delen.",
     "successTitle": "Klantwerk",
-    "industriesTitle": "Sectoren die wij bedienen",
+    "industriesTitle": "Voor wie we werken",
     "ctaTitle": "Vertel ons over uw bedrijf",
-    "ctaSubtitle": "Boek een gratis gesprek en we laten zien wat we als eerste zouden automatiseren.",
-    "ctaButton": "Boek uw gratis strategiegesprek"
+    "ctaSubtitle": "Begin met een gratis AI-audit en we laten zien wat we als eerste zouden automatiseren.",
+    "ctaButton": "Vraag uw gratis AI-audit aan"
   },
   "exitPopup": {
-    "title": "Wacht! Ga niet met lege handen weg",
-    "desc": "Ontvang een <strong>gratis AI-audit</strong> en ontdek hoe wij u kunnen helpen meer leads te genereren. Geen verplichting.",
-    "cta": "Mijn gratis audit ontvangen",
-    "dismiss": "Nee bedankt, ik sla het gratis advies over",
+    "title": "Voordat u gaat: een gratis AI-audit",
+    "desc": "Ontvang een <strong>gratis AI-audit</strong> van onze oprichter: binnen 3 dagen een schriftelijk overzicht van de 5 belangrijkste automatiseringskansen in uw bedrijf, met een plan en een offerte.",
+    "cta": "Vraag mijn gratis AI-audit aan",
+    "dismiss": "Nee, bedankt",
     "trust": "Geen creditcard. Geen verplichtingen."
   },
   "caseStudies": {
-    "title": "Casestudies",
-    "subtitle": "Wat we voor de kliniek Clinish hebben gebouwd.",
+    "title": "Ons werk",
+    "subtitle": "Projecten van onze oprichter, Sia Ahmadi. Elke beschrijving geeft de omvang van het werk weer, zonder prestatiecijfers of citaten.",
     "ctaTitle": "Wilt u iets vergelijkbaars voor uw bedrijf?",
-    "ctaButton": "Boek uw gratis strategiegesprek"
+    "ctaButton": "Vraag uw gratis AI-audit aan"
   },
   "blog": {
     "title": "Blog",
@@ -322,10 +271,10 @@
     "filterLabel": "Filter op:"
   },
   "bookConsultation": {
-    "title": "Boek uw gratis strategiegesprek",
-    "subtitle": "Laten we bespreken hoe AI-automatisering uw bedrijfsactiviteiten kan transformeren en groei kan stimuleren",
-    "ctaButton": "Boek nu uw gratis gesprek",
-    "noCredit": "Geen creditcard vereist • Geen verplichting"
+    "title": "Vraag uw gratis AI-audit aan",
+    "subtitle": "Binnen 3 dagen ontvangt u van onze oprichter een schriftelijk overzicht van de 5 belangrijkste automatiseringskansen in uw bedrijf, met een plan en een offerte.",
+    "ctaButton": "Vraag mijn gratis AI-audit aan",
+    "noCredit": "Geen creditcard • Geen verplichtingen"
   },
   "notFound": {
     "title": "404 Pagina niet gevonden",
@@ -334,10 +283,10 @@
     "goBack": "Terug"
   },
   "services": {
-    "title": "Diensten die uw bedrijf digitaliseren en laten groeien",
-    "subtitle": "AI-automatisering, gerichte advertenties, SEO en digitale marketing — gebouwd voor klinieken voor medisch toerisme en vastgoedbureaus.",
-    "ctaTitle": "Klaar om te beginnen?",
-    "ctaSubtitle": "Boek een gratis gesprek en we brengen in kaart welke diensten bij uw bedrijf passen."
+    "title": "AI-systemen en diensten voor kleine en lokale bedrijven",
+    "subtitle": "AI-automatisering, Meta- en Google-advertenties en SEO voor kleine bedrijven, zorgpraktijken, makelaarskantoren en lokale bedrijven.",
+    "ctaTitle": "Begin met een gratis AI-audit",
+    "ctaSubtitle": "De audit laat zien welke systemen u tijd zouden besparen, en de offerte omvat alleen die systemen."
   },
   "ourWork": {
     "badge": "Ons werk",

@@ -135,5 +135,5 @@ SEO is not a quick fix. Expect:
 
 But the payoff is worth it: sustainable, free traffic from people actively searching for your services.
 
-Need help developing an SEO strategy for your clinic? Book a consultation to discuss your goals.
+Need help turning search traffic into booked appointments? [Get your free AI audit](/contact) from Webimot. In 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote. No credit card, no commitment.
     `;

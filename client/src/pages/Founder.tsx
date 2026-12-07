@@ -36,7 +36,7 @@ const profileSchema = {
     image: "https://webimot.com/sia-ahmadi-1200.jpg",
     jobTitle: "Entrepreneur, business developer, AI automation specialist and digital transformation consultant",
     description:
-      "Entrepreneur, business developer, AI automation specialist and digital transformation consultant, specialised in medical and health tourism, sales funnels, ads optimisation (Meta and Google) and business visibility in search engines and AI assistants. Founder of Webimot Agency.",
+      "Entrepreneur, business developer, AI automation specialist and digital transformation consultant. Founder of Webimot Agency in Amsterdam. Helps small and local businesses, healthcare centers and real estate agencies win and keep customers with faster replies, follow-up, ads (Meta and Google) and AI systems, and does the work himself. Background in sales and marketing for private clinics since 2021.",
     hasOccupation: [
       { "@type": "Occupation", name: "Entrepreneur" },
       { "@type": "Occupation", name: "Business developer" },
@@ -44,8 +44,8 @@ const profileSchema = {
       { "@type": "Occupation", name: "Digital transformation consultant" },
     ],
     knowsAbout: [
-      "Medical tourism",
-      "Health tourism",
+      "Healthcare marketing",
+      "Local business marketing",
       "Sales funnels",
       "Meta Ads optimisation",
       "Google Ads optimisation",
@@ -56,10 +56,7 @@ const profileSchema = {
       "WhatsApp AI agents",
     ],
     worksFor: { "@type": "Organization", "@id": "https://webimot.com/#organization", name: "Webimot Agency", url: "https://webimot.com/" },
-    homeLocation: [
-      { "@type": "City", name: "Amsterdam" },
-      { "@type": "City", name: "Istanbul" },
-    ],
+    homeLocation: { "@type": "City", name: "Amsterdam" },
     alumniOf: [
       { "@type": "CollegeOrUniversity", name: "Rotterdam Business School" },
       { "@type": "CollegeOrUniversity", name: "Azad University" },
@@ -73,7 +70,7 @@ const ROLES = [
   {
     icon: Rocket,
     title: "Entrepreneur",
-    text: "I founded Webimot in January 2025 and built its own product: the Webimot WhatsApp AI, an AI agent that answers clinic enquiries on WhatsApp. I do the client work myself, from the strategy to the build.",
+    text: "I founded Webimot in January 2025 and built its own product: the Webimot WhatsApp AI, an AI agent that answers customer enquiries on WhatsApp. I do the client work myself, from the audit to the build and the launch.",
   },
   {
     icon: TrendingUp,
@@ -93,19 +90,20 @@ const ROLES = [
 ];
 
 // Dated only where the site gives dates. The two earlier Istanbul clinics have no
-// individual dates on the site, so they carry none here.
+// individual dates on the site, so they carry none here. The clinics are the founder's
+// work history (his background in sales and marketing), not Webimot's target market.
 const EXPERIENCE: { period: string; role: string; org: string; text: string }[] = [
   {
     period: "January 2025 – present",
     role: "Founder",
     org: "Webimot Agency",
-    text: "AI automation and digital marketing for clinics and small businesses. I do the client work myself: websites, CRMs, ad campaigns, search optimisation and AI agents.",
+    text: "AI automation systems for small businesses, healthcare centers, real estate agencies and local businesses. I do the client work myself, from the audit to the build: websites, CRMs, ad campaigns, search optimisation and AI agents.",
   },
   {
     period: "November 2023 – present",
     role: "Freelance sales and marketing specialist",
     org: "Dr. Görkem Atsal Clinic, Istanbul",
-    text: "Website, CRM, Google Ads and Meta Ads, social media strategy, search optimisation and the sales process for a facial plastic surgery clinic that treats international patients.",
+    text: "Website, CRM, Google Ads and Meta Ads, social media strategy, search optimisation and the sales process for a facial plastic surgery clinic.",
   },
   {
     period: "2021 – 2024",
@@ -123,7 +121,7 @@ const EXPERIENCE: { period: string; role: string; org: string; text: string }[] 
     period: "",
     role: "Sales and marketing",
     org: "BHT Clinic (Tema Hospital), Istanbul",
-    text: "Sales and marketing for a clinic in Istanbul that treats international patients.",
+    text: "Sales and marketing for a clinic in Istanbul.",
   },
 ];
 
@@ -139,18 +137,18 @@ const TOOLS = ["n8n", "OpenAI API", "WhatsApp Cloud API"];
 const WORK_TEXT: Record<string, string> = {
   "gorkem-atsal-clinic": "Ongoing since November 2023: website, CRM, Google Ads and Meta Ads, social media strategy and search optimisation.",
   "clinish-dental-clinic": "Website, social media, Meta Business Suite and Meta ads set-up, and search optimisation.",
-  "webimot-whatsapp-ai": "My own product: an AI agent on WhatsApp that answers clinic enquiries, asks qualifying questions and passes warm leads to the sales team.",
+  "webimot-whatsapp-ai": "My own product: an AI agent on WhatsApp that answers customer enquiries, asks qualifying questions and hands over to a person.",
   "prime-hair": "Meta and Google ads, website and SEO, sales and patient enquiries, and social media.",
   "msb-aesthetic": "Meta and Google ads, website and SEO, sales and patient enquiries, and social media.",
   estetizm: "Meta and Google ads, website and SEO, sales and patient enquiries, and social media.",
 };
 
-const WAYS = [
+// The first way has no page of its own: its link opens the free-audit form.
+const WAYS: { title: string; text: string; href?: string; link: string }[] = [
   {
-    title: "Consulting for clinics",
-    text: "We start with a call. I look at the path from the first ad or message to the booked consultation and tell you what I would fix first.",
-    href: "/clinics",
-    link: "How I work with clinics",
+    title: "Free AI audit",
+    text: "Every engagement starts here. In 3 days you get a written list of the top 5 automation opportunities in your business, with a plan and a quote. No credit card, no commitment.",
+    link: "Get your free AI audit",
   },
   {
     title: "Done-for-you systems",
@@ -160,13 +158,13 @@ const WAYS = [
   },
   {
     title: "Ads management",
-    text: "Meta and Google campaigns for clinics, run in your own ad account and measured by booked consultations, not by clicks.",
+    text: "Meta and Google campaigns, run in your own ad account and measured by booked appointments and sales, not by clicks.",
     href: "/services/meta-ads",
     link: "See ads management",
   },
   {
-    title: "WhatsApp AI for your clinic",
-    text: "An AI agent on your clinic's own WhatsApp Business number that answers enquiries, qualifies patients and passes warm leads to your team.",
+    title: "WhatsApp AI for your business",
+    text: "An AI agent on your own WhatsApp Business number that answers enquiries, asks qualifying questions, books appointments and hands over to your team.",
     href: "/products/whatsapp-ai",
     link: "See the WhatsApp AI",
   },
@@ -211,9 +209,9 @@ export default function Founder() {
   return (
     <>
       <SEO
-        title="Sia Ahmadi | Entrepreneur & AI Automation Consultant"
-        description="Sia Ahmadi: entrepreneur, business developer, AI automation specialist and digital transformation consultant for clinics and medical tourism businesses."
-        keywords="Sia Ahmadi, AI automation consultant, digital transformation consultant, medical tourism marketing consultant, health tourism sales funnel, Meta Ads clinics, Webimot founder"
+        title="Sia Ahmadi | Founder & AI Automation Specialist"
+        description="Sia Ahmadi, founder of Webimot in Amsterdam, helps small businesses, healthcare centers and real estate agencies win and keep customers with AI systems."
+        keywords="Sia Ahmadi, Webimot founder, AI automation specialist, AI automation for small business, digital transformation consultant, sales funnels, Meta Ads and Google Ads management, Amsterdam"
         canonicalUrl={CANONICAL}
         schema={profileSchema}
       />
@@ -238,12 +236,12 @@ export default function Founder() {
                   <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
                     {t(
                       "founderPage.hero.lead",
-                      "I help clinics and small businesses grow. I find where enquiries, sales and time are being lost, then fix it with better sales funnels, better ads, more visibility and AI automation. My specialism is medical and health tourism, and I do the work myself, from the strategy to the build.",
+                      "I help small and local businesses, healthcare centers and real estate agencies win and keep customers. I find where enquiries, sales and time are being lost, then fix it with faster replies, better follow-up, better ads and AI systems, and I do the work myself, from the audit to the build. My background is in sales and marketing for private clinics, where I have worked since 2021.",
                     )}
                   </p>
                   <p className="mt-4 flex items-start gap-2 text-sm text-slate-600">
                     <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-slate-500" aria-hidden="true" />
-                    {t("founderPage.hero.location", "Based between Amsterdam and Istanbul. I work in English, Turkish, Persian and Kurdish, with basic Dutch.")}
+                    {t("founderPage.hero.location", "Based in Amsterdam. I work in English, Turkish, Persian and Kurdish, with basic Dutch.")}
                   </p>
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <Button
@@ -252,7 +250,7 @@ export default function Founder() {
                       onClick={() => openModal()}
                       data-testid="button-founder-book"
                     >
-                      {t("founderPage.hero.ctaBook", "Book a call with Sia")}
+                      {t("founderPage.hero.ctaBook", "Get your free AI audit")}
                       <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                     </Button>
                     <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex" data-testid="link-founder-whatsapp">
@@ -339,7 +337,7 @@ export default function Founder() {
                 id="founder-experience-title"
                 eyebrow={t("founderPage.experience.eyebrow", "Experience")}
                 title={t("founderPage.experience.title", "Where I have worked")}
-                lead={t("founderPage.experience.lead", "Since 2021 I have worked in sales and marketing for clinics in Istanbul that treat international patients, so I know the patient's path from the first message to the booked consultation.")}
+                lead={t("founderPage.experience.lead", "Since 2021 I have worked in sales and marketing for private clinics in Istanbul. That is where I learned sales, marketing and follow-up from the inside, and it is the experience I now bring to small and local businesses.")}
                 className="mb-12"
               />
               <ol className="relative space-y-8 border-s border-slate-200 ps-6 md:ps-8">
@@ -420,7 +418,7 @@ export default function Founder() {
                 id="founder-work-title"
                 eyebrow={t("founderPage.work.eyebrow", "Selected work")}
                 title={t("founderPage.work.title", "Clinics I have worked for and products I have built")}
-                lead={t("founderPage.work.lead", "Each page describes what I did and for whom.")}
+                lead={t("founderPage.work.lead", "Most of this work comes from my years in sales and marketing for clinics. Each page describes what I did and for whom.")}
                 className="mb-12"
               />
               <ul className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -457,16 +455,28 @@ export default function Founder() {
               />
               <ul className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2">
                 {ways.map((w) => (
-                  <li key={w.href} className="surface-card flex flex-col p-6 md:p-7">
+                  <li key={w.title} className="surface-card flex flex-col p-6 md:p-7">
                     <h3 className="text-lg font-bold text-slate-900">{w.title}</h3>
                     <p className="mt-2 flex-1 leading-relaxed text-slate-600">{w.text}</p>
-                    <Link
-                      href={w.href}
-                      className="mt-4 inline-flex items-center gap-1.5 self-start font-semibold text-primary underline-offset-4 hover:underline"
-                    >
-                      {w.link}
-                      <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-                    </Link>
+                    {w.href ? (
+                      <Link
+                        href={w.href}
+                        className="mt-4 inline-flex items-center gap-1.5 self-start font-semibold text-primary underline-offset-4 hover:underline"
+                      >
+                        {w.link}
+                        <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => openModal()}
+                        className="mt-4 inline-flex items-center gap-1.5 self-start font-semibold text-primary underline-offset-4 hover:underline"
+                        data-testid="button-founder-ways-audit"
+                      >
+                        {w.link}
+                        <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                      </button>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -482,7 +492,7 @@ export default function Founder() {
                 {t("founderPage.cta.title", "Tell me where your business is losing enquiries")}
               </h2>
               <p className="mx-auto mb-8 max-w-2xl text-lg text-white/70">
-                {t("founderPage.cta.text", "Book a free 30-minute call. You describe your clinic or business, and I tell you honestly what I would fix first, whether or not we end up working together.")}
+                {t("founderPage.cta.text", "Start with a free AI audit. In 3 days you get a written list of the top 5 automation opportunities in your business, with a plan and a quote. No credit card, no commitment.")}
               </p>
               <div className="flex flex-col justify-center gap-3 sm:flex-row">
                 <Button
@@ -491,7 +501,7 @@ export default function Founder() {
                   onClick={() => openModal()}
                   data-testid="button-founder-cta"
                 >
-                  {t("founderPage.hero.ctaBook", "Book a call with Sia")}
+                  {t("founderPage.hero.ctaBook", "Get your free AI audit")}
                   <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                 </Button>
                 <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex">

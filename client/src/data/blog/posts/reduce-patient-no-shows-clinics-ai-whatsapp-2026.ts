@@ -42,7 +42,7 @@ A reminder schedule that works for most clinics:
 3. **Day of, 2 to 3 hours before**: a brief "See you at 14:00, here is the map" message.
 4. **For travelling patients**: an extra message on arrival day with transfer and hotel details.
 
-What the AI does: sends each message from a WhatsApp-approved template, in the detected language, and answers the questions that come back ("Can I eat before?", "Is there parking?") in under 3 seconds. This is the part a human front desk cannot do at scale: a reminder that opens a conversation rather than ending one. On Webimot's Capture system this runs through [WhatsApp AI](/products/whatsapp-ai), the same agent that handled the original enquiry, so the patient sees one continuous conversation instead of a reminder from an unknown number.
+What the AI does: sends each message from a WhatsApp-approved template, in the detected language, and answers the questions that come back ("Can I eat before?", "Is there parking?") right away. This is the part a human front desk cannot do at scale: a reminder that opens a conversation rather than ending one. On Webimot's Capture system this runs through [WhatsApp AI](/products/whatsapp-ai), the same agent that handled the original enquiry, so the patient sees one continuous conversation instead of a reminder from an unknown number.
 
 ### Step 3: A deposit for high-value and first-time slots
 
@@ -75,7 +75,7 @@ Choose the channel your patients already use to reach you. For most clinics outs
 | Languages | Auto-detected, 40+ | One per template | One per template | Depends on staff |
 | Works evenings and weekends | Yes | Yes | Yes | No |
 | Staff time per reminder | None | None | None | 3 to 5 minutes plus call-backs |
-| Answers patient questions | Yes, in under 3 seconds | No | No | Yes, during hours |
+| Answers patient questions | Yes, right away | No | No | Yes, during hours |
 | Published evidence | Builds on messaging evidence | [Cochrane](https://www.cochrane.org/evidence/CD007458_mobile-phone-messaging-reminders-attendance-healthcare-appointments): 78.6% vs 67.8% attendance | Weak | [Cochrane](https://www.cochrane.org/evidence/CD007458_mobile-phone-messaging-reminders-attendance-healthcare-appointments): 80.3% attendance |
 
 The Cochrane figures show that phone calls and text messages perform almost identically for attendance; the call just costs staff time. An AI agent on WhatsApp gives you the conversational quality of a call at the cost of a text.
@@ -121,8 +121,8 @@ Yes, provided it is connected to live availability in Google Calendar or your cl
 
 - A twelve-year study of ten US clinics recorded an 18.8% no-show rate and a cost of $196 per missed visit ([BMC Health Services Research](https://pmc.ncbi.nlm.nih.gov/articles/PMC4714455/)), before lost treatment revenue.
 - Text reminders lift attendance from about 68% to about 79% ([Cochrane](https://www.cochrane.org/evidence/CD007458_mobile-phone-messaging-reminders-attendance-healthcare-appointments)); closing the remaining gap needs confirmation, deposits, easy rescheduling and reactivation.
-- WhatsApp with an AI agent gives two-way, multilingual reminders that answer questions in under 3 seconds and cost no staff time.
+- WhatsApp with an AI agent gives two-way, multilingual reminders that answer questions right away and cost no staff time.
 - Measure the no-show rate by segment every week, and treat the chain from enquiry to attendance as one system.
 
-If you want to know what your clinic's no-show rate is actually costing and which of the five steps would move it most, Webimot's free AI audit works that out from your real booking data within 3 days and shows the Capture and Follow-up systems running on your own WhatsApp number. [Book your free AI audit](/contact).
+If you want to know which of the five steps would help your clinic most, Webimot's free AI audit looks at how your bookings and reminders run today and, within 3 days, gives you a written list of the top 5 automation opportunities, with a plan and a quote. The founder does it himself, and there is no commitment. [Get your free AI audit](/contact).
 `;

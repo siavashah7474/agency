@@ -6,7 +6,7 @@ import { sortedBlogPosts as blogPosts, getPostBody, loadPostBody } from "@/data/
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Calendar, Clock, ArrowLeft, ArrowRight, MessageSquare, Phone } from "lucide-react";
+import { Calendar, Clock, ArrowLeft, ArrowRight, MessageSquare } from "lucide-react";
 import { useBookingModal } from "@/hooks/use-booking-modal";
 import AuthorBox from "@/components/AuthorBox";
 import { useEffect, useState, type MouseEvent } from "react";
@@ -260,17 +260,17 @@ export default function BlogPost() {
                   <div className="sticky top-24 space-y-6">
                     <Card className="bg-gradient-to-br from-primary/10 to-secondary/10 border-primary/20">
                       <CardContent className="pt-6">
-                        <h3 className="font-bold text-lg mb-2">Need Expert Help?</h3>
+                        <h3 className="font-bold text-lg mb-2">Free AI audit</h3>
                         <p className="text-sm text-muted-foreground mb-4">
-                          Every business is unique. Book a free strategy call to discuss what's best for your specific situation.
+                          In 3 days our founder sends you a written list of the top 5 automation opportunities in your business, with a plan and a quote. No credit card, no commitment.
                         </p>
                         <Button
                           data-testid="button-blog-cta"
                           className="w-full mb-3"
                           onClick={() => openModal()}
                         >
-                          <Phone className="mr-2 h-4 w-4" />
-                          Book Free Strategy Call
+                          Get your free AI audit
+                          <ArrowRight className="ml-2 h-4 w-4" />
                         </Button>
                         <a
                           href={WHATSAPP_LINK}
@@ -335,10 +335,10 @@ export default function BlogPost() {
             <div className="absolute inset-0 neural-grid pointer-events-none" />
             <div className="container mx-auto px-6 text-center text-white relative z-10">
               <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                Ready to Transform Your Business?
+                Start with a free AI audit.
               </h2>
               <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-                Don't guess what works. Book a free 30-minute strategy call and get expert advice tailored to your business.
+                In 3 days you get a written list of the top automation opportunities in your business, from our founder. No cost, no commitment.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button
@@ -347,7 +347,7 @@ export default function BlogPost() {
                   className="bg-white text-primary hover:bg-white/90"
                   onClick={() => openModal()}
                 >
-                  Book Your Free Strategy Call
+                  Get your free AI audit
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
                 <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">

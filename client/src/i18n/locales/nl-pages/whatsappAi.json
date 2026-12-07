@@ -4,60 +4,60 @@
       "systems": "Systemen"
     },
     "cta": {
-      "book": "Boek een demo",
+      "audit": "Vraag uw gratis AI-audit aan",
       "whatsapp": "Chat via WhatsApp"
     },
     "hero": {
-      "partOf": "Onderdeel van het capture-systeem",
-      "eyebrow": "WhatsApp AI voor klinieken · Amsterdam · Istanbul",
-      "title": "Verlies geen internationale patiëntaanvragen meer door",
-      "titleHighlight": "trage reacties",
-      "lead": "Het AI-gestuurde WhatsApp-systeem, voor u gebouwd en beheerd, dat internationale patiëntaanvragen binnen 3 seconden beantwoordt, leads kwalificeert en meer consultaties boekt, 24/7 en in 40+ talen.",
+      "partOf": "Onderdeel van het Capture-systeem",
+      "eyebrow": "WhatsApp AI · Voor kleine en lokale bedrijven",
+      "title": "Verlies geen klanten meer door",
+      "titleHighlight": "onbeantwoorde WhatsApp-berichten",
+      "lead": "Een AI-assistent op uw eigen WhatsApp Business-nummer. Hij antwoordt meteen, dag en nacht en in 40+ talen, stelt de kwalificatievragen die u zelf zou stellen, zet de afspraak in uw agenda en draagt het gesprek over aan een medewerker wanneer dat nodig is. Onze oprichter bouwt en beheert het voor u, te beginnen met een gratis AI-audit.",
       "trust": [
-        "Binnen 48 uur live op uw WhatsApp",
-        "Antwoord binnen 3 seconden",
-        "40+ talen",
-        "AVG-conform"
+        "Gratis AI-audit in 3 dagen",
+        "Gebouwd en beheerd door de oprichter",
+        "Antwoorden in 40+ talen",
+        "Op uw eigen WhatsApp Business-nummer"
       ],
       "trustLabel": "Belangrijkste feiten",
       "seeHow": "Bekijk hoe het werkt",
       "chat": {
-        "ariaLabel": "Voorbeeld van een WhatsApp-gesprek: een patiënt vraagt om 03:42 naar een haartransplantatie en de AI antwoordt direct.",
-        "clinicName": "Istanbul Haarkliniek",
+        "ariaLabel": "Voorbeeld van een WhatsApp-gesprek: een klant vraagt om 21:42 bij een tandartspraktijk een afspraak voor een controle aan en de AI antwoordt meteen.",
+        "businessName": "Voorbeeld Tandartspraktijk",
         "online": "Online",
-        "patientMsg": "Hallo, ik ben geïnteresseerd in een haartransplantatie. Wat kost het?",
-        "aiMsg1": "Hallo! Bedankt voor uw bericht. Ik ben de AI-assistent van Istanbul Haarkliniek.",
-        "aiMsg2": "Ons medische team bevestigt de prijs nadat het uw situatie heeft bekeken. Mag ik u daarvoor een paar korte vragen stellen?",
-        "aiTyping": "AI antwoordt direct...",
-        "time": "03:42",
-        "caption": "Illustratief voorbeeld. De kliniek is geen echte klant."
+        "customerMsg": "Hallo, kan ik deze week een afspraak maken voor een controle? Het liefst na 17:00.",
+        "aiMsg1": "Hallo, bedankt voor uw bericht. Ik ben de AI-assistent van Voorbeeld Tandartspraktijk.",
+        "aiMsg2": "Komt u voor het eerst bij ons? Donderdag om 17:30 of vrijdag om 17:15 is er plek. Ik kan de afspraak nu voor u inplannen.",
+        "aiTyping": "AI antwoordt meteen...",
+        "time": "21:42",
+        "caption": "Illustratief voorbeeld, geen echte klant."
       }
     },
     "problem": {
       "eyebrow": "De uitdaging",
-      "title": "Waarom klinieken internationale patiëntaanvragen verliezen",
-      "lead": "Internationale patiëntleads opvolgen is een race tegen de klok. Wanneer patiënten vanuit andere tijdzones een vraag stellen, is uw kliniek vaak gesloten.",
+      "title": "Waarom kleine bedrijven aanvragen via WhatsApp mislopen",
+      "lead": "Klanten sturen een bericht wanneer het hun uitkomt: 's avonds, in het weekend of terwijl u met iemand anders bezig bent. Krijgen ze geen antwoord, dan proberen ze het volgende bedrijf.",
       "items": [
         {
-          "title": "Tijdzones",
-          "description": "Aanvragen blijven uren onbeantwoord terwijl uw team slaapt."
+          "title": "Berichten buiten openingstijden",
+          "description": "Aanvragen die 's avonds of in het weekend binnenkomen, blijven liggen tot er weer iemand aan het werk is."
         },
         {
           "title": "Trage reacties",
-          "description": "Door trage reacties worden geïnteresseerde patiënten koude leads."
+          "description": "Tegen de tijd dat u antwoordt, heeft de klant misschien al bij een ander geboekt."
         },
         {
-          "title": "Overbelaste coördinatoren",
-          "description": "Medewerkers verliezen kostbare tijd met het handmatig filteren van ongekwalificeerde aanvragen in plaats van zich op serieuze patiënten te richten."
+          "title": "Een team dat het al druk heeft",
+          "description": "Medewerkers beantwoorden tussen het andere werk door steeds dezelfde vragen over prijzen, openingstijden en beschikbaarheid."
         },
         {
           "title": "Gemiste follow-ups",
-          "description": "Zonder automatisering glippen potentiële patiënten door de mazen van het net."
+          "description": "Iemand stelt een vraag, u antwoordt, daarna blijft het stil en niemand heeft tijd om er nog eens achteraan te gaan."
         }
       ],
       "paragraphs": [
-        "WhatsApp is in veel markten het belangrijkste kanaal voor patiënten, waaronder Turkije, de Golfstaten en grote delen van Europa. Maar WhatsApp 24/7 bemannen is duur, en elk gemist bericht is een gemiste patiënt.",
-        "Een patiënt die om 23:00 een bericht stuurt en pas de volgende ochtend antwoord krijgt, heeft vaak al andere klinieken benaderd. Meestal wint de kliniek die als eerste antwoordt het gesprek."
+        "Voor veel klanten is een WhatsApp-bericht sturen makkelijker dan bellen. Maar een klein team kan de telefoon niet dag en nacht in de gaten houden, en een onbeantwoord bericht is een aanvraag die u misschien niet terugkrijgt.",
+        "Wie om 23:00 een bericht stuurt en pas de volgende ochtend iets hoort, heeft tegen die tijd vaak al een ander bedrijf benaderd. Met een behulpzaam eerste antwoord dat meteen komt, blijft het gesprek bij u."
       ],
       "quote": "Dit is geen falen van uw personeel. Het is een",
       "quoteHighlight": "beperking van het systeem",
@@ -65,47 +65,47 @@
     },
     "solution": {
       "eyebrow": "De oplossing",
-      "title": "Automatiseer patiëntwerving via WhatsApp",
-      "lead": "Wij installeren een eigen AI-gestuurd WhatsApp-systeem, ontworpen voor medisch toerisme. Het behandelt elk binnenkomend bericht zodra het binnenkomt, in de taal van de patiënt, op elk uur van de dag.",
+      "title": "Een AI-assistent op uw eigen WhatsApp-nummer",
+      "lead": "Wij koppelen een AI-assistent aan uw WhatsApp Business-nummer en richten hem in rond uw diensten, prijzen en openingstijden. Hij behandelt elk bericht zodra het binnenkomt, in de taal van de klant, dag en nacht.",
       "items": [
         {
-          "title": "Reageert direct",
-          "description": "Op elke aanvraag 24/7 een antwoord binnen 3 seconden, in welke tijdzone dan ook."
+          "title": "Antwoordt meteen",
+          "description": "Elk bericht krijgt meteen een antwoord, dag en nacht, ook 's avonds, in het weekend en op feestdagen."
         },
         {
-          "title": "Geautomatiseerde kwalificatie",
-          "description": "Sorteert patiënten op behandeling, budget en planning, en geeft elke lead een score."
+          "title": "Beantwoordt veelgestelde vragen",
+          "description": "Prijzen, openingstijden, diensten, locatie: beantwoord op basis van de informatie die u ons geeft."
         },
         {
-          "title": "Slimme follow-up",
-          "description": "Neemt automatisch opnieuw contact op wanneer patiënten niet meer reageren."
+          "title": "Stelt uw kwalificatievragen",
+          "description": "Hij vraagt wat u zelf zou vragen voordat u een afspraak maakt: wat de klant nodig heeft, wanneer het uitkomt en wat verder van belang is voor uw bedrijf."
         },
         {
-          "title": "Doorsturen van waardevolle leads",
-          "description": "Alleen serieuze, gekwalificeerde patiënten worden aan uw kliniekteam overgedragen."
+          "title": "Plant de afspraak in",
+          "description": "Controles, bezichtigingen en klussen komen direct in uw agenda te staan."
         },
         {
-          "title": "Foto-voorselectie met Vision AI",
-          "description": "Patiëntfoto's worden gesorteerd volgens de regels van uw artsen en klaargezet voor beoordeling. Nooit een diagnose."
+          "title": "Volgt op als een gesprek stilvalt",
+          "description": "Reageert een klant niet meer, dan neemt hij opnieuw contact op. Hij stopt zodra de klant antwoordt of een afspraak maakt."
         },
         {
-          "title": "Overdracht aan een mens",
-          "description": "Medische vragen, klachten en alles buiten de instructies gaan met een samenvatting naar een persoon."
+          "title": "Draagt over aan een medewerker",
+          "description": "Klachten, ongebruikelijke verzoeken en alles buiten zijn instructies gaan naar uw team, met een samenvatting van het gesprek."
         }
       ],
       "extrasTitle": "Ook inbegrepen",
       "extras": [
         {
-          "title": "Herkent de taal van de patiënt",
-          "description": "Antwoordt in de taal waarin de patiënt schrijft, uit 40+ talen."
+          "title": "Antwoordt in de taal van de klant",
+          "description": "Hij herkent de taal waarin de klant schrijft en antwoordt in die taal, uit 40+ talen."
         },
         {
           "title": "Begrijpt spraakberichten",
           "description": "Spraakberichten worden uitgeschreven en net als elk ander bericht beantwoord."
         },
         {
-          "title": "Afspraken in uw agenda",
-          "description": "Consultaties worden direct in uw agenda geboekt."
+          "title": "Ingericht rond uw bedrijf",
+          "description": "Opgezet rond uw diensten, prijzen en openingstijden, en na de livegang voor u beheerd."
         },
         {
           "title": "Elk gesprek zichtbaar",
@@ -114,21 +114,21 @@
       ]
     },
     "guardrails": {
-      "eyebrow": "Medische en privacywaarborgen",
+      "eyebrow": "Grenzen en privacy",
       "title": "Wat de AI doet, en wat hij nooit doet",
-      "lead": "De AI is een receptie, geen arts. Hij bereidt patiënten voor op uw team; uw medische team neemt elke medische beslissing.",
+      "lead": "De AI werkt als een receptie. Hij antwoordt, stelt vragen en plant afspraken in binnen de regels die u bepaalt. De beslissingen blijven bij uw team.",
       "items": [
         {
-          "title": "Alleen voorkwalificatie en intake",
-          "description": "Hij beantwoordt praktische vragen, verzamelt behandelinteresse, budget, reisdata en foto's, en bereidt de casus voor voor uw coördinatoren."
+          "title": "Alleen antwoorden, intake en afspraken",
+          "description": "Hij beantwoordt praktische vragen, verzamelt de gegevens die uw team nodig heeft en plant de afspraak in. Hij werkt alleen met de informatie en de regels die u hem geeft."
         },
         {
-          "title": "Nooit een diagnose",
-          "description": "Hij stelt nooit een diagnose, beslist nooit of iemand in aanmerking komt en noemt nooit een definitieve prijs. Foto's worden gesorteerd volgens de regels van uw artsen en altijd door uw medische team beoordeeld."
+          "title": "In de zorg: nooit een diagnose",
+          "description": "Voor tandarts- en medische praktijken, klinieken en wellnesscentra regelt de AI de afspraken, de herinneringen en de routinevragen. Hij stelt nooit een diagnose en geeft nooit medisch advies."
         },
         {
-          "title": "Medische vragen naar een mens",
-          "description": "Medische vragen, klachten en alles buiten de instructies gaan met een samenvatting direct naar een persoon. Uw team kan elk gesprek overnemen."
+          "title": "Alles wat medisch is, gaat naar uw medewerkers",
+          "description": "Medische vragen, klachten en alles buiten zijn instructies gaan met een samenvatting direct naar een persoon. Uw team kan elk gesprek overnemen."
         },
         {
           "title": "AVG en EU-gegevensverwerking",
@@ -141,113 +141,66 @@
       "title": "Een eenvoudig proces in 4 stappen",
       "steps": [
         {
-          "title": "Wij bouwen het voor u",
-          "description": "We koppelen uw WhatsApp Business-nummer en richten het hele systeem in en trainen het binnen 48 uur na de onboarding. U hebt geen technische kennis nodig."
+          "title": "Gratis AI-audit",
+          "description": "Sia Ahmadi, onze oprichter, bekijkt hoe uw telefoontjes en berichten nu worden afgehandeld. Binnen 3 dagen ontvangt u een schriftelijk overzicht van uw 5 belangrijkste automatiseringskansen, met een plan en een offerte."
         },
         {
-          "title": "Een patiënt stelt een vraag",
-          "description": "Een internationale patiënt stuurt uw kliniek op elk uur van de dag een bericht via WhatsApp."
+          "title": "Sia bouwt het voor u",
+          "description": "Hij koppelt uw WhatsApp Business-nummer en richt de AI in rond uw diensten, prijzen en openingstijden. De planning krijgt u bij de offerte en hangt af van wat de audit oplevert. U hebt geen technische kennis nodig."
         },
         {
-          "title": "De AI antwoordt en kwalificeert",
-          "description": "De AI antwoordt binnen 3 seconden, beantwoordt de belangrijkste vragen, sorteert de foto's en verzamelt de kwalificatiegegevens."
+          "title": "Een klant stuurt u een bericht",
+          "description": "Op elk moment van de dag antwoordt de AI meteen, beantwoordt hij de veelgestelde vragen en stelt hij de kwalificatievragen die u zelf zou stellen."
         },
         {
-          "title": "Overdracht aan uw team",
-          "description": "Gekwalificeerde patiënten gaan naar uw coördinatoren om de consultatie te boeken. Uw team ziet elk gesprek en kan op elk moment ingrijpen."
+          "title": "Ingepland, of overgedragen aan uw team",
+          "description": "De afspraak komt in uw agenda. Alles waar een mens voor nodig is, gaat met een samenvatting naar uw team, dat op elk moment kan ingrijpen."
         }
       ]
     },
     "whoIsItFor": {
       "eyebrow": "Voor wie",
-      "title": "Is de WhatsApp AI geschikt voor uw kliniek?",
+      "title": "Is de WhatsApp AI geschikt voor uw bedrijf?",
       "designedForTitle": "Ontworpen voor",
       "notForTitle": "Niet voor",
       "designedFor": [
-        "Klinieken in medisch toerisme die actief internationale patiënten behandelen",
-        "Klinieken die veel aanvragen via WhatsApp ontvangen",
-        "Kliniekeigenaren die een volledig beheerd systeem voor leadkwalificatie willen, zonder extra personeel aan te nemen"
+        "Bedrijven waarvan de klanten nu al via WhatsApp berichten sturen",
+        "Kleine teams die niet elk bericht kunnen beantwoorden, overdag, 's avonds en in het weekend",
+        "Eigenaren die het voor zich willen laten bouwen en beheren, zonder extra personeel aan te nemen"
       ],
       "notFor": [
-        "Klinieken die geen internationale patiënten behandelen",
-        "Klinieken die geen gestructureerde automatisering willen invoeren"
+        "Bedrijven waarvan de klanten geen WhatsApp gebruiken. Sms, een sms na een gemiste oproep en websitechat zijn andere onderdelen van het Capture-systeem.",
+        "Bedrijven die elk antwoord door een mens willen laten schrijven"
       ],
       "other": {
-        "title": "Geen kliniek? Dezelfde WhatsApp AI werkt ook voor",
-        "link": "Zo helpen we kleine bedrijven",
+        "title": "Zo gebruiken verschillende bedrijven het",
+        "link": "Hoe wij kleine bedrijven helpen",
         "items": [
           {
-            "industry": "Makelaars",
-            "useCase": "Beantwoord elke vraag over een woning direct en plan bezichtigingen automatisch in."
+            "industry": "Zorgpraktijken",
+            "useCase": "Een tandartspraktijk plant controles in en beantwoordt routinevragen. Alles wat medisch is, gaat naar de medewerkers."
           },
           {
-            "industry": "Webwinkels",
-            "useCase": "Handel vragen over bestellingen, retouren en productondersteuning de klok rond af via WhatsApp."
+            "industry": "Makelaarskantoren",
+            "useCase": "Een makelaar beantwoordt vragen over een woning, vraagt naar budget en planning en plant de bezichtiging in."
           },
           {
-            "industry": "Elk bedrijf op WhatsApp",
-            "useCase": "Maak van elk WhatsApp-bericht een gekwalificeerde lead, zonder extra personeel."
+            "industry": "Lokale bedrijven",
+            "useCase": "Een loodgieter of een salon antwoordt terwijl het team op een klus is of met een klant bezig is, en plant de afspraak in."
           }
         ]
       }
     },
-    "results": {
-      "eyebrow": "Resultaten",
-      "title": "Resultaten die klinieken kunnen verwachten",
-      "lead": "Vanaf het moment dat de WhatsApp AI live gaat, krijgt elke internationale aanvraag een antwoord en bereiken de serieuze patiënten uw coördinatoren.",
-      "stats": [
-        {
-          "value": "< 3s",
-          "label": "Reactietijd",
-          "description": "Elke patiënt krijgt direct antwoord, dag en nacht"
-        },
-        {
-          "value": "24/7",
-          "label": "Altijd bereikbaar",
-          "description": "Geen gemiste leads door tijdzones of kantooruren"
-        },
-        {
-          "value": "40+",
-          "label": "Uur bespaard per maand",
-          "description": "Minder handmatig berichtenverkeer voor uw team"
-        },
-        {
-          "value": "+60%",
-          "label": "Meer geboekte consultaties",
-          "description": "Wat klinieken kunnen verwachten wanneer gekwalificeerde leads direct doorgaan naar een boeking"
-        }
-      ],
-      "note": "Deze cijfers laten zien wat klinieken kunnen verwachten zodra het systeem live is; het zijn geen gegarandeerde resultaten."
-    },
     "pricing": {
       "eyebrow": "Prijzen",
-      "title": "Transparante prijzen",
-      "recommended": "Aanbevolen",
-      "setup": "€1.399 eenmalige setup",
-      "perMonth": "/maand",
-      "everythingInEssential": "Alles uit Essential",
-      "essentialFeatures": [
-        "24/7 AI-antwoorden op uw WhatsApp-nummer",
-        "Geautomatiseerde patiëntkwalificatie",
-        "Slimme follow-upreeksen",
-        "Overdracht van gekwalificeerde leads",
-        "Antwoorden in 40+ talen"
+      "title": "De prijs krijgt u in een offerte na de gratis AI-audit",
+      "lead": "De audit laat zien welke systemen u daadwerkelijk tijd zouden besparen, en de offerte omvat alleen die systemen. U ziet de volledige prijs voordat u beslist.",
+      "points": [
+        "Gratis AI-audit in 3 dagen, uitgevoerd door Sia Ahmadi, onze oprichter",
+        "Een schriftelijk overzicht van uw 5 belangrijkste automatiseringskansen, met een plan en een offerte",
+        "Geen creditcard, geen verplichtingen"
       ],
-      "proFeatures": [
-        "Tot 3 WhatsApp-nummers",
-        "Wekelijks rapportagedashboard",
-        "Vaste accountmanager"
-      ],
-      "guarantee": "Minimaal 3 maanden, zodat het systeem uw kliniek kan leren kennen. Levert het in uw eerste 30 dagen niet minstens 3 gekwalificeerde patiëntleads op, dan betalen we uw eerste maand terug, zonder vragen.",
-      "roi": "Eén extra internationale patiëntboeking dekt de volledige maandprijs.",
-      "roiSub": "Gebruikelijke waarde van een behandeling in medisch toerisme: €3.000–€15.000.",
-      "note": "Het systeem werkt 24/7 voor een fractie van de kosten van één extra patiëntcoördinator.",
       "setupNote": "Wij bouwen en configureren het hele systeem voor u. Geen technische kennis nodig."
-    },
-    "founding": {
-      "badge": "Eerste klanten: geen setupkosten",
-      "spots": "Aanbod voor eerste klanten: nog {{spotsLeft}} van de {{spotsTotal}} plekken beschikbaar",
-      "waived": "De setupkosten van {{setupFee}} vervallen voor onze eerste {{spotsTotal}} WhatsApp AI-klinieken."
     },
     "work": {
       "eyebrow": "Ons werk",
@@ -269,8 +222,8 @@
     "founder": {
       "imageAlt": "Sia Ahmadi, oprichter van Webimot Agency",
       "eyebrow": "Maak kennis met de oprichter",
-      "title": "Gebouwd door iemand die zelf patiëntaanvragen heeft beantwoord",
-      "bio": "Ik richtte Webimot op in januari 2025 en doe het werk zelf: websites, CRM's, advertentiecampagnes, zoekmachineoptimalisatie en de AI-agents, die ik bouw met n8n, de OpenAI API en de WhatsApp Cloud API. Sinds 2021 werk ik in sales en marketing voor klinieken in Istanbul die internationale patiënten behandelen, en sinds november 2023 voor Dr. Görkem Atsal Clinic als freelance sales- en marketingspecialist. De WhatsApp AI van Webimot is wat ik had willen hebben toen ik die aanvragen zelf afhandelde.",
+      "title": "Gebouwd door iemand die zelf aanvragen heeft beantwoord",
+      "bio": "Ik richtte Webimot op in januari 2025 en doe het werk zelf: de audit, de bouw en de livegang. De AI-agents bouw ik met n8n, de OpenAI API en de WhatsApp Cloud API. Sinds 2021 werk ik in sales en marketing voor privéklinieken in Istanbul, en sinds november 2023 voor Dr. Görkem Atsal Clinic als freelance sales- en marketingspecialist. De WhatsApp AI is wat ik had willen hebben toen ik die aanvragen zelf beantwoordde.",
       "facts": [
         {
           "label": "Kliniek-sales en -marketing sinds 2021",
@@ -298,43 +251,43 @@
       "items": [
         {
           "question": "Wat doet de WhatsApp AI precies?",
-          "answer": "De WhatsApp AI van Webimot is een AI-agent voor klinieken in medisch toerisme, voor u gebouwd en beheerd. Hij beantwoordt elke patiëntaanvraag op WhatsApp binnen 3 seconden, 24/7, kwalificeert leads op behandeling, budget en planning, en stuurt serieuze patiënten direct door naar uw team, zodat u geen boeking mist."
+          "answer": "Het is een AI-assistent op uw eigen WhatsApp Business-nummer, door Webimot voor u gebouwd en beheerd. Hij beantwoordt elk bericht meteen, dag en nacht, geeft antwoord op veelgestelde vragen, stelt de kwalificatievragen die u zelf zou stellen, zet de afspraak in uw agenda en draagt het gesprek over aan een medewerker wanneer dat nodig is."
         },
         {
           "question": "Werkt de AI op ons eigen WhatsApp-nummer?",
-          "answer": "Ja. We koppelen de AI aan het bestaande WhatsApp Business-nummer van uw kliniek, zodat patiënten blijven schrijven naar het nummer dat ze al kennen. Uw team ziet elk gesprek en kan op elk moment overnemen."
+          "answer": "Ja. We koppelen de AI aan uw bestaande WhatsApp Business-nummer, zodat klanten blijven schrijven naar het nummer dat ze al kennen. Uw team ziet elk gesprek en kan op elk moment overnemen."
         },
         {
           "question": "Hoe snel kunnen we beginnen?",
-          "answer": "De WhatsApp AI is binnen 48 uur na de onboarding live. Wij doen de volledige inrichting: u beantwoordt alleen een paar vragen over uw kliniek, behandelingen, prijzen en veelgestelde vragen."
+          "answer": "Het begint met de gratis AI-audit, die 3 dagen duurt. Hoe lang de bouw duurt, hangt af van wat de audit oplevert. Daarom ontvangt u de planning samen met de offerte, voordat u zich ergens aan verbindt. Wij doen de inrichting: u beantwoordt alleen een paar vragen over uw diensten, prijzen, openingstijden en veelgestelde vragen."
         },
         {
           "question": "Welke talen spreekt de AI?",
-          "answer": "40+ talen, automatisch herkend vanaf het eerste bericht. Voor klinieken in medisch toerisme zijn Engels, Duits, Nederlands, Arabisch, Frans, Russisch en Turks het meest gebruikelijk. Patiënten schrijven in hun eigen taal en krijgen een natuurlijk, accuraat antwoord."
+          "answer": "40+ talen, automatisch herkend vanaf het eerste bericht. Klanten schrijven in hun eigen taal en krijgen een natuurlijk antwoord in dezelfde taal."
         },
         {
-          "question": "Hoe werkt de kwalificatie van patiënten?",
-          "answer": "De AI stelt gestructureerde vervolgvragen over de gewenste behandeling, het budget en de reisplanning van de patiënt. Alleen patiënten die aan uw criteria voldoen, worden aan uw team doorgegeven. Dat bespaart uren handmatig heen-en-weer berichten."
+          "question": "Hoe werkt de kwalificatie?",
+          "answer": "De AI stelt de vragen die u zelf zou stellen voordat u een afspraak maakt. Een makelaar vraagt bijvoorbeeld naar budget en planning, een loodgieter naar de klus en het adres, een tandartspraktijk of het een eerste bezoek is. Uw team krijgt de antwoorden samen met de afspraak, wat veel heen-en-weer berichten scheelt."
         },
         {
-          "question": "Hoe werkt de voorselectie van foto's, en is dat medisch verantwoord?",
-          "answer": "Patiënten sturen hun foto's via WhatsApp, zoals ze nu ook doen. De AI sorteert en beoordeelt ze vooraf volgens regels die uw artsen bepalen (bijvoorbeeld het aantal grafts), zodat uw coördinatoren en artsen een voorbereide casus zien in plaats van een losse chat. Hij stelt nooit een diagnose, beslist nooit of iemand in aanmerking komt en noemt nooit een definitieve prijs: dat komt altijd van uw medische team."
+          "question": "Hoe werkt het inplannen van afspraken?",
+          "answer": "De AI is gekoppeld aan uw agenda. Hij biedt de tijden aan die u als vrij heeft gemarkeerd en zet de afspraak daar in. Past een verzoek niet binnen uw regels, dan gaat het naar uw team."
         },
         {
-          "question": "Geeft de AI medisch advies?",
-          "answer": "Nee. De AI is een receptie, geen arts. Hij beantwoordt praktische vragen, verzamelt behandelinteresse, budget, reisdata en foto's, en bereidt de casus voor voor uw coördinatoren. Medische vragen gaan met een samenvatting naar een persoon."
+          "question": "Wij zijn een zorgpraktijk. Geeft de AI medisch advies?",
+          "answer": "Nee. In de zorg regelt de AI de afspraken, de herinneringen en de routinevragen. Alles wat medisch is, gaat naar uw medewerkers, met een samenvatting van het gesprek. Hij stelt nooit een diagnose."
         },
         {
-          "question": "Zijn onze patiëntgegevens veilig en AVG-conform?",
-          "answer": "Ja. Gesprekken en foto's worden versleuteld, verwerkt volgens de Europese regels voor gegevensbescherming (AVG) en nooit gedeeld met derden of gebruikt om openbare modellen te trainen. Patiëntgegevens blijven in uw WhatsApp Business-account en uw eigen systemen."
+          "question": "Zijn onze klantgegevens veilig en AVG-conform?",
+          "answer": "Ja. Gesprekken worden versleuteld, verwerkt volgens de Europese regels voor gegevensbescherming (AVG) en nooit gedeeld met derden of gebruikt om openbare modellen te trainen. Klantgegevens blijven in uw WhatsApp Business-account en uw eigen systemen."
         },
         {
           "question": "Wat kost het?",
-          "answer": "Essential kost €1.399 eenmalige setup plus €599 per maand. Pro, met tot 3 WhatsApp-nummers, een wekelijks rapportagedashboard en een vaste accountmanager, kost €999 per maand. Aanbod voor eerste klanten: de setupkosten van {{setupFee}} vervallen voor onze eerste {{spotsTotal}} WhatsApp AI-klinieken (nog {{spotsLeft}} van de {{spotsTotal}} plekken beschikbaar). Eén extra internationale boeking (doorgaans €3.000–€15.000) dekt de maandprijs."
+          "answer": "De prijs krijgt u in een offerte na de gratis AI-audit. De audit laat zien welke systemen u daadwerkelijk tijd zouden besparen, en de offerte omvat alleen die systemen. Zo ziet u de volledige kosten voordat u beslist. De audit zelf is gratis en u bent niet verplicht om verder te gaan."
         },
         {
-          "question": "Is er een minimale looptijd, en wat als het niet werkt?",
-          "answer": "We vragen een minimum van 3 maanden, zodat het systeem uw kliniek kan leren kennen. Levert het in uw eerste 30 dagen niet minstens 3 gekwalificeerde patiëntleads op, dan betalen we uw eerste maand terug."
+          "question": "Wie doet het werk?",
+          "answer": "Sia Ahmadi, de oprichter van Webimot. Hij doet de audit, de bouw en de livegang zelf en blijft daarna uw aanspreekpunt. U heeft dus te maken met één persoon die uw bedrijf kent."
         }
       ]
     },
@@ -346,38 +299,38 @@
       "lang": "De artikelen zijn in het Engels.",
       "posts": [
         {
-          "category": "Leadbeheer",
-          "title": "Waarom haartransplantatieklinieken internationale leads verliezen (en hoe u dat oplost)",
-          "description": "Internationale patiënten sturen meerdere klinieken een bericht voordat ze kiezen. Antwoordt uw kliniek niet binnen enkele minuten, dan is de lead weg. Dit is de oplossing."
+          "category": "Zorg",
+          "title": "AI voor tandartspraktijken in 2026: het patiënttraject automatiseren, van aanvraag tot periodieke controle",
+          "description": "Wat een tandartspraktijk kan automatiseren, van de eerste WhatsApp-aanvraag tot de afspraak en de oproep voor de volgende controle."
         },
         {
-          "category": "Kliniekautomatisering",
-          "title": "WhatsApp-automatisering voor medisch toerisme: zo boeken klinieken meer consultaties zonder extra personeel",
-          "description": "Hoe klinieken in medisch toerisme WhatsApp-automatisering gebruiken om leads te kwalificeren, 24/7 op te volgen en meer aanvragen om te zetten in consultaties."
+          "category": "Vastgoed",
+          "title": "AI voor makelaars in 2026: de test met de portal-lead van 21:40",
+          "description": "Wat er gebeurt met een woningaanvraag die om 21:40 binnenkomt, met en zonder een AI-assistent die antwoordt, de koper kwalificeert en de bezichtiging inplant."
         },
         {
-          "category": "Operations",
-          "title": "Internationale patiënten automatisch kwalificeren (zonder extra personeel)",
-          "description": "Een systematische aanpak om internationale patiëntaanvragen automatisch te kwalificeren, zodat uw coördinatoren alleen met serieuze patiënten praten."
+          "category": "Kleine bedrijven",
+          "title": "AI-automatisering voor kleine bedrijven in 2026: 10 taken om als eerste te automatiseren",
+          "description": "Waar een klein bedrijf kan beginnen met AI-automatisering: eerst reacties op leads, opvolging en facturen, en wat u kunt overslaan."
         }
       ]
     },
     "demo": {
       "eyebrow": "Aan de slag",
-      "title": "Professionaliseer uw communicatie met internationale patiënten",
-      "text": "Geen gemiste leads en trage reacties meer. Boek een demo van 30 minuten op uw eigen WhatsApp-nummer: stuur een echte patiëntaanvraag en zie hoe de AI die in de taal van de patiënt beantwoordt. Geen verplichtingen.",
+      "title": "Begin met een gratis AI-audit",
+      "text": "Binnen 3 dagen bekijkt Sia Ahmadi, onze oprichter, hoe uw telefoontjes en berichten nu worden afgehandeld en stuurt hij u een schriftelijk overzicht van uw 5 belangrijkste automatiseringskansen, met een plan en een offerte. Geen creditcard, geen verplichtingen.",
       "benefits": [
         {
-          "title": "Snelle setup",
-          "description": "Binnen 48 uur live op uw WhatsApp"
+          "title": "Gratis AI-audit in 3 dagen",
+          "description": "Uw 5 belangrijkste automatiseringskansen, op papier"
         },
         {
-          "title": "Geen technische kennis nodig",
-          "description": "Wij regelen de volledige setup voor u"
+          "title": "U werkt met de oprichter",
+          "description": "Sia doet de audit, de bouw en de livegang zelf"
         },
         {
-          "title": "AVG-conform",
-          "description": "Uw patiëntgegevens zijn veilig en beschermd"
+          "title": "Geen creditcard, geen verplichtingen",
+          "description": "U ziet het plan en de offerte voordat u beslist"
         }
       ]
     },
@@ -386,7 +339,8 @@
       "playLabel": "Speel de demovideo van de WhatsApp AI af (laadt YouTube)",
       "closeLabel": "Video sluiten",
       "iframeTitle": "Demovideo van de WhatsApp AI",
-      "regionLabel": "Demovideo"
+      "regionLabel": "Demovideo",
+      "caption": "De demovideo laat een voorbeeld van een kliniek zien. Uw assistent wordt ingericht rond uw eigen bedrijf."
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "bookingModal": {
     "title": "Plan uw gratis AI-audit",
-    "description": "Vul het formulier in — binnen enkele uren ontvangt u van ons de beschikbare tijden voor uw gratis strategiegesprek van 30 minuten.",
+    "description": "Vul het formulier in en onze oprichter stuurt u de beschikbare tijden voor een kort eerste gesprek. Uw gratis AI-audit volgt binnen 3 dagen na dat gesprek.",
     "fields": {
       "name": "Naam *",
       "namePlaceholder": "Uw naam",
@@ -12,7 +12,7 @@
       "servicePlaceholder": "Kies een dienst",
       "message": "Wat is uw grootste uitdaging?",
       "optional": "(optioneel)",
-      "messagePlaceholder": "bijv. We krijgen leads via Facebook-advertenties, maar reageren te traag en raken ze kwijt aan concurrenten..."
+      "messagePlaceholder": "bijv. We missen telefoontjes terwijl we met klanten bezig zijn en niemand heeft tijd om op te volgen..."
     },
     "services": {
       "capture": "Capture-systeem (WhatsApp · Sms · Webchat · Google Bedrijfsprofiel)",
@@ -31,12 +31,12 @@
     },
     "toast": {
       "successTitle": "Aanvraag ontvangen!",
-      "successDescription": "We hebben u een bevestiging gemaild en reageren binnen enkele uren met de beschikbare tijden voor uw gesprek.",
+      "successDescription": "We hebben u een bevestiging gemaild en sturen u de beschikbare tijden voor uw eerste gesprek.",
       "errorTitle": "Fout",
       "errorDescription": "Er is iets misgegaan. Probeer het opnieuw of neem rechtstreeks contact met ons op."
     },
     "cancel": "Annuleren",
     "submitting": "Bezig met verzenden...",
-    "submit": "Strategiegesprek inplannen"
+    "submit": "Gratis audit aanvragen"
   }
 }

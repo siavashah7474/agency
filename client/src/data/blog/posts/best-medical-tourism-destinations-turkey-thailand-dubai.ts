@@ -102,7 +102,7 @@ An Australian patient comparing three Bangkok clinics with two Turkish clinics w
 - Asked intelligent pre-qualification questions that made them feel assessed, not processed
 - Followed up within 24 hours when the patient went quiet
 
-This is solvable. With AI-powered WhatsApp automation, a clinic in Istanbul, Bangkok, or Dubai can reply to a patient in Amsterdam at 11pm local time, in their language, in under 3 seconds.
+This is solvable. With AI-powered WhatsApp automation, a clinic in Istanbul, Bangkok, or Dubai can reply to a patient in Amsterdam at 11pm local time, in their language, right away.
 
 Geography matters. Price matters. Quality matters. But none of it matters if you don't respond before the other clinic does.
 
@@ -116,9 +116,7 @@ Whether your clinic is in Istanbul, Bangkok, Dubai, or Cancún, the operational 
 - **Speak the patient's language**: literal language, not metaphor. If a large share of your leads write in Arabic, your first response should be in Arabic.
 - **Route strategically**: qualified leads should reach a human coordinator with a full conversation summary, not starting from scratch.
 
-Clinics that put this system in place, whatever the destination, can expect around 60% more booked consultations from the same enquiry volume (not guaranteed).
-
-Webimot's WhatsApp AI is built for medical tourism clinics in Turkey, Thailand, Dubai, and beyond: it replies 24/7 in 40+ languages and is live within 48 hours after onboarding, with no technical work from your team. [See how Webimot's WhatsApp AI Agent works](/products/whatsapp-ai) or [book a free consultation](/contact).
+Webimot builds AI automation for small businesses, healthcare centers, real estate agencies and local businesses. Its WhatsApp AI suits clinics that work the way this guide describes: it replies 24/7 in 40+ languages, with no technical work from your team. [See how Webimot's WhatsApp AI Agent works](/products/whatsapp-ai) or [get your free AI audit](/contact): in 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote, and no commitment.
 
 Related reading: [Turkey Medical Tourism 2026](/blog/turkey-medical-tourism-guide-2026), [Thailand Medical Tourism 2026](/blog/thailand-medical-tourism-clinics-guide-2026) and [Why Hair Transplant Clinics Lose International Leads](/blog/why-clinics-lose-international-leads).
 `;

@@ -26,7 +26,7 @@ The order follows the three questions above. How much time each one saves depend
 
 ### 1. First reply to every new lead
 
-The task: a new enquiry arrives from WhatsApp, your website form, Facebook or Instagram ads, or email, and someone has to answer it. The automation: an AI agent replies within seconds (under 3 seconds on WhatsApp), in the customer's language, asks two or three qualifying questions and books a call or sends the right information. Why first: Harvard Business Review's audit of 2,241 companies found those that contacted leads within an hour were nearly seven times as likely to qualify them ([Harvard Business Review](https://hbr.org/2011/03/the-short-life-of-online-sales-leads)) — and most small businesses are nowhere near an hour on evenings and weekends. Tools: WhatsApp Business API, website chat, Meta lead forms, connected to Google Calendar or Calendly. This is Webimot's [Capture system](/systems). It saves the hours spent on first replies and reaches the leads that previously went cold.
+The task: a new enquiry arrives on WhatsApp, by text message, through your website chat or contact form, or from an ad, and someone has to answer it. The automation: an AI agent replies right away, in the customer's language, asks two or three qualifying questions and books a call or sends the right information. Why first: Harvard Business Review's audit of 2,241 companies found those that contacted leads within an hour were nearly seven times as likely to qualify them ([Harvard Business Review](https://hbr.org/2011/03/the-short-life-of-online-sales-leads)) — and most small businesses are nowhere near an hour on evenings and weekends. Tools: WhatsApp Business API, SMS, website chat and forms, connected to Google Calendar or Calendly. This is Webimot's [Capture system](/systems). It saves the hours spent on first replies and reaches the leads that previously went cold.
 
 ### 2. Follow-up sequences for leads that went quiet
 
@@ -103,15 +103,15 @@ The rule: anything where the cost of a wrong answer is high and the rule cannot 
 
 ### What is the best first AI automation for a small business?
 
-The first reply to new leads. It is frequent, speed directly changes revenue, and the rules are easy to write. The effect is easy to measure in the first month, because leads that used to wait hours now get a qualifying reply within seconds.
+The first reply to new leads. It is frequent, speed directly changes revenue, and the rules are easy to write. The effect is easy to measure in the first month, because leads that used to wait hours now get a qualifying reply right away.
 
 ### How much does AI automation cost for a small business?
 
-It depends on how many systems you automate and how many tools they connect to. The WhatsApp AI has published pricing: Essential is €1,399 one-time setup plus €599/month, Pro is €999/month, with a 3-month minimum. The other systems are quoted after a free AI audit, as a Starter (Capture), Growth (Capture + Follow-up + Reporting) or Scale (all four systems) package, so you pay only for the systems you will actually use.
+It depends on how many systems you automate and how many tools they connect to. At Webimot, pricing is quoted after a free AI audit. The audit shows which systems would actually save you time, and the quote covers only those, so you see the full cost before you decide.
 
 ### Do I need a developer or technical staff?
 
-No. A managed approach builds the automations inside your existing tools and maintains them for you: the WhatsApp AI is live within 48 hours of onboarding, and larger builds across several systems typically take 2–4 weeks. What you do need is one person on your side who owns the rules and reads the transcripts in the first weeks.
+No. A managed approach builds the automations inside your existing tools and maintains them for you. How long the build takes depends on what the audit finds: one channel connected to your calendar is a much smaller job than several systems, and the timeline comes with the quote. What you do need is one person on your side who owns the rules and reads the transcripts in the first weeks.
 
 ### Will AI automation replace my staff?
 
@@ -129,5 +129,5 @@ Pick two numbers before you start: hours per week on the task and the business o
 - Go live with one automation in 14 days, measure against a baseline, then add the next.
 - Leave negotiations, complaints, hiring, liability decisions and broken processes to people.
 
-If you would like the list above turned into a prioritised plan for your own business, Webimot's free AI audit does exactly that: within 3 days you get the top five automation opportunities, the hours they will save and the expected ROI, followed by a 30-minute walkthrough. [Book your free AI audit](/contact) or see how we work with [small businesses](/small-business).
+If you would like the list above turned into a prioritised plan for your own business, Webimot's free AI audit does exactly that: within 3 days the founder sends you a written list of the top five automation opportunities, with a plan and a quote. No credit card, no commitment. [Get your free AI audit](/contact) or see how we work with [small businesses](/small-business).
 `;

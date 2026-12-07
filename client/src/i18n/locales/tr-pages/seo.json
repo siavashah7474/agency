@@ -6,63 +6,63 @@
     },
     "systems": {
       "title": "Günlük İşler için Yapay Zekâ Otomasyon Sistemleri",
-      "description": "Klinikler ve küçük işletmeler için dört AI sistemi: talepleri yakalayın, otomatik takip edin, belgeleri işleyin, haftalık rapor alın. Webimot yönetir."
+      "description": "Küçük ve yerel işletmeler, sağlık merkezleri ve emlak ofisleri için dört yapay zekâ sistemi: talepleri yakalayın, takip edin, belgeleri işleyin, rapor alın."
     },
     "clinics": {
-      "title": "Klinikler ve Medikal Turizm için Yapay Zekâ Otomasyonu",
-      "description": "Saç ekimi, diş, estetik ve tüp bebek klinikleri: WhatsApp talepleri 40+ dilde 3 saniyenin altında yanıtlanır; ön eleme, takip, rapor. 48 saatte yayında."
+      "title": "Sağlık Merkezleri için Yapay Zekâ Otomasyonu",
+      "description": "Diş ve tıp muayenehaneleri, klinikler ve sağlıklı yaşam merkezleri için yapay zekâ: randevu talepleri gece gündüz yanıtlanır, takip yapılır. Ücretsiz analiz."
     },
     "small-business": {
-      "title": "Küçük İşletmeler için Yapay Zekâ Otomasyon Sistemleri",
-      "description": "Emlak, e-ticaret, finans, hukuk ve hizmet işletmeleri için AI sistemleri: talepler bir dakikadan kısa sürede yanıtlanır, otomatik takip, haftalık rapor."
+      "title": "Küçük ve Yerel İşletmeler için Yapay Zekâ Otomasyonu",
+      "description": "Küçük ve yerel işletmeler ve emlak ofisleri için yapay zekâ sistemleri: aramalar ve mesajlar gece gündüz yanıtlanır, otomatik takip, haftalık rapor."
     },
     "services__meta-ads": {
-      "title": "Klinikler ve Medikal Turizm için Meta Ads",
-      "description": "Klinikler için Facebook ve Instagram reklamları, İstanbul klinikleriyle çalışmış bir ekipten. Her talep WhatsApp'ta 3 saniyenin altında yanıtlanır."
+      "title": "Küçük ve Yerel İşletmeler için Meta Ads Yönetimi",
+      "description": "Küçük ve yerel işletmeler için kendi reklam hesabınızda yürütülen Facebook ve Instagram reklamları. Her yeni talep hemen yanıtlanır, randevuya göre ölçülür."
     },
     "services__google-ads": {
-      "title": "Klinikler ve Medikal Turizm için Google Ads",
-      "description": "Klinikler ve medikal turizm için Google arama reklamları: tedavinizi arayan hastalara ulaşın; konsültasyona kadar ölçüm ve anında WhatsApp yanıtı."
+      "title": "Küçük ve Yerel İşletmeler için Google Ads Yönetimi",
+      "description": "Küçük ve yerel işletmeler için Google arama reklamları: sunduğunuz hizmeti zaten arayanlara ulaşın. Her talep hemen yanıtlanır, randevuya kadar ölçülür."
     },
     "services__ai-ops-autopilot": {
       "title": "Yapay Zekâ Operasyon Otopilotu",
-      "description": "Operasyonlar için AI otomasyonu: faturaları, İK işlerini, toplantı hazırlığını ve tekrarlayan idari işleri mevcut araçlarınızla otomatik pilotta yürütür."
+      "description": "Küçük işletmelerin idari işleri için yapay zekâ ajanları: fatura hatırlatmaları, İK listeleri, toplantı hazırlığı ve tekrarlayan işler mevcut araçlarınızda."
     },
     "services__website-development": {
-      "title": "Klinikler için Web Sitesi Geliştirme",
-      "description": "Klinikler ve medikal turizm için özel web sitesi tasarımı. Hızlı, mobil uyumlu, SEO'ya uygun; ziyaretçileri randevulu hastalara dönüştürmek için kurulur."
+      "title": "Web Sitesi Geliştirme",
+      "description": "Küçük ve yerel işletmeler, sağlık merkezleri ve emlak ofisleri için web siteleri: hızlı, mobil uyumlu; ziyaretçi arasın, yazsın, randevu alsın diye kurulur."
     },
     "services__content-creation": {
       "title": "Sosyal Medya İçerik Üretimi",
-      "description": "Klinikler ve işletmeler için profesyonel sosyal medya içerik üretimi. Strateji, görsel, metin yazımı ve günlük paylaşım planlaması sizin yerinize yapılır."
+      "description": "Küçük ve yerel işletmeler için sosyal medya içeriği: strateji, görsel, metin yazımı ve planlama sizin yerinize yapılır; paylaşımdan önce onayınız alınır."
     },
     "services__branding": {
       "title": "Marka ve Kurumsal Kimlik Tasarımı",
-      "description": "Klinikler ve işletmeler için eksiksiz marka kimliği tasarımı. Hasta güveni oluşturan ve öne çıkan logo, renk paleti, tipografi ve marka kılavuzu."
+      "description": "Küçük ve yerel işletmeler için marka kimliği tasarımı: işletmenizi her yerde tutarlı gösteren logo, renk paleti, tipografi ve marka kılavuzu."
     },
     "services__funnel-automation": {
       "title": "Satış Hunisi Otomasyonu",
-      "description": "Klinikler ve işletmeler için satış hunisi otomasyonu: ziyaretçileri otomatik hastaya dönüştüren açılış sayfaları, e-posta dizileri ve CRM iş akışları."
+      "description": "Küçük ve yerel işletmeler için satış hunisi otomasyonu: potansiyel müşteriyi ilk tıklamadan randevuya taşıyan açılış sayfaları, takip dizileri ve CRM akışları."
     },
     "services__reputation-management": {
       "title": "Online İtibar Yönetimi",
-      "description": "Klinikler ve işletmeler için online itibar yönetimi. Yorumları izleyin, profesyonelce yanıtlayın; Google, Facebook ve Trustpilot puanlarınızı güçlendirin."
+      "description": "Küçük ve yerel işletmeler için online itibar yönetimi: Google ve diğer sitelerdeki yorumlar izlenir ve yanıtlanır, müşterilerden yorum istenir."
     },
     "services__shopify-ecommerce-automation": {
       "title": "Shopify ve E-ticaret Otomasyonu",
-      "description": "Kazandıran ürünleri bulan, stoku yöneten, fiyatlandırmayı otomatikleştiren ve terk edilen sepetleri geri kazanan Shopify ve e-ticaret otomasyonu."
+      "description": "Küçük online mağazalar için Shopify ve e-ticaret otomasyonu: ürün araştırması, stok kuralları, fiyatlandırma, terk edilen sepet takibi ve sipariş yönlendirme."
     },
     "contact": {
-      "title": "Webimot Agency İletişim: Ücretsiz Strateji Görüşmesi",
-      "description": "Webimot ile ücretsiz 30 dakikalık strateji görüşmesi planlayın. İşletmenizi en hızlı büyütecek AI otomasyonlarını ve pazarlama stratejilerini belirleyelim."
+      "title": "Webimot İletişim | Ücretsiz AI Analizi",
+      "description": "Webimot'a WhatsApp, e-posta, telefon veya formla ulaşın. Ücretsiz AI analizi isteyin: 3 günde en önemli 5 otomasyon fırsatı, plan ve teklifle birlikte."
     },
     "about": {
       "title": "Webimot Hakkında | Yapay Zekâ Otomasyon Ajansı",
-      "description": "Webimot, Sia Ahmadi'nin kurduğu, Amsterdam ve İstanbul merkezli AI otomasyon ve dijital pazarlama ajansı. Klinikler ve küçük işletmeler için AI sistemleri."
+      "description": "Webimot, kurucusu Sia Ahmadi'nin yürüttüğü Amsterdam merkezli AI otomasyon ajansı. Küçük işletmeler, sağlık merkezleri, emlak ofisleri ve yerel işletmeler için."
     },
     "products__whatsapp-ai": {
-      "title": "Klinikler ve Medikal Turizm için WhatsApp AI Ajanı",
-      "description": "Kliniklere WhatsApp AI ajanı: talepleri 3 saniyenin altında, 7/24, 40+ dilde yanıtlar, nitelendirir, konsültasyon planlar. 48 saatte yayında. €599/ay'dan."
+      "title": "Küçük ve Yerel İşletmeler için WhatsApp AI",
+      "description": "WhatsApp Business numaranızda yapay zekâ asistanı: gece gündüz, 40'tan fazla dilde yanıtlar, randevu oluşturur, ekibinize devreder. Ücretsiz analizle başlayın."
     }
   }
 }

@@ -4,7 +4,7 @@ export default `
 
 Every growing business carries an invisible tax on its payroll: time spent moving information from one system to another. Sales reps copy leads from email into the CRM. Finance staff type invoice details into accounting software. Operations managers pull numbers from five platforms and paste them into a shared spreadsheet every Monday.
 
-None of this creates value. All of it costs money. And virtually all of it can be eliminated with [Webimot's AI automation solutions](/systems).
+None of this creates value. All of it costs money. And much of it can be automated with [Webimot's AI automation systems](/systems).
 
 Manual data work is slow, it introduces errors that need correcting later, and it grows with every new hire and every new tool.
 
@@ -34,7 +34,7 @@ Until recently, automating data entry required dedicated developers, custom inte
 
 **The AI version:** AI reads invoices and receipts from any format (scanned PDF, photo, email attachment). It extracts the vendor, date, amount, tax, line items, and payment terms, then posts the data directly to your accounting platform — Xero, QuickBooks, DATEV, or any other system.
 
-**Impact:** Processing time per invoice drops from minutes to seconds, and there are fewer keying errors.
+**Impact:** Processing time per invoice drops sharply, and there are fewer keying errors.
 
 ### 3. E-commerce and Order Data Synchronisation
 
@@ -48,7 +48,7 @@ Until recently, automating data entry required dedicated developers, custom inte
 
 **The manual version:** A lead fills out a web form. Someone in marketing or sales receives the email notification, opens it, and manually creates a record in the CRM. This might happen same-day, might happen next week, might never happen.
 
-**The AI version:** Form submissions, email inquiries, LinkedIn messages, and website chat interactions are automatically captured, enriched with company and contact data from external databases, and created as qualified leads in the CRM — with appropriate tags, scores, and assigned owners.
+**The AI version:** Form submissions, email inquiries, and website chat interactions are automatically captured, enriched with company and contact data from external databases, and created as qualified leads in the CRM — with appropriate tags, scores, and assigned owners.
 
 **Impact:** Every submission is captured, so leads are not lost to manual process gaps. The sales team receives enriched records instead of blank entries.
 
@@ -96,7 +96,7 @@ Cost depends mainly on complexity:
 - Maintenance and optimisation
 
 ### Return on Investment
-To estimate the return, multiply the hours your team spends on manual data tasks each week by your hourly labour cost, then compare that monthly figure with the monthly cost of running the automation plus the one-time build. We will quote for your specific setup on a call.
+To estimate the return, multiply the hours your team spends on manual data tasks each week by your hourly labour cost, then compare that monthly figure with the monthly cost of running the automation plus the one-time build. At Webimot, pricing is quoted after the free AI audit, and the quote covers only the systems the audit shows would save you time.
 
 ## Common Mistakes When Automating Data Entry
 
@@ -121,5 +121,5 @@ The fastest path to a return is identifying the one data task that consumes the 
 
 Start there. Automate it thoroughly. Measure the time saved. Then use that confidence to expand.
 
-Want help identifying and automating the highest-impact data entry workflows in your business? [Book a free analysis call with Webimot](/contact) — we will review your current tools and processes and show you exactly where [Webimot's AI automation](/systems) would have the biggest impact. [Get started at webimot.com](/contact).
+Want help identifying the highest-impact data entry workflows in your business? [Get your free AI audit from Webimot](/contact). In 3 days the founder reviews your current tools and processes and sends you a written list of the top 5 automation opportunities, showing where [Webimot's AI automation](/systems) would save the most time, with a plan and a quote. No credit card, no commitment.
     `;

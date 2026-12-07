@@ -4,7 +4,7 @@ Many medical tourism clinics in Istanbul, Bangkok, or Dubai receive dozens or ev
 
 The clinics solving this problem in 2026 aren't solving it by hiring. They're solving it with AI automation, specifically AI-powered WhatsApp systems that handle first contact, pre-qualification, and follow-up automatically, passing only serious, pre-qualified patients to a human coordinator.
 
-With this in place, clinics can expect around 60% more booked consultations from the same enquiry volume (an expectation, not a guarantee), with no increase in coordinator headcount.
+With this in place, the same coordinator team can keep up with every enquiry, with no increase in headcount.
 
 ## The Problem AI Automation Solves
 
@@ -20,7 +20,7 @@ Modern AI automation for medical tourism clinics does three things that previous
 
 ### 1. Instant first response, in the patient's language
 
-When a patient sends a WhatsApp message to a clinic at any hour, the AI responds in under 3 seconds. Not with a generic "we'll be in touch" message, but with a personalised, relevant reply in the patient's own language. If they write in Arabic, the AI responds in Arabic. German: German. Dutch: Dutch. It works in 40+ languages.
+When a patient sends a WhatsApp message to a clinic at any hour, the AI responds right away. Not with a generic "we'll be in touch" message, but with a personalised, relevant reply in the patient's own language. If they write in Arabic, the AI responds in Arabic. German: German. Dutch: Dutch. It works in 40+ languages.
 
 This first response does several things simultaneously: it acknowledges the enquiry, introduces the clinic professionally, and begins the pre-qualification process with one or two natural questions about the patient's desired treatment and timeline.
 
@@ -50,12 +50,11 @@ The language of the first reply matters for both. A reply in the patient's own l
 
 Clinics that put AI WhatsApp automation in place typically see changes in these areas:
 
-- **Response time:** from hours to under 3 seconds, 24/7
+- **Response time:** from hours to a reply right away, 24/7
 - **Engagement:** more patients reply beyond the first message, because the first reply arrives while they are still looking
-- **Coordinator time:** 40+ hours of manual messaging saved per month, so the same team handles more qualified leads
-- **Booked consultations:** around 60% more from the same enquiry volume (expected, not guaranteed)
+- **Coordinator time:** less manual messaging, so the same team handles more qualified leads
 
-These figures reflect the gap between what clinics achieve with manual enquiry management and what becomes possible when the response layer is automated.
+These changes reflect the gap between what clinics achieve with manual enquiry management and what becomes possible when the response layer is automated. How large the change is depends on the clinic, which is why the next step matters.
 
 ## Measure Your Own Baseline First
 
@@ -97,9 +96,9 @@ The most common hesitation clinics express about AI automation is complexity: th
 
 In practice, the best AI automation systems for medical tourism are fully managed. The provider builds the system, configures the pre-qualification logic for your specific procedures and markets, trains the AI on your clinic's tone and FAQ content, and manages ongoing maintenance. The clinic team's input is a short onboarding and occasional check-ins.
 
-The system is live within 48 hours after onboarding. From the moment it goes live, every new WhatsApp enquiry gets an answer.
+From the moment the system goes live, every new WhatsApp enquiry gets an answer.
 
-Webimot's WhatsApp AI Agent is an AI-powered WhatsApp system built for medical tourism clinics. We set it up for you, configure it to your procedures and markets, and manage it on an ongoing basis. [See how Webimot's WhatsApp AI Agent works](/products/whatsapp-ai) or [book a free consultation](/contact).
+Webimot builds AI automation for small businesses, healthcare centers, real estate agencies and local businesses, and its WhatsApp AI Agent suits clinics like the ones in this article. We set it up for you, configure it to your procedures and languages, and manage it on an ongoing basis. [See how Webimot's WhatsApp AI Agent works](/products/whatsapp-ai) or [get your free AI audit](/contact): in 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote, and no commitment.
 
 Related reading: [How AI Assistants Guide International Patients from First Enquiry to Booked Consultation](/blog/ai-assistant-medical-tourism-patient-journey), [Why Medical Tourism Clinics Are Replacing Manual Follow-Up with AI](/blog/replace-manual-followup-ai-medical-clinic) and [Turkey Medical Tourism 2026](/blog/turkey-medical-tourism-guide-2026).
 `;

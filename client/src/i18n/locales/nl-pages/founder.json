@@ -3,9 +3,9 @@
     "aboutLink": "Bekijk het volledige profiel van Sia",
     "hero": {
       "eyebrow": "Oprichter van Webimot Agency",
-      "lead": "Ik help klinieken en kleine bedrijven groeien. Ik zoek uit waar aanvragen, omzet en tijd verloren gaan en los dat op met betere salesfunnels, betere advertenties, meer zichtbaarheid en AI-automatisering. Mijn specialisme is medisch en gezondheidstoerisme, en ik doe het werk zelf, van strategie tot bouw.",
-      "location": "Ik woon afwisselend in Amsterdam en Istanbul. Ik werk in het Engels, Turks, Perzisch en Koerdisch, met basiskennis Nederlands.",
-      "ctaBook": "Plan een gesprek met Sia",
+      "lead": "Ik help kleine en lokale bedrijven, zorgpraktijken en makelaarskantoren klanten te winnen en te behouden. Ik zoek uit waar aanvragen, omzet en tijd verloren gaan en los dat op met snellere reacties, betere opvolging, betere advertenties en AI-systemen. Ik doe het werk zelf, van de audit tot de bouw. Mijn achtergrond ligt in sales en marketing voor privéklinieken, waar ik sinds 2021 werk.",
+      "location": "Ik woon in Amsterdam. Ik werk in het Engels, Turks, Perzisch en Koerdisch, met basiskennis Nederlands.",
+      "ctaBook": "Vraag uw gratis AI-audit aan",
       "ctaWhatsapp": "Stuur een WhatsApp-bericht",
       "imageAlt": "Sia Ahmadi, ondernemer en oprichter van Webimot Agency"
     },
@@ -16,7 +16,7 @@
       "items": [
         {
           "title": "Ondernemer",
-          "text": "Ik heb Webimot in januari 2025 opgericht en het eigen product gebouwd: de Webimot WhatsApp AI, een AI-agent die aanvragen van klinieken op WhatsApp beantwoordt. Het werk voor klanten doe ik zelf, van strategie tot bouw."
+          "text": "Ik heb Webimot in januari 2025 opgericht en het eigen product gebouwd: de Webimot WhatsApp AI, een AI-agent die klantvragen op WhatsApp beantwoordt. Het werk voor klanten doe ik zelf, van de audit tot de bouw en de livegang."
         },
         {
           "title": "Business developer",
@@ -38,19 +38,19 @@
     "experience": {
       "eyebrow": "Ervaring",
       "title": "Waar ik heb gewerkt",
-      "lead": "Sinds 2021 werk ik in sales en marketing voor klinieken in Istanbul die internationale patiënten behandelen. Ik ken dus de weg van de patiënt, van het eerste bericht tot het geboekte consult.",
+      "lead": "Sinds 2021 werk ik in sales en marketing voor privéklinieken in Istanbul. Daar heb ik sales, marketing en opvolging van binnenuit geleerd, en die ervaring neem ik nu mee naar kleine en lokale bedrijven.",
       "items": [
         {
           "period": "Januari 2025 – heden",
           "role": "Oprichter",
           "org": "Webimot Agency",
-          "text": "AI-automatisering en digitale marketing voor klinieken en kleine bedrijven. Het werk voor klanten doe ik zelf: websites, CRM's, advertentiecampagnes, zoekmachineoptimalisatie en AI-agents."
+          "text": "AI-automatiseringssystemen voor kleine bedrijven, zorgpraktijken, makelaarskantoren en lokale bedrijven. Het werk voor klanten doe ik zelf, van de audit tot de bouw: websites, CRM's, advertentiecampagnes, zoekmachineoptimalisatie en AI-agents."
         },
         {
           "period": "November 2023 – heden",
           "role": "Freelance sales- en marketingspecialist",
           "org": "Dr. Görkem Atsal Clinic, Istanbul",
-          "text": "Website, CRM, Google Ads en Meta Ads, socialmediastrategie, zoekmachineoptimalisatie en het salesproces voor een kliniek voor plastische gezichtschirurgie die internationale patiënten behandelt."
+          "text": "Website, CRM, Google Ads en Meta Ads, socialmediastrategie, zoekmachineoptimalisatie en het salesproces voor een kliniek voor plastische gezichtschirurgie."
         },
         {
           "period": "2021 – 2024",
@@ -68,7 +68,7 @@
           "period": "",
           "role": "Sales en marketing",
           "org": "BHT Clinic (Tema Hospital), Istanbul",
-          "text": "Sales en marketing voor een kliniek in Istanbul die internationale patiënten behandelt."
+          "text": "Sales en marketing voor een kliniek in Istanbul."
         }
       ]
     },
@@ -105,7 +105,7 @@
     "work": {
       "eyebrow": "Geselecteerd werk",
       "title": "Klinieken waarvoor ik heb gewerkt en producten die ik heb gebouwd",
-      "lead": "Elke pagina beschrijft wat ik heb gedaan en voor wie.",
+      "lead": "Het meeste van dit werk komt uit mijn jaren in sales en marketing voor klinieken. Elke pagina beschrijft wat ik heb gedaan en voor wie.",
       "cardLink": "Bekijk het project",
       "categories": {
         "Clinic": "Kliniek",
@@ -115,7 +115,7 @@
       "items": {
         "gorkem-atsal-clinic": "Lopend sinds november 2023: website, CRM, Google Ads en Meta Ads, socialmediastrategie en zoekmachineoptimalisatie.",
         "clinish-dental-clinic": "Website, social media, inrichting van Meta Business Suite en Meta-advertenties, en zoekmachineoptimalisatie.",
-        "webimot-whatsapp-ai": "Mijn eigen product: een AI-agent op WhatsApp die aanvragen van klinieken beantwoordt, kwalificatievragen stelt en warme leads doorgeeft aan het salesteam.",
+        "webimot-whatsapp-ai": "Mijn eigen product: een AI-agent op WhatsApp die klantvragen beantwoordt, kwalificatievragen stelt en het gesprek overdraagt aan een medewerker.",
         "prime-hair": "Meta- en Google-advertenties, website en SEO, sales en patiëntaanvragen, en social media.",
         "msb-aesthetic": "Meta- en Google-advertenties, website en SEO, sales en patiëntaanvragen, en social media.",
         "estetizm": "Meta- en Google-advertenties, website en SEO, sales en patiëntaanvragen, en social media."
@@ -127,9 +127,9 @@
       "lead": "U werkt rechtstreeks met mij, via Webimot. Kies het startpunt dat bij uw bedrijf past.",
       "items": [
         {
-          "title": "Advies voor klinieken",
-          "text": "We beginnen met een gesprek. Ik bekijk de weg van de eerste advertentie of het eerste bericht tot het geboekte consult en vertel u wat ik als eerste zou aanpakken.",
-          "link": "Zo werk ik met klinieken"
+          "title": "Gratis AI-audit",
+          "text": "Elke samenwerking begint hier. Binnen 3 dagen ontvangt u een schriftelijk overzicht van de 5 belangrijkste automatiseringskansen in uw bedrijf, met een plan en een offerte. Geen creditcard, geen verplichtingen.",
+          "link": "Vraag uw gratis AI-audit aan"
         },
         {
           "title": "Systemen die ik voor u bouw en beheer",
@@ -138,25 +138,25 @@
         },
         {
           "title": "Advertentiebeheer",
-          "text": "Meta- en Google-campagnes voor klinieken, in uw eigen advertentieaccount en afgerekend op geboekte consulten, niet op klikken.",
+          "text": "Meta- en Google-campagnes, in uw eigen advertentieaccount en afgerekend op geboekte afspraken en omzet, niet op klikken.",
           "link": "Bekijk het advertentiebeheer"
         },
         {
-          "title": "WhatsApp AI voor uw kliniek",
-          "text": "Een AI-agent op het eigen WhatsApp Business-nummer van uw kliniek die aanvragen beantwoordt, patiënten kwalificeert en warme leads doorgeeft aan uw team.",
+          "title": "WhatsApp AI voor uw bedrijf",
+          "text": "Een AI-agent op uw eigen WhatsApp Business-nummer die aanvragen beantwoordt, kwalificatievragen stelt, afspraken inplant en het gesprek overdraagt aan uw team.",
           "link": "Bekijk de WhatsApp AI"
         }
       ]
     },
     "cta": {
       "title": "Vertel me waar uw bedrijf aanvragen verliest",
-      "text": "Plan een gratis gesprek van 30 minuten. U vertelt over uw kliniek of bedrijf en ik zeg u eerlijk wat ik als eerste zou aanpakken, of we nu gaan samenwerken of niet."
+      "text": "Begin met een gratis AI-audit. Binnen 3 dagen ontvangt u een schriftelijk overzicht van de 5 belangrijkste automatiseringskansen in uw bedrijf, met een plan en een offerte. Geen creditcard, geen verplichtingen."
     }
   },
   "seoMeta": {
     "sia-ahmadi": {
-      "title": "Sia Ahmadi | Ondernemer & AI-automatiseringsconsultant",
-      "description": "Sia Ahmadi: ondernemer, business developer, AI-automatiseringsspecialist en consultant digitale transformatie voor klinieken, medisch toerisme en mkb."
+      "title": "Sia Ahmadi | Oprichter & AI-automatiseringsspecialist",
+      "description": "Sia Ahmadi, oprichter van Webimot in Amsterdam, helpt kleine bedrijven, zorgpraktijken en makelaarskantoren klanten te winnen en te behouden met AI-systemen."
     }
   }
 }

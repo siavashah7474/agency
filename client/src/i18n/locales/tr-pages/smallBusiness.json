@@ -2,23 +2,37 @@
   "smallBusinessPage": {
     "breadcrumb": "Küçük İşletmeler",
     "audience": {
-      "name": "Küçük işletmeler",
-      "tagline": "Daha fazla personel almadan yapay zekâ ile çalışın.",
-      "description": "WhatsApp, e-posta ve tablolar üzerinden yürüyen hizmet işletmeleri — çoğunlukla emlak ofisleri — kliniklere kurduğumuz sistemlerin aynısını kullanıyor.",
+      "name": "Küçük ve yerel işletmeler",
+      "tagline": "Daha fazla personel almadan işinizi yapay zekâyla yürütün.",
+      "description": "Telefon, mesaj, e-posta ve tablolarla çalışan hizmet işletmeleri: emlak ofisleri, ev hizmetleri, kuaför ve güzellik salonları, profesyonel hizmet firmaları ve mağazalar.",
       "examples": [
         "Emlak ofisleri",
-        "WhatsApp üzerinden çalışan hizmet işletmeleri"
+        "Ev hizmetleri",
+        "Kuaför ve güzellik salonları",
+        "Profesyonel hizmetler"
       ]
     },
     "hero": {
-      "title": "Küçük işletmeler için yapay zekâ otomasyon sistemleri.",
-      "ctaPrimary": "Ücretsiz yapay zekâ analizi alın",
+      "title": "Küçük ve yerel işletmeler için yapay zekâ otomasyon sistemleri.",
+      "ctaPrimary": "Ücretsiz AI analizinizi alın",
       "ctaSecondary": "Dört sistemi görün",
       "stats": [
-        { "value": "< 60 sn", "label": "Hedeflenen müşteri yanıt süresi" },
-        { "value": "7/24", "label": "Akşamlar ve hafta sonları dahil" },
-        { "value": "4", "label": "Sistem, birer birer eklenir" },
-        { "value": "Haftalık", "label": "Sizin için yazılan rapor" }
+        {
+          "value": "7/24",
+          "label": "Akşamlar ve hafta sonları dahil"
+        },
+        {
+          "value": "3 gün",
+          "label": "Ücretsiz yapay zekâ analizinize kadar"
+        },
+        {
+          "value": "4",
+          "label": "Sistem, birer birer eklenir"
+        },
+        {
+          "value": "Haftalık",
+          "label": "Sizin için yazılan rapor"
+        }
       ]
     },
     "challenges": {
@@ -26,27 +40,43 @@
       "title": "Küçük işletmeler zamanı ve müşterileri nerede kaybediyor",
       "lead": "On kat fazla personeli olan şirketlerle rekabet ediyorsunuz. Aradaki fark yetenek değil, günün saatleri.",
       "items": [
-        "WhatsApp, e-posta ve telefonu günün her saati yanıtlayacak personeliniz yok; bu yüzden akşam ve hafta sonu gelen talepler pazartesiyi bekliyor.",
+        "Telefonu, WhatsApp'ı ve web sitesini günün her saati yanıtlayamazsınız; bu yüzden akşam ve hafta sonu gelen talepler pazartesiyi bekliyor.",
+        "Bir müşteriyle ilgilenirken ya da iş başındayken kaçırdığınız aramalar, telefonu ilk açan rakibe gidiyor.",
         "Kimsenin ikinci ve üçüncü kez takip yapacak vakti olmadığı için potansiyel müşteriler soğuyor.",
-        "Eski kişiler ve geçmiş müşteriler bir tabloda veya CRM'de kullanılmadan duruyor.",
         "İdari işler her hafta saatlerinizi alıyor: hatırlatmalar, faturalar, veri girişi, raporlar.",
         "Satış ve pazarlamada neyin işe yaradığına dair net bir tablo yok; kararlar içgüdüyle veriliyor."
       ]
     },
     "systems": {
-      "capture": { "name": "Yakalama sistemi", "productLabel": "WhatsApp · SMS · Web sohbeti · Google İşletme Profili", "about": "Yakalama sistemi hakkında" },
-      "convert": { "name": "Takip sistemi", "productLabel": "Takip mesaj dizileri · Eski adayları yeniden kazanma", "about": "Takip sistemi hakkında" },
-      "operate": { "name": "Operasyon sistemi", "productLabel": "Belge işleme · Günlük işler için AI ajanları", "about": "Operasyon sistemi hakkında" },
-      "measure": { "name": "Raporlama sistemi", "productLabel": "Haftalık rapor", "about": "Raporlama sistemi hakkında" }
+      "capture": {
+        "name": "Yakalama sistemi",
+        "productLabel": "WhatsApp · SMS · Web sohbeti · Google İşletme Profili",
+        "about": "Yakalama sistemi hakkında"
+      },
+      "convert": {
+        "name": "Takip sistemi",
+        "productLabel": "Takip mesaj dizileri · Eski adayları yeniden kazanma",
+        "about": "Takip sistemi hakkında"
+      },
+      "operate": {
+        "name": "Operasyon sistemi",
+        "productLabel": "Belge işleme · Günlük işler için AI ajanları",
+        "about": "Operasyon sistemi hakkında"
+      },
+      "measure": {
+        "name": "Raporlama sistemi",
+        "productLabel": "Haftalık rapor",
+        "about": "Raporlama sistemi hakkında"
+      }
     },
     "ladder": {
       "eyebrow": "Nasıl çalışır",
       "title": "Dört sistem, bir küçük işletmeye uygulandığında",
-      "lead": "En hızlı geri dönüş sağlayan sistemle başlayın. O çalışmaya başladığında bir sonrakini ekleyin.",
+      "lead": "Size en çok zaman kazandıracak sistemle başlayın. O çalışmaya başladığında bir sonrakini ekleyin.",
       "items": {
         "capture": {
-          "title": "WhatsApp'tan, web sitenizden ve reklamlarınızdan gelen her talep saniyeler içinde yanıtlanır.",
-          "detail": "WhatsApp Business numaranızda ve web sohbetinizde çalışan bir AI ajanı soruları yanıtlar, potansiyel müşteriyi bütçe ve zamanlamaya göre değerlendirir ve bir görüşme ya da yer gösterimi randevusunu doğrudan takviminize kaydeder. Akşamlar ve hafta sonları dahil."
+          "title": "Her arama, SMS ve mesaj hemen yanıtlanır; akşamlar ve hafta sonları dahil.",
+          "detail": "WhatsApp veya SMS numaranızda ve web sitenizin sohbetinde çalışan bir yapay zekâ asistanı soruları yanıtlar, cevapsız aramalara SMS ile geri döner, sizin soracağınız ön soruları sorar ve görüşmeyi, işi ya da yer gösterimini doğrudan takviminize kaydeder."
         },
         "convert": {
           "title": "Yanıt vermeyen potansiyel müşteriler için takip ve elinizdekilerin yeniden canlandırılması.",
@@ -58,7 +88,7 @@
         },
         "measure": {
           "title": "Beş ayrı panel yerine potansiyel müşteriler, satışlar ve ekip performansı hakkında tek bir haftalık rapor.",
-          "detail": "Her pazartesi sabahı: kanala göre talepler, yanıt süreleri, dönüşüm, gelir ve bu hafta neyin düzeltilmesi gerektiği. Araçlarınızdan derlenir ve sade bir dille yazılır."
+          "detail": "Her pazartesi sabahı: kanala göre talepler, yanıt süreleri, dönüşüm ve bu hafta neyin düzeltilmesi gerektiği. Araçlarınızdan derlenir ve sade bir dille yazılır."
         }
       }
     },
@@ -69,38 +99,38 @@
       "items": [
         {
           "name": "Emlak ofisleri",
-          "tagline": "Her emlak talebine saniyeler içinde ulaşın ve yer gösterimlerini otomatik planlayın.",
+          "tagline": "Her alıcıya ve satıcıya, hâlâ arayış içindeyken yanıt verin.",
           "automations": [
-            "Portal, web sitesi ve WhatsApp talepleri saniyeler içinde yanıtlanır, alıcılar bütçe ve zamanlamaya göre değerlendirilir, yer gösterimleri danışmanın takvimine kaydedilir",
-            "Uzun satış döngüleri için aylar süren takip ve soğumuş alıcı ve satıcı veritabanlarının yeniden canlandırılması",
+            "Web sitesi, reklam ve WhatsApp talepleri hemen yanıtlanır, alıcılara bütçe ve zamanlama sorulur, yer gösterimleri danışmanın takvimine kaydedilir",
+            "Bir satışın sürdüğü aylar boyunca takip ve sessizleşen alıcı ve satıcılara yeni bir mesaj",
             "Hangi ilanların, reklamların ve kanalların potansiyel müşteri getirdiğine dair haftalık rapor"
           ]
         },
         {
-          "name": "E-ticaret ve Shopify mağazaları",
-          "tagline": "Daha fazla personel olmadan kaybedilen geliri geri kazanın ve geçmiş müşterileri yeniden kazanın.",
+          "name": "Ev hizmetleri",
+          "tagline": "Cevapsız aramalar yüzünden iş kaybetmeyin.",
           "automations": [
-            "WhatsApp, e-posta ve SMS üzerinden terk edilen sepet ve satın alma sonrası takip",
-            "Geçmiş müşterilere, her segmente göre kişiselleştirilmiş yeniden canlandırma kampanyaları",
-            "Shopify, reklam hesapları ve analiz araçlarından derlenen pazartesi raporu: ne satıldı, nelerden vazgeçilmeli"
+            "İş başındayken kaçırdığınız aramalara SMS ile geri dönülür, işin ayrıntıları alınır ve ziyaret planlanır",
+            "Teklif takipleri, randevu hatırlatmaları ve yorum talepleri otomatik olarak gönderilir",
+            "Taleplerin, alınan işlerin ve her birinin hangi kanaldan geldiğinin haftalık özeti"
           ]
         },
         {
-          "name": "Finans ve hukuk büroları",
-          "tagline": "Belgeleri otomatikleştirin, talepleri anında değerlendirin ve saat gibi işleyen bir takip yapın.",
+          "name": "Kuaför ve güzellik salonları",
+          "tagline": "Randevu sırasında telefona bakmadan takviminizi dolu tutun.",
+          "automations": [
+            "Siz bir müşteriyle ilgilenirken randevu soruları WhatsApp, SMS ve web sohbetinde yanıtlanır",
+            "Randevu öncesi hatırlatmalar ve bir süredir gelmeyen müşterilere mesaj",
+            "Google İşletme Profiliniz güncel tutulur, yorumlar ve mesajlar yanıtlanır"
+          ]
+        },
+        {
+          "name": "Profesyonel hizmetler",
+          "tagline": "Daha az idari iş, her talep için takip.",
           "automations": [
             "Sözleşmeler, faturalar ve kayıt formları yapay zekâ tarafından okunur, veriler CRM'inize girilir, eksikler işaretlenir",
-            "Yeni talepler bir dakika içinde değerlendirilir ve doğru danışmana yönlendirilir",
-            "İlk görüşmede dönüşmeyen her aday için takip dizileri"
-          ]
-        },
-        {
-          "name": "Hizmet işletmeleri",
-          "tagline": "Büyük bir şirket gibi işe alım yapmadan büyük bir şirket gibi çalışın.",
-          "automations": [
-            "WhatsApp'ta fiyat teklifi talepleri yanıtlanır ve randevular 7/24 oluşturulur",
-            "Ödeme hatırlatmaları, randevu hatırlatmaları ve yorum talepleri otomatik olarak gönderilir",
-            "İşler, gelir ve yanıt sürelerinin haftalık özeti"
+            "Yeni talepler yanıtlanır, doğru sorular sorulur ve doğru kişiye yönlendirilir",
+            "İlk görüşmeden sonra ilerlemeyen her aday için takip"
           ]
         }
       ]
@@ -112,30 +142,30 @@
     "faqs": [
       {
         "question": "Küçük bir ekibiz. Bu, daha büyük şirketler için tasarlanmamış mı?",
-        "answer": "WhatsApp, e-posta ve tablolarla çalışan 2 ila 50 kişilik ekipler için tasarlandı. Tek bir sistemle, yakalama sistemiyle başlayabilir ve o çalışmaya başladığında bir sonrakini ekleyebilirsiniz. BT departmanına gerek yok."
+        "answer": "Telefon, mesaj, e-posta ve tablolarla çalışan küçük ekipler için tasarlandı. Tek bir sistemle, yakalama sistemiyle başlayabilir ve o çalışmaya başladığında bir sonrakini ekleyebilirsiniz. BT departmanına gerek yok."
       },
       {
         "question": "Hangi araçlara bağlanıyor?",
-        "answer": "WhatsApp Business, web sitenizdeki formlar, Meta ve Google Ads'den gelen potansiyel müşteriler, Google veya Outlook takvimleri, yaygın CRM'ler (HubSpot, Pipedrive, Zoho ve diğerleri), Shopify, Google Sheets, muhasebe araçları ve e-posta. Alışılmadık bir araç kullanıyorsanız onu API'si veya Zapier üzerinden bağlarız."
+        "answer": "WhatsApp Business, SMS numaranız, web sitenizin sohbeti ve formları, Google İşletme Profili, Meta ve Google Ads'den gelen potansiyel müşteriler, Google veya Outlook takvimleri, yaygın CRM'ler (HubSpot, Pipedrive, Zoho ve diğerleri), Shopify, Google Sheets, muhasebe araçları ve e-posta. Alışılmadık bir araç kullanıyorsanız, nasıl bağlanacağına analiz sırasında bakarız."
       },
       {
         "question": "Yapay zekâ bir soruyu yanıtlayamadığında ne olur?",
-        "answer": "Konuşmayı, söylenenlerin bir özetiyle birlikte ekibinizden birine devreder ve müşteriye birinin kendisine dönüş yapacağını bildirir. Normal WhatsApp'ınızdan istediğiniz an istediğiniz sohbeti devralabilirsiniz."
+        "answer": "Konuşmayı, söylenenlerin bir özetiyle birlikte ekibinizden birine devreder ve müşteriye birinin kendisine dönüş yapacağını bildirir. İstediğiniz an istediğiniz konuşmayı devralabilirsiniz."
       },
       {
         "question": "Ne kadar sürede yayına girer ve maliyeti nedir?",
-        "answer": "Yakalama sistemini 1 ila 2 hafta içinde, tüm seti ise 2 ila 4 hafta içinde yayına almayı hedefliyoruz. Fiyatlandırma, hangi sistemleri kullandığınıza göre belirlenen kademe başına aylık bir ücrettir; yalnızca ihtiyacınız olan için ödemeniz amacıyla teklifi ücretsiz yapay zekâ analizinden sonra veririz."
+        "answer": "Ücretsiz yapay zekâ analizi 3 gün sürer. Kurulumun ne kadar süreceği analizde ortaya çıkanlara bağlıdır; zaman planını teklifle birlikte alırsınız. Fiyat analizden sonra teklif olarak verilir ve yalnızca size zaman kazandıracak sistemleri kapsar; böylece karar vermeden önce toplam maliyeti görürsünüz."
       }
     ],
     "cta": {
       "title": "Önce neyi otomatikleştireceğinizi öğrenin",
-      "text": "Ücretsiz yapay zekâ analizi alın. 3 gün içinde işletmeniz için en yüksek getiriyi sağlayacak beş otomasyonu ve ilkini 2–4 haftada devreye alma planını alırsınız.",
+      "text": "3 gün içinde kurucumuz size işletmenizdeki en önemli 5 otomasyon fırsatının yazılı listesini, bir plan ve teklifle birlikte gönderir. Ücret yok, taahhüt yok.",
       "points": [
         "Ücretsiz analiz, kredi kartı gerekmez",
-        "2–4 haftada yayında",
-        "Her ay sizin için yönetilir"
+        "İşi satış ekibi değil, kurucu yapar",
+        "Kurduğumuz her şey sizindir"
       ],
-      "button": "Ücretsiz yapay zekâ analizi alın"
+      "button": "Ücretsiz yapay zekâ analizimi alın"
     }
   }
 }

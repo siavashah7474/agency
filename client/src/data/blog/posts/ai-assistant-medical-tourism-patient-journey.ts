@@ -1,6 +1,6 @@
 // Article body (markdown) for /blog/ai-assistant-medical-tourism-patient-journey. Title, date and excerpt live in ../index.ts.
 export default `
-Most discussions about AI in medical tourism focus on speed: the fact that an AI can respond in under 3 seconds instead of 8 hours. That's real and it matters. But speed alone doesn't explain why some AI-assisted clinics book many more consultations while others see only modest improvements.
+Most discussions about AI in medical tourism focus on speed: the fact that an AI can respond right away instead of 8 hours later. That's real and it matters. But speed alone doesn't explain why some AI-assisted clinics book many more consultations while others see only modest improvements.
 
 The difference is in how the AI guides the patient journey. A fast, generic response is only marginally better than a slow, generic response. But a fast, intelligent response that understands where the patient is in their decision process, and says the right thing at that moment, is transformative.
 
@@ -79,7 +79,7 @@ Consider a hair transplant clinic in Istanbul receiving a message at 11:30pm fro
 
 Without AI: this message sits unanswered until at least 8am Istanbul time, an 8.5-hour gap. By then, the patient has likely heard back from other clinics.
 
-With AI: within seconds, the patient receives a personalised response with the clinic's typical price range and a brief overview of the procedure and usual length of stay, plus two questions about their timeline and whether they can send photos of their hair for the doctor to review. The AI explains that the doctor will confirm the plan and the final price. By the time the clinic opens, the AI has gathered the pre-qualification details, answered the patient's main questions, and, if the patient is a strong fit, flagged them as a priority lead for the morning coordinator.
+With AI: the patient receives a personalised response right away, with the clinic's typical price range and a brief overview of the procedure and usual length of stay, plus two questions about their timeline and whether they can send photos of their hair for the doctor to review. The AI explains that the doctor will confirm the plan and the final price. By the time the clinic opens, the AI has gathered the pre-qualification details, answered the patient's main questions, and, if the patient is a strong fit, flagged them as a priority lead for the morning coordinator.
 
 The coordinator's morning starts with a list of pre-qualified, engaged leads instead of a cold inbox.
 
@@ -89,7 +89,7 @@ One dimension of AI patient journeys that is often underestimated is language. M
 
 AI assistants can operate fluently in 40+ languages, including Arabic (with proper right-to-left handling), German, Dutch, French, Italian, Spanish, Turkish, and more. For a patient writing in their native language, receiving a response in that same language builds immediate trust and tends to increase engagement.
 
-Webimot's WhatsApp AI Agent is built for the medical tourism patient journey: from first message to booked consultation, in 40+ languages, 24/7, with every medical question passed to your team. [See how Webimot's WhatsApp AI Agent works](/products/whatsapp-ai) or [book a free consultation](/contact).
+Webimot builds AI automation for small businesses, healthcare centers, real estate agencies and local businesses. For a clinic, its WhatsApp AI Agent covers the conversation described here: from first message to booked consultation, in 40+ languages, 24/7, with every medical question passed to your team. [See how Webimot's WhatsApp AI Agent works](/products/whatsapp-ai) or [get your free AI audit](/contact): in 3 days the founder sends you a written list of your top 5 automation opportunities, with no commitment.
 
 Related reading: [AI Automation in Medical Tourism](/blog/ai-automation-medical-tourism-clinics), [Why Medical Tourism Clinics Are Replacing Manual Follow-Up with AI](/blog/replace-manual-followup-ai-medical-clinic) and [How to Qualify International Patients Automatically](/blog/qualify-international-patients-automatically).
 `;

@@ -1,7 +1,7 @@
 {
   "bookingModal": {
     "title": "Reserva tu auditoría de IA gratuita",
-    "description": "Rellena el formulario — te responderemos en unas horas con los horarios disponibles para tu llamada estratégica gratuita de 30 minutos.",
+    "description": "Rellena el formulario y nuestro fundador te responderá con los horarios disponibles para una primera llamada breve. Tu auditoría de IA gratuita llega en los 3 días siguientes a esa llamada.",
     "fields": {
       "name": "Nombre *",
       "namePlaceholder": "Tu nombre",
@@ -12,7 +12,7 @@
       "servicePlaceholder": "Selecciona un servicio",
       "message": "¿Cuál es tu principal reto?",
       "optional": "(opcional)",
-      "messagePlaceholder": "p. ej. Recibimos leads de Facebook Ads, pero respondemos demasiado tarde y se van con la competencia..."
+      "messagePlaceholder": "p. ej. Perdemos llamadas mientras atendemos a clientes y nadie tiene tiempo de hacer seguimiento..."
     },
     "services": {
       "capture": "Sistema de captación (WhatsApp · SMS · Chat web · Perfil de Empresa de Google)",
@@ -31,12 +31,12 @@
     },
     "toast": {
       "successTitle": "¡Solicitud recibida!",
-      "successDescription": "Te hemos enviado una confirmación por email y te responderemos en unas horas con los horarios disponibles para tu llamada.",
+      "successDescription": "Te hemos enviado una confirmación por email y te responderemos con los horarios disponibles para tu primera llamada.",
       "errorTitle": "Error",
       "errorDescription": "Algo ha salido mal. Inténtalo de nuevo o contáctanos directamente."
     },
     "cancel": "Cancelar",
     "submitting": "Enviando...",
-    "submit": "Reservar llamada estratégica"
+    "submit": "Solicitar mi auditoría gratis"
   }
 }

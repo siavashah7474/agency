@@ -68,7 +68,7 @@ The goal is proof on your own documents, not a demo on the vendor's. Two weeks i
 6. **Days 11–12 — fix the rules**, not the model. Add the missing validation, teach it the supplier's quirk, tighten the exception message.
 7. **Days 13–14 — review the numbers** against the day-one baseline and decide: scale to the next document type, extend the pilot, or stop.
 
-A managed build can be live in 2–4 weeks across several document types; the two-week pilot is how you earn the confidence to let it post without a human in the loop.
+How long a managed build across several document types takes depends on your documents and the systems they feed; the two-week pilot is how you earn the confidence to let it post without a human in the loop.
 
 ## What to measure in AI document processing
 
@@ -110,7 +110,7 @@ Modern systems connect to the common small-business tools — Xero, QuickBooks, 
 
 ### How long does it take to set up?
 
-A focused two-week pilot on one document type gives you measured results on your own data. A managed deployment across several document types, with validation rules, routing and reporting, is typically live in 2–4 weeks, with a supervised month in which a person checks exceptions before the system runs on its own.
+A focused two-week pilot on one document type gives you measured results on your own data. A managed deployment across several document types, with validation rules, routing and reporting, takes longer, and how much longer depends on your documents and the systems they feed. At Webimot the timeline comes with the quote, after the free AI audit. Either way, plan for a supervised month in which a person checks exceptions before the system runs on its own.
 
 ## Key takeaways
 
@@ -120,5 +120,5 @@ A focused two-week pilot on one document type gives you measured results on your
 - Run a two-week pilot on one document type against a measured baseline before letting anything post unsupervised.
 - Track straight-through rate, field accuracy, exceptions by reason, cycle time and hours returned — and have them delivered every Monday.
 
-If you want to know which of the seven document types would return the most hours in your business, Webimot's free AI audit works it out from your actual document volumes within three days, including a walkthrough of the system reading your own invoices. [Book your free AI audit](/contact).
+If you want to know which of the seven document types would return the most hours in your business, Webimot's free AI audit works it out from your actual document volumes within three days. The founder sends you a written list of your top 5 automation opportunities, with a plan and a quote. No credit card, no commitment. [Get your free AI audit](/contact).
 `;

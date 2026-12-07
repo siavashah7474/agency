@@ -90,11 +90,11 @@ This infrastructure lets a small coordinator team handle a volume that would oth
 
 ## What This Means for Your Clinic
 
-If you run a clinic in Bangkok, Phuket, or Chiang Mai and you're marketing to international patients, one of the highest-ROI investments you can make right now is improving your response infrastructure. Every lead you're already paying to generate through Meta ads, SEO, or influencer partnerships deserves a response within minutes, not hours.
+If you run a clinic in Bangkok, Phuket, or Chiang Mai and you're marketing to international patients, one of the most worthwhile investments you can make right now is improving your response infrastructure. Every lead you're already paying to generate through Meta ads, SEO, or influencer partnerships deserves a response within minutes, not hours.
 
 The clinics winning the international patient market in Thailand in 2026 are not just the ones with the best surgeons. They are the ones that make a patient in London, Sydney, or Dubai feel heard, qualified, and confident from the first WhatsApp message.
 
-Webimot's WhatsApp AI is built for medical tourism clinics: it replies in under 3 seconds, 24/7, in 40+ languages, and is live within 48 hours after onboarding. No technical work required. [See how Webimot's WhatsApp AI Agent works](/products/whatsapp-ai) or [book a free consultation](/contact).
+Webimot builds AI automation for small businesses, healthcare centers, real estate agencies and local businesses. Its WhatsApp AI suits clinics with the response problem described here: it replies right away, 24/7, in 40+ languages, with no technical work required from your team. [See how Webimot's WhatsApp AI Agent works](/products/whatsapp-ai) or [get your free AI audit](/contact): in 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote, and no commitment.
 
 Related reading: [Turkey vs Thailand vs Dubai: Best Medical Tourism Destinations in 2026](/blog/best-medical-tourism-destinations-turkey-thailand-dubai), [Why Hair Transplant Clinics Lose International Leads](/blog/why-clinics-lose-international-leads) and [How to Qualify International Patients Automatically](/blog/qualify-international-patients-automatically).
 `;

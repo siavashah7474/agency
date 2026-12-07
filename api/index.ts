@@ -82,11 +82,11 @@ const sendLeadEmail = (subject: string, html: string, replyTo: string) =>
 const sendVisitorConfirmation = (email: string, name: string, kind: "booking" | "contact") =>
   sendMail(
     email,
-    kind === "booking" ? "We received your strategy call request" : "We received your message",
+    kind === "booking" ? "We received your free AI audit request" : "We received your message",
     `<p>Hi ${esc(name)},</p>
      <p>Thanks for reaching out to ${SITE_NAME}. ${
        kind === "booking"
-         ? "We'll reply within a few hours with available times for your free 30-minute strategy call."
+         ? "We'll reply with available times for a short first call. Your free AI audit follows within 3 days of that call."
          : "We'll get back to you within 24 hours."
      }</p>
      <p>Need us sooner? Message us on WhatsApp: <a href="https://wa.me/31628753175">+31 6 2875 3175</a></p>

@@ -8,8 +8,8 @@ export default function PrivacyPolicy() {
     <>
       <SEO
         title="Privacy Policy - Webimot Data Protection & Privacy"
-        description="Webimot privacy policy. Learn how we collect, use, and protect your personal information. GDPR-compliant data handling for medical tourism marketing services. Your privacy matters to us."
-        keywords="privacy policy, data protection, GDPR, medical tourism privacy, clinic data privacy, healthcare marketing privacy, data security, personal information protection, privacy rights, data collection policy"
+        description="How Webimot collects, uses and protects your personal information when you visit our website or use our services, and the rights you have under the GDPR."
+        keywords="privacy policy, data protection, GDPR, data security, personal information protection, privacy rights, data collection policy, Webimot"
         canonicalUrl="https://webimot.com/privacy-policy"
       />
       <div className="min-h-screen flex flex-col">
@@ -33,7 +33,7 @@ export default function PrivacyPolicy() {
 
             <div className="text-base leading-relaxed [&_h2]:scroll-mt-24 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-slate-900 [&_p]:text-slate-600 [&_li]:text-slate-600 [&_strong]:font-semibold [&_strong]:text-slate-800 [&_section]:mb-10">
               <p className="mb-8 inline-block rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm text-slate-600">
-                Last updated: March 2026
+                Last updated: December 2026
               </p>
 
               <section className="mb-8">
@@ -201,7 +201,7 @@ export default function PrivacyPolicy() {
                 <p className="text-muted-foreground">
                   Email: webimot.info@gmail.com
                   <br />
-                  Based in: Amsterdam, Netherlands · Istanbul, Turkey
+                  Based in: Amsterdam, Netherlands
                 </p>
               </section>
             </div>

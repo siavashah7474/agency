@@ -14,7 +14,6 @@
       "heading": "Alt bilgi",
       "poweredBy": "Yapay Zekâ Otomasyonu ile Çalışır",
       "locationAmsterdam": "Amsterdam, Hollanda",
-      "locationIstanbul": "İstanbul, Türkiye",
       "instagramAria": "Instagram'da Webimot (yeni sekmede açılır)",
       "linkedinAria": "LinkedIn'de Webimot (yeni sekmede açılır)",
       "legalAria": "Yasal"
@@ -33,9 +32,9 @@
     },
     "exitPopup": {
       "closeAria": "Pencereyi kapat",
-      "descBefore": "Hemen ",
+      "descBefore": "Kurucumuzdan ",
       "descStrong": "ücretsiz yapay zekâ analizi",
-      "descAfter": " alın ve daha fazla potansiyel müşteri kazanmanıza nasıl yardımcı olabileceğimizi keşfedin. Taahhüt gerekmez."
+      "descAfter": " alın: 3 gün içinde, işletmenizdeki en önemli 5 otomasyon fırsatının yazılı listesi, bir plan ve teklifle birlikte."
     },
     "productCard": {
       "flagship": "Amiral Ürün",

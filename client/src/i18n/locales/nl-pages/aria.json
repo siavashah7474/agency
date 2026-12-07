@@ -1,33 +1,34 @@
 {
   "aria": {
     "dialogLabel": "Chat met Aria",
-    "subtitle": "Webimot-assistent · Vraag in een minuut een demo aan",
+    "subtitle": "Webimot-assistent · Vraag uw gratis AI-audit aan",
     "close": "Chat sluiten",
     "open": "Chat met Aria",
-    "welcome": "Hallo! Ik ben Aria. Beantwoord drie korte vragen en ons team laat u zien hoe de WhatsApp AI werkt met de aanvragen van uw eigen kliniek.",
+    "welcome": "Hallo, ik ben Aria. Beantwoord drie korte vragen over uw aanvragen en vraag uw gratis AI-audit aan. Sia, onze oprichter, voert de audit zelf uit.",
     "questions": [
       {
-        "text": "Wat voor kliniek heeft u?",
+        "text": "Wat voor bedrijf heeft u?",
         "options": [
-          "Haartransplantatie",
-          "Tandheelkunde",
-          "Cosmetische chirurgie",
-          "IVF / fertiliteit",
+          "Tandarts- of medische praktijk",
+          "Esthetische kliniek of wellnesscentrum",
+          "Makelaarskantoor",
+          "Installatie- of klusbedrijf",
+          "Salon of studio",
           "Anders"
         ]
       },
       {
-        "text": "Wat is uw grootste uitdaging bij aanvragen van internationale patiënten?",
+        "text": "Wat is uw grootste uitdaging bij aanvragen van klanten?",
         "options": [
           "Trage reacties",
-          "Te veel ongekwalificeerde leads",
+          "Te veel ongekwalificeerde aanvragen",
           "Geen opvolging",
-          "Te veel talen",
+          "Berichten buiten openingstijden",
           "Iets anders"
         ]
       },
       {
-        "text": "Hoeveel internationale aanvragen krijgt u ongeveer per maand?",
+        "text": "Hoeveel aanvragen krijgt u ongeveer per maand?",
         "options": [
           "Minder dan 50",
           "50–200",
@@ -36,23 +37,23 @@
         ]
       }
     ],
-    "askContact": "Dank u. Waar kunnen we u bereiken? We reageren binnen enkele uren met tijden voor een demo van 30 minuten.",
+    "askContact": "Dank u. Waar kunnen we u bereiken? Sia laat u weten wat de volgende stappen zijn voor uw gratis AI-audit.",
     "form": {
       "name": "Uw naam *",
-      "clinic": "Naam van de kliniek",
+      "clinic": "Bedrijfsnaam",
       "email": "E-mail *",
       "phone": "WhatsApp-nummer (met landcode)",
-      "submit": "Demo aanvragen"
+      "submit": "Vraag mijn gratis AI-audit aan"
     },
     "error": "Dat is niet gelukt. Probeer het opnieuw of stuur ons een bericht via WhatsApp.",
-    "sent": "Dank u, we hebben uw gegevens! U ontvangt binnen enkele uren een e-mail van ons. Sneller antwoord? Ga verder via WhatsApp.",
+    "sent": "Dank u, we hebben uw gegevens. Sia stuurt u een e-mail over uw gratis AI-audit. Sneller antwoord? Ga verder via WhatsApp.",
     "sentBadge": "Aanvraag verzonden",
     "continueWhatsapp": "Verder via WhatsApp",
     "skipToWhatsapp": "Of stuur ons nu een WhatsApp-bericht",
     "privacy": "We gebruiken uw gegevens alleen om op deze aanvraag te reageren.",
     "general": {
-      "subtitle": "Webimot-assistent · Gratis AI-audit in een minuut",
-      "welcome": "Hoi! Ik ben Aria. Beantwoord drie korte vragen en ons team vertelt je welk systeem zich voor jouw bedrijf het snelst terugverdient.",
+      "subtitle": "Webimot-assistent · Vraag je gratis AI-audit aan",
+      "welcome": "Hoi, ik ben Aria. Beantwoord drie korte vragen en vraag je gratis AI-audit aan. Sia, onze oprichter, voert de audit zelf uit.",
       "questions": [
         {
           "text": "Wat voor bedrijf run je?",
@@ -84,10 +85,10 @@
           ]
         }
       ],
-      "askContact": "Bedankt. Waar kunnen we je bereiken? We reageren binnen een paar uur met tijden voor een gratis gesprek van 30 minuten.",
+      "askContact": "Bedankt. Waar kunnen we je bereiken? Sia laat je weten wat de volgende stappen zijn voor je gratis AI-audit.",
       "form": {
         "clinic": "Bedrijfsnaam",
-        "submit": "Vraag mijn gratis gesprek aan"
+        "submit": "Vraag mijn gratis AI-audit aan"
       }
     }
   }

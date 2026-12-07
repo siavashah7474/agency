@@ -8,8 +8,8 @@ export default function TermsOfService() {
     <>
       <SEO
         title="Terms of Service - Webimot Service Agreement"
-        description="Webimot terms of service and conditions for using our website and marketing services. Read our service agreement, payment terms, intellectual property policies, and client responsibilities for medical tourism marketing services."
-        keywords="terms of service, service agreement, terms and conditions, medical tourism marketing terms, clinic marketing agreement, service contract, client agreement, payment terms, service policies"
+        description="Terms for using Webimot's website and its AI automation and marketing services: payment terms, intellectual property and client responsibilities."
+        keywords="terms of service, service agreement, terms and conditions, AI automation services terms, service contract, client agreement, payment terms, service policies, Webimot"
         canonicalUrl="https://webimot.com/terms-of-service"
       />
       <div className="min-h-screen flex flex-col">

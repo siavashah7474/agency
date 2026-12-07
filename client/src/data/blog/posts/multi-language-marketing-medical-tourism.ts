@@ -73,7 +73,7 @@ WhatsApp is where conversions happen. Multilingual capability is critical — an
 - Cons: Expensive, limited hours, recruitment challenges
 
 ### [Webimot WhatsApp AI Agent](/products/whatsapp-ai)
-- Pros: 40+ languages, 24/7, consistent quality, replies in under 3 seconds
+- Pros: 40+ languages, 24/7, consistent quality, replies right away
 - Cons: Needs human backup for medical questions and very complex cases
 
 ### Best Practice: Hybrid Approach
@@ -124,5 +124,5 @@ Track performance by language/market:
 4. Expand to advertising and content marketing
 5. Continuously optimize based on data
 
-Need help creating a multilingual marketing strategy for your clinic? [Webimot](/) combines AI-powered multilingual WhatsApp agents with full digital marketing — [book a free strategy call at webimot.com](/contact) to discuss which markets offer the best opportunities for your services.
+Need help answering patients in their own language? [Webimot](/) combines an AI WhatsApp agent that replies in 40+ languages with Meta and Google ads management. [Get your free AI audit](/contact): in 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote. No credit card, no commitment.
     `;

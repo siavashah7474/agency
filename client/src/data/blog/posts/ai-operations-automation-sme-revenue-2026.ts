@@ -54,7 +54,7 @@ For clinics and agencies that depend on organic search traffic, publishing usefu
 
 AI-assisted content generation lowers the cost per article and makes a regular publishing schedule realistic. Organic traffic builds slowly, typically over many months, and it reduces dependency on paid advertising when it works.
 
-**[Webimot's SEO blog service](/systems)** is built to write, optimise, and publish clinic-specific SEO articles on a regular schedule, targeted at the searches international patients make (for example "hair transplant Turkey cost" or "dental veneers Turkey reviews").
+**[Webimot's SEO blog service](/systems)** is built to write, optimise, and publish SEO articles on a regular schedule, targeted at the searches your own customers make.
 
 ### 5. CRM Update and Lead Nurturing Automation
 
@@ -65,7 +65,7 @@ Sales and client teams spend a good part of each day on CRM updates, follow-up r
 - Personalised nurture messages sent at set intervals
 - Alerts when a high-value lead has gone silent
 
-**[Webimot's Follow-up system](/systems#convert)** is designed for automated lead nurturing and re-engagement for clinics and service businesses.
+**[Webimot's Follow-up system](/systems#convert)** is designed for automated lead nurturing and re-engagement for small businesses, healthcare centers and real estate agencies.
 
 ## From Cost Saving to Revenue: An Honest View
 
@@ -94,17 +94,17 @@ For a quick estimate on the revenue side, count your monthly inquiries, note you
 
 A sensible order for most service businesses:
 
-| Priority | Workflow | How Directly It Affects Revenue | Our Target Build Time |
-|---|---|---|---|
-| 1 | Inbound lead response and qualification | Most direct | WhatsApp AI live within 48 hours of onboarding; 2–4 weeks with custom integrations |
-| 2 | Follow-up and lead nurturing sequences | Direct | 2–4 weeks |
-| 3 | SEO content generation | Indirect, builds over many months | 2–4 weeks |
-| 4 | Invoice and document processing | Indirect, frees staff time | 2–4 weeks |
-| 5 | Internal reporting and task automation | Indirect, frees management time | 2–4 weeks |
+| Priority | Workflow | How Directly It Affects Revenue |
+|---|---|---|
+| 1 | Inbound lead response and qualification | Most direct |
+| 2 | Follow-up and lead nurturing sequences | Direct |
+| 3 | SEO content generation | Indirect, builds over many months |
+| 4 | Invoice and document processing | Indirect, frees staff time |
+| 5 | Internal reporting and task automation | Indirect, frees management time |
 
-Start with the first two. They are the quickest to build and the closest to revenue. The others can be layered in as the team adapts.
+Start with the first two. They are the closest to revenue. The others can be layered in as the team adapts. How long each one takes to build depends on your tools, so the timeline comes with the quote.
 
 ---
 
-*Webimot Agency designs and deploys AI automation systems for clinics and service businesses, covering lead qualification, SEO content generation, document processing, and internal operations automation. [Book a free strategy call](https://webimot.com) to identify which automations make the most sense for your specific business.*
+*Webimot Agency designs and deploys AI automation systems for small businesses, healthcare centers, real estate agencies and local businesses, covering lead qualification, SEO content generation, document processing, and internal operations automation. [Get your free AI audit](https://webimot.com/contact) to identify which automations make the most sense for your specific business: in 3 days the founder sends you a written list of the top 5 opportunities, with a plan and a quote, and no commitment.*
     `;

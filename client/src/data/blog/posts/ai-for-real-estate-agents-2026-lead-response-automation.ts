@@ -1,6 +1,6 @@
 // Article body (markdown) for /blog/ai-for-real-estate-agents-2026-lead-response-automation. Title, date and excerpt live in ../index.ts.
 export default `
-AI for real estate agents is software that answers every portal, website and WhatsApp enquiry within a minute (in under 3 seconds on WhatsApp), asks the qualifying questions a good negotiator would ask, books the viewing straight into the agent's calendar and keeps following up until the buyer books or opts out. It matters because most property leads arrive outside office hours and most are never answered in time: in a 2026 mystery-shop of 21 large real estate brands, 68% of website enquiries received no response within 24 hours ([Florida Realtors](https://www.floridarealtors.org/news-media/news-articles/2026/10/real-estate-inquiries-often-fail-reach-agents)). The WhatsApp AI on the agency's existing number is live within 48 hours of onboarding, a full managed setup that also connects portals, calendar and CRM typically takes two to four weeks, and the agents keep every viewing and every negotiation.
+AI for real estate agents is software that answers every portal, website and WhatsApp enquiry right away, asks the qualifying questions a good negotiator would ask, books the viewing straight into the agent's calendar and keeps following up until the buyer books or opts out. It matters because most property leads arrive outside office hours and most are never answered in time: in a 2026 mystery-shop of 21 large real estate brands, 68% of website enquiries received no response within 24 hours ([Florida Realtors](https://www.floridarealtors.org/news-media/news-articles/2026/10/real-estate-inquiries-often-fail-reach-agents)). It runs on the agency's existing WhatsApp number and can be connected to portals, calendar and CRM, and the agents keep every viewing and every negotiation.
 
 ## The 21:40 portal lead without AI
 
@@ -22,7 +22,7 @@ The difference is not that the AI is cleverer than your agent; it is that it is 
 Same Thursday, same couple, same enquiry. This time the portal email hits an AI capture layer that creates the lead, reads the message and opens a WhatsApp conversation:
 
 - **21:40** — enquiry received, lead created in the CRM with source, listing reference and asking price.
-- **21:41** — the buyer gets a WhatsApp message (or an email reply if no mobile number is given): "Hi Sofia, thanks for your interest in Prinsengracht 14. Yes, it is still available. I can arrange a viewing this weekend. Are you looking to buy within the next three months, and would you be financing with a mortgage?"
+- **21:41** — the buyer gets a WhatsApp message: "Hi Sofia, thanks for your interest in Prinsengracht 14. Yes, it is still available. I can arrange a viewing this weekend. Are you looking to buy within the next three months, and would you be financing with a mortgage?"
 - **21:43** — Sofia replies. The agent asks about budget range, whether they have a property to sell and how many bedrooms they need. Three questions, conversational, not a form.
 - **21:46** — the AI offers two live viewing slots from the listing agent's Google Calendar. Sofia picks Saturday 11:00.
 - **21:47** — confirmation sent, calendar invite created, lead marked "viewing booked, mortgage pre-approval in progress, budget €450k–€500k". The listing agent gets a one-line summary on their phone and goes back to dinner.
@@ -44,8 +44,8 @@ The cost of waiting is well documented: the Harvard Business Review audit of 2,2
 
 Think of it as a six-stage pipeline, each stage removing a task that an agent or office coordinator currently does by hand.
 
-1. **Capture every lead in one place.** Portal emails, website forms, Meta and Google lead ads, WhatsApp messages and Instagram DMs are all pulled into one queue with the listing reference attached. This is what Webimot's [Capture system](/systems) does: no lead sits in an inbox.
-2. **Reply in under 60 seconds, in the buyer's language.** The AI agent opens the conversation on the channel the buyer used, confirms availability and answers the obvious questions (service charges, energy label, parking, year built) from the listing data. International buyers in Amsterdam, Lisbon, Alicante or Istanbul write in German, English, Arabic or Russian; the agent follows automatically across 40+ languages.
+1. **Capture every lead in one place.** Portal emails, website forms, Meta and Google lead ads, and WhatsApp and text messages are all pulled into one queue with the listing reference attached. This is what Webimot's [Capture system](/systems) does: no lead sits in an inbox.
+2. **Reply right away, in the buyer's language.** The AI agent opens the conversation on WhatsApp or by text message, confirms availability and answers the obvious questions (service charges, energy label, parking, year built) from the listing data. International buyers in Amsterdam, Lisbon, Alicante or Istanbul write in German, English, Arabic or Russian; the agent follows automatically across 40+ languages.
 3. **Qualify budget, timeline and financing.** Three to five conversational questions: when do you want to move, what is your budget range, cash or mortgage, do you have a property to sell. Answers are written to the CRM, not to a chat log nobody reads.
 4. **Book the viewing.** Live slots from the listing agent's calendar, confirmation, directions, reminders and reschedules, without a phone call.
 5. **Follow up until there is an answer.** Buyers who go quiet after the first exchange, a viewing or a quote get a structured sequence across WhatsApp and email that stops the moment they reply.
@@ -69,7 +69,7 @@ Here is how the two scenarios compare over a typical week of portal enquiries.
 
 | Stage | Without AI | With AI for real estate agents |
 |---|---|---|
-| First reply to an evening portal lead | Next working day, often later | Under 60 seconds, any hour |
+| First reply to an evening portal lead | Next working day, often later | Right away, any hour |
 | Language handling | Whatever the agent on duty speaks | 40+ languages, detected automatically |
 | Qualification | A phone call, if the buyer answers | Three to five questions answered in chat before anyone calls |
 | Viewing booking | Email or phone back-and-forth | Live calendar slots offered in the conversation |
@@ -103,7 +103,7 @@ The order of rollout matters: capture first, then follow-up, then reactivation, 
 
 ### What does AI for real estate agents actually do?
 
-It answers every new enquiry within a minute (in under 3 seconds on WhatsApp) on WhatsApp, email or web chat, qualifies the buyer on budget, timeline and financing, books viewings into the agent's calendar and follows up automatically until the buyer books or opts out. Agents keep the viewings, valuations and negotiations; the AI removes the chasing and the data entry.
+It answers every new enquiry right away on WhatsApp, SMS or web chat, qualifies the buyer on budget, timeline and financing, books viewings into the agent's calendar and follows up automatically until the buyer books or opts out. Agents keep the viewings, valuations and negotiations; the AI removes the chasing and the data entry.
 
 ### Will buyers mind talking to an AI instead of my agent?
 
@@ -111,7 +111,7 @@ In practice buyers care about getting a real answer about availability and a vie
 
 ### Does this work with Funda, Rightmove, Idealista or other portals?
 
-Yes. Portals deliver enquiries by email or through a lead feed, and the capture layer reads those, creates the lead and opens the conversation on WhatsApp or email. Nothing changes on the portal side; the change is what happens in the first 60 seconds after the enquiry lands.
+Yes. Portals deliver enquiries by email or through a lead feed, and the capture layer reads those, creates the lead and opens the conversation on WhatsApp or by text message. Nothing changes on the portal side; the change is what happens right after the enquiry lands.
 
 ### How is this different from the auto-reply my CRM already sends?
 
@@ -119,14 +119,14 @@ An auto-reply confirms receipt and does nothing else. An AI agent holds a conver
 
 ### How long does it take to set up AI for a real estate agency?
 
-The WhatsApp AI on its own is live within 48 hours of onboarding. The full managed setup, with portal capture and calendar integration, typically takes 2–4 weeks: a week to collect listings data, FAQs and hand-off rules, one to two weeks to connect portals, WhatsApp Business and the calendar and test with the team, then a supervised launch on one branch. Follow-up and reactivation are usually added in the following month.
+It depends on what is connected. The WhatsApp AI on the agency's own number is the smallest job; a full managed setup adds portal capture and calendar integration. The steps are the same either way: collect listings data, FAQs and hand-off rules, connect portals, WhatsApp Business and the calendar, test with the team, then run a supervised launch on one branch. Follow-up and reactivation are usually added afterwards. At Webimot the timeline comes with the quote and depends on what the free AI audit finds.
 
 ## Key takeaways
 
 - 68% of website enquiries to large real estate brands get no response within 24 hours ([Florida Realtors](https://www.floridarealtors.org/news-media/news-articles/2026/10/real-estate-inquiries-often-fail-reach-agents)); replying within an hour already puts you in the top tenth.
-- The 21:40 portal lead is the whole business case: contact in under 60 seconds, qualify budget, timeline and financing, book the viewing, follow up five times, reactivate old buyers.
+- The 21:40 portal lead is the whole business case: contact right away, qualify budget, timeline and financing, book the viewing, follow up five times, reactivate old buyers.
 - WhatsApp is the channel because buyers read it immediately; the AI runs on the agency's own number in 40+ languages.
 - Roll out in order: capture, follow-up, reactivation, reporting. Agents keep viewings, valuations and negotiation; the AI removes the chasing.
 
-If you would like to see the 21:40 scenario run on your own listings, Webimot offers a free AI audit for agencies: within three days you get the top automation opportunities for your enquiry flow and a 30-minute walkthrough of the Capture system handling your real portal leads. [Book your free AI audit](/contact).
+If you would like to know how the 21:40 scenario would play out in your own agency, start with Webimot's free AI audit: within three days the founder sends you a written list of the top 5 automation opportunities for your enquiry flow, with a plan and a quote. No credit card, no commitment. [Get your free AI audit](/contact).
 `;
