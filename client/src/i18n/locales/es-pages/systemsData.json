@@ -2,19 +2,19 @@
   "systemsData": {
     "promise": {
       "headline": "Sistemas de automatización con IA que hacen funcionar tu trabajo diario.",
-      "subline": "Para clínicas y pequeñas empresas: cada lead respondido, cada documento procesado, cada seguimiento enviado — 24/7, sin contratar más personal."
+      "subline": "Para pequeñas empresas, centros de salud, agencias inmobiliarias y negocios locales: cada llamada y cada mensaje respondidos, cada seguimiento enviado, cada documento procesado, sin contratar más personal."
     },
     "systems": {
       "capture": {
         "name": "Sistema de captación",
-        "productLabel": "WhatsApp AI · LeadFire",
-        "headline": "Cada consulta respondida en segundos, en el idioma del cliente, 24/7.",
-        "replaces": "Mensajes perdidos y respuestas lentas",
-        "description": "Un agente de IA en tu número de WhatsApp Business (y en el chat web) que responde preguntas, califica al lead, recopila las fotos para tu médico cuando procede y reserva la cita directamente en tu calendario — en el momento en que llega el mensaje.",
+        "productLabel": "WhatsApp · SMS · Chat web · Perfil de Empresa de Google",
+        "headline": "Cada llamada, SMS y mensaje respondidos enseguida, de día o de noche.",
+        "replaces": "Llamadas perdidas y respuestas lentas",
+        "description": "Un asistente de IA en tu número de WhatsApp o de SMS y en el chat de tu web. Responde las preguntas habituales, envía un SMS a quienes llamaron y no pudiste atender, hace las preguntas de calificación que harías tú y reserva la cita en tu calendario. También gestionamos tu Perfil de Empresa de Google, para que las reseñas y los mensajes que llegan por Google reciban respuesta.",
         "outcomes": [
-          "Respuestas en menos de 3 segundos en WhatsApp, día y noche",
-          "El idioma del cliente se detecta automáticamente",
-          "Leads calificados con cita reservada, no solo respondidos"
+          "Las llamadas perdidas reciben un SMS de respuesta",
+          "Respuestas en WhatsApp, SMS y chat web, día y noche",
+          "Leads calificados con cita en tu calendario, no solo respondidos"
         ],
         "products": [
           {
@@ -22,8 +22,16 @@
             "oneLiner": "Agente de IA 24/7 en WhatsApp que responde, califica y reserva."
           },
           {
-            "name": "LeadFire",
-            "oneLiner": "Primera respuesta instantánea a cada nuevo lead de anuncios, formularios y chat."
+            "name": "SMS y respuesta a llamadas perdidas",
+            "oneLiner": "Responde los SMS y envía un mensaje a cada persona cuya llamada no pudiste atender."
+          },
+          {
+            "name": "Chat web y formularios",
+            "oneLiner": "Responde el chat de tu web y contesta cada mensaje del formulario de contacto."
+          },
+          {
+            "name": "Perfil de Empresa de Google",
+            "oneLiner": "Tu perfil siempre actualizado, con reseñas y mensajes respondidos."
           }
         ]
       },
@@ -93,11 +101,11 @@
     "addOns": [
       {
         "name": "Meta Ads",
-        "oneLiner": "Campañas de Facebook e Instagram para clínicas, respondidas en WhatsApp en segundos."
+        "oneLiner": "Campañas de Facebook e Instagram, con respuesta inmediata a cada nuevo lead."
       },
       {
         "name": "Google Ads",
-        "oneLiner": "Campañas de búsqueda para pacientes que ya buscan tu tratamiento."
+        "oneLiner": "Campañas de búsqueda para clientes que ya buscan lo que ofreces."
       },
       {
         "name": "SEO y artículos de blog",
@@ -106,26 +114,70 @@
     ],
     "audiences": {
       "clinics": {
-        "name": "Clínicas y salud",
+        "name": "Centros de salud",
         "navLabel": "Clínicas",
-        "tagline": "Convierte cada consulta de paciente en una cita reservada.",
-        "description": "Clínicas de trasplante capilar, dentales, de cirugía estética y de FIV — incluidos los proveedores de turismo médico que atienden a pacientes de Alemania, Reino Unido, Países Bajos y el Golfo.",
+        "tagline": "Convierte cada solicitud de paciente en una cita reservada.",
+        "description": "Consultas dentales y médicas, clínicas estéticas y de especialidades, centros de fisioterapia y bienestar. La IA se ocupa de las citas, los recordatorios y las preguntas rutinarias; todo lo médico pasa a tu personal.",
         "examples": [
-          "Clínicas de trasplante capilar",
-          "Clínicas dentales",
-          "Cirugía estética",
-          "FIV y fertilidad",
-          "Agencias de turismo médico"
+          "Consultas dentales",
+          "Clínicas médicas",
+          "Clínicas estéticas",
+          "Fisioterapia y bienestar"
         ]
       },
       "small-business": {
-        "name": "Pequeñas empresas",
+        "name": "Pequeñas empresas y negocios locales",
         "navLabel": "Pequeñas empresas",
         "tagline": "Funciona con IA sin contratar más personal.",
-        "description": "Empresas de servicios que viven en WhatsApp, el email y las hojas de cálculo — sobre todo agencias inmobiliarias — y que usan los mismos sistemas que construimos para clínicas.",
+        "description": "Empresas de servicios que funcionan con llamadas, mensajes, email y hojas de cálculo: agencias inmobiliarias, servicios para el hogar, salones, despachos profesionales y tiendas.",
         "examples": [
           "Agencias inmobiliarias",
-          "Empresas de servicios en WhatsApp"
+          "Servicios para el hogar",
+          "Salones y estudios",
+          "Servicios profesionales"
+        ]
+      }
+    },
+    "homeAudiences": {
+      "small-business": {
+        "name": "Pequeñas empresas",
+        "tagline": "Haz más sin contratar más personal.",
+        "description": "Los sistemas de IA se ocupan de los leads, el seguimiento, los documentos y los informes, para que un equipo pequeño haga más.",
+        "examples": [
+          "Servicios profesionales",
+          "Agencias y consultorías",
+          "Tiendas online"
+        ]
+      },
+      "healthcare": {
+        "name": "Centros de salud",
+        "tagline": "Convierte las solicitudes de pacientes en citas reservadas.",
+        "description": "Solicitudes de cita, recordatorios y preguntas rutinarias atendidos a cualquier hora. Todo lo médico pasa directamente a tu personal.",
+        "examples": [
+          "Consultas dentales",
+          "Clínicas médicas",
+          "Fisioterapia y bienestar"
+        ]
+      },
+      "real-estate": {
+        "name": "Inmobiliarias",
+        "tagline": "Responde a cada comprador y vendedor mientras todavía está buscando.",
+        "description": "Los leads de tu web, tus anuncios y tus mensajes reciben una respuesta, unas preguntas de calificación y una cita para la visita.",
+        "examples": [
+          "Agencias",
+          "Agentes inmobiliarios",
+          "Administradores de fincas"
+        ]
+      },
+      "local-business": {
+        "name": "Negocios locales",
+        "tagline": "Deja de perder trabajos por llamadas perdidas.",
+        "description": "Quien llama y no puedes atender recibe un SMS, las preguntas se responden y los trabajos quedan agendados mientras estás trabajando fuera.",
+        "examples": [
+          "Servicios para el hogar",
+          "Salones y estudios",
+          "Talleres mecánicos",
+          "Restaurantes"
         ]
       }
     }

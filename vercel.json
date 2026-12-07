@@ -78,6 +78,16 @@
       "permanent": true
     },
     {
+      "source": "/products/leadfire",
+      "destination": "/systems",
+      "permanent": true
+    },
+    {
+      "source": "/tr/products/leadfire",
+      "destination": "/tr/systems",
+      "permanent": true
+    },
+    {
       "source": "/services/seo",
       "destination": "/systems",
       "permanent": true

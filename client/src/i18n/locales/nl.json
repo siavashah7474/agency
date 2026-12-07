@@ -14,11 +14,11 @@
     "systems": "Systemen",
     "clinics": "Klinieken",
     "smallBusiness": "Kleine bedrijven",
-    "bookDemo": "Demo aanvragen"
+    "bookDemo": "Gratis AI-audit"
   },
   "footer": {
-    "tagline": "Slimme Marketing. Slimme Automatisering.",
-    "description": "AI-automatiseringssystemen voor klinieken en kleine bedrijven — leads, opvolging, administratie en rapportage, 24/7 voor u beheerd.",
+    "tagline": "AI-automatisering voor kleine en lokale bedrijven",
+    "description": "AI-automatiseringssystemen voor kleine bedrijven, zorgpraktijken, makelaarskantoren en lokale bedrijven: telefoontjes en berichten beantwoord, follow-up verstuurd, administratie afgehandeld en resultaten gerapporteerd.",
     "services": "Diensten",
     "company": "Bedrijf",
     "contact": "Contact",
@@ -45,28 +45,29 @@
     "getFreePlan": "Ontvang uw gratis groeiplan"
   },
   "home": {
-    "trustBadge": "AI-automatiseringssystemen · Amsterdam · Istanbul",
+    "trustBadge": "AI-automatisering voor kleine en lokale bedrijven",
     "heroTitle1": "AI-automatiseringssystemen",
     "heroTitle2": "die uw dagelijkse werk draaiend houden.",
-    "heroSubtitle": "In de eerste plaats voor <strong>klinieken en aanbieders van medisch toerisme</strong>, en ook voor <strong>kleine bedrijven</strong> die op WhatsApp draaien: elke lead beantwoord, elk document verwerkt, elke follow-up verstuurd — 24/7, zonder extra personeel.",
-    "heroCta1": "Boek een demo",
+    "heroSubtitle": "Voor <strong>kleine en lokale bedrijven</strong>, <strong>zorgpraktijken</strong> en <strong>makelaarskantoren</strong>: elk telefoontje en elk bericht beantwoord, elke follow-up verstuurd en het routinematige papierwerk afgehandeld, zonder extra personeel. Onze oprichter bouwt en beheert het voor u, te beginnen met een gratis audit.",
+    "heroCta1": "Vraag uw gratis AI-audit aan",
     "heroCta2": "Bekijk de systemen",
     "heroChecklist": [
       "Gratis AI-audit in 3 dagen",
-      "WhatsApp AI live in 48 uur",
-      "Antwoord binnen 3 seconden",
-      "40+ talen"
+      "Uitgevoerd door de oprichter, niet door een salesteam",
+      "Geen creditcard, geen verplichtingen",
+      "WhatsApp, sms, webchat en Google"
     ],
     "audience": {
       "eyebrow": "Voor wie we werken",
-      "title": "Gebouwd voor klinieken. Ook voor kleine bedrijven.",
-      "lead": "Onze focus ligt op klinieken en medisch toerisme: we weten hoe patiënten een kliniek kiezen en waar aanvragen verloren gaan. Dezelfde vier systemen draaien ook voor kleine dienstverleners die op WhatsApp werken.",
+      "title": "Gebouwd voor kleine teams die te veel te beantwoorden hebben.",
+      "lead": "Bereiken klanten u via telefoon, sms, WhatsApp of uw website sneller dan uw team kan reageren? Dan zijn dezelfde vier systemen ook voor u geschikt. Voor deze bedrijven bouwen wij.",
       "examplesLabel": "Voorbeelden",
       "links": {
-        "clinics": "Zo helpen we klinieken",
-        "small-business": "Zo helpen we kleine bedrijven"
-      },
-      "focusBadge": "Onze focus"
+        "small-business": "Hoe wij kleine bedrijven helpen",
+        "healthcare": "Hoe wij zorgpraktijken helpen",
+        "real-estate": "Hoe wij makelaarskantoren helpen",
+        "local-business": "Hoe wij lokale bedrijven helpen"
+      }
     },
     "ladder": {
       "eyebrow": "De vier systemen",
@@ -84,42 +85,46 @@
     "faqs": [
       {
         "question": "Wat is een AI-automatiseringssysteem?",
-        "answer": "Een combinatie van AI-agents en integraties die één terugkerende taak in uw bedrijf volledig overneemt — aanvragen beantwoorden, leads opvolgen, documenten verwerken of resultaten rapporteren. We koppelen het aan de tools die u al gebruikt (WhatsApp, agenda, CRM, e-mail, boekhouding), trainen het op uw diensten en beheren het voor u. Uw team hoeft niets te installeren of te leren."
+        "answer": "Een set AI-agents en integraties die één terugkerende taak in uw bedrijf van begin tot eind overneemt: telefoontjes en berichten beantwoorden, leads opvolgen, documenten verwerken of resultaten rapporteren. Wij koppelen het aan de tools die u al gebruikt (telefoonnummer, WhatsApp, website, Google Bedrijfsprofiel, agenda, CRM, e-mail, boekhouding), richten het in rond uw diensten en beheren het voor u. Uw team hoeft niets te installeren of te leren."
+      },
+      {
+        "question": "Wie doet het werk?",
+        "answer": "Sia Ahmadi, de oprichter van Webimot. Hij doet de audit, bouwt de systemen en blijft na de livegang uw aanspreekpunt. U heeft dus te maken met één persoon die uw bedrijf kent, in plaats van met een salesteam en een uitvoerend team."
       },
       {
         "question": "Heb ik alle vier de systemen nodig?",
-        "answer": "Nee. Een gebruikelijk startpunt is het capture-systeem, zodat elke WhatsApp-aanvraag binnen 3 seconden een antwoord krijgt. Follow-up en rapportage kunnen daarna worden toegevoegd. De vier systemen zijn gebouwd om samen te werken, maar elk systeem werkt ook op zichzelf — u voegt de volgende stap toe wanneer u er klaar voor bent."
+        "answer": "Nee. Een veelgekozen startpunt is het Capture-systeem, zodat elk gemist telefoontje en elk bericht meteen een antwoord krijgt. Follow-up en rapportage kunnen daarna worden toegevoegd. De vier systemen zijn gebouwd om samen te werken, maar elk systeem werkt ook op zichzelf, en u voegt de volgende stap toe wanneer u eraan toe bent."
       },
       {
-        "question": "Hoe snel is het live?",
-        "answer": "De gratis AI-audit duurt 3 dagen en laat de belangrijkste automatiseringskansen voor uw bedrijf zien. De WhatsApp AI is binnen 48 uur na de start live: we koppelen uw WhatsApp Business-nummer, trainen de AI op uw diensten en testen met uw team. Grotere trajecten met alle vier de systemen duren 2–4 weken."
+        "question": "Hoe snel staat het live?",
+        "answer": "De gratis AI-audit duurt 3 dagen en laat de belangrijkste automatiseringskansen voor uw bedrijf zien. Hoe lang de bouw duurt, hangt af van wat de audit oplevert: één kanaal gekoppeld aan uw agenda is veel minder werk dan alle vier de systemen. U ontvangt de planning samen met de offerte, voordat u zich ergens aan verbindt."
       },
       {
-        "question": "Werkt het voor mijn kliniek of klein bedrijf?",
-        "answer": "Ja, als uw klanten u bereiken via WhatsApp, e-mail of webformulieren. Onze focus ligt op klinieken — haartransplantatie, tandheelkunde, cosmetische chirurgie en IVF, inclusief aanbieders van medisch toerisme. Dezelfde systemen werken ook voor kleine dienstverleners die op WhatsApp draaien, zoals makelaars. De AI kan in 40+ talen antwoorden, dus ook internationale klanten worden geholpen."
+        "question": "Werkt het voor mijn bedrijf?",
+        "answer": "Ja, als klanten u bereiken via telefoon, sms, WhatsApp, e-mail of uw website. Wij bouwen voor kleine bedrijven, zorgpraktijken zoals tandartspraktijken en medische praktijken, makelaarskantoren en lokale dienstverleners. In de zorg regelt de AI de afspraken en de routinevragen; alles wat medisch is, gaat naar uw medewerkers. De AI kan in meer dan 40 talen antwoorden, dus ook klanten die liever in een andere taal schrijven, krijgen een antwoord."
       },
       {
         "question": "Wat kost het?",
-        "answer": "De WhatsApp AI heeft een vaste prijs: € 1.399 eenmalige setup plus € 599 per maand (Essential) of € 999 per maand (Pro), met een minimale looptijd van 3 maanden. Levert het in uw eerste 30 dagen geen 3 gekwalificeerde leads op, dan krijgt u uw eerste maand terug. Grotere pakketten met de vier systemen — Starter, Growth en Scale — worden na een gratis audit geoffreerd, zodat u alleen betaalt voor wat u echt tijd bespaart."
+        "answer": "De prijs krijgt u in een offerte na de gratis audit. De audit laat zien welke van de vier systemen u daadwerkelijk tijd zouden besparen, en de offerte omvat alleen die systemen. Zo ziet u de volledige kosten voordat u beslist. De audit zelf is gratis en u bent niet verplicht om verder te gaan."
       },
       {
-        "question": "Vervangt het mijn medewerkers?",
-        "answer": "Nee — het vervangt het repetitieve werk dat uw medewerkers vandaag doen: eerste antwoorden om middernacht, leads najagen die stil zijn gevallen, gegevens uit documenten in spreadsheets overtypen, wekelijkse rapporten maken. Uw team blijft consultaties, complexe vragen en beslissingen doen, en de AI geeft over aan een mens wanneer dat nodig is."
+        "question": "Vervangt het mijn personeel?",
+        "answer": "Nee. Het neemt het terugkerende werk over dat uw medewerkers nu doen: eerste reacties buiten openingstijden, leads opvolgen die niets meer laten horen, gegevens uit documenten overtypen in spreadsheets en wekelijkse rapporten opstellen. Uw team blijft afspraken, complexe vragen en beslissingen afhandelen, en de AI draagt het gesprek over aan een medewerker zodra dat nodig is."
       }
     ],
-    "ctaTitle": "Zie uw bedrijf draaien op AI.",
-    "ctaSubtitle": "Boek een gratis demo van 30 minuten — we laten het capture-systeem live zien op uw eigen WhatsApp-nummer.",
-    "ctaButton": "Boek een demo",
+    "ctaTitle": "Begin met een gratis AI-audit.",
+    "ctaSubtitle": "Binnen 3 dagen ontvangt u van onze oprichter een schriftelijk overzicht van de belangrijkste automatiseringskansen in uw bedrijf. Geen kosten, geen verplichtingen.",
+    "ctaButton": "Vraag mijn gratis AI-audit aan",
     "founder": {
       "badge": "Over de oprichter",
-      "text": "Ik ben ondernemer, business developer en AI-automatiseringsspecialist. Ik help klinieken en kleine bedrijven groeien met betere salesfunnels, betere advertenties, meer zichtbaarheid en AI-systemen, en ik doe het werk zelf. Sinds 2021 werk ik in sales en marketing voor klinieken in Istanbul die internationale patiënten behandelen. Ik woon afwisselend in Amsterdam en Istanbul en werk in het Engels, Turks, Perzisch en Koerdisch.",
+      "text": "Ik ben ondernemer, business developer en specialist in AI-automatisering. Ik help kleine en lokale bedrijven meer klanten te winnen met snellere reacties, betere opvolging, betere advertenties en AI-systemen, en ik doe het werk zelf, van de audit tot de bouw. Sinds 2021 werk ik in sales en marketing voor privéklinieken. Daardoor weet ik wat een gemist telefoontje of een onbeantwoord bericht een klein team kost.",
       "link": "Lees de volledige bio",
       "tags": [
-        "Medisch en gezondheidstoerisme",
         "Salesfunnels",
         "Advertentie-optimalisatie",
         "Zichtbaarheid",
-        "AI-automatisering"
+        "AI-automatisering",
+        "Zorg en dienstverlening"
       ]
     },
     "ads": {
@@ -337,7 +342,7 @@
   "ourWork": {
     "badge": "Ons werk",
     "title": "Werk van onze oprichter",
-    "subtitle": "Projecten uitgevoerd door onze oprichter, Sia Ahmadi, voor klinieken en andere klanten.",
+    "subtitle": "Wat onze oprichter, Sia Ahmadi, heeft gebouwd voor dienstverlenende bedrijven: websites, CRM's, advertentiecampagnes en AI-automatisering.",
     "projectLabel": "Werk van onze oprichter",
     "readMore": "Lees de projectbeschrijving"
   }

@@ -1,15 +1,15 @@
 {
   "/": {
-    "hash": "2212c94e505a922b",
-    "lastmod": "2026-11-22"
+    "hash": "60ae91e706878c9b",
+    "lastmod": "2026-12-07"
   },
   "/about": {
     "hash": "c6bf090c24f8df9f",
     "lastmod": "2026-11-22"
   },
   "/ar": {
-    "hash": "bdcdd6fb01bbbd68",
-    "lastmod": "2026-11-22"
+    "hash": "3886400e366cb4f2",
+    "lastmod": "2026-12-07"
   },
   "/ar/about": {
     "hash": "e1d6645aab686fbe",
@@ -40,8 +40,8 @@
     "lastmod": "2026-11-26"
   },
   "/blog/ai-automation-for-small-business-2026-what-to-automate-first": {
-    "hash": "c0b7f8c240b1cc83",
-    "lastmod": "2026-11-22"
+    "hash": "edd8c6219cf2b344",
+    "lastmod": "2026-12-07"
   },
   "/blog/ai-automation-medical-tourism-clinics": {
     "hash": "8df79cf850d59e5b",
@@ -64,16 +64,16 @@
     "lastmod": "2026-11-22"
   },
   "/blog/ai-for-real-estate-agents-2026-lead-response-automation": {
-    "hash": "24291d11b54b7c50",
-    "lastmod": "2026-11-22"
+    "hash": "73408b25cb237b11",
+    "lastmod": "2026-12-07"
   },
   "/blog/ai-internal-workflow-automation-guide-2025": {
     "hash": "b19de6a964d0185a",
     "lastmod": "2026-11-26"
   },
   "/blog/ai-operations-automation-sme-revenue-2026": {
-    "hash": "b89e034fa97bb671",
-    "lastmod": "2026-11-22"
+    "hash": "a6868aa86673fbe3",
+    "lastmod": "2026-12-07"
   },
   "/blog/ai-receptionist-for-clinics-2026-cost-guide": {
     "hash": "f4d8d68fd454ec3e",
@@ -120,8 +120,8 @@
     "lastmod": "2026-11-22"
   },
   "/blog/meta-ads-vs-google-ads-clinics-local-business-2026": {
-    "hash": "a52031f44feef8ad",
-    "lastmod": "2026-11-22"
+    "hash": "2ac3a2c9fdaba90b",
+    "lastmod": "2026-12-07"
   },
   "/blog/multi-language-marketing-medical-tourism": {
     "hash": "a40643ef2bf83e9e",
@@ -204,16 +204,16 @@
     "lastmod": "2026-11-26"
   },
   "/clinics": {
-    "hash": "58ba3e9ce22a6ea5",
-    "lastmod": "2026-11-22"
+    "hash": "9fa9a934695f8841",
+    "lastmod": "2026-12-07"
   },
   "/contact": {
     "hash": "12d375303aa0484b",
     "lastmod": "2026-11-19"
   },
   "/es": {
-    "hash": "94d5e93b2ff4b66a",
-    "lastmod": "2026-11-22"
+    "hash": "4cc9c76e52bfa53d",
+    "lastmod": "2026-12-07"
   },
   "/es/about": {
     "hash": "2625e68cc0902c69",
@@ -228,8 +228,8 @@
     "lastmod": "2026-11-22"
   },
   "/nl": {
-    "hash": "7516875c5c5a727a",
-    "lastmod": "2026-11-22"
+    "hash": "d31afb6aa8a6b740",
+    "lastmod": "2026-12-07"
   },
   "/nl/about": {
     "hash": "810b5763e8a81b59",
@@ -246,10 +246,6 @@
   "/privacy-policy": {
     "hash": "2f4abdf05575e4df",
     "lastmod": "2026-11-19"
-  },
-  "/products/leadfire": {
-    "hash": "9aad1759b0466d46",
-    "lastmod": "2026-11-21"
   },
   "/products/whatsapp-ai": {
     "hash": "7105e154ed4818a9",
@@ -296,35 +292,31 @@
     "lastmod": "2026-11-22"
   },
   "/small-business": {
-    "hash": "cd19c93d021cfd43",
-    "lastmod": "2026-11-22"
+    "hash": "b5a0fa1205032463",
+    "lastmod": "2026-12-07"
   },
   "/systems": {
-    "hash": "2de1e0eae5d4bd42",
-    "lastmod": "2026-11-22"
+    "hash": "617f96500482c8c9",
+    "lastmod": "2026-12-07"
   },
   "/terms-of-service": {
     "hash": "dc6ccaccb3bfe4bc",
     "lastmod": "2026-11-19"
   },
   "/tr": {
-    "hash": "0487158b75396703",
-    "lastmod": "2026-11-22"
+    "hash": "84ef62ed337764f2",
+    "lastmod": "2026-12-07"
   },
   "/tr/about": {
     "hash": "a53684729866374d",
     "lastmod": "2026-11-22"
   },
   "/tr/clinics": {
-    "hash": "a11b64dbfae7e36c",
-    "lastmod": "2026-11-22"
+    "hash": "02732bc1a27497f0",
+    "lastmod": "2026-12-07"
   },
   "/tr/contact": {
     "hash": "3e81ce4a0a8984d1",
-    "lastmod": "2026-11-21"
-  },
-  "/tr/products/leadfire": {
-    "hash": "defbdcf655a296d2",
     "lastmod": "2026-11-21"
   },
   "/tr/products/whatsapp-ai": {
@@ -372,11 +364,11 @@
     "lastmod": "2026-11-22"
   },
   "/tr/small-business": {
-    "hash": "41bc61986f32c758",
-    "lastmod": "2026-11-22"
+    "hash": "dd3e6ebd42b7bb6d",
+    "lastmod": "2026-12-07"
   },
   "/tr/systems": {
-    "hash": "5e09a1506e6a76e6",
-    "lastmod": "2026-11-22"
+    "hash": "77a33cd447e1e997",
+    "lastmod": "2026-12-07"
   }
 }

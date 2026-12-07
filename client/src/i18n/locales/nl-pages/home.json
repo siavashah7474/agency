@@ -12,9 +12,9 @@
       "areas": [
         {
           "label": "Sales",
-          "incoming": "WhatsApp · „Hallo, ist morgen ein Termin frei?“",
-          "task": "Aanvraag in het Duits beantwoord",
-          "result": "Gekwalificeerd · gesprek ingepland"
+          "incoming": "Gemiste oproep · na sluitingstijd",
+          "task": "Sms naar de beller gestuurd, lead gekwalificeerd",
+          "result": "Afspraak ingepland"
         },
         {
           "label": "Documenten",
@@ -53,8 +53,8 @@
       "useCasesAria": "Wat onze AI-systemen afhandelen",
       "items": [
         {
-          "value": "40+",
-          "label": "talen waarin de AI kan antwoorden"
+          "value": "4",
+          "label": "kanalen gedekt: WhatsApp, sms, webchat en Google"
         },
         {
           "value": "24/7",
@@ -65,8 +65,8 @@
           "label": "dagen tot uw gratis AI-audit klaar is"
         },
         {
-          "value": "48 uur",
-          "label": "tot de WhatsApp AI live staat na de onboarding"
+          "value": "40+",
+          "label": "talen waarin de AI kan antwoorden"
         }
       ],
       "useCases": [
@@ -79,9 +79,9 @@
         "Onboarding van medewerkers en HR-taken",
         "Afspraken inplannen",
         "Vragen over interne kennis",
-        "SEO-content op de automatische piloot",
+        "Google Bedrijfsprofiel en reviews",
         "Reactivering van uw database",
-        "Automatisering van webshopbestellingen"
+        "Sms na een gemiste oproep"
       ]
     },
     "integrations": {
@@ -94,15 +94,19 @@
     "riskFree": {
       "eyebrow": "Risicovrije start",
       "title": "Bekijk het plan voordat u een cent uitgeeft.",
-      "lead": "Elke samenwerking begint met een gratis AI-audit. U krijgt een duidelijke roadmap met de verwachte ROI en daarna beslist u. Het enige wat u nog hoeft te doen: kiezen waar u begint.",
+      "lead": "Elke samenwerking begint met een gratis AI-audit door onze oprichter. U krijgt een duidelijke, schriftelijke roadmap en een offerte, en daarna beslist u. Het enige wat u nog hoeft te doen: kiezen waar u begint.",
       "promises": [
         {
           "title": "Gratis AI-audit in 3 dagen",
-          "desc": "We nemen uw processen door en bepalen kosteloos uw 5 belangrijkste automatiseringskansen."
+          "desc": "We bekijken hoe telefoontjes, berichten, opvolging en administratie nu verlopen en benoemen kosteloos uw 5 belangrijkste automatiseringskansen."
         },
         {
-          "title": "ROI-inschatting voordat u iets uitgeeft",
-          "desc": "Bij elke kans hoort een verwacht rendement, zodat u beslist op basis van cijfers en niet van beloftes."
+          "title": "U werkt met de oprichter",
+          "desc": "Sia doet de audit, de bouw en de livegang zelf, zodat er niets verloren gaat tussen een verkoper en een uitvoerend team."
+        },
+        {
+          "title": "Eerst een schriftelijk plan en een offerte",
+          "desc": "Bij elke kans staat wat erbij komt kijken en wat het zou kosten. U ziet de volledige prijs voordat u beslist."
         },
         {
           "title": "Geen creditcard, geen verplichtingen",
@@ -124,7 +128,7 @@
     },
     "clientWork": {
       "gorkem-atsal-clinic": {
-        "summary": "Doorlopende samenwerking van Sia Ahmadi, oprichter van Webimot, met Gorkem Atsal Clinic: website, CRM, Google Ads, Meta Ads, socialmediastrategie en SEO.",
+        "summary": "Doorlopend werk voor een privékliniek sinds 2023: de website, een CRM met automatische herinneringen en rapportages, een AI-chatbot op WhatsApp en Google- en Meta-advertenties.",
         "workDone": [
           "Website",
           "CRM en automatisering",
@@ -137,7 +141,7 @@
         ]
       },
       "clinish-dental-clinic": {
-        "summary": "Werk van Sia Ahmadi, oprichter van Webimot, voor Clinish: website, social media, inrichting van Meta Business Suite en Meta-advertenties, en optimalisatie van Search Console.",
+        "summary": "De online aanwezigheid van een nieuwe kliniek van begin tot eind opgezet: de website, de socialmedia- en advertentieaccounts, de eerste Meta-advertenties, en zoeken en analytics.",
         "workDone": [
           "Website",
           "Social media",
@@ -146,7 +150,7 @@
         ]
       },
       "webimot-whatsapp-ai": {
-        "summary": "Het eigen product van Webimot, ontworpen en gebouwd door oprichter Sia Ahmadi: een AI-agent op WhatsApp voor klinieken, nu te vinden op een eigen productpagina op deze site.",
+        "summary": "Het eigen product van Webimot, ontworpen en gebouwd door de oprichter: een AI-agent die op WhatsApp antwoordt, kwalificatievragen stelt en het gesprek overdraagt aan een medewerker.",
         "workDone": [
           "WhatsApp AI-agent",
           "Workflows en integraties",
@@ -154,7 +158,7 @@
         ]
       },
       "prime-hair": {
-        "summary": "Freelanceopdracht van Sia Ahmadi, oprichter van Webimot, voor Prime Hair: Meta- en Google-advertenties, website en SEO, sales en patiëntaanvragen, en social media.",
+        "summary": "Freelanceopdracht voor een dienstverlenend bedrijf: Meta- en Google-advertenties, de website en SEO, de afhandeling van binnenkomende leads en social media.",
         "workDone": [
           "Meta- en Google-advertenties",
           "Website en SEO",
@@ -163,7 +167,7 @@
         ]
       },
       "msb-aesthetic": {
-        "summary": "Freelanceopdracht van Sia Ahmadi, oprichter van Webimot, voor MSB Aesthetic: Meta- en Google-advertenties, website en SEO, sales en patiëntaanvragen, en social media.",
+        "summary": "Freelanceopdracht voor een dienstverlenend bedrijf: Meta- en Google-advertenties, de website en SEO, de afhandeling van binnenkomende leads en social media.",
         "workDone": [
           "Meta- en Google-advertenties",
           "Website en SEO",
@@ -172,7 +176,7 @@
         ]
       },
       "estetizm": {
-        "summary": "Freelanceopdracht van Sia Ahmadi, oprichter van Webimot, voor Estetizm: Meta- en Google-advertenties, website en SEO, sales en patiëntaanvragen, en social media.",
+        "summary": "Freelanceopdracht voor een dienstverlenend bedrijf: Meta- en Google-advertenties, de website en SEO, de afhandeling van binnenkomende leads en social media.",
         "workDone": [
           "Meta- en Google-advertenties",
           "Website en SEO",

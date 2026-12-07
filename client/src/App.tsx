@@ -59,8 +59,6 @@ const importTermsOfService = () => import("@/pages/TermsOfService");
 const TermsOfService = lazyWithPreload(importTermsOfService);
 const importNotFound = () => import("@/pages/not-found");
 const NotFound = lazyWithPreload(importNotFound);
-const importLeadFirePage = () => import("@/pages/products/LeadFire");
-const LeadFirePage = lazyWithPreload(importLeadFirePage);
 const importWhatsAppAIPage = () => import("@/pages/products/WhatsAppAI");
 const WhatsAppAIPage = lazyWithPreload(importWhatsAppAIPage);
 const AriaChat = lazy(() => import("@/components/whatsapp-ai/AriaChat"));
@@ -92,7 +90,6 @@ const routeImporters: [string, PreloadableComponent][] = [
   ["/case-studies/:slug", CaseStudyDetail],
   ["/privacy-policy", PrivacyPolicy],
   ["/terms-of-service", TermsOfService],
-  ["/products/leadfire", LeadFirePage],
   ["/products/whatsapp-ai", WhatsAppAIPage],
 ];
 
@@ -139,7 +136,6 @@ function Router() {
         <Route path="/case-studies/:slug" component={CaseStudyDetail} />
         <Route path="/privacy-policy" component={PrivacyPolicy} />
         <Route path="/terms-of-service" component={TermsOfService} />
-        <Route path="/products/leadfire" component={LeadFirePage} />
         <Route path="/products/whatsapp-ai" component={WhatsAppAIPage} />
         <Route component={NotFound} />
       </Switch>

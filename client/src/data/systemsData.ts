@@ -1,4 +1,4 @@
-// Single source of truth for the site's positioning: one promise, two audiences,
+// Single source of truth for the site's positioning: one promise, the audiences,
 // four systems. Home, /systems, /clinics, /small-business, navigation, footer,
 // the booking form all read from here so names and routes never drift.
 
@@ -7,14 +7,14 @@ import { useTranslation } from "react-i18next";
 export const PROMISE = {
   headline: "AI automation systems that run your daily work.",
   subline:
-    "For clinics and small businesses: every lead answered, every document processed, every follow-up sent — 24/7, without adding staff.",
+    "For small businesses, healthcare centers, real estate agencies and local businesses: every call and message answered, every follow-up sent, every document processed, without adding staff.",
 };
 
 export type SystemId = "capture" | "convert" | "operate" | "measure";
 
 export interface SystemProduct {
   name: string;
-  href?: string; // only WhatsApp AI, LeadFire and the service pages have a page of their own
+  href?: string; // only WhatsApp AI and the service pages have a page of their own
   emoji: string;
   oneLiner: string;
 }
@@ -37,16 +37,18 @@ export const SYSTEMS: SystemDef[] = [
     id: "capture",
     step: 1,
     name: "Capture system",
-    productLabel: "WhatsApp AI · LeadFire",
+    productLabel: "WhatsApp · SMS · Web chat · Google Business Profile",
     emoji: "💬",
-    headline: "Every enquiry answered in seconds, in the customer's language, 24/7.",
-    replaces: "Missed messages and slow replies",
+    headline: "Every call, text and message answered right away, day or night.",
+    replaces: "Missed calls and slow replies",
     description:
-      "An AI agent on your WhatsApp Business number (and web chat) that answers questions, qualifies the lead, collects photos for your doctor where relevant and books the appointment straight into your calendar — the moment the message arrives.",
-    outcomes: ["Replies in under 3 seconds on WhatsApp, day and night", "The customer's language detected automatically", "Qualified leads booked, not just answered"],
+      "An AI assistant on your WhatsApp or SMS number and your website chat. It answers common questions, texts back the callers you missed, asks the qualifying questions you would ask and books the appointment into your calendar. We also manage your Google Business Profile, so the reviews and messages that arrive through Google get a reply too.",
+    outcomes: ["Missed calls get a text back", "Replies on WhatsApp, SMS and web chat, day and night", "Qualified leads booked into your calendar, not just answered"],
     products: [
       { name: "WhatsApp AI", href: "/products/whatsapp-ai", emoji: "💬", oneLiner: "24/7 AI agent on WhatsApp that answers, qualifies and books." },
-      { name: "LeadFire", href: "/products/leadfire", emoji: "⚡", oneLiner: "Instant first response to every new lead from ads, forms and chat." },
+      { name: "SMS and missed-call text-back", emoji: "📱", oneLiner: "Answers text messages and texts back every caller you could not pick up." },
+      { name: "Website chat and forms", emoji: "🖥️", oneLiner: "Answers website chat and replies to every contact-form message." },
+      { name: "Google Business Profile", emoji: "📍", oneLiner: "Your profile kept up to date, with reviews and messages answered." },
     ],
   },
   {
@@ -100,8 +102,8 @@ export const SYSTEMS: SystemDef[] = [
 
 // "Feed the pipe" services: sold on their own or alongside the systems above.
 export const ADD_ONS: SystemProduct[] = [
-  { name: "Meta Ads", href: "/services/meta-ads", emoji: "📣", oneLiner: "Facebook and Instagram campaigns for clinics, answered on WhatsApp in seconds." },
-  { name: "Google Ads", href: "/services/google-ads", emoji: "🔍", oneLiner: "Search campaigns for patients already looking for your treatment." },
+  { name: "Meta Ads", href: "/services/meta-ads", emoji: "📣", oneLiner: "Facebook and Instagram campaigns, with every new lead answered right away." },
+  { name: "Google Ads", href: "/services/google-ads", emoji: "🔍", oneLiner: "Search campaigns for customers already looking for what you offer." },
   { name: "SEO & blog articles", emoji: "✍️", oneLiner: "Organic traffic from automated, search-optimised articles." },
 ];
 
@@ -120,24 +122,74 @@ export const AUDIENCES: AudienceDef[] = [
   {
     id: "clinics",
     href: "/clinics",
-    name: "Clinics & healthcare",
+    name: "Healthcare centers",
     navLabel: "Clinics",
     emoji: "🏥",
-    tagline: "Turn every patient enquiry into a booked consultation.",
+    tagline: "Turn every patient request into a booked appointment.",
     description:
-      "Hair transplant, dental, cosmetic surgery and IVF clinics — including medical tourism providers serving patients from Germany, the UK, the Netherlands and the Gulf.",
-    examples: ["Hair transplant clinics", "Dental clinics", "Cosmetic surgery", "IVF & fertility", "Medical tourism agencies"],
+      "Dental and medical practices, aesthetic and specialist clinics, physiotherapy and wellness centers. The AI handles scheduling, reminders and routine questions; anything medical goes to your staff.",
+    examples: ["Dental practices", "Medical clinics", "Aesthetic clinics", "Physiotherapy and wellness"],
   },
   {
     id: "small-business",
     href: "/small-business",
-    name: "Small businesses",
+    name: "Small & local businesses",
     navLabel: "Small Business",
     emoji: "🏢",
     tagline: "Run on AI without hiring more staff.",
     description:
-      "Service businesses that live on WhatsApp, email and spreadsheets — most often real estate agencies — running the same systems we build for clinics.",
-    examples: ["Real estate agencies", "Service businesses on WhatsApp"],
+      "Service businesses that run on phone calls, messages, email and spreadsheets: real estate agencies, home services, salons, professional firms and shops.",
+    examples: ["Real estate agencies", "Home services", "Salons and studios", "Professional services"],
+  },
+];
+
+// The four audience cards on the home page. Each links to the page that covers it.
+export interface HomeAudienceDef {
+  id: "small-business" | "healthcare" | "real-estate" | "local-business";
+  href: string;
+  name: string;
+  emoji: string;
+  tagline: string;
+  description: string;
+  examples: string[];
+}
+
+export const HOME_AUDIENCES: HomeAudienceDef[] = [
+  {
+    id: "small-business",
+    href: "/small-business",
+    name: "Small businesses",
+    emoji: "🏢",
+    tagline: "Get more done without hiring more staff.",
+    description: "Leads, follow-up, documents and reporting handled by AI systems, so a small team gets more done.",
+    examples: ["Professional services", "Agencies and consultancies", "Online shops"],
+  },
+  {
+    id: "healthcare",
+    href: "/clinics",
+    name: "Healthcare centers",
+    emoji: "🏥",
+    tagline: "Turn patient requests into booked appointments.",
+    description: "Appointment requests, reminders and routine questions handled around the clock. Anything medical goes straight to your staff.",
+    examples: ["Dental practices", "Medical clinics", "Physiotherapy and wellness"],
+  },
+  {
+    id: "real-estate",
+    href: "/small-business",
+    name: "Real estate",
+    emoji: "🏠",
+    tagline: "Answer every buyer and seller while they are still looking.",
+    description: "Leads from your website, ads and messages get a reply, a few qualifying questions and a viewing appointment.",
+    examples: ["Agencies", "Brokers", "Property managers"],
+  },
+  {
+    id: "local-business",
+    href: "/small-business",
+    name: "Local businesses",
+    emoji: "📍",
+    tagline: "Stop losing jobs to missed calls.",
+    description: "Callers you miss get a text back, questions get answered and jobs get booked while you are out working.",
+    examples: ["Home services", "Salons and studios", "Auto repair", "Restaurants"],
   },
 ];
 
@@ -182,5 +234,15 @@ export function useLocalizedSystemsData() {
       examples: a.examples.map((e, i) => t(`${base}.examples.${i}`, e)),
     };
   });
-  return { promise, systems, addOns, audiences };
+  const homeAudiences: HomeAudienceDef[] = HOME_AUDIENCES.map((a) => {
+    const base = `systemsData.homeAudiences.${a.id}`;
+    return {
+      ...a,
+      name: t(`${base}.name`, a.name),
+      tagline: t(`${base}.tagline`, a.tagline),
+      description: t(`${base}.description`, a.description),
+      examples: a.examples.map((e, i) => t(`${base}.examples.${i}`, e)),
+    };
+  });
+  return { promise, systems, addOns, audiences, homeAudiences };
 }

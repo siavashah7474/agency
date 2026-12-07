@@ -9,6 +9,8 @@ export interface CaseStudy {
   category: string;
   /** One or two sentences used on cards and as the meta description (70–160 characters). */
   summary: string;
+  /** Shorter summary for the home page card: the kind of business and the work, in general terms. */
+  cardSummary?: string;
   /** One plain sentence about the client, confirmed facts only. */
   about: string;
   /** The work Webimot did, one item per piece of work. */
@@ -32,6 +34,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Gorkem Atsal Clinic",
     category: "Clinic",
     summary: "Ongoing engagement by Webimot's founder, Sia Ahmadi, for Gorkem Atsal Clinic: website, CRM, Google Ads, Meta Ads, social media strategy and SEO.",
+    cardSummary: "Ongoing work for a private clinic since 2023: the website, a CRM with automated reminders and reporting, an AI chatbot on WhatsApp, and Google and Meta ads.",
     about: "Dr. Görkem Atsal Clinic is a facial plastic surgery clinic in Istanbul. Webimot's founder, Sia Ahmadi, has worked with the clinic as a freelance sales and marketing specialist since November 2023. The engagement is ongoing and covers international patient acquisition, from the first ad to the booked consultation. Gorkem Atsal is also a co-founder of Clinish.",
     workDone: [
       {
@@ -87,6 +90,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Clinish",
     category: "Clinic",
     summary: "Engagement by Webimot's founder, Sia Ahmadi, for Clinish: website, social media, Meta Business Suite and Meta ads set-up, and Search Console optimisation.",
+    cardSummary: "A new clinic's online presence set up end to end: the website, the social media and ad accounts, the first Meta ads, and search and analytics.",
     about: "Clinish is a clinic founded by Gorkem Atsal and Gulce Yavas. The engagement, delivered by Webimot's founder, Sia Ahmadi, established the clinic's online presence: the website, the social and advertising accounts, and the search and analytics tools behind them.",
     workDone: [
       {
@@ -114,6 +118,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Webimot WhatsApp AI",
     category: "Product",
     summary: "Webimot's own product, designed and built by founder Sia Ahmadi: an AI agent on WhatsApp for clinics, now presented on its own product page on this site.",
+    cardSummary: "Webimot's own product, designed and built by the founder: an AI agent that answers on WhatsApp, asks qualifying questions and hands over to a person.",
     about: "Webimot WhatsApp AI is Webimot's own product: an AI agent on WhatsApp for medical tourism clinics. It was designed and built by Webimot's founder, Sia Ahmadi, and draws on several years of first-hand experience handling patient enquiries for clinics.",
     workDone: [
       {
@@ -138,6 +143,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Prime Hair",
     category: "Clinic",
     summary: "Freelance engagement by Webimot's founder, Sia Ahmadi, for Prime Hair: Meta and Google ads, website and SEO, sales and patient enquiries, and social media.",
+    cardSummary: "Freelance engagement for a service business: Meta and Google ads, the website and SEO, handling incoming leads, and social media.",
     about: "Prime Hair is a hair clinic. The engagement was delivered by Webimot's founder, Sia Ahmadi, on a freelance basis and covered the full path from the first ad a patient sees to the booked consultation.",
     workDone: [
       {
@@ -165,6 +171,7 @@ export const caseStudies: CaseStudy[] = [
     client: "MSB Aesthetic",
     category: "Clinic",
     summary: "Freelance engagement by Webimot's founder, Sia Ahmadi, for MSB Aesthetic: Meta and Google ads, website and SEO, sales and patient enquiries, and social media.",
+    cardSummary: "Freelance engagement for a service business: Meta and Google ads, the website and SEO, handling incoming leads, and social media.",
     about: "MSB Aesthetic is a clinic. The engagement was delivered by Webimot's founder, Sia Ahmadi, on a freelance basis and covered the full path from the first ad a patient sees to the booked consultation.",
     workDone: [
       {
@@ -192,6 +199,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Estetizm",
     category: "Clinic",
     summary: "Freelance engagement by Webimot's founder, Sia Ahmadi, for Estetizm: Meta and Google ads, website and SEO, sales and patient enquiries, and social media.",
+    cardSummary: "Freelance engagement for a service business: Meta and Google ads, the website and SEO, handling incoming leads, and social media.",
     about: "Estetizm is a clinic owned by Ramazan Sabaz. The engagement was delivered by Webimot's founder, Sia Ahmadi, on a freelance basis and covered the full path from the first ad a patient sees to the booked consultation.",
     workDone: [
       {

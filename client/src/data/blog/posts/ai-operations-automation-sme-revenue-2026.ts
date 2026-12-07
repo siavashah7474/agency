@@ -28,7 +28,7 @@ The mechanism is simple. A potential customer, whether a patient looking for a c
 
 For any business receiving inbound inquiries, such as clinics, agencies, consultancies, and e-commerce stores, an AI agent that responds quickly and qualifies leads is usually the first thing to automate.
 
-**[Webimot's WhatsApp AI Agent](/clinics) and LeadFire product** are built for this, with replies in 40+ languages, including German, Arabic, English, Dutch, Russian, and French.
+**[Webimot's WhatsApp AI Agent](/clinics)** is built for this, with replies in 40+ languages, including German, Arabic, English, Dutch, Russian, and French.
 
 ### 2. Document Processing and Invoice Automation
 

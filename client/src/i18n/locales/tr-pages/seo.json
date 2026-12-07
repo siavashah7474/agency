@@ -1,8 +1,8 @@
 {
   "seoMeta": {
     "home": {
-      "title": "Klinikler ve KOBİ'ler için Yapay Zekâ Otomasyonu",
-      "description": "Klinikler ve küçük işletmeler için AI otomasyonu: talep yakalama, otomatik takip, belge işleme, haftalık rapor. WhatsApp AI 48 saatte yayında."
+      "title": "Küçük ve Yerel İşletmeler için Yapay Zekâ Otomasyonu",
+      "description": "Küçük işletmeler, sağlık merkezleri, emlak ofisleri ve yerel işletmeler için AI otomasyonu: aramalar ve mesajlar yanıtlanır, takip yapılır. Ücretsiz analiz."
     },
     "systems": {
       "title": "Günlük İşler için Yapay Zekâ Otomasyon Sistemleri",
@@ -63,10 +63,6 @@
     "products__whatsapp-ai": {
       "title": "Klinikler ve Medikal Turizm için WhatsApp AI Ajanı",
       "description": "Kliniklere WhatsApp AI ajanı: talepleri 3 saniyenin altında, 7/24, 40+ dilde yanıtlar, nitelendirir, konsültasyon planlar. 48 saatte yayında. €599/ay'dan."
-    },
-    "products__leadfire": {
-      "title": "LeadFire | Her Talebe 60 Saniyenin Altında Yanıt",
-      "description": "Geç yanıtlar müşteriyi daha hızlı rakiplere kaptırır. LeadFire 60 saniyenin altında yanıt verir, her talebi nitelendirir ve görüşmeleri otomatik planlar."
     }
   }
 }

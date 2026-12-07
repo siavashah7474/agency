@@ -30,7 +30,7 @@ export default function ClientResultsSection() {
         <SectionHeader
           eyebrow={t("ourWork.badge", "Our work")}
           title={t("ourWork.title", "Work by our founder")}
-          lead={t("ourWork.subtitle", "Projects delivered by our founder, Sia Ahmadi, for clinics and other clients.")}
+          lead={t("ourWork.subtitle", "What our founder, Sia Ahmadi, has built for service businesses: websites, CRMs, ad campaigns and AI automation.")}
           className="mb-6"
         />
 
@@ -54,7 +54,7 @@ export default function ClientResultsSection() {
           {caseStudies.map((study, index) => (
             <article key={study.slug} className="surface-card flex w-[85%] flex-shrink-0 snap-start flex-col p-5 sm:w-[340px]" data-testid={`card-client-result-${index}`}>
               <h3 className="mb-2 text-lg font-bold text-slate-900">{study.client}</h3>
-              <p className="mb-4 line-clamp-3 text-sm leading-relaxed text-slate-600">{t(`homePage.clientWork.${study.slug}.summary`, study.summary)}</p>
+              <p className="mb-4 line-clamp-3 text-sm leading-relaxed text-slate-600">{t(`homePage.clientWork.${study.slug}.summary`, study.cardSummary ?? study.summary)}</p>
               <ul className="mb-5 grid flex-1 content-start gap-2">
                 {study.workDone.slice(0, 4).map((item, i) => (
                   <li key={item.title} className="flex items-start gap-2 text-sm text-slate-700">

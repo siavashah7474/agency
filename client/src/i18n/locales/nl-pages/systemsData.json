@@ -2,19 +2,19 @@
   "systemsData": {
     "promise": {
       "headline": "AI-automatiseringssystemen die uw dagelijkse werk draaiend houden.",
-      "subline": "Voor klinieken en kleine bedrijven: elke lead beantwoord, elk document verwerkt, elke follow-up verstuurd — 24/7, zonder extra personeel."
+      "subline": "Voor kleine bedrijven, zorgpraktijken, makelaarskantoren en lokale bedrijven: elk telefoontje en elk bericht beantwoord, elke follow-up verstuurd, elk document verwerkt, zonder extra personeel."
     },
     "systems": {
       "capture": {
         "name": "Capture-systeem",
-        "productLabel": "WhatsApp AI · LeadFire",
-        "headline": "Elke aanvraag binnen enkele seconden beantwoord, in de taal van de klant, 24/7.",
-        "replaces": "Gemiste berichten en trage reacties",
-        "description": "Een AI-agent op uw WhatsApp Business-nummer (en in uw webchat) die vragen beantwoordt, de lead kwalificeert, waar relevant foto's verzamelt voor uw arts en de afspraak rechtstreeks in uw agenda zet — op het moment dat het bericht binnenkomt.",
+        "productLabel": "WhatsApp · Sms · Webchat · Google Bedrijfsprofiel",
+        "headline": "Elk telefoontje, elke sms en elk bericht meteen beantwoord, dag en nacht.",
+        "replaces": "Gemiste oproepen en trage reacties",
+        "description": "Een AI-assistent op uw WhatsApp- of sms-nummer en in de chat op uw website. Hij beantwoordt veelgestelde vragen, stuurt bellers die u heeft gemist een sms terug, stelt de kwalificatievragen die u zelf zou stellen en zet de afspraak in uw agenda. Wij beheren ook uw Google Bedrijfsprofiel, zodat reviews en berichten die via Google binnenkomen eveneens een antwoord krijgen.",
         "outcomes": [
-          "Antwoord binnen 3 seconden op WhatsApp, dag en nacht",
-          "De taal van de klant wordt automatisch herkend",
-          "Gekwalificeerde leads ingepland, niet alleen beantwoord"
+          "Gemiste oproepen krijgen een sms terug",
+          "Antwoord op WhatsApp, sms en webchat, dag en nacht",
+          "Gekwalificeerde leads ingepland in uw agenda, niet alleen beantwoord"
         ],
         "products": [
           {
@@ -22,8 +22,16 @@
             "oneLiner": "24/7 AI-agent op WhatsApp die antwoordt, kwalificeert en afspraken inplant."
           },
           {
-            "name": "LeadFire",
-            "oneLiner": "Directe eerste reactie op elke nieuwe lead uit advertenties, formulieren en chat."
+            "name": "Sms en sms na een gemiste oproep",
+            "oneLiner": "Beantwoordt sms-berichten en stuurt elke beller die u niet kon opnemen een sms terug."
+          },
+          {
+            "name": "Websitechat en formulieren",
+            "oneLiner": "Beantwoordt de chat op uw website en reageert op elk bericht via het contactformulier."
+          },
+          {
+            "name": "Google Bedrijfsprofiel",
+            "oneLiner": "Uw profiel blijft actueel en reviews en berichten worden beantwoord."
           }
         ]
       },
@@ -93,11 +101,11 @@
     "addOns": [
       {
         "name": "Meta Ads",
-        "oneLiner": "Facebook- en Instagram-campagnes voor klinieken, binnen enkele seconden beantwoord op WhatsApp."
+        "oneLiner": "Facebook- en Instagram-campagnes, waarbij elke nieuwe lead meteen een antwoord krijgt."
       },
       {
         "name": "Google Ads",
-        "oneLiner": "Zoekcampagnes voor patiënten die al naar uw behandeling zoeken."
+        "oneLiner": "Zoekcampagnes voor klanten die al zoeken naar wat u aanbiedt."
       },
       {
         "name": "SEO & blogartikelen",
@@ -106,26 +114,70 @@
     ],
     "audiences": {
       "clinics": {
-        "name": "Klinieken & zorg",
+        "name": "Zorgpraktijken",
         "navLabel": "Klinieken",
-        "tagline": "Maak van elke patiëntaanvraag een geboekte consultatie.",
-        "description": "Klinieken voor haartransplantatie, tandheelkunde, cosmetische chirurgie en IVF — inclusief aanbieders van medisch toerisme met patiënten uit Duitsland, het Verenigd Koninkrijk, Nederland en de Golfregio.",
+        "tagline": "Maak van elke patiëntaanvraag een geboekte afspraak.",
+        "description": "Tandartspraktijken en medische praktijken, esthetische en specialistische klinieken, fysiotherapie- en wellnesscentra. De AI regelt afspraken, herinneringen en routinevragen; alles wat medisch is, gaat naar uw medewerkers.",
         "examples": [
-          "Haartransplantatieklinieken",
-          "Tandartsklinieken",
-          "Cosmetische chirurgie",
-          "IVF & fertiliteit",
-          "Bureaus voor medisch toerisme"
+          "Tandartspraktijken",
+          "Medische praktijken",
+          "Esthetische klinieken",
+          "Fysiotherapie en wellness"
         ]
       },
       "small-business": {
-        "name": "Kleine bedrijven",
+        "name": "Kleine & lokale bedrijven",
         "navLabel": "Kleine bedrijven",
         "tagline": "Draai op AI zonder extra personeel aan te nemen.",
-        "description": "Dienstverleners die draaien op WhatsApp, e-mail en spreadsheets — meestal makelaarskantoren — met dezelfde systemen die wij voor klinieken bouwen.",
+        "description": "Dienstverleners die draaien op telefoontjes, berichten, e-mail en spreadsheets: makelaarskantoren, installatie- en klusbedrijven, salons, zakelijke dienstverleners en winkels.",
         "examples": [
           "Makelaarskantoren",
-          "Dienstverleners op WhatsApp"
+          "Installatie- en klusbedrijven",
+          "Salons en studio's",
+          "Zakelijke dienstverlening"
+        ]
+      }
+    },
+    "homeAudiences": {
+      "small-business": {
+        "name": "Kleine bedrijven",
+        "tagline": "Meer gedaan krijgen zonder extra personeel.",
+        "description": "Leads, opvolging, documenten en rapportage worden afgehandeld door AI-systemen, zodat een klein team meer gedaan krijgt.",
+        "examples": [
+          "Zakelijke dienstverlening",
+          "Bureaus en adviesbureaus",
+          "Webwinkels"
+        ]
+      },
+      "healthcare": {
+        "name": "Zorgpraktijken",
+        "tagline": "Maak van patiëntaanvragen geboekte afspraken.",
+        "description": "Afspraakverzoeken, herinneringen en routinevragen worden dag en nacht afgehandeld. Alles wat medisch is, gaat rechtstreeks naar uw medewerkers.",
+        "examples": [
+          "Tandartspraktijken",
+          "Medische praktijken",
+          "Fysiotherapie en wellness"
+        ]
+      },
+      "real-estate": {
+        "name": "Vastgoed",
+        "tagline": "Beantwoord elke koper en verkoper terwijl ze nog aan het zoeken zijn.",
+        "description": "Leads via uw website, advertenties en berichten krijgen een antwoord, een paar kwalificatievragen en een bezichtigingsafspraak.",
+        "examples": [
+          "Makelaarskantoren",
+          "Zelfstandige makelaars",
+          "Vastgoedbeheerders"
+        ]
+      },
+      "local-business": {
+        "name": "Lokale bedrijven",
+        "tagline": "Verlies geen klussen meer door gemiste oproepen.",
+        "description": "Bellers die u mist krijgen een sms terug, vragen worden beantwoord en klussen worden ingepland terwijl u aan het werk bent.",
+        "examples": [
+          "Installatie- en klusbedrijven",
+          "Salons en studio's",
+          "Autogarages",
+          "Restaurants"
         ]
       }
     }

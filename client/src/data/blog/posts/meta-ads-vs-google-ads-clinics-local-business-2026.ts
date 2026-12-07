@@ -79,7 +79,7 @@ The uncomfortable part: the ad account can be fine while the funnel behind it le
 
 The principle: the ad's job ends when the patient taps; a system, not a person, should own the next 60 seconds and the next 30 days. In Webimot's four-system approach it looks like this:
 
-- **Capture.** Every lead from a Meta instant form, a Google Ads landing page or a click-to-WhatsApp ad gets an immediate first reply in the patient's language (40+ languages), with qualifying questions and live consultation slots. [LeadFire](/products/leadfire) responds to form and ad leads in under 60 seconds; [WhatsApp AI](/products/whatsapp-ai) answers the WhatsApp conversation itself in under 3 seconds, photos included.
+- **Capture.** Every lead from a Meta instant form, a Google Ads landing page or a click-to-WhatsApp ad gets an immediate first reply in the patient's language (40+ languages), with qualifying questions and live consultation slots. Form and ad leads get that first reply automatically, and [WhatsApp AI](/products/whatsapp-ai) answers the WhatsApp conversation itself, photos included.
 - **Follow-up.** Leads that go quiet after a quote enter a multi-step sequence across WhatsApp, email and SMS that stops the moment they reply or book. This is the step meant to recover Meta leads that were cold on day one.
 - **Attribution.** Every lead carries its source (platform, campaign, ad) into the CRM, and the booked consultation is written back as the conversion both platforms optimise against.
 - **Reporting.** A Monday report shows cost per booked consultation by platform and campaign, so the budget decision is a number.

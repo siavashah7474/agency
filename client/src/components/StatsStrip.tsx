@@ -2,10 +2,10 @@ import { useTranslation } from "react-i18next";
 
 // Offer and capability facts only: nothing here describes past client results.
 const stats = [
-  { value: "40+", label: "languages the AI can reply in" },
+  { value: "4", label: "channels covered: WhatsApp, SMS, web chat and Google" },
   { value: "24/7", label: "the systems answer day and night" },
   { value: "3", label: "days to deliver your free AI audit" },
-  { value: "48h", label: "to put the WhatsApp AI live after onboarding" },
+  { value: "40+", label: "languages the AI can reply in" },
 ];
 
 const useCases = [
@@ -18,9 +18,9 @@ const useCases = [
   "Team onboarding & HR tasks",
   "Appointment booking",
   "Internal knowledge Q&A",
-  "SEO content on autopilot",
+  "Google Business Profile & reviews",
   "Database reactivation",
-  "E-commerce order automation",
+  "Missed-call text-back",
 ];
 
 export default function StatsStrip() {

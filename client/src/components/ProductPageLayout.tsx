@@ -40,7 +40,7 @@ export interface ProductPageProps {
   system?: SystemId;
   // For add-ons: the system this product feeds ("Add-on that feeds the Capture system →").
   addOnFor?: SystemId;
-  /** Key under "productPages" holding this product's Turkish texts (e.g. "leadfire"). */
+  /** Key under "productPages" holding this product's Turkish texts. */
   contentKey?: string;
   /** Interpolation values for translated texts (e.g. founding-offer numbers). */
   contentValues?: Record<string, string | number>;

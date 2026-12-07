@@ -26,7 +26,7 @@ interface Area {
 
 // Illustrative examples of work our AI systems handle — not live customer data.
 const areas: Area[] = [
-  { label: "Sales", icon: MessageSquare, incoming: "WhatsApp · „Hallo, ist morgen ein Termin frei?“", task: "Enquiry answered in German", result: "Qualified · call booked" },
+  { label: "Sales", icon: MessageSquare, incoming: "Missed call · after closing time", task: "Caller texted back and qualified", result: "Appointment booked" },
   { label: "Documents", icon: FileText, incoming: "Email · supplier invoice PDF received", task: "Invoice read and logged", result: "Synced to accounting" },
   { label: "Reporting", icon: BarChart3, incoming: "Monday 07:55 · weekly data pulled", task: "KPI report compiled", result: "Sent to managers · 08:00" },
   { label: "Support", icon: Headphones, incoming: "Web chat · “Where is my order?”", task: "Order-status question resolved", result: "No human needed" },

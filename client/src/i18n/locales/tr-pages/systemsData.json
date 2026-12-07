@@ -2,19 +2,19 @@
   "systemsData": {
     "promise": {
       "headline": "Günlük işlerinizi yürüten yapay zekâ otomasyon sistemleri.",
-      "subline": "Klinikler ve küçük işletmeler için: her potansiyel müşteri yanıtlanır, her belge işlenir, her takip mesajı gönderilir — 7/24, ek personel olmadan."
+      "subline": "Küçük işletmeler, sağlık merkezleri, emlak ofisleri ve yerel işletmeler için: her arama ve mesaj yanıtlanır, her takip mesajı gönderilir, her belge işlenir; ek personel gerekmez."
     },
     "systems": {
       "capture": {
         "name": "Yakalama sistemi",
-        "productLabel": "WhatsApp AI · LeadFire",
-        "headline": "Her talep saniyeler içinde, müşterinin kendi dilinde, 7/24 yanıtlanır.",
-        "replaces": "Kaçırılan mesajlar ve geç yanıtlar",
-        "description": "WhatsApp Business numaranızda (ve web sohbetinizde) çalışan bir yapay zekâ ajanı: soruları yanıtlar, potansiyel müşteriyi nitelendirir, gerektiğinde fotoğrafları doktorunuz için toplar ve mesaj geldiği anda randevuyu doğrudan takviminize kaydeder.",
+        "productLabel": "WhatsApp · SMS · Web sohbeti · Google İşletme Profili",
+        "headline": "Her arama, SMS ve mesaj gece gündüz hemen yanıtlanır.",
+        "replaces": "Cevapsız aramalar ve geç yanıtlar",
+        "description": "WhatsApp veya SMS numaranızda ve web sitenizin sohbetinde çalışan bir yapay zekâ asistanı. Sık sorulan soruları yanıtlar, ulaşamadığınız arayanlara mesajla döner, sizin soracağınız nitelendirme sorularını sorar ve randevuyu takviminize kaydeder. Google İşletme Profilinizi de biz yönetiriz; böylece Google üzerinden gelen yorumlar ve mesajlar da yanıt alır.",
         "outcomes": [
-          "WhatsApp'ta gece gündüz 3 saniyenin altında yanıt",
-          "Müşterinin dili otomatik olarak algılanır",
-          "Nitelikli potansiyel müşteriler yalnızca yanıtlanmaz, randevuya dönüşür"
+          "Cevapsız aramalara mesajla dönülür",
+          "WhatsApp, SMS ve web sohbetinde gece gündüz yanıt",
+          "Nitelikli potansiyel müşteriler yalnızca yanıtlanmaz, takviminize randevu olarak işlenir"
         ],
         "products": [
           {
@@ -22,8 +22,16 @@
             "oneLiner": "WhatsApp'ta yanıtlayan, nitelendiren ve randevu oluşturan 7/24 yapay zekâ ajanı."
           },
           {
-            "name": "LeadFire",
-            "oneLiner": "Reklamlardan, formlardan ve sohbetten gelen her yeni potansiyel müşteriye anında ilk yanıt."
+            "name": "SMS ve cevapsız aramaya mesajla dönüş",
+            "oneLiner": "SMS'leri yanıtlar ve açamadığınız her aramadan sonra arayana mesajla döner."
+          },
+          {
+            "name": "Web sitesi sohbeti ve formlar",
+            "oneLiner": "Web sitesi sohbetini yanıtlar ve her iletişim formu mesajına dönüş yapar."
+          },
+          {
+            "name": "Google İşletme Profili",
+            "oneLiner": "Profiliniz güncel tutulur; yorumlar ve mesajlar yanıtlanır."
           }
         ]
       },
@@ -93,11 +101,11 @@
     "addOns": [
       {
         "name": "Meta Ads",
-        "oneLiner": "Klinikler için Facebook ve Instagram kampanyaları; gelen talepler WhatsApp'ta saniyeler içinde yanıtlanır."
+        "oneLiner": "Facebook ve Instagram kampanyaları; gelen her yeni talep hemen yanıtlanır."
       },
       {
         "name": "Google Ads",
-        "oneLiner": "Tedavinizi zaten arayan hastalar için arama kampanyaları."
+        "oneLiner": "Sunduğunuz hizmeti zaten arayan müşteriler için arama kampanyaları."
       },
       {
         "name": "SEO ve blog yazıları",
@@ -106,26 +114,70 @@
     ],
     "audiences": {
       "clinics": {
-        "name": "Klinikler ve sağlık",
+        "name": "Sağlık merkezleri",
         "navLabel": "Klinikler",
-        "tagline": "Her hasta talebini randevulu bir konsültasyona dönüştürün.",
-        "description": "Saç ekimi, diş, estetik cerrahi ve tüp bebek klinikleri — Almanya, İngiltere, Hollanda ve Körfez ülkelerinden hastalara hizmet veren medikal turizm sağlayıcıları dahil.",
+        "tagline": "Her hasta talebini bir randevuya dönüştürün.",
+        "description": "Diş ve tıp muayenehaneleri, estetik ve uzmanlık klinikleri, fizyoterapi ve sağlıklı yaşam merkezleri. Yapay zekâ randevu planlamayı, hatırlatmaları ve rutin soruları üstlenir; tıbbi olan her konu personelinize aktarılır.",
         "examples": [
-          "Saç ekimi klinikleri",
-          "Diş klinikleri",
-          "Estetik cerrahi",
-          "Tüp bebek ve doğurganlık",
-          "Medikal turizm acenteleri"
+          "Diş muayenehaneleri",
+          "Tıp merkezleri",
+          "Estetik klinikleri",
+          "Fizyoterapi ve sağlıklı yaşam"
         ]
       },
       "small-business": {
-        "name": "Küçük işletmeler",
+        "name": "Küçük ve yerel işletmeler",
         "navLabel": "Küçük İşletmeler",
         "tagline": "Daha fazla personel almadan işinizi yapay zekâyla yürütün.",
-        "description": "WhatsApp, e-posta ve tablolar üzerinden çalışan hizmet işletmeleri — çoğunlukla emlak ofisleri — kliniklere kurduğumuz sistemlerin aynısını kullanıyor.",
+        "description": "Telefon, mesaj, e-posta ve tablolarla çalışan hizmet işletmeleri: emlak ofisleri, ev hizmetleri, kuaför ve güzellik salonları, profesyonel hizmet firmaları ve mağazalar.",
         "examples": [
           "Emlak ofisleri",
-          "WhatsApp üzerinden çalışan hizmet işletmeleri"
+          "Ev hizmetleri",
+          "Kuaför ve güzellik salonları",
+          "Profesyonel hizmetler"
+        ]
+      }
+    },
+    "homeAudiences": {
+      "small-business": {
+        "name": "Küçük işletmeler",
+        "tagline": "Daha fazla personel almadan daha çok iş yapın.",
+        "description": "Potansiyel müşteriler, takip, belgeler ve raporlama yapay zekâ sistemleriyle yürütülür; böylece küçük bir ekip daha fazla iş çıkarır.",
+        "examples": [
+          "Profesyonel hizmetler",
+          "Ajanslar ve danışmanlık firmaları",
+          "Online mağazalar"
+        ]
+      },
+      "healthcare": {
+        "name": "Sağlık merkezleri",
+        "tagline": "Hasta taleplerini randevuya dönüştürün.",
+        "description": "Randevu talepleri, hatırlatmalar ve rutin sorular gece gündüz karşılanır. Tıbbi olan her konu doğrudan personelinize aktarılır.",
+        "examples": [
+          "Diş muayenehaneleri",
+          "Tıp merkezleri",
+          "Fizyoterapi ve sağlıklı yaşam"
+        ]
+      },
+      "real-estate": {
+        "name": "Emlak",
+        "tagline": "Her alıcıya ve satıcıya, henüz arayıştayken yanıt verin.",
+        "description": "Web sitenizden, reklamlarınızdan ve mesajlardan gelen talepler yanıt alır, birkaç nitelendirme sorusu sorulur ve yer gösterme randevusu oluşturulur.",
+        "examples": [
+          "Emlak ofisleri",
+          "Emlak danışmanları",
+          "Mülk yöneticileri"
+        ]
+      },
+      "local-business": {
+        "name": "Yerel işletmeler",
+        "tagline": "Cevapsız aramalar yüzünden iş kaybetmeyin.",
+        "description": "Açamadığınız aramalara mesajla dönülür, sorular yanıtlanır ve siz sahada çalışırken işler takvime alınır.",
+        "examples": [
+          "Ev hizmetleri",
+          "Kuaför ve güzellik salonları",
+          "Oto tamir",
+          "Restoranlar"
         ]
       }
     }

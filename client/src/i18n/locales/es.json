@@ -14,11 +14,11 @@
     "systems": "Sistemas",
     "clinics": "Clínicas",
     "smallBusiness": "Pequeñas empresas",
-    "bookDemo": "Reservar una demo"
+    "bookDemo": "Auditoría gratis"
   },
   "footer": {
-    "tagline": "Marketing Inteligente. Automatización Inteligente.",
-    "description": "Sistemas de automatización con IA para clínicas y pequeñas empresas — captación, seguimiento, operaciones e informes, gestionados 24/7.",
+    "tagline": "Automatización con IA para pequeñas empresas y negocios locales",
+    "description": "Sistemas de automatización con IA para pequeñas empresas, centros de salud, agencias inmobiliarias y negocios locales: llamadas y mensajes respondidos, seguimiento enviado, tareas administrativas resueltas y resultados en un informe.",
     "services": "Servicios",
     "company": "Empresa",
     "contact": "Contacto",
@@ -45,28 +45,29 @@
     "getFreePlan": "Obtén Tu Plan de Crecimiento Gratis"
   },
   "home": {
-    "trustBadge": "Sistemas de automatización con IA · Ámsterdam · Estambul",
+    "trustBadge": "Automatización con IA para negocios pequeños y locales",
     "heroTitle1": "Sistemas de automatización con IA",
     "heroTitle2": "que hacen funcionar tu trabajo diario.",
-    "heroSubtitle": "Ante todo para <strong>clínicas y proveedores de turismo médico</strong>, y también para <strong>pequeñas empresas</strong> que viven en WhatsApp: cada lead respondido, cada documento procesado, cada seguimiento enviado — 24/7, sin contratar más personal.",
-    "heroCta1": "Reserva una demo",
+    "heroSubtitle": "Para <strong>pequeñas empresas y negocios locales</strong>, <strong>centros de salud</strong> y <strong>agencias inmobiliarias</strong>: cada llamada y cada mensaje respondidos, cada seguimiento enviado y el papeleo rutinario resuelto, sin contratar más personal. Nuestro fundador lo construye y lo gestiona por ti, empezando por una auditoría gratuita.",
+    "heroCta1": "Solicita tu auditoría de IA gratuita",
     "heroCta2": "Ver los sistemas",
     "heroChecklist": [
       "Auditoría de IA gratis en 3 días",
-      "IA de WhatsApp en marcha en 48 horas",
-      "Respuestas en menos de 3 segundos",
-      "40+ idiomas"
+      "La hace el fundador, no un equipo de ventas",
+      "Sin tarjeta de crédito, sin compromiso",
+      "WhatsApp, SMS, chat web y Google"
     ],
     "audience": {
       "eyebrow": "A quién ayudamos",
-      "title": "Hecho para clínicas. También para pequeñas empresas.",
-      "lead": "Nuestro foco son las clínicas y el turismo médico: sabemos cómo eligen clínica los pacientes y dónde se pierden las consultas. Los mismos cuatro sistemas también funcionan para pequeñas empresas de servicios que viven en WhatsApp.",
+      "title": "Creado para equipos pequeños con demasiado que responder.",
+      "lead": "Si tus clientes te contactan por teléfono, SMS, WhatsApp o tu web más rápido de lo que tu equipo puede responder, los mismos cuatro sistemas te sirven. Estos son los negocios para los que construimos.",
       "examplesLabel": "Ejemplos",
       "links": {
-        "clinics": "Cómo ayudamos a las clínicas",
-        "small-business": "Cómo ayudamos a las pequeñas empresas"
-      },
-      "focusBadge": "Nuestro foco"
+        "small-business": "Cómo ayudamos a las pequeñas empresas",
+        "healthcare": "Cómo ayudamos a los centros de salud",
+        "real-estate": "Cómo ayudamos a las agencias inmobiliarias",
+        "local-business": "Cómo ayudamos a los negocios locales"
+      }
     },
     "ladder": {
       "eyebrow": "Los cuatro sistemas",
@@ -84,42 +85,46 @@
     "faqs": [
       {
         "question": "¿Qué es un sistema de automatización con IA?",
-        "answer": "Un conjunto de agentes de IA e integraciones que se encarga por completo de una tarea recurrente de tu negocio: responder consultas, hacer seguimiento a los leads, procesar documentos o reportar resultados. Lo conectamos a las herramientas que ya usas (WhatsApp, calendario, CRM, email, contabilidad), lo entrenamos con tus servicios y lo gestionamos por ti. Tu equipo no tiene que instalar ni aprender nada."
+        "answer": "Un conjunto de agentes de IA e integraciones que se encarga de principio a fin de una tarea recurrente de tu negocio: responder llamadas y mensajes, hacer seguimiento de los leads, procesar documentos o informar de los resultados. Lo conectamos a las herramientas que ya usas (número de teléfono, WhatsApp, web, Perfil de Empresa de Google, calendario, CRM, email, contabilidad), lo configuramos según tus servicios y lo gestionamos por ti. Tu equipo no tiene que instalar ni aprender nada."
+      },
+      {
+        "question": "¿Quién hace el trabajo?",
+        "answer": "Sia Ahmadi, el fundador de Webimot. Él hace la auditoría, construye los sistemas y sigue siendo tu contacto después del lanzamiento, así que tratas con una sola persona que conoce tu negocio y no con un equipo de ventas y otro de entrega."
       },
       {
         "question": "¿Necesito los cuatro sistemas?",
-        "answer": "No. Un punto de partida habitual es el sistema de captación, para que cada consulta por WhatsApp reciba respuesta en menos de 3 segundos. El seguimiento y los informes se pueden añadir después. Los cuatro sistemas están diseñados para trabajar juntos, pero cada uno funciona por sí solo: añades el siguiente paso cuando estés listo."
+        "answer": "No. Un punto de partida habitual es el sistema de captación, para que cada llamada perdida y cada mensaje reciban respuesta enseguida. El seguimiento y los informes se pueden añadir después. Los cuatro sistemas están pensados para funcionar juntos, pero cada uno funciona por separado, y añades el siguiente paso cuando estés listo."
       },
       {
-        "question": "¿Cuánto tarda en estar en marcha?",
-        "answer": "La auditoría de IA gratuita dura 3 días y te muestra las principales oportunidades de automatización para tu negocio. La IA de WhatsApp está en marcha en 48 horas desde el inicio: conectamos tu número de WhatsApp Business, entrenamos la IA con tus servicios y la probamos con tu equipo. Los proyectos más grandes con los cuatro sistemas tardan 2–4 semanas."
+        "question": "¿En cuánto tiempo está en marcha?",
+        "answer": "La auditoría de IA gratuita lleva 3 días y te muestra las principales oportunidades de automatización de tu negocio. Lo que tarde la implementación depende de lo que revele la auditoría: un canal conectado a tu calendario es un trabajo mucho menor que los cuatro sistemas. Recibes el calendario de trabajo junto con el presupuesto, antes de comprometerte a nada."
       },
       {
-        "question": "¿Funciona para mi clínica o pequeña empresa?",
-        "answer": "Sí, siempre que tus clientes te contacten por WhatsApp, email o formularios web. Nuestro foco son las clínicas —de trasplante capilar, dentales, de cirugía estética y de fertilidad, incluidos proveedores de turismo médico—. Los mismos sistemas también sirven a pequeñas empresas de servicios que funcionan por WhatsApp, como las agencias inmobiliarias. La IA puede responder en más de 40 idiomas, así que los clientes internacionales también quedan cubiertos."
+        "question": "¿Funciona para mi negocio?",
+        "answer": "Sí, si tus clientes te contactan por teléfono, SMS, WhatsApp, email o tu web. Construimos para pequeñas empresas, centros de salud como consultas dentales y médicas, agencias inmobiliarias y negocios locales de servicios. En salud, la IA se ocupa de las citas y las preguntas rutinarias y deriva todo lo médico a tu personal. Puede responder en más de 40 idiomas, así que los clientes que prefieren escribir en otro idioma también reciben respuesta."
       },
       {
         "question": "¿Cuánto cuesta?",
-        "answer": "La IA de WhatsApp tiene precio fijo: 1.399 € de configuración única más 599 € al mes (Essential) o 999 € al mes (Pro), con un mínimo de 3 meses. Si no genera al menos 3 leads cualificados en tus primeros 30 días, te devolvemos el primer mes. Los paquetes más amplios con los cuatro sistemas —Starter, Growth y Scale— se presupuestan después de una auditoría gratuita, para que solo pagues por lo que realmente te ahorra tiempo."
+        "answer": "El precio se presupuesta después de la auditoría gratuita. La auditoría muestra cuáles de los cuatro sistemas te ahorrarían tiempo de verdad, y el presupuesto incluye solo esos, de modo que ves el coste total antes de decidir. La auditoría en sí es gratuita y no te obliga a seguir adelante."
       },
       {
         "question": "¿Sustituye a mi personal?",
-        "answer": "No: sustituye el trabajo repetitivo que tu personal hace hoy: primeras respuestas a medianoche, perseguir leads que dejaron de responder, pasar datos de documentos a hojas de cálculo, preparar informes semanales. Tu equipo sigue encargándose de las consultas, las preguntas complejas y las decisiones, y la IA deriva a una persona siempre que hace falta."
+        "answer": "No. Asume el trabajo repetitivo que hoy hace tu personal: las primeras respuestas fuera de horario, insistir a los leads que dejaron de contestar, copiar datos de documentos a hojas de cálculo, preparar los informes semanales. Tu equipo sigue ocupándose de las citas, las preguntas complejas y las decisiones, y la IA pasa la conversación a una persona siempre que hace falta."
       }
     ],
-    "ctaTitle": "Ve tu negocio funcionando con IA.",
-    "ctaSubtitle": "Reserva una demo gratuita de 30 minutos: te mostramos el sistema de captación en vivo con tu propio número de WhatsApp.",
-    "ctaButton": "Reserva una demo",
+    "ctaTitle": "Empieza con una auditoría de IA gratuita.",
+    "ctaSubtitle": "En 3 días recibes de nuestro fundador una lista por escrito de las principales oportunidades de automatización de tu negocio. Sin coste y sin compromiso.",
+    "ctaButton": "Solicitar mi auditoría de IA gratuita",
     "founder": {
       "badge": "Sobre el fundador",
-      "text": "Soy emprendedor, desarrollador de negocio y especialista en automatización con IA. Ayudo a clínicas y pequeñas empresas a crecer con mejores embudos de venta, mejores anuncios, más visibilidad y sistemas de IA, y hago el trabajo yo mismo. Desde 2021 trabajo en ventas y marketing para clínicas de Estambul que atienden a pacientes internacionales. Vivo entre Ámsterdam y Estambul y trabajo en inglés, turco, persa y kurdo.",
+      "text": "Soy emprendedor, desarrollador de negocio y especialista en automatización con IA. Ayudo a pequeñas empresas y negocios locales a conseguir más clientes con respuestas más rápidas, mejor seguimiento, mejores anuncios y sistemas de IA, y hago el trabajo yo mismo, desde la auditoría hasta la implementación. Desde 2021 trabajo en ventas y marketing para clínicas privadas, así que sé lo que le cuesta a un equipo pequeño una llamada perdida o un mensaje sin responder.",
       "link": "Leer la biografía completa",
       "tags": [
-        "Turismo médico y de salud",
         "Embudos de venta",
         "Optimización de anuncios",
         "Visibilidad",
-        "Automatización con IA"
+        "Automatización con IA",
+        "Salud y empresas de servicios"
       ]
     },
     "ads": {
@@ -337,7 +342,7 @@
   "ourWork": {
     "badge": "Nuestro trabajo",
     "title": "Trabajo de nuestro fundador",
-    "subtitle": "Proyectos realizados por nuestro fundador, Sia Ahmadi, para clínicas y otros clientes.",
+    "subtitle": "Lo que nuestro fundador, Sia Ahmadi, ha construido para empresas de servicios: sitios web, CRM, campañas de anuncios y automatización con IA.",
     "projectLabel": "Trabajo de nuestro fundador",
     "readMore": "Leer el resumen del proyecto"
   }

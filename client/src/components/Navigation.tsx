@@ -132,7 +132,7 @@ export default function Navigation() {
                     href={link.href}
                     data-testid={`link-nav-${link.href.replace("/", "") || "home"}`}
                     aria-current={active ? "page" : undefined}
-                    className={`relative inline-flex min-h-10 items-center whitespace-nowrap rounded-md px-3 text-sm font-medium transition-colors ${focusRing} ${
+                    className={`relative inline-flex min-h-10 items-center whitespace-nowrap rounded-md px-2 xl:px-3 text-sm font-medium transition-colors ${focusRing} ${
                       active ? "text-slate-900" : "text-slate-600 hover:text-slate-900"
                     } after:absolute after:inset-x-3 after:-bottom-[1px] after:h-0.5 after:rounded-full after:bg-secondary after:transition-opacity ${
                       active ? "after:opacity-100" : "after:opacity-0"
@@ -174,8 +174,8 @@ export default function Navigation() {
                   </div>
                 )}
               </div>
-              <Button data-testid="button-book-consultation" variant="default" className="rounded-full px-5" onClick={() => openModal()}>
-                {t("nav.bookDemo", "Book a demo")}
+              <Button data-testid="button-book-consultation" variant="default" className="rounded-full px-4 xl:px-5" onClick={() => openModal()}>
+                {t("nav.bookDemo", "Free AI audit")}
               </Button>
             </div>
 
@@ -240,7 +240,7 @@ export default function Navigation() {
 
               <Button data-testid="button-mobile-book" variant="default" size="lg" className="mt-5 w-full rounded-full"
                 onClick={() => { setMobileMenuOpen(false); openModal(); }}>
-                {t("nav.bookDemo", "Book a demo")}
+                {t("nav.bookDemo", "Free AI audit")}
               </Button>
             </nav>
           </div>

@@ -12,9 +12,9 @@
       "areas": [
         {
           "label": "Ventas",
-          "incoming": "WhatsApp · „Hallo, ist morgen ein Termin frei?“",
-          "task": "Consulta respondida en alemán",
-          "result": "Calificado · llamada reservada"
+          "incoming": "Llamada perdida · fuera de horario",
+          "task": "SMS de respuesta enviado y lead calificado",
+          "result": "Cita reservada"
         },
         {
           "label": "Documentos",
@@ -53,8 +53,8 @@
       "useCasesAria": "Lo que gestionan nuestros sistemas de IA",
       "items": [
         {
-          "value": "40+",
-          "label": "idiomas en los que la IA puede responder"
+          "value": "4",
+          "label": "canales cubiertos: WhatsApp, SMS, chat web y Google"
         },
         {
           "value": "24/7",
@@ -65,8 +65,8 @@
           "label": "días para entregar tu auditoría de IA gratuita"
         },
         {
-          "value": "48 h",
-          "label": "para poner en marcha WhatsApp AI tras el onboarding"
+          "value": "40+",
+          "label": "idiomas en los que la IA puede responder"
         }
       ],
       "useCases": [
@@ -79,9 +79,9 @@
         "Onboarding del equipo y tareas de RR. HH.",
         "Reserva de citas",
         "Preguntas y respuestas sobre conocimiento interno",
-        "Contenido SEO en piloto automático",
+        "Perfil de Empresa de Google y reseñas",
         "Reactivación de la base de datos",
-        "Automatización de pedidos de e-commerce"
+        "SMS de respuesta a llamadas perdidas"
       ]
     },
     "integrations": {
@@ -94,15 +94,19 @@
     "riskFree": {
       "eyebrow": "Empieza sin riesgo",
       "title": "Ve el plan antes de gastar un céntimo.",
-      "lead": "Cada colaboración empieza con una auditoría de IA gratuita. Recibes una hoja de ruta clara con el ROI esperado y después decides. Lo único que te queda por hacer: elegir por dónde empezar.",
+      "lead": "Cada colaboración empieza con una auditoría de IA gratuita que hace nuestro fundador. Recibes una hoja de ruta clara y por escrito y un presupuesto, y después decides. Lo único que te queda por hacer: elegir por dónde empezar.",
       "promises": [
         {
           "title": "Auditoría de IA gratis en 3 días",
-          "desc": "Revisamos tus procesos e identificamos tus 5 principales oportunidades de automatización, sin coste."
+          "desc": "Revisamos cómo funcionan hoy las llamadas, los mensajes, el seguimiento y las tareas administrativas e identificamos tus 5 principales oportunidades de automatización, sin coste."
         },
         {
-          "title": "Estimación del ROI antes de gastar",
-          "desc": "Cada oportunidad viene con su retorno esperado, para que decidas con números y no con promesas."
+          "title": "Trabajas con el fundador",
+          "desc": "Sia hace él mismo la auditoría, la implementación y el lanzamiento, para que nada se pierda entre un comercial y un equipo de entrega."
+        },
+        {
+          "title": "Primero, un plan por escrito y un presupuesto",
+          "desc": "Cada oportunidad incluye lo que implica y lo que costaría. Ves el precio completo antes de decidir."
         },
         {
           "title": "Sin tarjeta de crédito, sin compromiso",
@@ -124,7 +128,7 @@
     },
     "clientWork": {
       "gorkem-atsal-clinic": {
-        "summary": "Colaboración en curso de Sia Ahmadi, fundador de Webimot, con Gorkem Atsal Clinic: sitio web, CRM, Google Ads, Meta Ads, estrategia de redes sociales y SEO.",
+        "summary": "Trabajo continuado para una clínica privada desde 2023: el sitio web, un CRM con recordatorios e informes automáticos, un chatbot con IA en WhatsApp y anuncios en Google y Meta.",
         "workDone": [
           "Sitio web",
           "CRM y automatización",
@@ -137,7 +141,7 @@
         ]
       },
       "clinish-dental-clinic": {
-        "summary": "Trabajo de Sia Ahmadi, fundador de Webimot, para Clinish: sitio web, redes sociales, configuración de Meta Business Suite y de anuncios en Meta, y optimización de Search Console.",
+        "summary": "La presencia online de una clínica nueva, montada de principio a fin: el sitio web, las cuentas de redes sociales y de anuncios, los primeros anuncios en Meta, y búsqueda y analítica.",
         "workDone": [
           "Sitio web",
           "Redes sociales",
@@ -146,7 +150,7 @@
         ]
       },
       "webimot-whatsapp-ai": {
-        "summary": "El producto propio de Webimot, diseñado y construido por su fundador, Sia Ahmadi: un agente de IA en WhatsApp para clínicas, que ahora se presenta en su propia página de producto en este sitio.",
+        "summary": "El producto propio de Webimot, diseñado y construido por el fundador: un agente de IA que responde en WhatsApp, hace preguntas de calificación y pasa la conversación a una persona.",
         "workDone": [
           "Agente WhatsApp AI",
           "Flujos de trabajo e integraciones",
@@ -154,7 +158,7 @@
         ]
       },
       "prime-hair": {
-        "summary": "Trabajo freelance de Sia Ahmadi, fundador de Webimot, para Prime Hair: anuncios en Meta y Google, web y SEO, ventas y consultas de pacientes, y redes sociales.",
+        "summary": "Trabajo freelance para una empresa de servicios: anuncios en Meta y Google, el sitio web y SEO, la gestión de los leads entrantes y las redes sociales.",
         "workDone": [
           "Anuncios en Meta y Google",
           "Web y SEO",
@@ -163,7 +167,7 @@
         ]
       },
       "msb-aesthetic": {
-        "summary": "Trabajo freelance de Sia Ahmadi, fundador de Webimot, para MSB Aesthetic: anuncios en Meta y Google, web y SEO, ventas y consultas de pacientes, y redes sociales.",
+        "summary": "Trabajo freelance para una empresa de servicios: anuncios en Meta y Google, el sitio web y SEO, la gestión de los leads entrantes y las redes sociales.",
         "workDone": [
           "Anuncios en Meta y Google",
           "Web y SEO",
@@ -172,7 +176,7 @@
         ]
       },
       "estetizm": {
-        "summary": "Trabajo freelance de Sia Ahmadi, fundador de Webimot, para Estetizm: anuncios en Meta y Google, web y SEO, ventas y consultas de pacientes, y redes sociales.",
+        "summary": "Trabajo freelance para una empresa de servicios: anuncios en Meta y Google, el sitio web y SEO, la gestión de los leads entrantes y las redes sociales.",
         "workDone": [
           "Anuncios en Meta y Google",
           "Web y SEO",

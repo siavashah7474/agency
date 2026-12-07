@@ -14,11 +14,11 @@
     "systems": "Systems",
     "clinics": "Clinics",
     "smallBusiness": "Small Business",
-    "bookDemo": "Book a demo"
+    "bookDemo": "Free AI audit"
   },
   "footer": {
-    "tagline": "Amsterdam · Istanbul | AI Consulting & Automation",
-    "description": "AI automation systems for clinics and small businesses — capture, follow-up, operations and reporting, run for you 24/7.",
+    "tagline": "AI automation for small and local businesses",
+    "description": "AI automation systems for small businesses, healthcare centers, real estate agencies and local businesses: calls and messages answered, follow-up sent, admin handled and results reported.",
     "services": "Services",
     "company": "Company",
     "contact": "Contact",
@@ -45,28 +45,29 @@
     "getFreePlan": "Get Your Free Growth Plan"
   },
   "home": {
-    "trustBadge": "AI automation systems · Amsterdam · Istanbul",
+    "trustBadge": "AI automation for small and local businesses",
     "heroTitle1": "AI automation systems",
     "heroTitle2": "that run your daily work.",
-    "heroSubtitle": "For <strong>clinics and medical tourism providers</strong> first, and for <strong>small businesses</strong> that live on WhatsApp: every lead answered, every document processed, every follow-up sent — 24/7, without adding staff.",
-    "heroCta1": "Book a demo",
+    "heroSubtitle": "For <strong>small and local businesses</strong>, <strong>healthcare centers</strong> and <strong>real estate agencies</strong>: every call and message answered, every follow-up sent and the routine paperwork handled, without adding staff. Our founder builds and runs it for you, starting with a free audit.",
+    "heroCta1": "Get your free AI audit",
     "heroCta2": "See the systems",
     "heroChecklist": [
       "Free AI audit in 3 days",
-      "WhatsApp AI live in 48 hours",
-      "Replies in under 3 seconds",
-      "40+ languages"
+      "Done by the founder, not a sales team",
+      "No credit card, no commitment",
+      "WhatsApp, SMS, web chat and Google"
     ],
     "audience": {
       "eyebrow": "Who we help",
-      "title": "Built for clinics. Used by small businesses too.",
-      "lead": "Our focus is clinics and medical tourism: we know how patients choose a clinic and where enquiries get lost. The same four systems also run for small service businesses that live on WhatsApp.",
+      "title": "Built for small teams with too much to answer.",
+      "lead": "If customers reach you by phone, text, WhatsApp or your website faster than your team can reply, the same four systems apply. These are the businesses we build for.",
       "examplesLabel": "Examples",
       "links": {
-        "clinics": "See how we help clinics",
-        "small-business": "See how we help small businesses"
-      },
-      "focusBadge": "Our focus"
+        "small-business": "How we help small businesses",
+        "healthcare": "How we help healthcare centers",
+        "real-estate": "How we help real estate agencies",
+        "local-business": "How we help local businesses"
+      }
     },
     "ladder": {
       "eyebrow": "The four systems",
@@ -84,42 +85,46 @@
     "faqs": [
       {
         "question": "What is an AI automation system?",
-        "answer": "A set of AI agents and integrations that take over one recurring job in your business end to end — answering enquiries, following up leads, processing documents or reporting results. We connect it to the tools you already use (WhatsApp, calendar, CRM, email, accounting), train it on your services and run it for you. There is nothing for your team to install or learn."
+        "answer": "A set of AI agents and integrations that take over one recurring job in your business from start to finish: answering calls and messages, following up leads, processing documents or reporting results. We connect it to the tools you already use (phone number, WhatsApp, website, Google Business Profile, calendar, CRM, email, accounting), set it up around your services and run it for you. There is nothing for your team to install or learn."
+      },
+      {
+        "question": "Who does the work?",
+        "answer": "Sia Ahmadi, Webimot's founder. He does the audit, builds the systems and stays your contact after launch, so you deal with one person who knows your business instead of a sales team and a delivery team."
       },
       {
         "question": "Do I need all four systems?",
-        "answer": "No. A common starting point is the capture system, so every WhatsApp enquiry gets a reply in under 3 seconds. Follow-up and reporting can be added afterwards. The four systems are built to work together, but each one works on its own — you add the next step when you're ready."
+        "answer": "No. A common starting point is the capture system, so every missed call and every message gets an answer right away. Follow-up and reporting can be added afterwards. The four systems are built to work together, but each one works on its own, and you add the next step when you're ready."
       },
       {
         "question": "How fast is it live?",
-        "answer": "The free AI audit takes 3 days and gives you the top automation opportunities for your business. The WhatsApp AI is live within 48 hours of onboarding: we connect your WhatsApp Business number, train the AI on your services and test it with your team. Larger builds across all four systems take 2–4 weeks."
+        "answer": "The free AI audit takes 3 days and gives you the top automation opportunities for your business. How long the build takes depends on what the audit finds: one channel connected to your calendar is a much smaller job than all four systems. You get a timeline together with the quote, before you commit to anything."
       },
       {
-        "question": "Does it work for my clinic or small business?",
-        "answer": "Yes, if your customers reach you on WhatsApp, email or web forms. Our focus is clinics — hair transplant, dental, cosmetic surgery and IVF, including medical tourism providers. The same systems also work for small service businesses that run on WhatsApp, such as real estate agencies. The AI can reply in 40+ languages, so international customers are covered too."
+        "question": "Does it work for my business?",
+        "answer": "Yes, if customers reach you by phone, text, WhatsApp, email or your website. We build for small businesses, healthcare centers such as dental and medical practices, real estate agencies and local service businesses. In healthcare the AI handles scheduling and routine questions and passes anything medical to your staff. It can reply in 40+ languages, so customers who prefer Spanish or another language are covered too."
       },
       {
         "question": "What does it cost?",
-        "answer": "The WhatsApp AI has fixed pricing: €1,399 one-time setup plus €599 a month (Essential) or €999 a month (Pro), with a 3-month minimum. If it does not generate at least 3 qualified leads in your first 30 days, we refund your first month. Larger packages across the four systems — Starter, Growth and Scale — are quoted after a free audit, so you only pay for what will actually save you time."
+        "answer": "Pricing is quoted after the free audit. The audit shows which of the four systems would actually save you time, and the quote covers only those, so you see the full cost before you decide. The audit itself is free and there is no obligation to go ahead."
       },
       {
         "question": "Does it replace my staff?",
-        "answer": "No — it replaces the repetitive work your staff do today: first replies at midnight, chasing leads that went quiet, copying data from documents into spreadsheets, building weekly reports. Your team still handles consultations, complex questions and decisions, and the AI hands over to a human whenever one is needed."
+        "answer": "No. It takes over the repetitive work your staff do today: first replies after hours, chasing leads that went quiet, copying data from documents into spreadsheets, building weekly reports. Your team still handles appointments, complex questions and decisions, and the AI hands over to a person whenever one is needed."
       }
     ],
-    "ctaTitle": "See your business running on AI.",
-    "ctaSubtitle": "Book a free 30-minute demo — we'll show the capture system live on your own WhatsApp number.",
-    "ctaButton": "Book a demo",
+    "ctaTitle": "Start with a free AI audit.",
+    "ctaSubtitle": "In 3 days you get a written list of the top automation opportunities in your business, from our founder. No cost, no commitment.",
+    "ctaButton": "Get my free AI audit",
     "founder": {
       "badge": "About the founder",
-      "text": "I'm an entrepreneur, business developer and AI automation specialist. I help clinics and small businesses grow with better sales funnels, better ads, more visibility and AI systems, and I do the work myself. Since 2021 I have worked in sales and marketing for clinics in Istanbul that treat international patients. I live between Amsterdam and Istanbul and work in English, Turkish, Persian and Kurdish.",
+      "text": "I'm an entrepreneur, business developer and AI automation specialist. I help small and local businesses win more customers with faster replies, better follow-up, better ads and AI systems, and I do the work myself, from the audit to the build. Since 2021 I have worked in sales and marketing for private clinics, so I know what a missed call or an unanswered message costs a small team.",
       "link": "Read the full bio",
       "tags": [
-        "Medical and health tourism",
         "Sales funnels",
         "Ads optimisation",
         "Business visibility",
-        "AI automation"
+        "AI automation",
+        "Healthcare and service businesses"
       ]
     },
     "ads": {
@@ -337,7 +342,7 @@
   "ourWork": {
     "badge": "Our work",
     "title": "Work by our founder",
-    "subtitle": "Projects delivered by our founder, Sia Ahmadi, for clinics and other clients.",
+    "subtitle": "What our founder, Sia Ahmadi, has built for service businesses: websites, CRMs, ad campaigns and AI automation.",
     "projectLabel": "Work by our founder",
     "readMore": "Read the project write-up"
   }

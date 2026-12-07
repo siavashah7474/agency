@@ -59,9 +59,9 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="AI Automation Systems for Clinics & Small Business | Webimot"
-        description="AI automation systems for clinics and small businesses: capture every lead, follow up automatically, process documents, get a weekly report. WhatsApp AI live in 48 hours."
-        keywords="AI automation systems, AI automation for clinics, AI automation for small business, WhatsApp AI agent, lead follow-up automation, document processing AI, automated weekly reporting, AI receptionist for clinics, clinic WhatsApp automation, medical tourism AI, hair transplant clinic AI, dental clinic AI agent, AI agency Europe, AI agency Turkey"
+        title="AI Automation for Small & Local Businesses | Webimot"
+        description="AI automation for small businesses, healthcare centers, real estate and local businesses: calls and messages answered, follow-up sent, admin done. Free audit."
+        keywords="AI automation for small business, AI automation for local business, AI receptionist, missed call text back, SMS AI assistant, WhatsApp AI agent, website chat AI, Google Business Profile management, lead follow-up automation, AI for healthcare centers, AI for dental practices, AI for real estate agencies, document processing AI, automated weekly reporting"
         canonicalUrl={`${SITE_URL}/`}
         schema={{
           "@context": "https://schema.org",
@@ -145,7 +145,7 @@ export default function Home() {
           {/* 2. Key facts */}
           <StatsStrip />
 
-          {/* 3. Two audiences */}
+          {/* 3. Who we help */}
           <WhoWeHelpSection />
 
           {/* 4. Four systems ladder */}

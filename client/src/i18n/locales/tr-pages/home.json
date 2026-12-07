@@ -12,9 +12,9 @@
       "areas": [
         {
           "label": "Satış",
-          "incoming": "WhatsApp · „Hallo, ist morgen ein Termin frei?“",
-          "task": "Talep Almanca yanıtlandı",
-          "result": "Nitelendirildi · görüşme planlandı"
+          "incoming": "Cevapsız arama · mesai saatleri dışında",
+          "task": "Arayana mesajla dönüldü ve nitelendirildi",
+          "result": "Randevu oluşturuldu"
         },
         {
           "label": "Belgeler",
@@ -53,8 +53,8 @@
       "useCasesAria": "Yapay zekâ sistemlerimizin üstlendiği işler",
       "items": [
         {
-          "value": "40+",
-          "label": "dilde yapay zekâ yanıt verebilir"
+          "value": "4",
+          "label": "kanal kapsanır: WhatsApp, SMS, web sohbeti ve Google"
         },
         {
           "value": "7/24",
@@ -65,8 +65,8 @@
           "label": "günde ücretsiz yapay zekâ analiziniz teslim edilir"
         },
         {
-          "value": "48 sa",
-          "label": "içinde, kurulumdan sonra WhatsApp AI yayına girer"
+          "value": "40+",
+          "label": "dilde yapay zekâ yanıt verebilir"
         }
       ],
       "useCases": [
@@ -79,9 +79,9 @@
         "Ekip oryantasyonu ve İK işleri",
         "Randevu planlama",
         "Şirket içi bilgi soru-cevap",
-        "Otomatik pilotta SEO içeriği",
+        "Google İşletme Profili ve yorumlar",
         "Veritabanı yeniden aktivasyonu",
-        "E-ticaret sipariş otomasyonu"
+        "Cevapsız aramaya mesajla dönüş"
       ]
     },
     "integrations": {
@@ -94,15 +94,19 @@
     "riskFree": {
       "eyebrow": "Risksiz başlangıç",
       "title": "Tek kuruş harcamadan önce planı görün.",
-      "lead": "Her iş birliği ücretsiz bir yapay zekâ analiziyle başlar. Beklenen yatırım getirisini içeren net bir yol haritası alırsınız, sonra karar verirsiniz. Size kalan tek şey: nereden başlayacağınızı seçmek.",
+      "lead": "Her iş birliği, kurucumuzun yaptığı ücretsiz bir yapay zekâ analiziyle başlar. Net, yazılı bir yol haritası ve bir teklif alırsınız, sonra karar verirsiniz. Size kalan tek şey: nereden başlayacağınızı seçmek.",
       "promises": [
         {
           "title": "3 günde ücretsiz yapay zekâ analizi",
-          "desc": "Süreçlerinizi inceliyor ve en önemli 5 otomasyon fırsatınızı ücretsiz olarak belirliyoruz."
+          "desc": "Aramaların, mesajların, takibin ve idari işlerin bugün nasıl yürüdüğünü inceliyor ve en önemli 5 otomasyon fırsatınızı ücretsiz olarak belirliyoruz."
         },
         {
-          "title": "Harcamadan önce yatırım getirisi tahmini",
-          "desc": "Her fırsat beklenen getirisiyle birlikte gelir; böylece vaatlere değil, rakamlara göre karar verirsiniz."
+          "title": "Kurucuyla çalışırsınız",
+          "desc": "Analizi, kurulumu ve yayına geçişi Sia bizzat yapar; böylece satış temsilcisi ile teslimat ekibi arasında hiçbir şey kaybolmaz."
+        },
+        {
+          "title": "Önce yazılı plan ve teklif",
+          "desc": "Her fırsat, neleri kapsadığı ve neye mal olacağıyla birlikte gelir. Karar vermeden önce toplam fiyatı görürsünüz."
         },
         {
           "title": "Kredi kartı yok, taahhüt yok",
@@ -124,7 +128,7 @@
     },
     "clientWork": {
       "gorkem-atsal-clinic": {
-        "summary": "Webimot'un kurucusu Sia Ahmadi'nin Gorkem Atsal Clinic için süren çalışması: web sitesi, CRM, Google Ads, Meta Ads, sosyal medya stratejisi ve SEO.",
+        "summary": "2023'ten beri özel bir klinik için süren çalışma: web sitesi, otomatik hatırlatmalar ve raporlama içeren bir CRM, WhatsApp'ta yapay zekâ destekli sohbet botu, Google ve Meta reklamları.",
         "workDone": [
           "Web sitesi",
           "CRM ve otomasyon",
@@ -137,7 +141,7 @@
         ]
       },
       "clinish-dental-clinic": {
-        "summary": "Webimot'un kurucusu Sia Ahmadi'nin Clinish için çalışması: web sitesi, sosyal medya, Meta Business Suite ve Meta reklam kurulumu ile Search Console optimizasyonu.",
+        "summary": "Yeni bir kliniğin çevrimiçi varlığı baştan sona kuruldu: web sitesi, sosyal medya ve reklam hesapları, ilk Meta reklamları, arama ve analitik.",
         "workDone": [
           "Web sitesi",
           "Sosyal medya",
@@ -146,7 +150,7 @@
         ]
       },
       "webimot-whatsapp-ai": {
-        "summary": "Kurucu Sia Ahmadi tarafından tasarlanıp geliştirilen Webimot'un kendi ürünü: klinikler için WhatsApp üzerinde çalışan bir yapay zekâ ajanı.",
+        "summary": "Kurucu tarafından tasarlanıp geliştirilen Webimot'un kendi ürünü: WhatsApp'ta yanıt veren, nitelendirme soruları soran ve konuşmayı bir kişiye devreden bir yapay zekâ ajanı.",
         "workDone": [
           "WhatsApp AI ajanı",
           "İş akışları ve entegrasyonlar",
@@ -154,7 +158,7 @@
         ]
       },
       "prime-hair": {
-        "summary": "Webimot'un kurucusu Sia Ahmadi'nin Prime Hair için serbest çalışması: Meta ve Google reklamları, web sitesi ve SEO, satış ve hasta talepleri ile sosyal medya.",
+        "summary": "Bir hizmet işletmesi için serbest çalışma: Meta ve Google reklamları, web sitesi ve SEO, gelen taleplerin yönetimi ve sosyal medya.",
         "workDone": [
           "Meta ve Google reklamları",
           "Web sitesi ve SEO",
@@ -163,7 +167,7 @@
         ]
       },
       "msb-aesthetic": {
-        "summary": "Webimot'un kurucusu Sia Ahmadi'nin MSB Aesthetic için serbest çalışması: Meta ve Google reklamları, web sitesi ve SEO, satış ve hasta talepleri ile sosyal medya.",
+        "summary": "Bir hizmet işletmesi için serbest çalışma: Meta ve Google reklamları, web sitesi ve SEO, gelen taleplerin yönetimi ve sosyal medya.",
         "workDone": [
           "Meta ve Google reklamları",
           "Web sitesi ve SEO",
@@ -172,7 +176,7 @@
         ]
       },
       "estetizm": {
-        "summary": "Webimot'un kurucusu Sia Ahmadi'nin Estetizm için serbest çalışması: Meta ve Google reklamları, web sitesi ve SEO, satış ve hasta talepleri ile sosyal medya.",
+        "summary": "Bir hizmet işletmesi için serbest çalışma: Meta ve Google reklamları, web sitesi ve SEO, gelen taleplerin yönetimi ve sosyal medya.",
         "workDone": [
           "Meta ve Google reklamları",
           "Web sitesi ve SEO",

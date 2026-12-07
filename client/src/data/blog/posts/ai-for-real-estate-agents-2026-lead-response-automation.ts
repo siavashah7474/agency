@@ -44,7 +44,7 @@ The cost of waiting is well documented: the Harvard Business Review audit of 2,2
 
 Think of it as a six-stage pipeline, each stage removing a task that an agent or office coordinator currently does by hand.
 
-1. **Capture every lead in one place.** Portal emails, website forms, Meta and Google lead ads, WhatsApp messages and Instagram DMs are all pulled into one queue with the listing reference attached. This is what [LeadFire](/products/leadfire) does in Webimot's Capture system: no lead sits in an inbox.
+1. **Capture every lead in one place.** Portal emails, website forms, Meta and Google lead ads, WhatsApp messages and Instagram DMs are all pulled into one queue with the listing reference attached. This is what Webimot's [Capture system](/systems) does: no lead sits in an inbox.
 2. **Reply in under 60 seconds, in the buyer's language.** The AI agent opens the conversation on the channel the buyer used, confirms availability and answers the obvious questions (service charges, energy label, parking, year built) from the listing data. International buyers in Amsterdam, Lisbon, Alicante or Istanbul write in German, English, Arabic or Russian; the agent follows automatically across 40+ languages.
 3. **Qualify budget, timeline and financing.** Three to five conversational questions: when do you want to move, what is your budget range, cash or mortgage, do you have a property to sell. Answers are written to the CRM, not to a chat log nobody reads.
 4. **Book the viewing.** Live slots from the listing agent's calendar, confirmation, directions, reminders and reschedules, without a phone call.

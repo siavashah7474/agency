@@ -4,8 +4,9 @@ import { useBookingModal } from "@/hooks/use-booking-modal";
 import { useTranslation } from "react-i18next";
 
 const promises = [
-  { title: "Free AI audit in 3 days", desc: "We review your processes and identify your top 5 automation opportunities, free of charge." },
-  { title: "ROI estimate before you spend", desc: "Every opportunity comes with an expected return, so you decide with numbers, not promises." },
+  { title: "Free AI audit in 3 days", desc: "We review how calls, messages, follow-up and admin work run today and name your top 5 automation opportunities, free of charge." },
+  { title: "You work with the founder", desc: "Sia does the audit, the build and the launch himself, so nothing gets lost between a salesperson and a delivery team." },
+  { title: "A written plan and a quote first", desc: "Each opportunity comes with what it involves and what it would cost. You see the full price before you decide." },
   { title: "No credit card, no commitment", desc: "Starting costs nothing. You only move forward if the roadmap makes sense for your business." },
   { title: "You own what we build", desc: "The systems we build for you are yours, set up inside the tools your team already uses." },
   { title: "Your team is trained to use it", desc: "Every launch includes go-live support and handover training, so nothing depends on guesswork." },
@@ -27,7 +28,7 @@ export default function RiskFreeStartSection() {
               {t("homePage.riskFree.title", "See the plan before you spend a cent.")}
             </h2>
             <p className="text-lg leading-relaxed text-slate-600 dark:text-white/60">
-              {t("homePage.riskFree.lead", "Every engagement starts with a free AI audit. You get a clear roadmap with expected ROI, then you decide. The only thing left for you: picking where to start.")}
+              {t("homePage.riskFree.lead", "Every engagement starts with a free AI audit by our founder. You get a clear written roadmap and a quote, then you decide. The only thing left for you: picking where to start.")}
             </p>
           </div>
 
