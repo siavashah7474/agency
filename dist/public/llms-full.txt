@@ -196,6 +196,8 @@ Pricing is quoted after the free AI audit. The audit shows which of the four sys
 
 ## Work by the Founder
 
+**Gloe & Zeitz** (master's project, AI platform prototype) — A one-year project of the MSc Consultancy and Entrepreneurship at Rotterdam Business School with Gloe & Zeitz B.V., a brand owner and importer of preserved foods in Barendrecht, on the opportunities and threats of AI for its business. Founder Sia Ahmadi worked on it in a team of six and built the interactive prototype of the proposed platform: market signals per product, order entry and e-mail drafts prepared by AI for a person's approval, a container schedule with demurrage alerts, and a knowledge base used by an AI advisor. The prototype runs on simulated data, is not connected to the company's systems and was tested by the company's staff. This was not a client engagement of Webimot. URL: https://webimot.com/case-studies/gloe-zeitz-ai-platform
+
 **Gorkem Atsal Clinic** (ongoing) — Founder Sia Ahmadi has worked with the clinic as a freelance sales and marketing specialist since November 2023: built the clinic's website, built and supports its CRM, runs its Google Ads and Meta Ads, plans its social media strategy, optimises the website for Google, Bing and Yandex, works on its sales process and improved its IT security. URL: https://webimot.com/case-studies/gorkem-atsal-clinic
 
 **Clinish** — Founder Sia Ahmadi built the Clinish clinic's website, supported its social media, set up its Meta Business Suite and started Meta ads for the website, and optimised the site using Google Search Console and Google Analytics. Clinish was founded by Gorkem Atsal and Gulce Yavas. URL: https://webimot.com/case-studies/clinish-dental-clinic
@@ -247,7 +249,7 @@ A: Webimot Agency's Reporting system (Weekly report) collects data from your mar
 - https://webimot.com/small-business — AI systems for small and local businesses and real estate agencies
 - https://webimot.com/about — About Webimot Agency
 - https://webimot.com/contact — Contact
-- https://webimot.com/case-studies — Work by the founder: Gorkem Atsal Clinic, Clinish, Prime Hair, MSB Aesthetic and Estetizm
+- https://webimot.com/case-studies — Work by the founder: Gloe & Zeitz (AI platform prototype, master's project), Gorkem Atsal Clinic, Clinish, Prime Hair, MSB Aesthetic and Estetizm
 - https://webimot.com/blog — Blog
 - https://webimot.com/contact — Request a free AI audit
 
