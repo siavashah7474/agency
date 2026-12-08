@@ -128,7 +128,7 @@ export const caseStudies: CaseStudy[] = [
     workDone: [
       {
         title: "Website",
-        description: "Design, build and ongoing maintenance of the clinic's website and the landing pages used by its advertising campaigns. The site is built in WordPress with Elementor.",
+        description: "Design, build, redesign and ongoing maintenance of the clinic's website and the landing pages used by its advertising campaigns. The site is built in WordPress with Elementor.",
       },
       {
         title: "CRM and automation",
@@ -161,7 +161,13 @@ export const caseStudies: CaseStudy[] = [
     ],
     services: ["Website development (WordPress, Elementor)", "CRM development and support", "n8n workflows", "AI WhatsApp chatbot", "Google Ads", "Meta Ads", "Social media strategy", "SEO for Google, Bing and Yandex", "Google Analytics 4", "Google Search Console", "Sales process", "IT security"],
     link: { href: "https://gorkematsal.com/", label: "Visit gorkematsal.com" },
-    image: { src: "/work/gorkem-atsal-clinic.jpg", alt: "Home page of the Dr. Görkem Atsal Clinic website", width: 1290, height: 795 },
+    image: {
+      src: "/work/gorkem-atsal-clinic-home.webp",
+      alt: "Redesigned home page of the Dr. Görkem Atsal Clinic website, with a consultation form beside the headline",
+      width: 1440,
+      height: 900,
+      caption: "The clinic's home page after the redesign. Screenshot from December 2026.",
+    },
     gallery: [
       {
         src: "/work/gorkem-atsal-clinic-bing.png",
