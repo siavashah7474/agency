@@ -90,7 +90,7 @@ export default function CaseStudyDetail() {
               <div className="grid lg:grid-cols-3 gap-12">
                 <div className="lg:col-span-2 space-y-10">
                   <div>
-                    <h2 className="text-2xl font-bold mb-4">About the client</h2>
+                    <h2 className="text-2xl font-bold mb-4">{study.aboutHeading ?? "About the client"}</h2>
                     <p className="text-muted-foreground leading-relaxed">
                       {study.about}
                     </p>
@@ -107,6 +107,9 @@ export default function CaseStudyDetail() {
                         decoding="async"
                         className="w-full h-auto rounded-xl border shadow-sm"
                       />
+                      {study.image.caption && (
+                        <figcaption className="mt-2 text-sm text-muted-foreground">{study.image.caption}</figcaption>
+                      )}
                     </figure>
                   )}
 
@@ -139,6 +142,17 @@ export default function CaseStudyDetail() {
                       <figcaption className="mt-2 text-sm text-muted-foreground">{shot.caption}</figcaption>
                     </figure>
                   ))}
+
+                  {study.outlook && (
+                    <div>
+                      <h2 className="text-2xl font-bold mb-4">{study.outlook.title}</h2>
+                      <div className="space-y-4">
+                        {study.outlook.paragraphs.map((paragraph, i) => (
+                          <p key={i} className="text-muted-foreground leading-relaxed">{paragraph}</p>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
                   {study.link && (
                     <p>
