@@ -1,15 +1,15 @@
 {
   "/": {
-    "hash": "60ae91e706878c9b",
-    "lastmod": "2026-12-07"
+    "hash": "5d58e5bae4c71ca3",
+    "lastmod": "2026-12-08"
   },
   "/about": {
     "hash": "c255d16b5e2df81c",
     "lastmod": "2026-12-07"
   },
   "/ar": {
-    "hash": "3886400e366cb4f2",
-    "lastmod": "2026-12-07"
+    "hash": "075c0354c001eb62",
+    "lastmod": "2026-12-08"
   },
   "/ar/about": {
     "hash": "05f3371f1ed776df",
@@ -20,8 +20,8 @@
     "lastmod": "2026-12-07"
   },
   "/ar/sia-ahmadi": {
-    "hash": "cc8e5662f75d5f3f",
-    "lastmod": "2026-12-07"
+    "hash": "09022589978f42d2",
+    "lastmod": "2026-12-08"
   },
   "/blog": {
     "hash": "7614933c8e621c54",
@@ -176,32 +176,36 @@
     "lastmod": "2026-12-07"
   },
   "/case-studies": {
-    "hash": "1111f21efa215809",
-    "lastmod": "2026-12-07"
+    "hash": "d97c0e3b8ba6abae",
+    "lastmod": "2026-12-08"
   },
   "/case-studies/clinish-dental-clinic": {
-    "hash": "4b8d14bb72f1ab0c",
-    "lastmod": "2026-12-07"
+    "hash": "dcc8b459aa9c7eba",
+    "lastmod": "2026-12-08"
   },
   "/case-studies/estetizm": {
-    "hash": "aaac74fd290dd29f",
-    "lastmod": "2026-12-07"
+    "hash": "6e696916b426498e",
+    "lastmod": "2026-12-08"
+  },
+  "/case-studies/gloe-zeitz-ai-platform": {
+    "hash": "d1002ff59890e879",
+    "lastmod": "2026-12-08"
   },
   "/case-studies/gorkem-atsal-clinic": {
-    "hash": "39c2d4be95ca5ffa",
-    "lastmod": "2026-12-07"
+    "hash": "0600f78e8f1883de",
+    "lastmod": "2026-12-08"
   },
   "/case-studies/msb-aesthetic": {
-    "hash": "88be5b9e991e0580",
-    "lastmod": "2026-12-07"
+    "hash": "64a69fa50af81339",
+    "lastmod": "2026-12-08"
   },
   "/case-studies/prime-hair": {
-    "hash": "ac6cfc10f60e2052",
-    "lastmod": "2026-12-07"
+    "hash": "f02dc9865e068402",
+    "lastmod": "2026-12-08"
   },
   "/case-studies/webimot-whatsapp-ai": {
-    "hash": "cb87635a4346e2a6",
-    "lastmod": "2026-12-07"
+    "hash": "93cded20c881b949",
+    "lastmod": "2026-12-08"
   },
   "/clinics": {
     "hash": "9919c5aa26f4516b",
@@ -212,8 +216,8 @@
     "lastmod": "2026-12-07"
   },
   "/es": {
-    "hash": "4cc9c76e52bfa53d",
-    "lastmod": "2026-12-07"
+    "hash": "5f4e667bd8d9d875",
+    "lastmod": "2026-12-08"
   },
   "/es/about": {
     "hash": "6ab8358ba0a9f9ab",
@@ -224,12 +228,12 @@
     "lastmod": "2026-12-07"
   },
   "/es/sia-ahmadi": {
-    "hash": "ff2beb1110caebe8",
-    "lastmod": "2026-12-07"
+    "hash": "13da69c43219edb1",
+    "lastmod": "2026-12-08"
   },
   "/nl": {
-    "hash": "d31afb6aa8a6b740",
-    "lastmod": "2026-12-07"
+    "hash": "cc349c7043096ff3",
+    "lastmod": "2026-12-08"
   },
   "/nl/about": {
     "hash": "1102006081d9357e",
@@ -240,8 +244,8 @@
     "lastmod": "2026-12-07"
   },
   "/nl/sia-ahmadi": {
-    "hash": "b6e125179e74dcd8",
-    "lastmod": "2026-12-07"
+    "hash": "b07a4d7dcbfe1dfc",
+    "lastmod": "2026-12-08"
   },
   "/privacy-policy": {
     "hash": "82c0dff15659cf39",
@@ -288,8 +292,8 @@
     "lastmod": "2026-12-07"
   },
   "/sia-ahmadi": {
-    "hash": "f4c1dd801b53ace0",
-    "lastmod": "2026-12-07"
+    "hash": "6fa22b50d5eaccdd",
+    "lastmod": "2026-12-08"
   },
   "/small-business": {
     "hash": "2325f1dad9abe80e",
@@ -304,8 +308,8 @@
     "lastmod": "2026-12-07"
   },
   "/tr": {
-    "hash": "84ef62ed337764f2",
-    "lastmod": "2026-12-07"
+    "hash": "7cca10096c1a7c2f",
+    "lastmod": "2026-12-08"
   },
   "/tr/about": {
     "hash": "566f7cd0446db8dc",
@@ -360,8 +364,8 @@
     "lastmod": "2026-12-07"
   },
   "/tr/sia-ahmadi": {
-    "hash": "aeed1d44cdb818a8",
-    "lastmod": "2026-12-07"
+    "hash": "b4c1275fff0924ba",
+    "lastmod": "2026-12-08"
   },
   "/tr/small-business": {
     "hash": "1444e3f90e2118e4",

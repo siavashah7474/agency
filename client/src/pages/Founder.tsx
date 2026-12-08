@@ -135,6 +135,7 @@ const TOOLS = ["n8n", "OpenAI API", "WhatsApp Cloud API"];
 
 // One short line per project, keyed by case-study slug. Scope of work only, no results.
 const WORK_TEXT: Record<string, string> = {
+  "gloe-zeitz-ai-platform": "One-year master's project at Rotterdam Business School: research and a working prototype of an AI platform for a food importer, tested by the company.",
   "gorkem-atsal-clinic": "Ongoing since November 2023: website, CRM, Google Ads and Meta Ads, social media strategy and search optimisation.",
   "clinish-dental-clinic": "Website, social media, Meta Business Suite and Meta ads set-up, and search optimisation.",
   "webimot-whatsapp-ai": "My own product: an AI agent on WhatsApp that answers customer enquiries, asks qualifying questions and hands over to a person.",

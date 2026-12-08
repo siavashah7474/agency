@@ -13,6 +13,8 @@ export interface CaseStudy {
   cardSummary?: string;
   /** One plain sentence about the client, confirmed facts only. */
   about: string;
+  /** Heading above the "about" text on the project page. Defaults to "About the client". */
+  aboutHeading?: string;
   /** The work Webimot did, one item per piece of work. */
   workDone: {
     title: string;
@@ -22,12 +24,99 @@ export interface CaseStudy {
   /** Optional public link for the project, e.g. a product's own site. */
   link?: { href: string; label: string };
   /** Optional screenshot of the project, served from client/public. */
-  image?: { src: string; alt: string; width: number; height: number };
+  image?: { src: string; alt: string; width: number; height: number; caption?: string };
   /** Optional further screenshots, shown with a caption below the scope of work. */
   gallery?: { src: string; alt: string; width: number; height: number; caption: string }[];
+  /** Optional closing section on the project page: what the project could mean for its sector. An outlook, not a result. */
+  outlook?: { title: string; paragraphs: string[] };
 }
 
 export const caseStudies: CaseStudy[] = [
+  {
+    // A master's project, not a client engagement: the company was the project partner.
+    // The platform is a prototype on simulated data. In the screenshots the names of
+    // people and of other companies are replaced by neutral labels.
+    slug: "gloe-zeitz-ai-platform",
+    title: "Gloe & Zeitz: AI platform prototype for a food importer",
+    client: "Gloe & Zeitz",
+    category: "Food importer",
+    summary: "One-year master's project at Rotterdam Business School with food importer Gloe & Zeitz: an AI platform, built as a prototype and tested by the company.",
+    cardSummary: "One-year Rotterdam Business School project: an AI platform for a food importer, tested by the company.",
+    aboutHeading: "About the project",
+    about: "Gloe & Zeitz B.V. is a brand owner and importer of preserved foods in Barendrecht, near Rotterdam. The company was the partner in a one-year project of the MSc Consultancy and Entrepreneurship at Rotterdam Business School, built around one question: what opportunities and threats does AI present to its business? Webimot's founder, Sia Ahmadi, worked on the project in a team of six and built the interactive prototype of the platform the team proposed. The finished prototype was tested by the company's own staff. It is a prototype: it runs on simulated data and is not connected to the company's systems.",
+    workDone: [
+      {
+        title: "Research and recommendation",
+        description: "Research into where AI could help the company and where it should not: desk research, interviews with the company's staff, co-creation workshops and validation sessions. The recommendation was to use AI to support the team's decisions and take over administrative work, and to keep customer contact personal.",
+      },
+      {
+        title: "AI platform prototype",
+        description: "Design and build of a working prototype of the platform: one workspace for orders, containers, market signals and the team's trading knowledge, with five user roles from managing director to logistics and quality assurance.",
+      },
+      {
+        title: "Market intelligence",
+        description: "Screens that bring supply and price signals together for each product, such as catch quotas, harvest reports, weather, freight rates and exchange rates, and set the market price against the cost of the stock on hand.",
+      },
+      {
+        title: "Workflow automation",
+        description: "Order entry from incoming e-mails, drafted replies, lot numbers and invoices, a container schedule, and alerts before a container's free days at the port run out. A person reviews and approves every AI suggestion before anything is sent.",
+      },
+      {
+        title: "Company knowledge base",
+        description: "A searchable record of the team's market observations and internal trading rules, which an AI advisor uses alongside the market data when it answers a question or makes a recommendation.",
+      },
+      {
+        title: "Testing with the company",
+        description: "Sessions in which the company's staff worked through the prototype and gave feedback on its relevance, its ease of use and their trust in the AI's suggestions. Their feedback went into the final version.",
+      },
+    ],
+    services: ["AI platform prototype", "Market intelligence", "Workflow automation", "Knowledge base", "AI advisor", "User testing"],
+    image: {
+      src: "/work/gloe-zeitz-platform-login.webp",
+      alt: "Sign-in screen of the AI platform prototype for Gloe & Zeitz, with five user roles",
+      width: 1440,
+      height: 900,
+      caption: "The prototype's sign-in screen with its five user roles. All data in the prototype is simulated, and in these screenshots the names of people and of other companies are replaced by neutral labels.",
+    },
+    gallery: [
+      {
+        src: "/work/gloe-zeitz-platform-market.webp",
+        alt: "Market and climate signals screen of the prototype, with one card per product",
+        width: 1440,
+        height: 900,
+        caption: "Market signals: supply, weather and price signals per product, set against the cost of the stock on hand. Simulated data.",
+      },
+      {
+        src: "/work/gloe-zeitz-platform-workflow.webp",
+        alt: "Workflow screen of the prototype listing the day's priorities",
+        width: 1440,
+        height: 566,
+        caption: "Workflow: the day's priorities, with AI-prepared order entries and e-mail drafts waiting for a person's approval. Simulated data.",
+      },
+      {
+        src: "/work/gloe-zeitz-platform-containers.webp",
+        alt: "Container schedule screen of the prototype with a timeline of arriving containers",
+        width: 1440,
+        height: 900,
+        caption: "Container schedule: arriving containers and the free days each one has left at the port. Simulated data.",
+      },
+      {
+        src: "/work/gloe-zeitz-platform-knowledge.webp",
+        alt: "Knowledge base screen of the prototype with a knowledge graph and recent entries",
+        width: 1440,
+        height: 900,
+        caption: "Knowledge base: the team's market observations and trading rules, which the AI advisor uses alongside the market data. Simulated data.",
+      },
+    ],
+    outlook: {
+      title: "What this could change in food trading",
+      paragraphs: [
+        "Importing preserved food is a trade of long lead times and narrow margins. A container ordered today arrives weeks later, and in the meantime a fishing quota, a wet harvest season, a freight rate or the dollar can move the price. The knowledge of how to read those signals sits largely in the heads of experienced traders, while much of the working day goes to retyping orders, chasing documents and watching containers.",
+        "A platform like this one changes where that time and attention go. Supply and price signals arrive in one place and are set against the stock the company already holds, so a trader can see earlier when to buy, hold or reprice. Routine work such as order entry and document handling is prepared by AI and approved by a person. And what the team knows is recorded where colleagues and the AI advisor can use it, instead of leaving with the people who hold it.",
+        "The project did not conclude that AI will replace the trader. Customers in this trade still value a phone call and a relationship that has lasted years. What could change is that a small importer works with the market overview and speed that used to take a much larger organisation, while people keep making the decisions.",
+      ],
+    },
+  },
   {
     slug: "gorkem-atsal-clinic",
     title: "Gorkem Atsal Clinic: website, CRM, ads and search",
