@@ -7,6 +7,11 @@
     "chaptersAria": "خطوات هذا الفيديو",
     "replay": "شاهد مرة أخرى",
     "englishNote": "الفيديوهات باللغة الإنجليزية.",
+    "founder": {
+      "caption": "تعرّف على Sia: قصة Webimot، من إيران وتركيا إلى أمستردام.",
+      "aria": "تعرّف على Sia: قصة Webimot",
+      "englishNote": "الفيديو باللغة الإنجليزية."
+    },
     "videos": {
       "reputation": {
         "tab": "إدارة التقييمات",

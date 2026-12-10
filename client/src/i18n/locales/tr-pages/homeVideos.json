@@ -7,6 +7,11 @@
     "chaptersAria": "Bu videodaki adımlar",
     "replay": "Tekrar izle",
     "englishNote": "Videolar İngilizcedir.",
+    "founder": {
+      "caption": "Sia ile tanışın: İran ve Türkiye’den Amsterdam’a, Webimot’un hikâyesi.",
+      "aria": "Sia ile tanışın: Webimot’un hikâyesi",
+      "englishNote": "Video İngilizcedir."
+    },
     "videos": {
       "reputation": {
         "tab": "Yorum yönetimi",

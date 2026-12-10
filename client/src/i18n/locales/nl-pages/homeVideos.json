@@ -7,6 +7,11 @@
     "chaptersAria": "Stappen in deze video",
     "replay": "Opnieuw bekijken",
     "englishNote": "De video's zijn in het Engels.",
+    "founder": {
+      "caption": "Maak kennis met Sia: het verhaal achter Webimot, van Iran en Turkije naar Amsterdam.",
+      "aria": "Maak kennis met Sia: het verhaal achter Webimot",
+      "englishNote": "De video is in het Engels."
+    },
     "videos": {
       "reputation": {
         "tab": "Reviewbeheer",
@@ -26,7 +31,7 @@
         "tab": "AI-agents voor dagelijks werk",
         "description": "Een AI-agent handelt facturen, betalingsherinneringen, onboarding en achterstallige taken af in de tools die u al gebruikt, en laat beslissingen over aan uw team.",
         "note": "De schermen zijn een illustratief voorbeeld.",
-        "endTitle": "AI-automatiserings­systemen die uw dagelijkse werk doen.",
+        "endTitle": "AI-automatiserings\u00adsystemen die uw dagelijkse werk doen.",
         "secondary": "Bekijk alle diensten",
         "chapters": [
           { "title": "Factuur", "text": "Leest de factuur en voert de gegevens in" },

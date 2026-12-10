@@ -2,13 +2,15 @@ import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-// Home page "About the founder" block: photo, a short bio and a link to his full profile on /sia-ahmadi.
+// Home page "About the founder" block: photo, a short bio, a link to his full profile on /sia-ahmadi
+// and the "Meet Sia" video (client/public/videos/; nothing downloads until play is pressed).
 export default function FounderSection() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   return (
     <section className="bg-white py-16 md:py-24" aria-labelledby="founder-heading">
       <div className="container mx-auto max-w-4xl px-6">
-        <div className="surface-card grid items-center gap-8 p-6 md:grid-cols-[240px_1fr] md:gap-10 md:p-10">
+        <div className="surface-card p-6 md:p-10">
+        <div className="grid items-center gap-8 md:grid-cols-[240px_1fr] md:gap-10">
           <img
             src="/sia-ahmadi-720.webp"
             srcSet="/sia-ahmadi-480.webp 480w, /sia-ahmadi-720.webp 720w"
@@ -45,6 +47,24 @@ export default function FounderSection() {
               <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </Link>
           </div>
+        </div>
+
+        <figure className="mt-8 md:mt-10">
+          <video
+            className="block aspect-video w-full rounded-2xl border border-slate-200 bg-slate-950"
+            src="/videos/meet-sia.mp4"
+            poster="/videos/meet-sia-poster.jpg"
+            controls
+            playsInline
+            preload="none"
+            aria-label={t("homeVideos.founder.aria", "Meet Sia: the story behind Webimot")}
+          />
+          <figcaption className="mt-3 text-sm text-slate-500">
+            {t("homeVideos.founder.caption", "Meet Sia: the story behind Webimot, from Iran and Turkey to Amsterdam.")}{" "}
+            <span dir="ltr" className="tabular-nums">(1:55)</span>
+            {i18n.language !== "en" && <> {t("homeVideos.founder.englishNote", "")}</>}
+          </figcaption>
+        </figure>
         </div>
       </div>
     </section>
