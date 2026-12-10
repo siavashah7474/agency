@@ -10,6 +10,7 @@ import WhatWeDoSection from "@/components/WhatWeDoSection";
 import SEO from "@/components/SEO";
 import AIOpsHub from "@/components/AIOpsHub";
 import StatsStrip from "@/components/StatsStrip";
+import HomeVideosSection from "@/components/HomeVideosSection";
 import RiskFreeStartSection from "@/components/RiskFreeStartSection";
 import {
   Accordion,
@@ -142,7 +143,10 @@ export default function Home() {
             </div>
           </section>
 
-          {/* 2. Key facts */}
+          {/* 2. Two product videos: who we are and what we build */}
+          <HomeVideosSection />
+
+          {/* Key facts */}
           <StatsStrip />
 
           {/* 3. Who we help */}
