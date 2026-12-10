@@ -13,7 +13,7 @@
     "systems": "Sistemler",
     "clinics": "Klinikler",
     "smallBusiness": "Küçük İşletmeler",
-    "bookDemo": "Ücretsiz analiz"
+    "bookDemo": "Ücretsiz AI analizi"
   },
   "footer": {
     "tagline": "Küçük ve yerel işletmeler için yapay zekâ otomasyonu",
@@ -35,7 +35,7 @@
   },
   "common": {
     "bookFreeStrategyCall": "Ücretsiz yapay zekâ analizinizi alın",
-    "bookStrategyCall": "Ücretsiz analiz",
+    "bookStrategyCall": "Ücretsiz AI analizi",
     "getStarted": "Başlayın",
     "learnMore": "Daha Fazla",
     "viewAllServices": "Tüm Hizmetleri Görüntüle",
@@ -100,7 +100,7 @@
       },
       {
         "question": "İşletmem için çalışır mı?",
-        "answer": "Evet; müşterileriniz size telefon, SMS, WhatsApp, e-posta veya web siteniz üzerinden ulaşıyorsa. Küçük işletmeler, diş ve tıp muayenehaneleri gibi sağlık merkezleri, emlak ofisleri ve yerel hizmet işletmeleri için kuruyoruz. Sağlık alanında yapay zekâ randevu planlamayı ve rutin soruları üstlenir, tıbbi olan her konuyu personelinize aktarır. 40'tan fazla dilde yanıt verebildiği için başka bir dilde yazmayı tercih eden müşterileriniz de yanıtsız kalmaz."
+        "answer": "Evet; müşterileriniz size telefon, SMS, WhatsApp, e-posta veya web siteniz üzerinden ulaşıyorsa. Küçük işletmeler, diş ve tıp muayenehaneleri gibi sağlık merkezleri, emlak ofisleri ve yerel hizmet işletmeleri için kuruyoruz. Sağlık alanında yapay zekâ randevu planlamayı ve rutin soruları üstlenir, tıbbi olan her konuyu personelinize aktarır. 40'tan fazla dilde yanıt verebildiği için İspanyolcayı veya başka bir dili tercih eden müşterileriniz de yanıtsız kalmaz."
       },
       {
         "question": "Maliyeti nedir?",
@@ -113,7 +113,7 @@
     ],
     "ctaTitle": "Ücretsiz bir yapay zekâ analiziyle başlayın.",
     "ctaSubtitle": "3 gün içinde, işletmenizdeki en önemli otomasyon fırsatlarının yazılı listesini kurucumuzdan alırsınız. Ücret yok, taahhüt yok.",
-    "ctaButton": "Ücretsiz yapay zekâ analizimi alın",
+    "ctaButton": "Ücretsiz yapay zekâ analizimi istiyorum",
     "founder": {
       "badge": "Kurucu hakkında",
       "text": "Girişimci, iş geliştirme uzmanı ve yapay zekâ otomasyon uzmanıyım. Küçük ve yerel işletmelerin daha hızlı yanıtlar, daha iyi takip, daha iyi reklamlar ve yapay zekâ sistemleriyle daha fazla müşteri kazanmasına yardımcı oluyorum; analizden kuruluma kadar işi bizzat yapıyorum. 2021'den beri özel kliniklerde satış ve pazarlama alanında çalışıyorum; bu yüzden cevapsız bir aramanın veya yanıtsız bir mesajın küçük bir ekibe neye mal olduğunu biliyorum.",
@@ -154,13 +154,13 @@
         "Alıcılara ve satıcılara gece gündüz hemen yanıt veren WhatsApp yapay zekâ ajanı",
         "Birkaç nitelendirme sorusu, ardından takviminize işlenen bir yer gösterme randevusu",
         "Başka bir dilde yazmayı tercih eden müşteriler için 40'tan fazla dilde yanıt",
-        "Randevu alana ya da vazgeçene kadar WhatsApp, e-posta ve SMS üzerinden takip",
+        "Randevu alana ya da listeden çıkana kadar WhatsApp, e-posta ve SMS üzerinden takip",
         "Ek hizmet olarak Meta ve Google reklam yönetimi"
       ]
     },
     "serviceB": {
       "title": "Yerel hizmet işletmeleri",
-      "subtitle": "Ev hizmetleri, kuaför ve güzellik salonları, oto tamir, restoranlar",
+      "subtitle": "Ev hizmetleri, kuaför ve güzellik salonları, stüdyolar, oto tamir, restoranlar",
       "items": [
         "Açamadığınız aramalara mesajla dönülür",
         "Sorular WhatsApp, SMS ve web sitesi sohbetinde gece gündüz yanıtlanır",
@@ -255,7 +255,7 @@
   "exitPopup": {
     "title": "Gitmeden önce: ücretsiz yapay zekâ analizi",
     "desc": "Kurucumuzdan <strong>ücretsiz yapay zekâ analizi</strong> alın: 3 gün içinde, işletmenizdeki en önemli 5 otomasyon fırsatının yazılı listesi, bir plan ve teklifle birlikte.",
-    "cta": "Ücretsiz yapay zekâ analizimi alın",
+    "cta": "Ücretsiz yapay zekâ analizimi istiyorum",
     "dismiss": "Şimdi değil, teşekkürler",
     "trust": "Kredi kartı yok. Taahhüt yok."
   },
@@ -273,7 +273,7 @@
   "bookConsultation": {
     "title": "Ücretsiz yapay zekâ analizinizi alın",
     "subtitle": "3 gün içinde, işletmenizdeki en önemli 5 otomasyon fırsatının yazılı listesini bir plan ve teklifle birlikte kurucumuzdan alırsınız.",
-    "ctaButton": "Ücretsiz yapay zekâ analizimi alın",
+    "ctaButton": "Ücretsiz yapay zekâ analizimi istiyorum",
     "noCredit": "Kredi kartı yok • Taahhüt yok"
   },
   "notFound": {
@@ -293,6 +293,8 @@
     "title": "Kurucumuzun çalışmaları",
     "subtitle": "Kurucumuz Sia Ahmadi'nin hizmet işletmeleri için kurdukları: web siteleri, CRM'ler, reklam kampanyaları ve yapay zekâ otomasyonu.",
     "projectLabel": "Kurucumuzun çalışması",
-    "readMore": "Proje özetini okuyun"
+    "readMore": "Proje özetini okuyun",
+    "previous": "Önceki proje",
+    "next": "Sonraki proje"
   }
 }

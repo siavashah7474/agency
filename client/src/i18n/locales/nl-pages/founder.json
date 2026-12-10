@@ -56,7 +56,7 @@
           "period": "2021 – 2024",
           "role": "Digitale marketing",
           "org": "WaveMed",
-          "text": "Digitale marketing voor een Amerikaanse zorgstartup."
+          "text": "Digitale marketing voor een Amerikaanse zorgstart-up."
         },
         {
           "period": "",
@@ -110,7 +110,8 @@
       "categories": {
         "Clinic": "Kliniek",
         "Software": "Software",
-        "Product": "Product"
+        "Product": "Product",
+        "Food importer": "Voedselimporteur"
       },
       "items": {
         "gorkem-atsal-clinic": "Lopend sinds november 2023: website, CRM, Google Ads en Meta Ads, socialmediastrategie en zoekmachineoptimalisatie.",
@@ -118,7 +119,8 @@
         "webimot-whatsapp-ai": "Mijn eigen product: een AI-agent op WhatsApp die klantvragen beantwoordt, kwalificatievragen stelt en het gesprek overdraagt aan een medewerker.",
         "prime-hair": "Meta- en Google-advertenties, website en SEO, sales en patiëntaanvragen, en social media.",
         "msb-aesthetic": "Meta- en Google-advertenties, website en SEO, sales en patiëntaanvragen, en social media.",
-        "estetizm": "Meta- en Google-advertenties, website en SEO, sales en patiëntaanvragen, en social media."
+        "estetizm": "Meta- en Google-advertenties, website en SEO, sales en patiëntaanvragen, en social media.",
+        "gloe-zeitz-ai-platform": "Eenjarig masterproject aan de Rotterdam Business School: onderzoek en een werkend prototype van een AI-platform voor een voedselimporteur, getest door het bedrijf."
       }
     },
     "ways": {
@@ -133,7 +135,7 @@
         },
         {
           "title": "Systemen die ik voor u bouw en beheer",
-          "text": "Ik bouw en beheer de systemen voor u: aanvragen opvangen, opvolging, operatie en rapportage, gekoppeld aan de tools die u al gebruikt.",
+          "text": "Ik bouw en beheer de systemen voor u: aanvragen opvangen, opvolging, operations en rapportage, gekoppeld aan de tools die u al gebruikt.",
           "link": "Bekijk de vier systemen"
         },
         {

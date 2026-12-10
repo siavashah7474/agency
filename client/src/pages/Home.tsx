@@ -196,7 +196,7 @@ export default function Home() {
               <Button
                 data-testid="button-cta-book-demo"
                 size="lg"
-                className="rounded-full bg-slate-900 px-8 text-white hover:bg-slate-800"
+                className="rounded-full bg-slate-900 px-8 text-white hover:bg-slate-800 whitespace-normal py-2.5 text-center"
                 onClick={() => openModal()}
               >
                 {t("home.ctaButton")} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" />

@@ -44,11 +44,11 @@
       "ai-ops-autopilot": {
         "title": "Yapay Zekâ Operasyon Otopilotu",
         "tagline": "İç operasyonlarınızı planlayın, koordine edin ve otomatikleştirin",
-        "what": "Yapay Zekâ Operasyon Otopilotu, Operasyon sisteminin, ekibinizin her gün elle yaptığı tekrarlayan idari işleri devralan parçasıdır. Fatura e-postalarını ve ödeme hatırlatmalarını gönderir, İK işe alım kontrol listelerini yürütür, iç toplantıları planlar ve geciken görevleri işaretler. E-posta, Google Workspace, Notion, Slack ve İK platformları gibi zaten kullandığınız araçların içinde çalışır; insan kararı gerektiren her konu ekibinizde kalır.",
+        "what": "Yapay Zekâ Operasyon Otopilotu, Operasyon sisteminin, ekibinizin her gün elle yaptığı tekrarlayan idari işleri devralan parçasıdır. Fatura e-postalarını ve ödeme hatırlatmalarını gönderir, İK oryantasyon kontrol listelerini yürütür, iç toplantıları planlar ve geciken görevleri işaretler. E-posta, Google Workspace, Notion, Slack ve İK platformları gibi zaten kullandığınız araçların içinde çalışır; insan kararı gerektiren her konu ekibinizde kalır.",
         "why": "Ekipler her hafta saatlerini öngörülebilir bir düzende ilerleyen idari işlere harcar: faturaların peşine düşmek, hatırlatma e-postaları göndermek, tekrarlayan görevleri atamak, tabloları güncellemek ve geciken işleri elle üst kademeye iletmek. Bu işler muhakeme değil, tutarlılık gerektirir. Yapay zekâ ajanları bunları otomatik olarak üstlenir; ekibiniz de zamanını müşterilere ayırabilir.",
         "benefits": [
           "Fatura e-postaları ve ödeme hatırlatmaları otomatik gönderilir",
-          "İK görevlerinin otomasyonu: işe alım kontrol listeleri, sözleşme hatırlatmaları, izin takibi",
+          "İK görevlerinin otomasyonu: oryantasyon kontrol listeleri, sözleşme hatırlatmaları, izin takibi",
           "Öncelik ve son tarihlerle planlanan iç görevler",
           "Geciken işler otomatik olarak ilgili yöneticiye bildirilir",
           "Tekrarlayan idari işler, elle müdahale olmadan planlandığı gibi yürütülür",
@@ -58,7 +58,7 @@
         "deliverables": [
           "Operasyon incelemesi ve iş akışı haritalaması",
           "Takip dizileriyle otomatik fatura e-postası sistemi",
-          "İK otomasyon akışları (işe alım, hatırlatmalar, belge toplama)",
+          "İK otomasyon akışları (oryantasyon, hatırlatmalar, belge toplama)",
           "Öncelik puanlamalı iç görev otomasyonu",
           "Geciken işler için üst kademeye iletme ve bildirim sistemi",
           "Tekrarlayan görev planlayıcı (günlük, haftalık, aylık)",
@@ -76,11 +76,11 @@
           { "title": "Sürekli optimizasyon", "description": "Operasyonlarınız değiştikçe yeni otomasyonlar eklemek için düzenli değerlendirmeler" }
         ],
         "faqs": [
-          { "question": "Hangi tür görevleri otomatikleştirebilir?", "answer": "Tekrarlanabilir bir düzeni olan her şeyi: fatura e-postaları, ödeme hatırlatmaları, İK işe alım adımları, sözleşme yenileme hatırlatmaları, tekrarlayan toplantı hazırlıkları, iç durum güncellemeleri, görev atama ve son tarih bildirimleri." },
+          { "question": "Hangi tür görevleri otomatikleştirebilir?", "answer": "Tekrarlanabilir bir düzeni olan her şeyi: fatura e-postaları, ödeme hatırlatmaları, İK oryantasyon adımları, sözleşme yenileme hatırlatmaları, tekrarlayan toplantı hazırlıkları, iç durum güncellemeleri, görev atama ve son tarih bildirimleri." },
           { "question": "Hangi araçlarla entegre olur?", "answer": "Gmail, Outlook, Google Workspace, Slack, Notion, Trello, Asana, ClickUp, QuickBooks, Xero, HubSpot ve API sunan ya da otomasyon ara katmanıyla çalışan diğer iş araçlarının çoğu." },
           { "question": "Mevcut çalışma şeklimizi değiştirmemiz gerekir mi?", "answer": "Hayır. Otomasyonları mevcut araçlarınız ve iş akışlarınız etrafında kurarız. Ekibiniz aynı platformları kullanmaya devam eder; yapay zekâ yalnızca tekrarlayan kısımları arka planda halleder." },
           { "question": "Kurulum ne kadar sürer?", "answer": "Ücretsiz yapay zekâ analizinde ortaya çıkanlara bağlıdır. Tek bir fatura hatırlatma akışı; finans, İK ve operasyonun birlikte otomatikleştirilmesinden çok daha küçük bir iştir. Zaman planını, herhangi bir taahhüde girmeden önce teklifle birlikte alırsınız." },
-          { "question": "Yapay zekâ finans, İK ve operasyon gibi farklı departmanları yönetebilir mi?", "answer": "Evet. Her departman için ayrı iş akışları kurarız. Finans fatura ve ödeme otomasyonu, İK işe alım ve uyum hatırlatmaları, operasyon ise görev koordinasyonu ve üst kademeye iletme akışları alır; hepsi yan yana çalışır." },
+          { "question": "Yapay zekâ finans, İK ve operasyon gibi farklı departmanları yönetebilir mi?", "answer": "Evet. Her departman için ayrı iş akışları kurarız. Finans fatura ve ödeme otomasyonu, İK oryantasyon ve uyum hatırlatmaları, operasyon ise görev koordinasyonu ve üst kademeye iletme akışları alır; hepsi yan yana çalışır." },
           { "question": "Maliyeti nedir?", "answer": "Fiyat, ücretsiz yapay zekâ analizinden sonra teklif olarak verilir. Analiz, hangi sistem ve hizmetlerin size gerçekten zaman kazandıracağını gösterir; teklif yalnızca bunları kapsar, böylece karar vermeden önce toplam maliyeti görürsünüz. Analizin kendisi ücretsizdir ve devam etme zorunluluğunuz yoktur." }
         ]
       },
@@ -220,7 +220,7 @@
         "title": "Satış Hunisi Otomasyonu",
         "tagline": "İlk tıklamadan randevulu müşteriye net bir yol",
         "what": "Eksiksiz satış hunisi geliştirme ve otomasyonu. Potansiyel müşteriyi ilk tıklamadan randevuya ya da satın almaya götüren açılış sayfalarını, e-posta dizilerini ve otomasyon akışlarını kuruyoruz. CRM, e-posta pazarlaması ve ödeme entegrasyonları dahildir.",
-        "why": "Web sitesi ziyaretçilerinin çoğu hiçbir işlem yapmadan ayrılır ve birçok işletmenin işlem yapanlar için bile bir takip sistemi yoktur. Otomatik bir huni, her potansiyel müşterinin yanıt almasını ve randevu alana ya da vazgeçene kadar WhatsApp, e-posta ve SMS üzerinden takip edilmesini sağlar; gece gündüz.",
+        "why": "Web sitesi ziyaretçilerinin çoğu hiçbir işlem yapmadan ayrılır ve birçok işletmenin işlem yapanlar için bile bir takip sistemi yoktur. Otomatik bir huni, her potansiyel müşterinin yanıt almasını ve randevu alana ya da listeden çıkana kadar WhatsApp, e-posta ve SMS üzerinden takip edilmesini sağlar; gece gündüz.",
         "benefits": [
           "İlk tıklamadan satın almaya net bir yol",
           "Otomatik takip dizileri",

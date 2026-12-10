@@ -302,6 +302,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/clinics"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/clinics"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/clinics"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/clinics"/>
   </url>
   <url>
@@ -310,6 +311,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/contact"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/contact"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/contact"/>
   </url>
   <url>
@@ -358,7 +360,7 @@
   </url>
   <url>
     <loc>https://webimot.com/nl</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr"/>
@@ -379,8 +381,26 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/about"/>
   </url>
   <url>
+    <loc>https://webimot.com/nl/clinics</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/clinics"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/clinics"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/clinics"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/clinics"/>
+  </url>
+  <url>
+    <loc>https://webimot.com/nl/contact</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/contact"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/contact"/>
+  </url>
+  <url>
     <loc>https://webimot.com/nl/products/whatsapp-ai</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/products/whatsapp-ai"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/products/whatsapp-ai"/>
@@ -390,8 +410,89 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/products/whatsapp-ai"/>
   </url>
   <url>
+    <loc>https://webimot.com/nl/services/ai-ops-autopilot</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/ai-ops-autopilot"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/ai-ops-autopilot"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/ai-ops-autopilot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/ai-ops-autopilot"/>
+  </url>
+  <url>
+    <loc>https://webimot.com/nl/services/branding</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/branding"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/branding"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/branding"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/branding"/>
+  </url>
+  <url>
+    <loc>https://webimot.com/nl/services/content-creation</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/content-creation"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/content-creation"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/content-creation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/content-creation"/>
+  </url>
+  <url>
+    <loc>https://webimot.com/nl/services/funnel-automation</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/funnel-automation"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/funnel-automation"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/funnel-automation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/funnel-automation"/>
+  </url>
+  <url>
+    <loc>https://webimot.com/nl/services/google-ads</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/google-ads"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/google-ads"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/google-ads"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/google-ads"/>
+  </url>
+  <url>
+    <loc>https://webimot.com/nl/services/meta-ads</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/meta-ads"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/meta-ads"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/meta-ads"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/meta-ads"/>
+  </url>
+  <url>
+    <loc>https://webimot.com/nl/services/reputation-management</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/reputation-management"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/reputation-management"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/reputation-management"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/reputation-management"/>
+  </url>
+  <url>
+    <loc>https://webimot.com/nl/services/shopify-ecommerce-automation</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/shopify-ecommerce-automation"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/shopify-ecommerce-automation"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/shopify-ecommerce-automation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/shopify-ecommerce-automation"/>
+  </url>
+  <url>
+    <loc>https://webimot.com/nl/services/website-development</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/website-development"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/website-development"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/website-development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/website-development"/>
+  </url>
+  <url>
     <loc>https://webimot.com/nl/sia-ahmadi</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/sia-ahmadi"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/sia-ahmadi"/>
@@ -399,6 +500,24 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://webimot.com/es/sia-ahmadi"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://webimot.com/ar/sia-ahmadi"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/sia-ahmadi"/>
+  </url>
+  <url>
+    <loc>https://webimot.com/nl/small-business</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/small-business"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/small-business"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/small-business"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/small-business"/>
+  </url>
+  <url>
+    <loc>https://webimot.com/nl/systems</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/systems"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/systems"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/systems"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/systems"/>
   </url>
   <url>
     <loc>https://webimot.com/privacy-policy</loc>
@@ -422,6 +541,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/ai-ops-autopilot"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/ai-ops-autopilot"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/ai-ops-autopilot"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/ai-ops-autopilot"/>
   </url>
   <url>
@@ -430,6 +550,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/branding"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/branding"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/branding"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/branding"/>
   </url>
   <url>
@@ -438,6 +559,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/content-creation"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/content-creation"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/content-creation"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/content-creation"/>
   </url>
   <url>
@@ -446,6 +568,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/funnel-automation"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/funnel-automation"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/funnel-automation"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/funnel-automation"/>
   </url>
   <url>
@@ -454,6 +577,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/google-ads"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/google-ads"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/google-ads"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/google-ads"/>
   </url>
   <url>
@@ -462,6 +586,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/meta-ads"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/meta-ads"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/meta-ads"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/meta-ads"/>
   </url>
   <url>
@@ -470,6 +595,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/reputation-management"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/reputation-management"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/reputation-management"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/reputation-management"/>
   </url>
   <url>
@@ -478,6 +604,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/shopify-ecommerce-automation"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/shopify-ecommerce-automation"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/shopify-ecommerce-automation"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/shopify-ecommerce-automation"/>
   </url>
   <url>
@@ -486,6 +613,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/website-development"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/website-development"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/website-development"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/website-development"/>
   </url>
   <url>
@@ -505,6 +633,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/small-business"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/small-business"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/small-business"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/small-business"/>
   </url>
   <url>
@@ -513,6 +642,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/systems"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/systems"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/systems"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/systems"/>
   </url>
   <url>
@@ -522,7 +652,7 @@
   </url>
   <url>
     <loc>https://webimot.com/tr</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr"/>
@@ -533,7 +663,7 @@
   </url>
   <url>
     <loc>https://webimot.com/tr/about</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/about"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/about"/>
@@ -544,10 +674,11 @@
   </url>
   <url>
     <loc>https://webimot.com/tr/clinics</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/clinics"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/clinics"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/clinics"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/clinics"/>
   </url>
   <url>
@@ -556,11 +687,12 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/contact"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/contact"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/contact"/>
   </url>
   <url>
     <loc>https://webimot.com/tr/products/whatsapp-ai</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/products/whatsapp-ai"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/products/whatsapp-ai"/>
@@ -571,10 +703,11 @@
   </url>
   <url>
     <loc>https://webimot.com/tr/services/ai-ops-autopilot</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/ai-ops-autopilot"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/ai-ops-autopilot"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/ai-ops-autopilot"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/ai-ops-autopilot"/>
   </url>
   <url>
@@ -583,6 +716,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/branding"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/branding"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/branding"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/branding"/>
   </url>
   <url>
@@ -591,14 +725,16 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/content-creation"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/content-creation"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/content-creation"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/content-creation"/>
   </url>
   <url>
     <loc>https://webimot.com/tr/services/funnel-automation</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/funnel-automation"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/funnel-automation"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/funnel-automation"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/funnel-automation"/>
   </url>
   <url>
@@ -607,6 +743,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/google-ads"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/google-ads"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/google-ads"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/google-ads"/>
   </url>
   <url>
@@ -615,6 +752,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/meta-ads"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/meta-ads"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/meta-ads"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/meta-ads"/>
   </url>
   <url>
@@ -623,6 +761,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/reputation-management"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/reputation-management"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/reputation-management"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/reputation-management"/>
   </url>
   <url>
@@ -631,6 +770,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/shopify-ecommerce-automation"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/shopify-ecommerce-automation"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/shopify-ecommerce-automation"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/shopify-ecommerce-automation"/>
   </url>
   <url>
@@ -639,11 +779,12 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/website-development"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/website-development"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/services/website-development"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/services/website-development"/>
   </url>
   <url>
     <loc>https://webimot.com/tr/sia-ahmadi</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/sia-ahmadi"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/sia-ahmadi"/>
@@ -654,18 +795,20 @@
   </url>
   <url>
     <loc>https://webimot.com/tr/small-business</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/small-business"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/small-business"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/small-business"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/small-business"/>
   </url>
   <url>
     <loc>https://webimot.com/tr/systems</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/systems"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/systems"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/systems"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/systems"/>
   </url>
 </urlset>

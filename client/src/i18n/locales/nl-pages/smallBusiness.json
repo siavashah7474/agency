@@ -1,0 +1,171 @@
+{
+  "smallBusinessPage": {
+    "breadcrumb": "Kleine bedrijven",
+    "audience": {
+      "name": "Kleine & lokale bedrijven",
+      "tagline": "Draai op AI zonder extra personeel aan te nemen.",
+      "description": "Dienstverleners die draaien op telefoontjes, berichten, e-mail en spreadsheets: makelaarskantoren, installatie- en klusbedrijven, salons, zakelijke dienstverleners en winkels.",
+      "examples": [
+        "Makelaarskantoren",
+        "Installatie- en klusbedrijven",
+        "Salons en studio's",
+        "Zakelijke dienstverlening"
+      ]
+    },
+    "hero": {
+      "title": "AI-automatiserings\u00adsystemen voor kleine en lokale bedrijven.",
+      "ctaPrimary": "Vraag uw gratis AI-audit aan",
+      "ctaSecondary": "Bekijk de vier systemen",
+      "stats": [
+        {
+          "value": "24/7",
+          "label": "Ook 's avonds en in het weekend"
+        },
+        {
+          "value": "3 dagen",
+          "label": "Tot uw gratis AI-audit"
+        },
+        {
+          "value": "4",
+          "label": "Systemen, één voor één toegevoegd"
+        },
+        {
+          "value": "Elke week",
+          "label": "Een rapport dat voor u wordt geschreven"
+        }
+      ]
+    },
+    "challenges": {
+      "eyebrow": "Wat er nu misgaat",
+      "title": "Waar kleine bedrijven tijd en klanten verliezen",
+      "lead": "U concurreert met bedrijven die tien keer zoveel personeel hebben. Het verschil zit niet in talent, maar in het aantal uren in een dag.",
+      "items": [
+        "U kunt de telefoon, WhatsApp en de website niet dag en nacht beantwoorden, dus aanvragen van 's avonds en uit het weekend wachten tot maandag.",
+        "Telefoontjes die u mist terwijl u met een klant bezig bent of op een klus zit, gaan naar wie daarna wel opneemt.",
+        "Leads koelen af omdat niemand tijd heeft om een tweede en derde keer op te volgen.",
+        "Administratie kost elke week uren: herinneringen, facturen, gegevensinvoer, rapporten.",
+        "Er is geen duidelijk beeld van wat werkt in sales en marketing, dus beslissingen worden op gevoel genomen."
+      ]
+    },
+    "systems": {
+      "capture": {
+        "name": "Capture-systeem",
+        "productLabel": "WhatsApp · Sms · Webchat · Google Bedrijfsprofiel",
+        "about": "Over het Capture-systeem"
+      },
+      "convert": {
+        "name": "Follow-upsysteem",
+        "productLabel": "Follow-upreeksen · Leadreactivatie",
+        "about": "Over het Follow-upsysteem"
+      },
+      "operate": {
+        "name": "Operations-systeem",
+        "productLabel": "Documentverwerking · AI-agents voor dagelijkse taken",
+        "about": "Over het Operations-systeem"
+      },
+      "measure": {
+        "name": "Rapportagesysteem",
+        "productLabel": "Wekelijks rapport",
+        "about": "Over het Rapportagesysteem"
+      }
+    },
+    "ladder": {
+      "eyebrow": "Hoe het werkt",
+      "title": "De vier systemen, toegepast op een klein bedrijf",
+      "lead": "Begin met het systeem dat u de meeste tijd bespaart. Voeg het volgende toe zodra het draait.",
+      "items": {
+        "capture": {
+          "title": "Elk telefoontje, elke sms en elk bericht meteen beantwoord, ook 's avonds en in het weekend.",
+          "detail": "Een AI-assistent op uw WhatsApp- of sms-nummer en in de chat op uw website beantwoordt vragen, stuurt bellers die u heeft gemist een sms terug, stelt de kwalificatievragen die u zelf zou stellen en zet het gesprek, de klus of de bezichtiging rechtstreeks in uw agenda."
+        },
+        "convert": {
+          "title": "Opvolging van de leads die niet reageerden, en reactivering van de leads die u al heeft.",
+          "detail": "Opvolging in meerdere stappen via WhatsApp, e-mail en sms tot de lead reageert of zich afmeldt. Oude contacten in uw CRM of inbox krijgen een persoonlijk reactiveringsbericht, en wie reageert wordt aan u overgedragen."
+        },
+        "operate": {
+          "title": "Facturen, intakeformulieren en gegevensinvoer afgehandeld door AI-agents in plaats van uw team.",
+          "detail": "Binnenkomende documenten worden gelezen, de gegevens gaan naar uw boekhouding, CRM of spreadsheet en de routineherinneringen die uw team nu met de hand verstuurt, gaan automatisch de deur uit. U controleert alleen wat is gemarkeerd."
+        },
+        "measure": {
+          "title": "Eén weekrapport over leads, sales en teamprestaties in plaats van vijf dashboards.",
+          "detail": "Elke maandagochtend: aanvragen per kanaal, reactietijden, conversie en wat er deze week beter moet. Opgehaald uit uw tools en geschreven in begrijpelijke taal."
+        }
+      }
+    },
+    "examples": {
+      "eyebrow": "Voorbeelden",
+      "title": "Hoe het er in uw bedrijf uitziet",
+      "lead": "Dezelfde vier systemen, voor elk soort bedrijf anders ingericht.",
+      "items": [
+        {
+          "name": "Makelaarskantoren",
+          "tagline": "Geef elke koper en verkoper antwoord terwijl ze nog aan het zoeken zijn.",
+          "automations": [
+            "Aanvragen via de website, advertenties en WhatsApp meteen beantwoord, kopers gevraagd naar budget en termijn, bezichtigingen in de agenda van de makelaar gezet",
+            "Opvolging gedurende de maanden die een verkoop duurt, plus een nieuw bericht aan kopers en verkopers die niets meer lieten horen",
+            "Wekelijks rapport over welke woningen, advertenties en kanalen leads opleveren"
+          ]
+        },
+        {
+          "name": "Installatie- en klusbedrijven",
+          "tagline": "Verlies geen klussen meer door gemiste telefoontjes.",
+          "automations": [
+            "Bellers die u mist terwijl u op een klus zit krijgen een sms terug, de details van de klus worden genoteerd en het bezoek wordt ingepland",
+            "Opvolging van offertes, afspraakherinneringen en reviewverzoeken automatisch verstuurd",
+            "Wekelijks overzicht van aanvragen, geboekte klussen en het kanaal waar elke aanvraag vandaan kwam"
+          ]
+        },
+        {
+          "name": "Salons en studio's",
+          "tagline": "Houd de agenda vol zonder tijdens een afspraak de telefoon op te nemen.",
+          "automations": [
+            "Vragen over afspraken beantwoord via WhatsApp, sms en webchat terwijl u met een klant bezig bent",
+            "Herinneringen vóór afspraken en een bericht aan klanten die al een tijd niet zijn geweest",
+            "Uw Google Bedrijfsprofiel blijft actueel, en reviews en berichten krijgen een antwoord"
+          ]
+        },
+        {
+          "name": "Zakelijke dienstverlening",
+          "tagline": "Minder administratie, en elke aanvraag opgevolgd.",
+          "automations": [
+            "Contracten, facturen en intakeformulieren gelezen door AI, de gegevens ingevoerd in uw CRM, ontbrekende onderdelen gemarkeerd",
+            "Nieuwe aanvragen beantwoord, de juiste vragen gesteld en doorgezet naar de juiste persoon",
+            "Opvolging van elke prospect die na het eerste gesprek niet verderging"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "badge": "FAQ",
+      "title": "Vragen die kleine bedrijven ons stellen"
+    },
+    "faqs": [
+      {
+        "question": "Wij zijn een klein team. Is dit niet bedoeld voor grotere bedrijven?",
+        "answer": "Het is gebouwd voor kleine teams die draaien op telefoontjes, berichten, e-mail en spreadsheets. U kunt beginnen met één systeem, het Capture-systeem, en het volgende toevoegen zodra het draait. Een IT-afdeling is niet nodig."
+      },
+      {
+        "question": "Met welke tools kan het koppelen?",
+        "answer": "WhatsApp Business, uw sms-nummer, de chat en formulieren op uw website, Google Bedrijfsprofiel, leads uit Meta en Google Ads, Google- of Outlook-agenda's, gangbare CRM's (HubSpot, Pipedrive, Zoho en andere), Shopify, Google Sheets, boekhoudtools en e-mail. Gebruikt u iets ongebruikelijks, dan bekijken we tijdens de audit hoe we het kunnen koppelen."
+      },
+      {
+        "question": "Wat gebeurt er als de AI iets niet kan beantwoorden?",
+        "answer": "De AI draagt het gesprek over aan een medewerker van uw team, met een samenvatting van wat er is gezegd, en laat de klant weten dat iemand contact opneemt. U kunt elk gesprek op elk moment overnemen."
+      },
+      {
+        "question": "Hoe snel staat het live en wat kost het?",
+        "answer": "De gratis AI-audit duurt 3 dagen. Hoe lang de bouw duurt, hangt af van wat de audit oplevert; u ontvangt de planning samen met de offerte. De prijs krijgt u in een offerte na de audit en omvat alleen de systemen die u tijd zouden besparen. Zo ziet u de volledige kosten voordat u beslist."
+      }
+    ],
+    "cta": {
+      "title": "Ontdek wat u als eerste kunt automatiseren",
+      "text": "Binnen 3 dagen stuurt onze oprichter u een schriftelijk overzicht van de 5 belangrijkste automatiseringskansen in uw bedrijf, met een plan en een offerte. Geen kosten, geen verplichtingen.",
+      "points": [
+        "Gratis audit, geen creditcard",
+        "Uitgevoerd door de oprichter, niet door een salesteam",
+        "Wat wij bouwen, is van u"
+      ],
+      "button": "Vraag mijn gratis AI-audit aan"
+    }
+  }
+}

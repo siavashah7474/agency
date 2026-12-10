@@ -30,6 +30,9 @@ export default function Navigation() {
   const dir = useDir();
 
   const currentLang = LANGUAGES.find((l) => l.code === i18n.language) ?? LANGUAGES[0];
+  // Menu labels are longer in the translated languages. Between 1024 and 1280px the desktop row only fits
+  // if it is tightened: the Home link is dropped (the logo links home) and the language shows as its code.
+  const compact = i18n.language !== "en";
 
   // Each language has its own URLs (/tr/clinics). Go to this page in the chosen language, or
   // to that language's home page when this page only exists in English.
@@ -132,7 +135,7 @@ export default function Navigation() {
                     href={link.href}
                     data-testid={`link-nav-${link.href.replace("/", "") || "home"}`}
                     aria-current={active ? "page" : undefined}
-                    className={`relative inline-flex min-h-10 items-center whitespace-nowrap rounded-md px-2 xl:px-3 text-sm font-medium transition-colors ${focusRing} ${
+                    className={`relative ${compact && link.href === "/" ? "hidden xl:inline-flex" : "inline-flex"} min-h-10 items-center whitespace-nowrap rounded-md ${compact ? "px-1.5" : "px-2"} xl:px-3 text-sm font-medium transition-colors ${focusRing} ${
                       active ? "text-slate-900" : "text-slate-600 hover:text-slate-900"
                     } after:absolute after:inset-x-3 after:-bottom-[1px] after:h-0.5 after:rounded-full after:bg-secondary after:transition-opacity ${
                       active ? "after:opacity-100" : "after:opacity-0"
@@ -152,7 +155,12 @@ export default function Navigation() {
                   className={`inline-flex min-h-10 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 ${focusRing}`}
                   aria-label={t("shell.nav.changeLanguage", "Change language")} aria-haspopup="listbox" aria-expanded={langMenuOpen}
                 >
-                  <Globe className="h-4 w-4" aria-hidden="true" /><span>{currentLang.label}</span>
+                  <Globe className="h-4 w-4" aria-hidden="true" />
+                  {compact ? (
+                    <><span className="hidden xl:inline">{currentLang.label}</span><span className="uppercase xl:hidden">{currentLang.code}</span></>
+                  ) : (
+                    <span>{currentLang.label}</span>
+                  )}
                   <ChevronDown className={`h-3.5 w-3.5 transition-transform ${langMenuOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                 </button>
                 {langMenuOpen && (

@@ -1,0 +1,241 @@
+{
+  "adsPage": {
+    "breadcrumbSystems": "Systemen",
+    "switcherLabel": "Betaalde advertentiediensten",
+    "cta": {
+      "book": "Vraag uw gratis AI-audit aan",
+      "whatsapp": "Chat op WhatsApp"
+    },
+    "hero": {
+      "checks": [
+        "Gratis AI-audit in 3 dagen",
+        "Uitgevoerd door onze oprichter, niet door een salesteam",
+        "Uw eigen advertentieaccount",
+        "Wekelijks rapport in begrijpelijke taal"
+      ]
+    },
+    "caseBox": {
+      "label": "Advertentiecampagnes van onze oprichter",
+      "desc": "Uit het werkverleden van onze oprichter, Sia Ahmadi: {{platform}}-campagnes die hij voor deze privéklinieken heeft opgezet en beheerd. Ook uw campagnes beheert hij zelf."
+    },
+    "problemsSection": {
+      "eyebrow": "Waar het advertentiebudget blijft",
+      "title": "Waarom de meeste {{platform}}-advertenties geen klanten opleveren",
+      "lead": "De advertenties zijn zelden het enige probleem. Het budget lekt weg tussen de klik en de boeking."
+    },
+    "funnelSection": {
+      "eyebrow": "Het verschil",
+      "title": "Advertenties en het antwoord, beheerd als één systeem",
+      "lead": "De meeste bureaus stoppen bij de lead. Wij koppelen de campagne aan het Capture-systeem, zodat wie om middernacht klikt meteen antwoord krijgt en het advertentieplatform leert van geboekte afspraken en klussen, niet van klikken.",
+      "optional": "Het Capture-systeem is optioneel. Advertentiebeheer werkt ook op zichzelf.",
+      "optionalLink": "Bekijk het Capture-systeem"
+    },
+    "funnel": [
+      {
+        "title": "De advertentie",
+        "desc": "Getoond aan mensen in uw regio die waarschijnlijk nodig hebben wat u aanbiedt."
+      },
+      {
+        "title": "De aanvraag",
+        "desc": "Een leadformulier, een telefoontje, uw website of een klik die WhatsApp opent."
+      },
+      {
+        "title": "Meteen beantwoord",
+        "desc": "Het Capture-systeem antwoordt via WhatsApp, sms of de chat op uw website, dag en nacht, en stuurt een sms terug na een gemiste oproep."
+      },
+      {
+        "title": "Gekwalificeerd",
+        "desc": "Het stelt de vragen die u zelf zou stellen. Uw team kan elk gesprek overnemen."
+      },
+      {
+        "title": "Geboekt",
+        "desc": "De afspraak of klus komt in uw agenda en wordt teruggemeld aan het advertentieplatform."
+      }
+    ],
+    "included": {
+      "eyebrow": "Wat is inbegrepen",
+      "title": "Beheer van {{platform}} Ads, volledig voor u gedaan"
+    },
+    "methodSection": {
+      "eyebrow": "Hoe wij werken",
+      "title": "Onderzoeken, targeten en dan converteren",
+      "step": "STAP 0{{n}}"
+    },
+    "faqSection": {
+      "badge": "FAQ",
+      "title": "Vragen over {{platform}} Ads",
+      "otherQ": "Adverteert u ook op {{platform}}?",
+      "otherLink": "Bekijk het beheer van {{platform}} Ads"
+    },
+    "finalCta": {
+      "title": "Begin uw {{platform}}-advertenties met een gratis AI-audit",
+      "lead": "Binnen 3 dagen bekijkt onze oprichter, Sia Ahmadi, hoe uw telefoontjes, berichten en opvolging nu verlopen en stuurt hij u een schriftelijk overzicht van uw 5 belangrijkste automatiseringskansen, met een plan en een offerte. Laat weten dat u advertenties wilt, dan staan die ook in de offerte. Geen creditcard, geen verplichtingen."
+    },
+    "faqs": [
+      {
+        "question": "Wat kost het?",
+        "answer": "Er zijn twee onderdelen. Het advertentiebudget is van u: u betaalt het rechtstreeks aan {{platform}}, zodat alles naar de campagnes gaat. Onze vergoeding voor het beheer van de campagnes krijgt u in een offerte na de gratis AI-audit, samen met alleen de systemen waarvan de audit laat zien dat ze u tijd zouden besparen. U ziet de volledige offerte voordat u beslist, en u bent niet verplicht om verder te gaan."
+      },
+      {
+        "question": "Van wie is het advertentieaccount?",
+        "answer": "Van u. De campagnes draaien in uw eigen advertentieaccount, met uw betaalmethode, en wij werken daarin als partner. Stopt u ooit met ons, dan blijven het account, de doelgroepen en alle gegevens van u."
+      },
+      {
+        "question": "Wie beheert de campagnes?",
+        "answer": "Sia Ahmadi, de oprichter van Webimot. Hij doet de audit, richt de tracking in, bouwt de campagnes en blijft na de livegang uw aanspreekpunt. U heeft dus te maken met één persoon die uw bedrijf kent."
+      },
+      {
+        "question": "Hoe lang duurt het voordat we resultaat zien?",
+        "answer": "De planning voor de livegang ontvangt u bij de offerte en hangt af van wat de audit oplevert, bijvoorbeeld of de tracking al is ingericht. Na de livegang heeft het platform een leerfase nodig om gegevens te verzamelen, en daarna worden de campagnes beter door te testen. Wij beloven geen kosten per lead of een aantal boekingen. De resultaten hangen af van uw regio, uw aanbod en uw budget."
+      },
+      {
+        "question": "Beantwoorden jullie de leads die de advertenties opleveren?",
+        "answer": "Ja, wanneer de campagnes zijn gekoppeld aan het Capture-systeem. Nieuwe leads krijgen meteen antwoord, dag en nacht, via WhatsApp, sms of de chat op uw website, en bellers die u mist krijgen een sms terug. De AI stelt de kwalificatievragen die u zelf zou stellen en zet de afspraak in uw agenda, en uw team kan elk gesprek overnemen. Voor zorgpraktijken regelt de AI de afspraken en de routinevragen; alles wat medisch is, gaat naar uw medewerkers. Het Capture-systeem is optioneel, maar hier gaat vaak advertentiebudget verloren: een lead die op antwoord wacht, neemt al snel contact op met een ander bedrijf."
+      },
+      {
+        "question": "Kunnen jullie targeten op mijn regio en op meer dan één taal?",
+        "answer": "Ja. Campagnes worden gericht op het gebied waar u werkt: een straal rond uw adres, een stad of een lijst met postcodes. Advertenties kunnen in meer dan één taal draaien waar uw klanten dat nodig hebben, en het Capture-systeem kan in meer dan 40 talen antwoorden."
+      }
+    ],
+    "meta-ads": {
+      "eyebrow": "Meta Ads · Facebook & Instagram",
+      "headline": "Facebook- en Instagram-advertenties die uw agenda vullen, niet alleen uw inbox.",
+      "lead": "Campagnes op Facebook en Instagram voor kleine bedrijven, zorgpraktijken, makelaarskantoren en lokale bedrijven, beheerd in uw eigen advertentieaccount. Elke nieuwe lead krijgt meteen antwoord, en wij meten op geboekte afspraken en klussen, niet op klikken.",
+      "problems": [
+        "Om 23:00 uur komt er een leadformulier binnen en niemand reageert tot de volgende dag. Dan heeft de persoon al contact opgenomen met een ander bedrijf.",
+        "De campagne is geoptimaliseerd voor goedkope leads, dus de inbox loopt vol met mensen die nooit van plan waren te boeken.",
+        "Advertenties bereiken mensen ver buiten het gebied waar u werkt, en het budget gaat op aan klikken die nooit klant kunnen worden.",
+        "Niemand kan zeggen welke campagne een geboekte afspraak of klus heeft opgeleverd, dus het budget gaat naar wat per lead het goedkoopst lijkt."
+      ],
+      "deliverables": [
+        {
+          "title": "Strategie en doelgroeponderzoek",
+          "desc": "Uw diensten, uw regio en uw beste klanten vertaald naar een campagneplan: welke doelgroepen, welk aanbod, hoe het budget wordt verdeeld."
+        },
+        {
+          "title": "Creatives en teksten",
+          "desc": "Beeld- en videoadvertenties en teksten, geschreven voor uw bedrijf en uw regio, binnen het advertentiebeleid van Meta."
+        },
+        {
+          "title": "Leadformulieren en click-to-WhatsApp",
+          "desc": "Instant-formulieren met kwalificatievragen, of advertenties die rechtstreeks een WhatsApp-chat met uw bedrijf openen."
+        },
+        {
+          "title": "Tracking tot aan de boeking",
+          "desc": "Meta Pixel, Conversions API en CRM-events, zodat het platform leert van geboekte afspraken en klussen, niet alleen van ingevulde formulieren."
+        },
+        {
+          "title": "Testen en optimaliseren",
+          "desc": "Elke week tests met creatives, doelgroepen en aanbod; het budget gaat naar wat boekingen oplevert."
+        },
+        {
+          "title": "Wekelijks rapport",
+          "desc": "Uitgaven, leads, gekwalificeerde leads en boekingen per campagne, in begrijpelijke taal."
+        }
+      ],
+      "method": [
+        {
+          "label": "Onderzoeken",
+          "points": [
+            "Advertenties van concurrenten in de Meta-advertentie\u00adbibliotheek",
+            "Wat uw beste klanten gemeen hebben",
+            "Formaten en invalshoeken die bedrijven zoals het uwe gebruiken",
+            "Uw aanbod vergeleken met dat van anderen in uw regio"
+          ]
+        },
+        {
+          "label": "Targeten",
+          "points": [
+            "Lokale targeting: straal, stad of postcode",
+            "Lookalike-doelgroepen op basis van uw echte klanten",
+            "Retargeting van website- en Instagram-bezoekers",
+            "Advertenties in meer dan één taal waar uw klanten dat nodig hebben"
+          ]
+        },
+        {
+          "label": "Converteren",
+          "points": [
+            "Leadformulieren met kwalificatievragen",
+            "Nieuwe leads meteen beantwoord, dag en nacht",
+            "Conversie-events teruggestuurd naar Meta",
+            "Maandelijks nieuwe creatives tegen advertentiemoeheid"
+          ]
+        }
+      ],
+      "policy": {
+        "title": "Voor zorgpraktijken: geschreven binnen de regels van Meta voor zorgadvertenties",
+        "desc": "Meta beperkt advertenties die suggereren dat de adverteerder iets weet over iemands gezondheid, en stelt grenzen aan voor-en-na-beelden en bepaalde claims bij cosmetische en medische behandelingen. Voor tandheelkundige, medische en esthetische klanten schrijven en ontwerpen wij vanaf het begin binnen die regels. Dat verkleint de kans op afgekeurde advertenties of een beperkt account."
+      }
+    },
+    "google-ads": {
+      "eyebrow": "Google Ads · Zoekcampagnes",
+      "headline": "Google Ads voor mensen die al zoeken naar wat u aanbiedt.",
+      "lead": "Zoekcampagnes voor kleine bedrijven, zorgpraktijken, makelaarskantoren en lokale bedrijven. Ze richten zich op koopintentie, zoals \"loodgieter spoed in de buurt\" of \"tandarts die nieuwe patiënten aanneemt\", draaien in uw eigen advertentieaccount en worden gevolgd tot aan de geboekte afspraak of klus.",
+      "problems": [
+        "Brede zoekwoorden geven het budget uit aan studenten, werkzoekenden en mensen die gratis informatie zoeken.",
+        "Advertenties worden getoond aan mensen ver buiten het gebied waar u werkt, en de klik is weggegooid geld.",
+        "De conversietracking telt paginaweergaven of klikken op knoppen, dus Google optimaliseert voor het verkeerde doel.",
+        "De advertentie werkt en de telefoon gaat terwijl u met een klant bezig bent. Niemand belt terug, en de klik is toch betaald."
+      ],
+      "deliverables": [
+        {
+          "title": "Zoekwoord- en regio-onderzoek",
+          "desc": "Zoektermen met koopintentie voor elke dienst en regio, plus een lijst met uitsluitingszoekwoorden die verspilde klikken vanaf de eerste dag tegenhoudt."
+        },
+        {
+          "title": "Campagnestructuur",
+          "desc": "Campagnes opgesplitst per dienst en regio, zodat u ziet wat elke campagne kost en aan boekingen oplevert."
+        },
+        {
+          "title": "Advertentieteksten voor elke dienst",
+          "desc": "Responsieve zoekadvertenties en assets, per dienst geschreven en getoetst aan het advertentiebeleid van Google."
+        },
+        {
+          "title": "Aanbevelingen voor landingspagina's",
+          "desc": "Wat elke landingspagina nodig heeft om te converteren: een duidelijk aanbod, vertrouwenssignalen, bel- en WhatsApp-knoppen, laadsnelheid."
+        },
+        {
+          "title": "Tracking tot aan de boeking",
+          "desc": "Google Ads-conversies, GA4, oproeptracking en import van offline conversies uit uw CRM, zodat het biedsysteem leert van boekingen."
+        },
+        {
+          "title": "Wekelijks rapport",
+          "desc": "Uitgaven, klikken, leads en boekingen per campagne, plus de zoektermen die we hebben toegevoegd of uitgesloten."
+        }
+      ],
+      "method": [
+        {
+          "label": "Onderzoeken",
+          "points": [
+            "Zoekintentie in kaart: koper of kijker",
+            "Advertenties en landingspagina's van concurrenten",
+            "Zoekvolume in uw regio",
+            "Uitsluitings\u00adzoekwoorden vóór de livegang"
+          ]
+        },
+        {
+          "label": "Targeten",
+          "points": [
+            "Zoekopdrachten met hoge intentie, per dienst en \"in de buurt\"",
+            "Locatietargeting: straal, stad of postcode",
+            "Bodaanpassingen per apparaat en tijdstip",
+            "Remarketing naar eerdere bezoekers"
+          ]
+        },
+        {
+          "label": "Converteren",
+          "points": [
+            "Advertentieteksten getest voor elke dienst",
+            "Landingspagina's gecontroleerd vóór de livegang",
+            "Oproep- en WhatsApp-tracking per campagne",
+            "Bieden op geboekte afspraken en klussen, niet op klikken"
+          ]
+        }
+      ],
+      "policy": {
+        "title": "Voor zorgpraktijken: getoetst aan het zorgbeleid van Google",
+        "desc": "Google beperkt sommige advertenties voor zorg en geneesmiddelen per land en per behandeling, en eist juiste claims en landingspagina's. Voor tandheelkundige, medische en esthetische klanten controleren wij vóór de livegang welke regels gelden. Dat verkleint de kans op afgekeurde advertenties."
+      }
+    }
+  }
+}

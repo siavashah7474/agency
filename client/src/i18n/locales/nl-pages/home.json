@@ -183,6 +183,17 @@
           "Sales en patiëntaanvragen",
           "Social media"
         ]
+      },
+      "gloe-zeitz-ai-platform": {
+        "summary": "Eenjarig project aan de Rotterdam Business School: een AI-platform voor een voedselimporteur, getest door het bedrijf.",
+        "workDone": [
+          "Onderzoek en aanbeveling",
+          "Prototype van het AI-platform",
+          "Marktinformatie",
+          "Workflowautomatisering",
+          "Kennisbank van het bedrijf",
+          "Testen met het bedrijf"
+        ]
       }
     }
   }

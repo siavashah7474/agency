@@ -46,6 +46,8 @@
       "tryAgain": "Opnieuw proberen",
       "goHome": "Naar de homepage"
     },
-    "close": "Sluiten"
+    "close": "Sluiten",
+    "whatsappFab": "Chat met ons op WhatsApp",
+    "toastRegion": "Meldingen ({hotkey})"
   }
 }

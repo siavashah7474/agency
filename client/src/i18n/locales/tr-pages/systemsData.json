@@ -38,7 +38,7 @@
       "convert": {
         "name": "Takip sistemi",
         "productLabel": "Takip mesaj dizileri · Eski adayları yeniden kazanma",
-        "headline": "Sessizleşen potansiyel müşteriler, randevu alana ya da vazgeçene kadar otomatik olarak takip edilir.",
+        "headline": "Sessizleşen potansiyel müşteriler, randevu alana ya da listeden çıkana kadar otomatik olarak takip edilir.",
         "replaces": "Soğuyan potansiyel müşteriler",
         "description": "Yeni potansiyel müşteriler için WhatsApp, e-posta ve SMS üzerinden çok adımlı takip; ayrıca CRM'inizde veya gelen kutunuzda bulunan eski kişiler için yeniden aktivasyon kampanyaları. Biri yanıt verdiği ya da randevu aldığı anda durur.",
         "outcomes": [
@@ -133,7 +133,7 @@
         "examples": [
           "Emlak ofisleri",
           "Ev hizmetleri",
-          "Kuaför ve güzellik salonları",
+          "Kuaför, güzellik salonu ve stüdyolar",
           "Profesyonel hizmetler"
         ]
       }
@@ -175,7 +175,7 @@
         "description": "Açamadığınız aramalara mesajla dönülür, sorular yanıtlanır ve siz sahada çalışırken işler takvime alınır.",
         "examples": [
           "Ev hizmetleri",
-          "Kuaför ve güzellik salonları",
+          "Kuaför, güzellik salonu ve stüdyolar",
           "Oto tamir",
           "Restoranlar"
         ]

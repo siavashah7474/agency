@@ -121,7 +121,7 @@
           "desc": "Her lansmanda canlıya geçiş desteği ve devir eğitimi vardır; hiçbir şey tahmine kalmaz."
         }
       ],
-      "cta": "Ücretsiz yapay zekâ analizimi alın"
+      "cta": "Ücretsiz yapay zekâ analizimi istiyorum"
     },
     "founder": {
       "imageAlt": "Webimot Agency kurucusu Sia Ahmadi"
@@ -182,6 +182,17 @@
           "Web sitesi ve SEO",
           "Satış ve hasta talepleri",
           "Sosyal medya"
+        ]
+      },
+      "gloe-zeitz-ai-platform": {
+        "summary": "Rotterdam Business School'da bir yıllık proje: bir gıda ithalatçısı için yapay zekâ platformu; şirket tarafından test edildi.",
+        "workDone": [
+          "Araştırma ve öneri",
+          "Yapay zekâ platformu prototipi",
+          "Pazar istihbaratı",
+          "İş akışı otomasyonu",
+          "Şirket bilgi tabanı",
+          "Şirketle birlikte test"
         ]
       }
     }
