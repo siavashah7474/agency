@@ -7,6 +7,11 @@
     "chaptersAria": "Pasos de este vídeo",
     "replay": "Ver de nuevo",
     "englishNote": "Los vídeos están en inglés.",
+    "founder": {
+      "caption": "Conoce a Sia: la historia detrás de Webimot, de Irán y Turquía a Ámsterdam.",
+      "aria": "Conoce a Sia: la historia detrás de Webimot",
+      "englishNote": "El vídeo está en inglés."
+    },
     "videos": {
       "reputation": {
         "tab": "Gestión de reseñas",
