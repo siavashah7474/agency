@@ -1,0 +1,41 @@
+{
+  "homeVideos": {
+    "eyebrow": "Míralo en acción",
+    "title": "Lo que construye Webimot, en menos de un minuto",
+    "lead": "Dos recorridos cortos. Elige uno y haz clic en un paso para ir directamente a él.",
+    "tablistAria": "Vídeos de producto",
+    "chaptersAria": "Pasos de este vídeo",
+    "replay": "Ver de nuevo",
+    "englishNote": "Los vídeos están en inglés.",
+    "videos": {
+      "reputation": {
+        "tab": "Gestión de reseñas",
+        "description": "Todas las reseñas en una sola bandeja, respuestas redactadas por IA que tú apruebas, un caso para cada problema y solicitudes de reseña enviadas igual a cada cliente.",
+        "note": "Las pantallas muestran una demo con datos de ejemplo.",
+        "endTitle": "Tu reputación, en piloto automático.",
+        "secondary": "Sobre la gestión de reseñas",
+        "chapters": [
+          { "title": "Bandeja", "text": "Todas las reseñas en una cola, ordenadas por urgencia" },
+          { "title": "Respuesta", "text": "La IA redacta la respuesta con tu tono y tú la apruebas" },
+          { "title": "Caso", "text": "Un responsable y una fecha límite hasta que se resuelve" },
+          { "title": "Invitación", "text": "Cada cliente elegible recibe la misma petición" },
+          { "title": "Mejora", "text": "Un resumen semanal de lo que hay que mejorar" }
+        ]
+      },
+      "agents": {
+        "tab": "Agentes de IA para el trabajo diario",
+        "description": "Un agente de IA se ocupa de facturas, recordatorios de pago, incorporaciones y tareas atrasadas dentro de las herramientas que ya usas, y deja las decisiones a tu equipo.",
+        "note": "Las pantallas son un ejemplo ilustrativo.",
+        "endTitle": "Sistemas de automatización con IA que hacen tu trabajo diario.",
+        "secondary": "Ver todos los servicios",
+        "chapters": [
+          { "title": "Factura", "text": "Lee la factura e introduce los datos" },
+          { "title": "Recordatorio", "text": "Envía el recordatorio de pago y planifica el seguimiento" },
+          { "title": "Incorporación", "text": "Completa la lista de tareas de una nueva persona del equipo" },
+          { "title": "Retraso", "text": "Avisa al responsable adecuado cuando una tarea se retrasa" },
+          { "title": "Aprobación", "text": "Las decisiones esperan a tu equipo" }
+        ]
+      }
+    }
+  }
+}
