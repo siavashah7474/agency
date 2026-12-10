@@ -18,7 +18,25 @@
     "/services/shopify-ecommerce-automation",
     "/products/whatsapp-ai"
   ],
-  "nl": ["/", "/about", "/sia-ahmadi", "/products/whatsapp-ai"],
+  "nl": [
+    "/",
+    "/about",
+    "/sia-ahmadi",
+    "/systems",
+    "/clinics",
+    "/small-business",
+    "/contact",
+    "/services/meta-ads",
+    "/services/google-ads",
+    "/services/ai-ops-autopilot",
+    "/services/website-development",
+    "/services/content-creation",
+    "/services/branding",
+    "/services/funnel-automation",
+    "/services/reputation-management",
+    "/services/shopify-ecommerce-automation",
+    "/products/whatsapp-ai"
+  ],
   "es": ["/", "/about", "/sia-ahmadi", "/products/whatsapp-ai"],
   "ar": ["/", "/about", "/sia-ahmadi", "/products/whatsapp-ai"]
 }

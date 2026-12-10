@@ -52,11 +52,11 @@
     "skipToWhatsapp": "Of stuur ons nu een WhatsApp-bericht",
     "privacy": "We gebruiken uw gegevens alleen om op deze aanvraag te reageren.",
     "general": {
-      "subtitle": "Webimot-assistent · Vraag je gratis AI-audit aan",
-      "welcome": "Hoi, ik ben Aria. Beantwoord drie korte vragen en vraag je gratis AI-audit aan. Sia, onze oprichter, voert de audit zelf uit.",
+      "subtitle": "Webimot-assistent · Vraag uw gratis AI-audit aan",
+      "welcome": "Hallo, ik ben Aria. Beantwoord drie korte vragen en vraag uw gratis AI-audit aan. Sia, onze oprichter, voert de audit zelf uit.",
       "questions": [
         {
-          "text": "Wat voor bedrijf run je?",
+          "text": "Wat voor bedrijf heeft u?",
           "options": [
             "Kliniek of zorg",
             "Vastgoed",
@@ -66,7 +66,7 @@
           ]
         },
         {
-          "text": "Wat wil je het liefst oplossen?",
+          "text": "Wat wilt u het liefst oplossen?",
           "options": [
             "Trage reacties op aanvragen",
             "Geen opvolging van leads",
@@ -76,7 +76,7 @@
           ]
         },
         {
-          "text": "Hoeveel aanvragen krijg je ongeveer per maand?",
+          "text": "Hoeveel aanvragen krijgt u ongeveer per maand?",
           "options": [
             "Minder dan 50",
             "50–200",
@@ -85,7 +85,7 @@
           ]
         }
       ],
-      "askContact": "Bedankt. Waar kunnen we je bereiken? Sia laat je weten wat de volgende stappen zijn voor je gratis AI-audit.",
+      "askContact": "Dank u. Waar kunnen we u bereiken? Sia laat u weten wat de volgende stappen zijn voor uw gratis AI-audit.",
       "form": {
         "clinic": "Bedrijfsnaam",
         "submit": "Vraag mijn gratis AI-audit aan"

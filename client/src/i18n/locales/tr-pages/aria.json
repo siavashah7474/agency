@@ -13,7 +13,7 @@
           "Estetik klinik veya sağlıklı yaşam merkezi",
           "Emlak ofisi",
           "Ev hizmetleri",
-          "Kuaför veya güzellik salonu",
+          "Kuaför, güzellik salonu veya stüdyo",
           "Diğer"
         ]
       },
@@ -43,7 +43,7 @@
       "clinic": "İşletme adı",
       "email": "E-posta *",
       "phone": "WhatsApp numarası (ülke koduyla)",
-      "submit": "Ücretsiz analiz talebimi gönder"
+      "submit": "Ücretsiz yapay zekâ analizi talebimi gönder"
     },
     "error": "Talebiniz iletilemedi. Lütfen tekrar deneyin veya bize WhatsApp'tan yazın.",
     "sent": "Teşekkürler, bilgilerinizi aldık. Sia, ücretsiz yapay zekâ analiziniz için size e-posta gönderecek. Daha hızlı yanıt ister misiniz? WhatsApp'tan devam edin.",
@@ -88,7 +88,7 @@
       "askContact": "Teşekkürler. Size nereden ulaşalım? Sia, ücretsiz yapay zekâ analiziniz için sonraki adımlarla size dönüş yapar.",
       "form": {
         "clinic": "İşletme adı",
-        "submit": "Ücretsiz analiz talebimi gönder"
+        "submit": "Ücretsiz yapay zekâ analizi talebimi gönder"
       }
     }
   }

@@ -4,7 +4,7 @@
     "services": "Diensten",
     "aiSolutions": "AI Oplossingen",
     "solutions": "Oplossingen",
-    "work": "Cases",
+    "work": "Werk",
     "about": "Over ons",
     "clients": "Klanten",
     "blog": "Blog",
@@ -45,7 +45,7 @@
   },
   "home": {
     "trustBadge": "AI-automatisering voor kleine en lokale bedrijven",
-    "heroTitle1": "AI-automatiseringssystemen",
+    "heroTitle1": "AI-automatiserings\u00adsystemen",
     "heroTitle2": "die uw dagelijkse werk draaiend houden.",
     "heroSubtitle": "Voor <strong>kleine en lokale bedrijven</strong>, <strong>zorgpraktijken</strong> en <strong>makelaarskantoren</strong>: elk telefoontje en elk bericht beantwoord, elke follow-up verstuurd en het routinematige papierwerk afgehandeld, zonder extra personeel. Onze oprichter bouwt en beheert het voor u, te beginnen met een gratis audit.",
     "heroCta1": "Vraag uw gratis AI-audit aan",
@@ -100,7 +100,7 @@
       },
       {
         "question": "Werkt het voor mijn bedrijf?",
-        "answer": "Ja, als klanten u bereiken via telefoon, sms, WhatsApp, e-mail of uw website. Wij bouwen voor kleine bedrijven, zorgpraktijken zoals tandartspraktijken en medische praktijken, makelaarskantoren en lokale dienstverleners. In de zorg regelt de AI de afspraken en de routinevragen; alles wat medisch is, gaat naar uw medewerkers. De AI kan in meer dan 40 talen antwoorden, dus ook klanten die liever in een andere taal schrijven, krijgen een antwoord."
+        "answer": "Ja, als klanten u bereiken via telefoon, sms, WhatsApp, e-mail of uw website. Wij bouwen voor kleine bedrijven, zorgpraktijken zoals tandartspraktijken en medische praktijken, makelaarskantoren en lokale dienstverleners. In de zorg regelt de AI de afspraken en de routinevragen; alles wat medisch is, gaat naar uw medewerkers. De AI kan in meer dan 40 talen antwoorden, dus ook klanten die liever Spaans of een andere taal gebruiken, krijgen een antwoord."
       },
       {
         "question": "Wat kost het?",
@@ -192,7 +192,7 @@
         },
         {
           "title": "Zichtbaarheid van bedrijven",
-          "desc": "Gevonden worden waar klanten zoeken: Google, Google Bedrijfsprofiel en AI-assistenten zoals ChatGPT en Perplexity."
+          "desc": "Gevonden worden waar klanten zoeken: Google Zoeken, Google Bedrijfsprofiel en AI-assistenten zoals ChatGPT en Perplexity."
         },
         {
           "title": "AI-automatisering en digitale transformatie",
@@ -256,7 +256,7 @@
     "title": "Voordat u gaat: een gratis AI-audit",
     "desc": "Ontvang een <strong>gratis AI-audit</strong> van onze oprichter: binnen 3 dagen een schriftelijk overzicht van de 5 belangrijkste automatiseringskansen in uw bedrijf, met een plan en een offerte.",
     "cta": "Vraag mijn gratis AI-audit aan",
-    "dismiss": "Nee, bedankt",
+    "dismiss": "Nee bedankt, nu niet",
     "trust": "Geen creditcard. Geen verplichtingen."
   },
   "caseStudies": {
@@ -293,6 +293,8 @@
     "title": "Werk van onze oprichter",
     "subtitle": "Wat onze oprichter, Sia Ahmadi, heeft gebouwd voor dienstverlenende bedrijven: websites, CRM's, advertentiecampagnes en AI-automatisering.",
     "projectLabel": "Werk van onze oprichter",
-    "readMore": "Lees de projectbeschrijving"
+    "readMore": "Lees de projectbeschrijving",
+    "previous": "Vorig project",
+    "next": "Volgend project"
   }
 }

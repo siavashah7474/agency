@@ -232,20 +232,72 @@
     "lastmod": "2026-12-08"
   },
   "/nl": {
-    "hash": "cc349c7043096ff3",
-    "lastmod": "2026-12-08"
+    "hash": "cfcc5eb4d7e8854b",
+    "lastmod": "2026-12-10"
   },
   "/nl/about": {
     "hash": "1102006081d9357e",
     "lastmod": "2026-12-07"
   },
+  "/nl/clinics": {
+    "hash": "cbad668eafe53efb",
+    "lastmod": "2026-12-10"
+  },
+  "/nl/contact": {
+    "hash": "c98688caaa965301",
+    "lastmod": "2026-12-10"
+  },
   "/nl/products/whatsapp-ai": {
-    "hash": "93be616037409d4b",
-    "lastmod": "2026-12-07"
+    "hash": "7d067de66d395f0f",
+    "lastmod": "2026-12-10"
+  },
+  "/nl/services/ai-ops-autopilot": {
+    "hash": "60d55c5dabe24eb7",
+    "lastmod": "2026-12-10"
+  },
+  "/nl/services/branding": {
+    "hash": "df38532c4f46b907",
+    "lastmod": "2026-12-10"
+  },
+  "/nl/services/content-creation": {
+    "hash": "ba8f34e8bd31f2a5",
+    "lastmod": "2026-12-10"
+  },
+  "/nl/services/funnel-automation": {
+    "hash": "5e43e6f1aabec3d9",
+    "lastmod": "2026-12-10"
+  },
+  "/nl/services/google-ads": {
+    "hash": "f3c9e86b77352b61",
+    "lastmod": "2026-12-10"
+  },
+  "/nl/services/meta-ads": {
+    "hash": "36c4fdf9106c2302",
+    "lastmod": "2026-12-10"
+  },
+  "/nl/services/reputation-management": {
+    "hash": "931172677a675713",
+    "lastmod": "2026-12-10"
+  },
+  "/nl/services/shopify-ecommerce-automation": {
+    "hash": "dad7a777bdfddb06",
+    "lastmod": "2026-12-10"
+  },
+  "/nl/services/website-development": {
+    "hash": "bfe124f460e01fb3",
+    "lastmod": "2026-12-10"
   },
   "/nl/sia-ahmadi": {
-    "hash": "b07a4d7dcbfe1dfc",
-    "lastmod": "2026-12-08"
+    "hash": "6ca5d9804d2973d1",
+    "lastmod": "2026-12-10"
+  },
+  "/nl/small-business": {
+    "hash": "3a57508a55a09958",
+    "lastmod": "2026-12-10"
+  },
+  "/nl/systems": {
+    "hash": "b0be7691d9c6fcb7",
+    "lastmod": "2026-12-10"
   },
   "/privacy-policy": {
     "hash": "82c0dff15659cf39",
@@ -308,28 +360,28 @@
     "lastmod": "2026-12-07"
   },
   "/tr": {
-    "hash": "7cca10096c1a7c2f",
-    "lastmod": "2026-12-08"
+    "hash": "c6b2ea08eacdfa6f",
+    "lastmod": "2026-12-10"
   },
   "/tr/about": {
-    "hash": "566f7cd0446db8dc",
-    "lastmod": "2026-12-07"
+    "hash": "785aa4d7146bc1a8",
+    "lastmod": "2026-12-10"
   },
   "/tr/clinics": {
-    "hash": "7a52e026599e2794",
-    "lastmod": "2026-12-07"
+    "hash": "acdb8134c4881764",
+    "lastmod": "2026-12-10"
   },
   "/tr/contact": {
     "hash": "7a056e059b5ca37f",
     "lastmod": "2026-12-07"
   },
   "/tr/products/whatsapp-ai": {
-    "hash": "af201db45b20e7fb",
-    "lastmod": "2026-12-07"
+    "hash": "16c83bd5f2c18c73",
+    "lastmod": "2026-12-10"
   },
   "/tr/services/ai-ops-autopilot": {
-    "hash": "6201ba657069536a",
-    "lastmod": "2026-12-07"
+    "hash": "979d10b122440898",
+    "lastmod": "2026-12-10"
   },
   "/tr/services/branding": {
     "hash": "8ffe244cc6b895a5",
@@ -340,8 +392,8 @@
     "lastmod": "2026-12-07"
   },
   "/tr/services/funnel-automation": {
-    "hash": "d080fdabb6f67101",
-    "lastmod": "2026-12-07"
+    "hash": "47a3a5574142ea3e",
+    "lastmod": "2026-12-10"
   },
   "/tr/services/google-ads": {
     "hash": "a0e0dd26fd57a7f1",
@@ -364,15 +416,15 @@
     "lastmod": "2026-12-07"
   },
   "/tr/sia-ahmadi": {
-    "hash": "b4c1275fff0924ba",
-    "lastmod": "2026-12-08"
+    "hash": "be4137606603dda2",
+    "lastmod": "2026-12-10"
   },
   "/tr/small-business": {
-    "hash": "1444e3f90e2118e4",
-    "lastmod": "2026-12-07"
+    "hash": "22802619846dbfd7",
+    "lastmod": "2026-12-10"
   },
   "/tr/systems": {
-    "hash": "4c4c3c92f41c8ec2",
-    "lastmod": "2026-12-07"
+    "hash": "58a51587e40b853b",
+    "lastmod": "2026-12-10"
   }
 }

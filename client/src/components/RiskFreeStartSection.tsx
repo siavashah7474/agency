@@ -48,7 +48,7 @@ export default function RiskFreeStartSection() {
             <Button
               data-testid="button-risk-free-audit"
               size="lg"
-              className="rounded-full bg-slate-900 px-8 text-white hover:bg-slate-800"
+              className="rounded-full bg-slate-900 px-8 text-white hover:bg-slate-800 whitespace-normal py-2.5 text-center"
               onClick={() => openModal()}
             >
               {t("homePage.riskFree.cta", "Claim my free AI audit")} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />

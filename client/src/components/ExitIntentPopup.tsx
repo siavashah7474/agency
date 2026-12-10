@@ -103,7 +103,7 @@ export default function ExitIntentPopup() {
             <Button
               data-testid="button-exit-popup-cta"
               size="lg"
-              className="w-full"
+              className="w-full whitespace-normal py-2.5 text-center"
               onClick={() => {
                 handleClose();
                 openModal();

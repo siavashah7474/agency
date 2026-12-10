@@ -110,7 +110,8 @@
       "categories": {
         "Clinic": "Klinik",
         "Software": "Yazılım",
-        "Product": "Ürün"
+        "Product": "Ürün",
+        "Food importer": "Gıda ithalatçısı"
       },
       "items": {
         "gorkem-atsal-clinic": "Kasım 2023'ten beri devam ediyor: web sitesi, CRM, Google Ads ve Meta Ads, sosyal medya stratejisi ve arama optimizasyonu.",
@@ -118,7 +119,8 @@
         "webimot-whatsapp-ai": "Kendi ürünüm: WhatsApp'ta müşteri taleplerini yanıtlayan, nitelendirme soruları soran ve konuşmayı bir kişiye devreden bir yapay zekâ ajanı.",
         "prime-hair": "Meta ve Google reklamları, web sitesi ve SEO, satış ve hasta talepleri, sosyal medya.",
         "msb-aesthetic": "Meta ve Google reklamları, web sitesi ve SEO, satış ve hasta talepleri, sosyal medya.",
-        "estetizm": "Meta ve Google reklamları, web sitesi ve SEO, satış ve hasta talepleri, sosyal medya."
+        "estetizm": "Meta ve Google reklamları, web sitesi ve SEO, satış ve hasta talepleri, sosyal medya.",
+        "gloe-zeitz-ai-platform": "Rotterdam Business School'da bir yıllık yüksek lisans projesi: bir gıda ithalatçısı için yapay zekâ platformunun araştırması ve çalışan prototipi; şirket tarafından test edildi."
       }
     },
     "ways": {

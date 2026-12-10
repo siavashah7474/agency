@@ -183,6 +183,8 @@
     @apply font-sans antialiased bg-background text-foreground;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
+    /* A single word wider than its box (long compounds in Dutch, Turkish) breaks instead of spilling out. */
+    overflow-wrap: break-word;
   }
 
   /* Heading rhythm: tight tracking + balanced wrapping everywhere */

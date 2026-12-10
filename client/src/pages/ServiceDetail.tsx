@@ -274,7 +274,7 @@ export default function ServiceDetail() {
               <Breadcrumbs
                 items={[
                   { label: t("servicesPage.breadcrumbSystems", "Systems"), href: "/systems" },
-                  { label: view.title },
+                  { label: view.title.replace(/\u00AD/g, "") },
                 ]}
               />
               <div className="text-center">
@@ -342,7 +342,7 @@ export default function ServiceDetail() {
                       </div>
                       <Button
                         data-testid="button-sidebar-cta"
-                        className="w-full"
+                        className="w-full whitespace-normal py-2.5 text-center"
                         size="lg"
                         onClick={() => openModal(bookingService)}
                       >
@@ -503,7 +503,7 @@ export default function ServiceDetail() {
                           <Button
                             data-testid="button-book-strategy-section"
                             size="lg"
-                            className="w-full mb-3"
+                            className="w-full mb-3 whitespace-normal py-2.5 text-center"
                             onClick={() => openModal(bookingService)}
                           >
                             {t("servicesPage.cta.book", "Get your free AI audit")}

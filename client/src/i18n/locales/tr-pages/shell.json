@@ -46,6 +46,8 @@
       "tryAgain": "Tekrar Deneyin",
       "goHome": "Ana Sayfaya Git"
     },
-    "close": "Kapat"
+    "close": "Kapat",
+    "whatsappFab": "WhatsApp'tan bize yazın",
+    "toastRegion": "Bildirimler ({hotkey})"
   }
 }

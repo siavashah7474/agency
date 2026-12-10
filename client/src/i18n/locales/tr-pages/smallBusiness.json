@@ -8,7 +8,7 @@
       "examples": [
         "Emlak ofisleri",
         "Ev hizmetleri",
-        "Kuaför ve güzellik salonları",
+        "Kuaför, güzellik salonu ve stüdyolar",
         "Profesyonel hizmetler"
       ]
     },
@@ -116,7 +116,7 @@
           ]
         },
         {
-          "name": "Kuaför ve güzellik salonları",
+          "name": "Kuaför, güzellik salonu ve stüdyolar",
           "tagline": "Randevu sırasında telefona bakmadan takviminizi dolu tutun.",
           "automations": [
             "Siz bir müşteriyle ilgilenirken randevu soruları WhatsApp, SMS ve web sohbetinde yanıtlanır",
@@ -158,14 +158,14 @@
       }
     ],
     "cta": {
-      "title": "Önce neyi otomatikleştireceğinizi öğrenin",
+      "title": "Önce neyi otomatik\u00adleştireceğinizi öğrenin",
       "text": "3 gün içinde kurucumuz size işletmenizdeki en önemli 5 otomasyon fırsatının yazılı listesini, bir plan ve teklifle birlikte gönderir. Ücret yok, taahhüt yok.",
       "points": [
         "Ücretsiz analiz, kredi kartı gerekmez",
         "İşi satış ekibi değil, kurucu yapar",
         "Kurduğumuz her şey sizindir"
       ],
-      "button": "Ücretsiz yapay zekâ analizimi alın"
+      "button": "Ücretsiz yapay zekâ analizimi istiyorum"
     }
   }
 }
