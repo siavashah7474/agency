@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { SectionHeader } from "@/components/SectionEyebrow";
+import { SmallBusinessStorefront } from "@/components/three/PageScenes";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useBookingModal } from "@/hooks/use-booking-modal";
@@ -234,8 +235,9 @@ export default function SmallBusiness() {
                 eyebrow={t("smallBusinessPage.ladder.eyebrow", "How it works")}
                 title={t("smallBusinessPage.ladder.title", "The four systems, applied to a small business")}
                 lead={t("smallBusinessPage.ladder.lead", "Start with the system that saves you the most time. Add the next one once it runs.")}
-                className="mb-12"
+                className="mb-8"
               />
+              <SmallBusinessStorefront className="mx-auto mb-10 aspect-[16/10] max-w-[440px]" />
               <ol className="grid gap-6 md:grid-cols-2">
                 {SYSTEMS.map((s) => (
                   <li key={s.id} className="surface-card flex flex-col p-6 md:p-7">

@@ -37,6 +37,7 @@ import ChatMockup from "@/components/whatsapp-ai/ChatMockup";
 import DemoVideo from "@/components/whatsapp-ai/DemoVideo";
 import AnsweringPhoneIllustration from "@/components/three/AnsweringPhoneIllustration";
 import CtaWaveLayer from "@/components/three/CtaWaveLayer";
+import { WhatsAppGlobeLayer } from "@/components/three/PageScenes";
 import { useBookingModal } from "@/hooks/use-booking-modal";
 import { useDir } from "@/i18n/useDir";
 import { systemById } from "@/data/systemsData";
@@ -345,8 +346,11 @@ export default function WhatsAppAIPage() {
                     </a>
                   </div>
                 </div>
-                <div className="min-w-0 lg:col-span-5">
-                  <ChatMockup texts={chatTexts} />
+                <div className="relative min-w-0 lg:col-span-5">
+                  <WhatsAppGlobeLayer />
+                  <div className="relative">
+                    <ChatMockup texts={chatTexts} />
+                  </div>
                 </div>
               </div>
               <div className="mx-auto mt-16 max-w-4xl">

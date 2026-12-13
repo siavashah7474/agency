@@ -11,6 +11,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { useBookingModal } from "@/hooks/use-booking-modal";
 import { AUDIENCES, SYSTEMS, type SystemId } from "@/data/systemsData";
 import { caseStudies } from "@/data/caseStudiesData";
+import { ClinicsCalendar } from "@/components/three/PageScenes";
 
 const CANONICAL = "https://webimot.com/clinics";
 const audience = AUDIENCES[0];
@@ -204,8 +205,9 @@ export default function Clinics() {
                 eyebrow={t("clinicsPage.ladder.eyebrow", "How it works")}
                 title={t("clinicsPage.ladder.title", "The four systems, applied to a healthcare center")}
                 lead={t("clinicsPage.ladder.lead", "Start with the capture system on your phone number, WhatsApp and website. Add the next one once it runs.")}
-                className="mb-12"
+                className="mb-8"
               />
+              <ClinicsCalendar className="mx-auto mb-10 aspect-[16/10] max-w-[440px]" />
               <ol className="grid gap-6 md:grid-cols-2">
                 {SYSTEMS.map((s) => (
                   <li key={s.id} className="surface-card flex flex-col p-6 md:p-7">

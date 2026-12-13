@@ -11,6 +11,7 @@ import { Link } from "wouter";
 import { useDir } from "@/i18n/useDir";
 import { useBookingModal } from "@/hooks/use-booking-modal";
 import { useLocalizedSystemsData } from "@/data/systemsData";
+import { AboutMapLayer } from "@/components/three/PageScenes";
 
 const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/sia-ahmadi/";
 
@@ -82,6 +83,7 @@ export default function About() {
             <div className="absolute bottom-1/4 left-1/6 w-[400px] h-[400px] bg-secondary/15 rounded-full blur-3xl animate-float-orb-2 pointer-events-none" />
             <div className="absolute top-2/3 right-1/6 w-64 h-64 bg-accent/10 rounded-full blur-2xl pointer-events-none" />
             <div className="absolute inset-0 neural-grid pointer-events-none" />
+            <AboutMapLayer />
             <div className="container mx-auto px-6 text-center text-white relative z-10">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 border border-white/15 rounded-full text-sm font-medium mb-6 backdrop-blur-sm">
                 <Target className="h-4 w-4" />
