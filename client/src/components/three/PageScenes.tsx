@@ -14,6 +14,29 @@ const BlogPagesScene = lazy(() => import("./SheetsScene").then((m) => ({ default
 const MapPinScene = lazy(() => import("./MapPinScene"));
 const GlobeScene = lazy(() => import("./GlobeScene"));
 const OrbitScene = lazy(() => import("./OrbitScene"));
+const fromService = (name: "ChatScene" | "GearsScene" | "WindowScene" | "SearchScene" | "StarsScene" | "ShapesScene") =>
+  lazy(() => import("./ServiceScene").then((m) => ({ default: m[name] })));
+const SERVICE_SCENES = {
+  chat: fromService("ChatScene"),
+  gears: fromService("GearsScene"),
+  window: fromService("WindowScene"),
+  search: fromService("SearchScene"),
+  stars: fromService("StarsScene"),
+  shapes: fromService("ShapesScene"),
+};
+// which object each service page shows; blog and content services get the blank pages
+const SERVICE_KIND: Record<string, keyof typeof SERVICE_SCENES | "pages"> = {
+  "whatsapp-ai-agent": "chat",
+  "seo-blog-generator": "pages",
+  "content-creation": "pages",
+  "ai-ops-autopilot": "gears",
+  "funnel-automation": "gears",
+  "website-development": "window",
+  "shopify-ecommerce-automation": "window",
+  seo: "search",
+  "reputation-management": "stars",
+  branding: "shapes",
+};
 
 /** /systems hero: the five offerings as stops on one path. Desktop only; phones keep the list. */
 export function SystemsPathLayer() {
@@ -58,6 +81,38 @@ export function WorkCardsLayer() {
 /** Blog hero: blank pages drifting at both sides. */
 export function BlogPagesLayer() {
   return <SceneLayer Scene={BlogPagesScene} mask={SIDES_MASK} />;
+}
+
+const SERVICE_MASK = "linear-gradient(to right, black, black 13%, transparent 26%, transparent 74%, black 87%, black)";
+
+// Left-aligned dark heroes (blog posts, project write-ups, legal pages): only the right edge shows.
+const RIGHT_MASK = "linear-gradient(to right, transparent 60%, black 78%)";
+
+/** Service pages: objects that match the service, drifting at both sides of the heading. */
+export function ServiceHeroLayer({ slug }: { slug: string }) {
+  const kind = SERVICE_KIND[slug] ?? "shapes";
+  // service titles run long ("Social Media Content Creation"), so the bands are narrower here
+  return <SceneLayer Scene={kind === "pages" ? BlogPagesScene : SERVICE_SCENES[kind]} mask={SERVICE_MASK} />;
+}
+
+/** A blog post: blank pages at the right edge of the hero. */
+export function BlogPostPagesLayer() {
+  return <SceneLayer Scene={BlogPagesScene} mask={RIGHT_MASK} />;
+}
+
+/** A project write-up: blank project cards at the right edge of the hero. */
+export function ProjectDetailCardsLayer() {
+  return <SceneLayer Scene={ProjectCardsScene} mask={RIGHT_MASK} />;
+}
+
+/** Privacy policy and terms: blank pages at the right edge of the short hero. */
+export function LegalPagesLayer() {
+  return <SceneLayer Scene={BlogPagesScene} mask={RIGHT_MASK} />;
+}
+
+/** 404: the paper plane from the Contact page, looping behind the card. */
+export function NotFoundPlaneLayer() {
+  return <SceneLayer Scene={PaperPlaneScene} />;
 }
 
 /** About hero: a map pin over abstract canal rings, to the right of the heading. */

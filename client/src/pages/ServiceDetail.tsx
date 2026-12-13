@@ -35,6 +35,7 @@ import {
   TrendingDown,
 } from "lucide-react";
 import { serviceData } from "@/data/servicesData";
+import { ServiceHeroLayer } from "@/components/three/PageScenes";
 import { Link } from "wouter";
 import SEO from "@/components/SEO";
 import { useBookingModal } from "@/hooks/use-booking-modal";
@@ -270,6 +271,7 @@ export default function ServiceDetail() {
             <div className="absolute bottom-1/4 left-1/6 w-[400px] h-[400px] bg-secondary/15 rounded-full blur-3xl animate-float-orb-2 pointer-events-none" />
             <div className="absolute top-2/3 right-1/6 w-64 h-64 bg-accent/10 rounded-full blur-2xl pointer-events-none" />
             <div className="absolute inset-0 neural-grid pointer-events-none" />
+            <ServiceHeroLayer slug={slug} />
             <div className="container mx-auto px-6 text-white relative z-10">
               <Breadcrumbs
                 items={[

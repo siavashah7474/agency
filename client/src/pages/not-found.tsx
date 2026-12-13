@@ -6,6 +6,7 @@ import SEO from "@/components/SEO";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { useTranslation } from "react-i18next";
+import { NotFoundPlaneLayer } from "@/components/three/PageScenes";
 
 export default function NotFound() {
   const { t } = useTranslation();
@@ -20,6 +21,7 @@ export default function NotFound() {
         <Navigation />
         <main id="main-content" className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#020817] px-4 py-20 md:py-28">
           <div className="absolute inset-0 neural-grid pointer-events-none" />
+          <NotFoundPlaneLayer />
           <div className="absolute top-1/4 right-1/4 w-[400px] h-[400px] bg-primary/20 rounded-full blur-3xl animate-float-orb pointer-events-none" />
           <div className="absolute bottom-1/4 left-1/6 w-[300px] h-[300px] bg-secondary/15 rounded-full blur-3xl animate-float-orb-2 pointer-events-none" />
           <Card className="relative z-10 w-full max-w-md border border-white/10 bg-white/5 backdrop-blur-sm">
