@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SectionHeader } from "@/components/SectionEyebrow";
 import { useLocalizedSystemsData, type HomeAudienceDef } from "@/data/systemsData";
+import { HomeSectionBand } from "@/components/three/PageScenes";
 
 const cardFocus =
   "block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
@@ -26,6 +27,7 @@ export default function WhoWeHelpSection() {
   return (
     <section className="relative overflow-hidden bg-slate-50 py-16 md:py-24" aria-labelledby="audience-heading">
       <div className="absolute inset-0 neural-grid-adaptive pointer-events-none" />
+      <HomeSectionBand scene="audience" />
       <div className="absolute top-0 left-1/2 h-px w-[600px] -translate-x-1/2 bg-gradient-to-r from-transparent via-secondary/40 to-transparent" />
 
       <div className="container relative z-10 mx-auto px-6">

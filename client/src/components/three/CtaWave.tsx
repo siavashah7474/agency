@@ -40,7 +40,7 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
-function Wave({ lite, onReady }: { lite: boolean; onReady?: () => void }) {
+function Wave({ lite, light, onReady }: { lite: boolean; light: boolean; onReady?: () => void }) {
   const ready = useRef(false);
   // As wide as the section shows at the front of the field, so a phone gets a dense patch, not a few stray dots.
   const { viewport, camera } = useThree();
@@ -69,7 +69,7 @@ function Wave({ lite, onReady }: { lite: boolean; onReady?: () => void }) {
         fragmentShader,
         transparent: true,
         depthWrite: false,
-        blending: THREE.AdditiveBlending,
+        blending: light ? THREE.NormalBlending : THREE.AdditiveBlending,
         uniforms: {
           uTime: { value: 0 },
           uSize: { value: lite ? 6 : 5 },
@@ -78,7 +78,7 @@ function Wave({ lite, onReady }: { lite: boolean; onReady?: () => void }) {
           uColorB: { value: new THREE.Color("#13b4d4") },
         },
       }),
-    [lite, span],
+    [lite, span, light],
   );
   useEffect(
     () => () => {
@@ -99,7 +99,7 @@ function Wave({ lite, onReady }: { lite: boolean; onReady?: () => void }) {
   return <points geometry={geometry} material={material} position={[0, -1.4, 0]} />;
 }
 
-export default function CtaWave({ lite = false, onReady }: { lite?: boolean; onReady?: () => void }) {
+export default function CtaWave({ lite = false, light = false, onReady }: { lite?: boolean; light?: boolean; onReady?: () => void }) {
   const wrap = useRef<HTMLDivElement>(null);
   const active = useRenderActive(wrap);
   return (
@@ -112,7 +112,7 @@ export default function CtaWave({ lite = false, onReady }: { lite?: boolean; onR
         onCreated={({ camera }) => camera.lookAt(0, -0.6, -2)}
         style={{ pointerEvents: "none" }}
       >
-        <Wave lite={lite} onReady={onReady} />
+        <Wave lite={lite} light={light} onReady={onReady} />
       </Canvas>
     </div>
   );

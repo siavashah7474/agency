@@ -6,6 +6,7 @@ import { SectionHeader } from "@/components/SectionEyebrow";
 import { SYSTEMS, useLocalizedSystemsData } from "@/data/systemsData";
 import { isPrerendering } from "@/lib/prerender";
 import { useDir } from "@/i18n/useDir";
+import { HomeSectionBand } from "@/components/three/PageScenes";
 
 const cardFocus =
   "block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
@@ -31,6 +32,7 @@ export default function WhatWeDoSection() {
 
   return (
     <section className="relative overflow-hidden bg-white py-16 md:py-24" aria-labelledby="systems-heading">
+      <HomeSectionBand scene="systems" />
       <div className="container relative z-10 mx-auto px-6">
         <SectionHeader
           id="systems-heading"

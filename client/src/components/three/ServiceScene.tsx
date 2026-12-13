@@ -8,9 +8,10 @@ import { makeBubbleGeometry, makeRoundedSlab } from "./shapes";
 // Dark hero backgrounds for the service pages: a few objects drifting at both sides of the
 // centred heading, chosen to match the service (bubbles for WhatsApp, gears for automation,
 // browser windows for websites, a magnifier for SEO, stars for reputation, shapes for
-// branding). All blank: no words, no numbers, no logos.
+// branding). The home page sections use it too (buildings for who we help, check badges for
+// the risk-free start). All blank: no words, no numbers, no logos.
 
-export type ServiceKind = "chat" | "gears" | "window" | "search" | "stars" | "shapes";
+export type ServiceKind = "chat" | "gears" | "window" | "search" | "stars" | "shapes" | "town" | "checks";
 
 // x is a fraction of the half-width from the centre, y of the half-height
 // the top-left one stays below the breadcrumb, which runs along the top left of the hero
@@ -37,6 +38,8 @@ const NAVY = "#0f2a52";
 const PAPER = "#cbd5e1";
 const GREEN = "#25d366";
 const AMBER = "#fbbf24";
+const EMERALD = "#10b981";
+const WALL = "#f1f5f9";
 
 function makeGear(teeth: number, outer: number, inner: number, hole: number): THREE.ExtrudeGeometry {
   const s = new THREE.Shape();
@@ -96,7 +99,7 @@ function useResources(kind: ServiceKind) {
       gearBig: kind === "gears" ? g(makeGear(10, 0.95, 0.75, 0.3)) : null,
       gearSmall: kind === "gears" ? g(makeGear(8, 0.6, 0.45, 0.18)) : null,
       window: kind === "window" ? g(makeRoundedSlab(1.9, 1.3, 0.1, 0.03, 0.015)) : null,
-      bar: kind === "window" ? g(new THREE.BoxGeometry(1.9, 0.2, 0.02)) : null,
+      topBar: kind === "window" ? g(new THREE.BoxGeometry(1.9, 0.2, 0.02)) : null,
       dot: kind === "window" ? g(new THREE.CircleGeometry(0.04, 16)) : null,
       block: kind === "window" ? g(makeRoundedSlab(0.75, 0.6, 0.05, 0.01, 0)) : null,
       line: kind === "window" ? g(new THREE.BoxGeometry(1, 0.05, 0.01)) : null,
@@ -108,8 +111,12 @@ function useResources(kind: ServiceKind) {
       torus: kind === "shapes" ? g(new THREE.TorusGeometry(0.45, 0.17, 20, 48)) : null,
       cone: kind === "shapes" ? g(new THREE.ConeGeometry(0.5, 0.95, 40)) : null,
       box: kind === "shapes" ? g(makeRoundedSlab(0.8, 0.8, 0.14, 0.6, 0.06)) : null,
+      cube: kind === "town" ? g(new THREE.BoxGeometry(1, 1, 1)) : null,
+      roof: kind === "town" ? g(new THREE.ConeGeometry(0.82, 0.55, 4)) : null,
+      disc: kind === "checks" ? g(new THREE.CylinderGeometry(0.55, 0.55, 0.16, 40)) : null,
+      bar: kind === "checks" ? g(new THREE.BoxGeometry(1, 0.13, 0.1)) : null,
       mat: {
-        palette: [BLUE, CYAN, SKY, NAVY, GREEN, AMBER, PAPER].reduce(
+        palette: [BLUE, CYAN, SKY, NAVY, GREEN, AMBER, PAPER, EMERALD, WALL].reduce(
           (acc, c) => ({ ...acc, [c]: m(c) }),
           {} as Record<string, THREE.MeshStandardMaterial>,
         ),
@@ -156,7 +163,7 @@ function objectFor(kind: ServiceKind, i: number, r: Res): ReactNode {
       return (
         <group>
           <mesh geometry={r.window!} material={r.mat.paper} />
-          <mesh geometry={r.bar!} material={P[NAVY]} position={[0, 0.55, 0.03]} />
+          <mesh geometry={r.topBar!} material={P[NAVY]} position={[0, 0.55, 0.03]} />
           {[0, 1, 2].map((d) => (
             <mesh key={d} geometry={r.dot!} material={r.mat.white} position={[-0.8 + d * 0.13, 0.55, 0.045]} />
           ))}
@@ -177,6 +184,46 @@ function objectFor(kind: ServiceKind, i: number, r: Res): ReactNode {
       );
     case "stars":
       return <mesh name="spin" userData={{ speed: 0, wobble: true }} geometry={r.star!} material={P[i % 3 === 1 ? PAPER : AMBER]} />;
+    case "town": {
+      // a shop with an awning, a clinic with a cross, a house with a roof
+      const c = r.cube!;
+      const which = i % 3;
+      return (
+        <group rotation={[0.3, 0, 0]} scale={1.35}>
+          <mesh geometry={c} material={P[WALL]} scale={[1.1, 0.85, 0.8]} />
+          {which === 0 && (
+            <>
+              {[-0.37, 0, 0.37].map((x, k) => (
+                <mesh key={x} geometry={c} material={P[k % 2 ? WALL : BLUE]} position={[x, 0.36, 0.48]} scale={[0.37, 0.1, 0.22]} />
+              ))}
+              <mesh geometry={c} material={P[NAVY]} position={[0.22, -0.15, 0.41]} scale={[0.24, 0.5, 0.02]} />
+              <mesh geometry={c} material={P[SKY]} position={[-0.25, -0.05, 0.41]} scale={[0.36, 0.3, 0.02]} />
+            </>
+          )}
+          {which === 1 && (
+            <>
+              <mesh geometry={c} material={P[CYAN]} position={[0, 0.08, 0.41]} scale={[0.36, 0.11, 0.03]} />
+              <mesh geometry={c} material={P[CYAN]} position={[0, 0.08, 0.41]} scale={[0.11, 0.36, 0.03]} />
+              <mesh geometry={c} material={P[NAVY]} position={[0, 0.44, 0]} scale={[1.14, 0.08, 0.84]} />
+            </>
+          )}
+          {which === 2 && (
+            <>
+              <mesh geometry={r.roof!} material={P[NAVY]} position={[0, 0.7, 0]} rotation={[0, Math.PI / 4, 0]} scale={[1, 1, 0.75]} />
+              <mesh geometry={c} material={P[BLUE]} position={[0, -0.18, 0.41]} scale={[0.22, 0.48, 0.02]} />
+            </>
+          )}
+        </group>
+      );
+    }
+    case "checks":
+      return (
+        <group>
+          <mesh geometry={r.disc!} material={P[i % 3 === 1 ? PAPER : EMERALD]} rotation={[Math.PI / 2, 0, 0]} />
+          <mesh geometry={r.bar!} material={r.mat.white} position={[-0.12, -0.06, 0.1]} rotation={[0, 0, -0.8]} scale={[0.3, 1, 1]} />
+          <mesh geometry={r.bar!} material={r.mat.white} position={[0.08, 0.04, 0.1]} rotation={[0, 0, 0.9]} scale={[0.52, 1, 1]} />
+        </group>
+      );
     case "shapes": {
       const list = [r.sphere!, r.torus!, r.cone!, r.box!];
       const colors = [BLUE, CYAN, SKY, PAPER];
@@ -193,7 +240,7 @@ function Drifters({ kind, lite }: { kind: ServiceKind; lite: boolean }) {
   const spread = lite ? 1.1 : 1;
   const size = lite ? 0.62 : Math.min(1, view.width / 13);
   const res = useResources(kind);
-  const flat = kind === "window";
+  const flat = kind === "window" || kind === "town";
 
   useFrame(({ clock }, dt) => {
     const e = clock.getElapsedTime();
@@ -251,3 +298,5 @@ export const WindowScene = (p: SceneProps) => <ServiceScene kind="window" {...p}
 export const SearchScene = (p: SceneProps) => <ServiceScene kind="search" {...p} />;
 export const StarsScene = (p: SceneProps) => <ServiceScene kind="stars" {...p} />;
 export const ShapesScene = (p: SceneProps) => <ServiceScene kind="shapes" {...p} />;
+export const TownScene = (p: SceneProps) => <ServiceScene kind="town" {...p} />;
+export const ChecksScene = (p: SceneProps) => <ServiceScene kind="checks" {...p} />;
