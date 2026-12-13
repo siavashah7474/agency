@@ -2,7 +2,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "wouter";
-import { Calendar, Clock } from "lucide-react";
+import { Calendar, Clock, Eye } from "lucide-react";
+import { useViewsLabel } from "@/hooks/use-blog-views";
 import type { BlogImage } from "@/data/blog";
 
 interface BlogCardProps {
@@ -16,6 +17,7 @@ interface BlogCardProps {
 }
 
 export default function BlogCard({ title, excerpt, category, date, slug, readTime, image }: BlogCardProps) {
+  const views = useViewsLabel(slug);
   return (
     <Card className="surface-card-interactive flex h-full flex-col overflow-hidden border-card-border">
       {image && (
@@ -40,6 +42,12 @@ export default function BlogCard({ title, excerpt, category, date, slug, readTim
             <span className="flex items-center gap-1 text-xs text-slate-600">
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
               {readTime}
+            </span>
+          )}
+          {views && (
+            <span className="flex items-center gap-1 text-xs text-slate-600" title={views.title} data-testid={`text-views-${slug}`}>
+              <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+              {views.text}
             </span>
           )}
         </div>
