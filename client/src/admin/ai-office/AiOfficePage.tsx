@@ -1,10 +1,11 @@
 import { useReducedMotion } from "framer-motion";
-import { Activity, ClipboardList, LayoutList, LogOut, Map as MapIcon, Moon, Sun, UserPlus, BarChart3 } from "lucide-react";
+import { Activity, ClipboardList, FileText, LayoutList, LogOut, Map as MapIcon, Moon, Sun, UserPlus, BarChart3 } from "lucide-react";
 import { Suspense, lazy, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ActivityFeed, Approvals } from "./ActivityFeed";
 import AgentList from "./AgentList";
 import WorkerAnalytics from "./WorkerAnalytics";
 import AgentPanel from "./AgentPanel";
+import Reports from "./Reports";
 import { createLiveSource } from "./data/liveSource";
 import { createMockSource } from "./data/mockSource";
 import OfficeCanvas from "./OfficeCanvas";
@@ -44,7 +45,8 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
   const reduced = !!useReducedMotion();
   const webgl = useMemo(hasWebGL, []);
   const [night, setNight] = useState(() => !isDaytime());
-  const [view, setView] = useState<"map" | "list" | "analytics">(() => (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? "list" : "map"));
+  // Phones open on Reports: the quickest way to see what the agents did.
+  const [view, setView] = useState<"map" | "list" | "analytics" | "reports">(() => (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? "reports" : "map"));
   const [filter, setFilter] = useState("all");
   const [selectedId, setSelectedId] = useState<string>();
   const [taskOpen, setTaskOpen] = useState(false);
@@ -121,7 +123,7 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
           )}
         </div>
 
-        <dl className="order-3 flex w-full gap-2 overflow-x-auto lg:order-none lg:w-auto lg:flex-1 lg:justify-center">
+        <dl className={`order-3 w-full gap-2 overflow-x-auto lg:order-none lg:flex lg:w-auto lg:flex-1 lg:justify-center ${view === "reports" ? "hidden" : "flex"}`}>
           {kpis.map((k) => {
             const n = typeof k.value === "number" ? k.value : 1;
             const tone = k.bad && n > 0 ? "text-red-600 dark:text-red-400" : k.warn && n > 0 ? "text-orange-600 dark:text-orange-400" : "text-slate-900 dark:text-white";
@@ -144,6 +146,9 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
             </button>
             <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "list" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
               <LayoutList className="h-3.5 w-3.5" /> List
+            </button>
+            <button type="button" aria-pressed={view === "reports"} onClick={() => setView("reports")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "reports" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
+              <FileText className="h-3.5 w-3.5" /> Reports
             </button>
             <button type="button" aria-pressed={view === "analytics"} onClick={() => setView("analytics")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "analytics" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
               <Activity className="h-3.5 w-3.5" /> Analytics
@@ -210,6 +215,10 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
                 />
               )}
             </div>
+          ) : view === "reports" ? (
+            <div className="min-h-full bg-[#f7f3ec] dark:bg-[#17151a] lg:h-full lg:overflow-y-auto">
+              <Reports state={state} onApprove={(id) => source.approve(id)} onSelect={setSelectedId} />
+            </div>
           ) : view === "analytics" ? (
             <div className="lg:h-full lg:overflow-y-auto">
               <WorkerAnalytics state={state} filter={filter} onSelect={setSelectedId} />
@@ -220,7 +229,7 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
             </div>
           )}
           {/* on small screens the approvals and activity follow below */}
-          <div className="border-t border-slate-200 dark:border-slate-800 lg:hidden">
+          <div className={`border-t border-slate-200 dark:border-slate-800 lg:hidden ${view === "reports" ? "hidden" : ""}`}>
             <Approvals state={state} onApprove={(id) => source.approve(id)} onSelect={setSelectedId} />
             <ActivityFeed state={state} onSelect={setSelectedId} limit={25} />
           </div>

@@ -51,6 +51,8 @@ export interface Department {
   span?: 1 | 2;
   /** Short line shown on the empty desk of a role that is not hired yet. */
   comingSoon?: string;
+  /** "warm" furnishes the room as a private office: wood, panelled walls, blinds, a lamp. */
+  style?: "warm";
 }
 
 /** Original character look. All values are plain colours; nothing is a copied sprite. */
@@ -64,6 +66,8 @@ export interface AvatarSpec {
 export interface Agent {
   id: string;
   departmentId: string;
+  /** Which desk in the room (rooms with span 2 have three desks). Default 0. */
+  desk?: number;
   name: string;
   role: string;
   avatar: AvatarSpec;

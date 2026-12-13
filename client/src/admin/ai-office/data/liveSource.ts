@@ -211,7 +211,7 @@ export function createLiveSource(token: string): OfficeDataSource {
       act("/api/admin/office/pause", { agentId, paused });
     },
     hire(input: HireInput) {
-      const agent = input.departmentId && AGENTS.find((a) => a.departmentId === input.departmentId);
+      const agent = input.departmentId && (AGENTS.find((a) => a.departmentId === input.departmentId && !state.agents[a.id]?.hired) ?? AGENTS.find((a) => a.departmentId === input.departmentId));
       if (!agent) return setNotice("New departments are added in office.config.ts for now. Ask Claude to add one.");
       act("/api/admin/office/hire", { agentId: agent.id });
     },

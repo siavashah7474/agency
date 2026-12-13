@@ -794,10 +794,10 @@ app.get("/api/admin/office", async (req, res) => {
       const tasks = await sql`select id, title, brief, agent_ids, priority, deadline, status, progress, outputs, source,
             approval_note, approved_at, created_at, done_at
           from public.office_tasks
-          where status not in ('done', 'failed') or coalesce(done_at, updated_at) > now() - interval '14 days'
-          order by created_at desc limit 300`;
+          where status not in ('done', 'failed') or coalesce(done_at, updated_at) > now() - interval '31 days'
+          order by created_at desc limit 1000`;
       const events = await sql`select id, agent_id, type, task_id, message, status, at
-          from public.office_events order by at desc limit 150`;
+          from public.office_events order by at desc limit 400`;
       const chats = await sql`select id, agent_id, sender, text, at, delivered_at
           from public.office_chats where at > now() - interval '30 days' order by at limit 500`;
       return { agents, tasks, events, chats, reporting: !!process.env.OFFICE_REPORT_TOKEN };

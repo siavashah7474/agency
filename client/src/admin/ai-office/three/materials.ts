@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo } from "react";
 import * as THREE from "three";
+import { woodTexture } from "./textures";
 
 // Shared materials for the 3D office. One set per day/night mode, reused by every room,
 // so hundreds of meshes share a handful of materials (fewer GPU state changes).
@@ -10,12 +11,12 @@ const std = (color: string, roughness = 0.8, extra: Partial<THREE.MeshStandardMa
 export function makeMaterials(night: boolean) {
   return {
     night,
-    slab: std(night ? "#141b2b" : "#b9c6d8", 0.95),
-    corridor: std(night ? "#263150" : "#e6ecf4", 0.9),
+    slab: std(night ? "#17151a" : "#bdb3a4", 0.95),
+    corridor: std(night ? "#2c2a33" : "#ebe5da", 0.9),
     floor: std(night ? "#38456a" : "#f6efe9", 0.75),
     wall: std(night ? "#45557a" : "#eef2f7", 0.9),
-    wallEdge: std(night ? "#46577a" : "#ffffff", 0.6),
-    skirting: std(night ? "#2b3850" : "#dfe5ee", 0.8),
+    wallEdge: std(night ? "#4a4550" : "#f6f1e7", 0.6),
+    skirting: std(night ? "#3b2a1e" : "#5a3d28", 0.8),
     glass: new THREE.MeshStandardMaterial({
       color: night ? "#5b7bb3" : "#cfe6ff",
       roughness: 0.1,
@@ -27,8 +28,9 @@ export function makeMaterials(night: boolean) {
     frosted: std(night ? "#3b4a66" : "#f1f5f9", 0.5, { transparent: true, opacity: 0.85 }),
     frame: std(night ? "#64748b" : "#cbd5e1", 0.4, { metalness: 0.4 }),
     windowGlass: std(night ? "#1e3a8a" : "#bfe3ff", 0.2, { emissive: night ? "#0b1d4a" : "#9fd2ff", emissiveIntensity: night ? 0.6 : 0.35 }),
-    wood: std(night ? "#7a6248" : "#e7d3b5", 0.6),
-    woodDark: std(night ? "#5b4934" : "#cdb28c", 0.7),
+    // wood grain drawn in code (textures.ts), so desks, shelves and tables look like real wood
+    wood: new THREE.MeshStandardMaterial({ map: woodTexture(night ? "#7a5a3c" : "#c08a55", 9), roughness: 0.55 }),
+    woodDark: new THREE.MeshStandardMaterial({ map: woodTexture(night ? "#4a3322" : "#6b4428", 13), roughness: 0.6 }),
     metal: std(night ? "#6b7a93" : "#d7dde6", 0.35, { metalness: 0.4 }),
     chrome: std("#94a3b8", 0.3, { metalness: 0.5 }),
     dark: std("#1f2937", 0.6),
