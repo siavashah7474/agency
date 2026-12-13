@@ -1,0 +1,39 @@
+# Blog analytics: setup (one time)
+
+What it does:
+- **On the public blog:** each post card and post header shows "N views" once the post passes 10 views. The data comes from `/api/blog-views`.
+- **In the admin area:** `/admin/blog-analytics` lists every post with its views, Google search impressions, clicks, CTR and average position. The data comes from `/api/blog-stats`, which only signed-in admins can read.
+
+Each source switches on by itself once its settings are in Vercel (Project **webimotagency** → Settings → Environment Variables, environment **Production**). After adding variables, the next release picks them up.
+
+## 1. Vercel Web Analytics (views, last 30 days)
+1. Vercel → project **webimotagency** → **Analytics** tab → **Enable**. The site already loads the script (`/_vercel/insights/script.js`). It sets no cookies.
+2. Vercel → your avatar → **Account Settings → Tokens** → **Create Token**. Scope: the team "siavashah7474's projects". Pick an expiry you're comfortable with.
+3. Add the variable `VERCEL_ANALYTICS_TOKEN` = that token.
+
+On the Hobby plan, Vercel keeps 31 days, so these are "views in the last 30 days".
+
+## 2. Google (all-time views + search impressions)
+1. Go to console.cloud.google.com and create a project (for example "webimot-analytics").
+2. Under **APIs & Services → Library**, enable **Google Analytics Data API** and **Google Search Console API**.
+3. Under **IAM & Admin → Service Accounts**, create a service account (no roles needed). Then **Keys → Add key → JSON** and download the file.
+4. **Google Analytics:** Admin → Property → **Property access management** → add the service account's email as **Viewer**. Copy the **Property ID** (a number) from Admin → Property details.
+5. **Search Console:** Settings → **Users and permissions** → **Add user** → the service account's email, permission **Restricted**. Check that webimot.com is verified there.
+6. Add these variables:
+   - `GOOGLE_SERVICE_ACCOUNT_JSON` = the whole content of the JSON file
+   - `GA4_PROPERTY_ID` = the property ID number
+   - `GSC_SITE_URL` = `sc-domain:webimot.com` for a domain property, or `https://webimot.com/` for a URL-prefix property
+
+Once Google Analytics is connected, the public "N views" labels use its all-time numbers instead of Vercel's 30 days.
+
+## 3. Admin sign-in (needed for the admin page on webimot.com)
+The admin area uses Supabase login, as explained in `client/src/admin/AdminGate.tsx`.
+- **For the page:** `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` and optionally `VITE_ADMIN_EMAILS`.
+- **For the stats API:** `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (already used for storing leads) and `ADMIN_EMAILS`, or it reuses `VITE_ADMIN_EMAILS`.
+
+The admin area is not on webimot.com yet: it lives on the `ai-office` branch.
+
+## Notes
+- **Read-only:** everything is read-only. Numbers are cached for 1 hour.
+- **Before data arrives:** labels stay hidden, and the admin page shows "—" with each source marked "not connected".
+- **Using the numbers:** the Blog & SEO agent and Jack can use the admin numbers to choose topics and which posts to promote.
