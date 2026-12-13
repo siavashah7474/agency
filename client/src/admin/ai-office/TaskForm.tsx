@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 import type { OfficeState, PropId, Task } from "@shared/ai-office";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import type { AssignTaskInput, HireInput } from "./data/OfficeDataSource";
+import { nextRun } from "./schedule";
 
 const input =
   "w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20";
 const label = "mb-1 block text-[13px] font-medium text-slate-700";
+const WHEN = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
 // ── Assign task ──────────────────────────────────────────────────────────────
 
@@ -14,12 +16,14 @@ export function TaskForm({
   onOpenChange,
   state,
   presetAgentId,
+  presetDeadline,
   onSubmit,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   state: OfficeState;
   presetAgentId?: string;
+  presetDeadline?: string;
   onSubmit: (input: AssignTaskInput) => void;
 }) {
   const hired = Object.values(state.agents).filter((a) => a.hired);
@@ -36,9 +40,9 @@ export function TaskForm({
     setBrief("");
     setAgentIds(presetAgentId ? [presetAgentId] : []);
     setPriority("normal");
-    setDeadline("");
+    setDeadline(presetDeadline ?? "");
     setError("");
-  }, [open, presetAgentId]);
+  }, [open, presetAgentId, presetDeadline]);
 
   const toggle = (id: string) => setAgentIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
 
@@ -48,7 +52,9 @@ export function TaskForm({
         <DialogHeader>
           <DialogTitle>Assign a task</DialogTitle>
           <DialogDescription>
-            The agent stops what it is doing and starts this right away. With three or more agents, they meet in the Meeting Room first.
+            {state.demo
+              ? "The agent stops what it is doing and starts this right away. With three or more agents, they meet in the Meeting Room first."
+              : "The agent reads it at its next run and reports back here. Anything public still waits for your OK."}
           </DialogDescription>
         </DialogHeader>
         <form
@@ -85,6 +91,20 @@ export function TaskForm({
               })}
             </div>
             {agentIds.length >= 3 && <p className="mt-2 text-xs text-blue-700">Team task: these {agentIds.length} agents will meet in the Meeting Room.</p>}
+            {!state.demo && agentIds.length > 0 && (
+              <ul className="mt-2 space-y-0.5 text-xs text-slate-600">
+                {agentIds.map((id) => {
+                  const next = nextRun(id);
+                  const late = next && deadline && next.toISOString().slice(0, 10) > deadline;
+                  return (
+                    <li key={id} className={late ? "text-amber-700" : undefined}>
+                      {state.agents[id]?.name}: {next ? `next run ${WHEN.format(next)}` : "no schedule yet"}
+                      {late ? ", after your date" : ""}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </fieldset>
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -96,7 +116,7 @@ export function TaskForm({
               </select>
             </div>
             <div>
-              <label className={label} htmlFor="ao-task-deadline">Deadline (optional)</label>
+              <label className={label} htmlFor="ao-task-deadline">Do by (optional)</label>
               <input id="ao-task-deadline" type="date" className={input} value={deadline} onChange={(e) => setDeadline(e.target.value)} />
             </div>
           </div>
