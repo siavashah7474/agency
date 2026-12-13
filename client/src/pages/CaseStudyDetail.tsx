@@ -64,7 +64,7 @@ export default function CaseStudyDetail() {
             <div className="absolute inset-0 neural-grid pointer-events-none" />
             <ProjectDetailCardsLayer />
             <div className="container mx-auto px-6 text-white relative z-10">
-              <Breadcrumbs items={[
+              <Breadcrumbs variant="dark" items={[
                 { label: "Our work", href: "/case-studies" },
                 { label: study.client }
               ]} />

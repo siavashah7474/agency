@@ -11,6 +11,7 @@ const StorefrontScene = lazy(() => import("./StorefrontScene"));
 const FunnelScene = lazy(() => import("./FunnelScene"));
 const ProjectCardsScene = lazy(() => import("./SheetsScene").then((m) => ({ default: m.ProjectCardsScene })));
 const BlogPagesScene = lazy(() => import("./SheetsScene").then((m) => ({ default: m.BlogPagesScene })));
+const ServicePagesScene = lazy(() => import("./SheetsScene").then((m) => ({ default: m.ServicePagesScene })));
 const MapPinScene = lazy(() => import("./MapPinScene"));
 const GlobeScene = lazy(() => import("./GlobeScene"));
 const OrbitScene = lazy(() => import("./OrbitScene"));
@@ -92,7 +93,7 @@ const RIGHT_MASK = "linear-gradient(to right, transparent 60%, black 78%)";
 export function ServiceHeroLayer({ slug }: { slug: string }) {
   const kind = SERVICE_KIND[slug] ?? "shapes";
   // service titles run long ("Social Media Content Creation"), so the bands are narrower here
-  return <SceneLayer Scene={kind === "pages" ? BlogPagesScene : SERVICE_SCENES[kind]} mask={SERVICE_MASK} />;
+  return <SceneLayer Scene={kind === "pages" ? ServicePagesScene : SERVICE_SCENES[kind]} mask={SERVICE_MASK} />;
 }
 
 /** A blog post: blank pages at the right edge of the hero. */

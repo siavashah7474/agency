@@ -274,6 +274,7 @@ export default function ServiceDetail() {
             <ServiceHeroLayer slug={slug} />
             <div className="container mx-auto px-6 text-white relative z-10">
               <Breadcrumbs
+                variant="dark"
                 items={[
                   { label: t("servicesPage.breadcrumbSystems", "Systems"), href: "/systems" },
                   { label: view.title.replace(/\u00AD/g, "") },
