@@ -1,11 +1,12 @@
 import { useReducedMotion } from "framer-motion";
-import { Activity, ClipboardList, FileText, LayoutList, LogOut, Map as MapIcon, Moon, Sun, UserPlus, BarChart3 } from "lucide-react";
+import { Activity, CalendarDays, ClipboardList, FileText, LayoutList, LogOut, Map as MapIcon, Moon, Sun, UserPlus, BarChart3 } from "lucide-react";
 import { Suspense, lazy, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ActivityFeed, Approvals } from "./ActivityFeed";
 import AgentList from "./AgentList";
 import WorkerAnalytics from "./WorkerAnalytics";
 import AgentPanel from "./AgentPanel";
 import Reports from "./Reports";
+import CalendarView from "./CalendarView";
 import { createLiveSource } from "./data/liveSource";
 import { createMockSource } from "./data/mockSource";
 import OfficeCanvas from "./OfficeCanvas";
@@ -46,11 +47,12 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
   const webgl = useMemo(hasWebGL, []);
   const [night, setNight] = useState(() => !isDaytime());
   // Phones open on Reports: the quickest way to see what the agents did.
-  const [view, setView] = useState<"map" | "list" | "analytics" | "reports">(() => (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? "reports" : "map"));
+  const [view, setView] = useState<"map" | "list" | "analytics" | "reports" | "calendar">(() => (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? "reports" : "map"));
   const [filter, setFilter] = useState("all");
   const [selectedId, setSelectedId] = useState<string>();
   const [taskOpen, setTaskOpen] = useState(false);
   const [taskAgent, setTaskAgent] = useState<string>();
+  const [taskDay, setTaskDay] = useState<string>();
   const [hireOpen, setHireOpen] = useState(false);
   const [hireDept, setHireDept] = useState<string>();
 
@@ -74,8 +76,9 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
   const selected = selectedId ? state.agents[selectedId] : undefined;
   const desks = state.departments.filter((d) => d.kind === "desk");
 
-  const openAssign = (agentId?: string) => {
+  const openAssign = (agentId?: string, day?: string) => {
     setTaskAgent(agentId);
+    setTaskDay(day);
     setTaskOpen(true);
   };
   const openHire = (deptId?: string) => {
@@ -150,6 +153,9 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
             <button type="button" aria-pressed={view === "reports"} onClick={() => setView("reports")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "reports" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
               <FileText className="h-3.5 w-3.5" /> Reports
             </button>
+            <button type="button" aria-pressed={view === "calendar"} onClick={() => setView("calendar")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "calendar" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
+              <CalendarDays className="h-3.5 w-3.5" /> Calendar
+            </button>
             <button type="button" aria-pressed={view === "analytics"} onClick={() => setView("analytics")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "analytics" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
               <Activity className="h-3.5 w-3.5" /> Analytics
             </button>
@@ -219,6 +225,10 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
             <div className="min-h-full bg-[#f7f3ec] dark:bg-[#17151a] lg:h-full lg:overflow-y-auto">
               <Reports state={state} onApprove={(id) => source.approve(id)} onSelect={setSelectedId} />
             </div>
+          ) : view === "calendar" ? (
+            <div className="lg:h-full lg:overflow-y-auto">
+              <CalendarView state={state} filter={filter} onSelect={setSelectedId} onAddTask={(day) => openAssign(undefined, day)} />
+            </div>
           ) : view === "analytics" ? (
             <div className="lg:h-full lg:overflow-y-auto">
               <WorkerAnalytics state={state} filter={filter} onSelect={setSelectedId} />
@@ -235,7 +245,7 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
           </div>
         </main>
 
-        <aside className="hidden w-[360px] shrink-0 flex-col border-l border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 lg:flex" aria-label="Activity and agent details">
+        <aside className={`hidden w-[360px] shrink-0 flex-col border-l border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 ${view === "calendar" && !panel ? "" : "lg:flex"}`} aria-label="Activity and agent details">
           {panel || (
             <>
               <Approvals state={state} onApprove={(id) => source.approve(id)} onSelect={setSelectedId} />
@@ -252,7 +262,7 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
         </div>
       )}
 
-      <TaskForm open={taskOpen} onOpenChange={setTaskOpen} state={state} presetAgentId={taskAgent} onSubmit={(input) => {
+      <TaskForm open={taskOpen} onOpenChange={setTaskOpen} state={state} presetAgentId={taskAgent} presetDeadline={taskDay} onSubmit={(input) => {
         source.assignTask(input);
         if (input.agentIds.length === 1) setSelectedId(input.agentIds[0]);
       }} />
