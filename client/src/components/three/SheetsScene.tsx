@@ -20,6 +20,8 @@ const SLOTS = [
   { x: 0.64, y: -0.38, z: -0.6, rz: 0.1, s: 0.8 },
   { x: 0.97, y: -0.02, z: -1.5, rz: -0.06, s: 0.7 },
 ];
+// service pages have a breadcrumb along the top left, so the first sheet sits lower there
+const SERVICE_SLOTS = [{ x: -0.8, y: 0.12, z: -0.4, rz: 0.12, s: 0.95 }, ...SLOTS.slice(1)];
 // phones: the text fills the hero, so the sheets peek in at the top and bottom corners
 const PHONE_SLOTS = [
   { x: -0.82, y: 0.8, z: 0, rz: 0.15, s: 1 },
@@ -27,11 +29,11 @@ const PHONE_SLOTS = [
   { x: 0.95, y: 0.78, z: -1, rz: -0.1, s: 0.7 },
 ];
 
-function Sheets({ kind, lite }: { kind: Kind; lite: boolean }) {
+function Sheets({ kind, lite, service }: { kind: Kind; lite: boolean; service: boolean }) {
   const groups = useRef<(THREE.Group | null)[]>([]);
   const { viewport, camera } = useThree();
   const view = viewport.getCurrentViewport(camera, new THREE.Vector3(0, 0, 0));
-  const slots = lite ? PHONE_SLOTS : SLOTS;
+  const slots = lite ? PHONE_SLOTS : service ? SERVICE_SLOTS : SLOTS;
   const spread = lite ? 1.1 : 1;
   const size = lite ? 0.62 : Math.min(1, view.width / 13);
 
@@ -122,10 +124,10 @@ function Sheets({ kind, lite }: { kind: Kind; lite: boolean }) {
   );
 }
 
-function SheetsScene({ kind, lite = false, onReady }: SceneProps & { kind: Kind }) {
+function SheetsScene({ kind, lite = false, onReady, service = false }: SceneProps & { kind: Kind; service?: boolean }) {
   return (
     <SceneCanvas camera={{ position: [0, 0, 9], fov: 38, near: 0.1, far: 40 }} onReady={onReady}>
-      <Sheets kind={kind} lite={lite} />
+      <Sheets kind={kind} lite={lite} service={service} />
     </SceneCanvas>
   );
 }
@@ -136,4 +138,9 @@ export function ProjectCardsScene(props: SceneProps) {
 
 export function BlogPagesScene(props: SceneProps) {
   return <SheetsScene kind="page" {...props} />;
+}
+
+/** Blank pages for the content service pages, kept clear of the breadcrumb. */
+export function ServicePagesScene(props: SceneProps) {
+  return <SheetsScene kind="page" service {...props} />;
 }

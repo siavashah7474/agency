@@ -13,8 +13,9 @@ import { makeBubbleGeometry, makeRoundedSlab } from "./shapes";
 export type ServiceKind = "chat" | "gears" | "window" | "search" | "stars" | "shapes";
 
 // x is a fraction of the half-width from the centre, y of the half-height
+// the top-left one stays below the breadcrumb, which runs along the top left of the hero
 const SLOTS = [
-  { x: -0.78, y: 0.35, z: -0.4, rz: 0.12, s: 1 },
+  { x: -0.8, y: 0.12, z: -0.4, rz: 0.12, s: 0.95 },
   { x: -0.62, y: -0.42, z: 0.2, rz: -0.1, s: 0.85 },
   { x: -0.95, y: -0.05, z: -1.4, rz: 0.05, s: 0.75 },
   { x: 0.8, y: 0.3, z: 0.1, rz: -0.14, s: 0.95 },
