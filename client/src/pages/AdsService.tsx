@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { SectionHeader } from "@/components/SectionEyebrow";
+import { AdsFunnel } from "@/components/three/PageScenes";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useBookingModal } from "@/hooks/use-booking-modal";
@@ -190,8 +191,9 @@ export default function AdsService() {
                 eyebrow={t("adsPage.funnelSection.eyebrow", "The difference")}
                 title={t("adsPage.funnelSection.title", "Ads and the reply, run as one system")}
                 lead={t("adsPage.funnelSection.lead", "Most agencies stop at the lead. We connect the campaign to the Capture system, so the person who clicks at midnight gets an answer right away and the ad platform learns from booked appointments and jobs, not from clicks.")}
-                className="mb-12"
+                className="mb-8"
               />
+              <AdsFunnel className="mx-auto mb-10 aspect-[4/3] max-w-[360px]" />
               <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                 {funnel.map((f) => (
                   <li key={f.step} className="surface-card flex flex-col p-5">

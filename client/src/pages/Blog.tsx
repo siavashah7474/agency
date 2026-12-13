@@ -6,6 +6,7 @@ import SEO from "@/components/SEO";
 import { sortedBlogPosts as blogPosts } from "@/data/blogData";
 import { Button } from "@/components/ui/button";
 import { FileText } from "lucide-react";
+import { BlogPagesLayer } from "@/components/three/PageScenes";
 
 export default function Blog() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -40,6 +41,7 @@ export default function Blog() {
             <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-primary/25 rounded-full blur-3xl animate-float-orb pointer-events-none" />
             <div className="absolute bottom-1/4 left-1/6 w-[400px] h-[400px] bg-secondary/15 rounded-full blur-3xl animate-float-orb-2 pointer-events-none" />
             <div className="absolute inset-0 neural-grid pointer-events-none" />
+            <BlogPagesLayer />
             <div className="container mx-auto px-6 text-center text-white relative z-10">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full text-sm font-medium mb-6 backdrop-blur-sm">
                 <FileText className="h-4 w-4" />

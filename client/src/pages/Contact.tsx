@@ -20,6 +20,7 @@ import { useBookingModal } from "@/hooks/use-booking-modal";
 import { useTranslation } from "react-i18next";
 import { Loader2 } from "lucide-react";
 import { trackEvent } from "@/components/GoogleAnalytics";
+import { ContactPlaneLayer } from "@/components/three/PageScenes";
 
 export default function Contact() {
   const whatsappLink = "https://wa.me/31628753175";
@@ -96,6 +97,7 @@ export default function Contact() {
             <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-primary/25 rounded-full blur-3xl animate-float-orb pointer-events-none" />
             <div className="absolute bottom-1/4 left-1/6 w-[400px] h-[400px] bg-secondary/15 rounded-full blur-3xl animate-float-orb-2 pointer-events-none" />
             <div className="absolute inset-0 neural-grid pointer-events-none" />
+            <ContactPlaneLayer />
             <div className="container mx-auto px-6 text-center text-white relative z-10">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
                 {t("contactPage.hero.title", "Get in Touch")}

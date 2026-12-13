@@ -7,6 +7,7 @@ import { Link } from "wouter";
 import { caseStudies } from "@/data/caseStudiesData";
 import { useBookingModal } from "@/hooks/use-booking-modal";
 import { ArrowRight, Briefcase, CheckCircle } from "lucide-react";
+import { WorkCardsLayer } from "@/components/three/PageScenes";
 
 const CANONICAL = "https://webimot.com/case-studies";
 
@@ -46,6 +47,7 @@ export default function CaseStudies() {
             <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-primary/25 rounded-full blur-3xl animate-float-orb pointer-events-none" />
             <div className="absolute bottom-1/4 left-1/6 w-[400px] h-[400px] bg-secondary/15 rounded-full blur-3xl animate-float-orb-2 pointer-events-none" />
             <div className="absolute inset-0 neural-grid pointer-events-none" />
+            <WorkCardsLayer />
             <div className="container mx-auto px-6 text-center text-white relative z-10">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full text-sm font-medium mb-6 backdrop-blur-sm">
                 <Briefcase className="h-4 w-4" aria-hidden="true" />

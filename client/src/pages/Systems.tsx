@@ -14,6 +14,7 @@ import { LEGACY_ANCHORS, OFFERINGS, useLocalizedOfferings, type Offering, type O
 import { serviceData } from "@/data/servicesData";
 import AnsweringPhoneIllustration from "@/components/three/AnsweringPhoneIllustration";
 import CtaWaveLayer from "@/components/three/CtaWaveLayer";
+import { SystemsPathLayer } from "@/components/three/PageScenes";
 
 const CANONICAL = "https://webimot.com/systems";
 
@@ -279,6 +280,7 @@ export default function Systems() {
             <div className="absolute top-0 right-0 h-[500px] w-[500px] rounded-full bg-secondary/10 blur-3xl animate-float-orb pointer-events-none" />
             <div className="absolute inset-0 neural-grid-adaptive pointer-events-none" />
             <div className="container relative z-10 mx-auto px-6">
+              <SystemsPathLayer />
               <Breadcrumbs items={[{ label: t("systemsPage.breadcrumb", "Systems") }]} />
               <SectionHeader
                 as="h1"
