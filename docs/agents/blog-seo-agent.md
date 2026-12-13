@@ -30,7 +30,7 @@ Writes 2 posts a week for webimot.com/blog (Monday and Thursday), with SEO built
 7. SEO check: main search phrase in the title, first paragraph, one `##` heading and the excerpt; descriptive link text; no keyword stuffing.
 8. Run `npx tsc --noEmit` in the worktree. Fix any error.
 9. Commit on the `blog/<slug>` branch (local only; never push while drafting). Mark the topic `[d]` in the topic list.
-10. Email Sia (Gmail connector, to Sia's own Gmail address) with subject `Blog draft ready: <title>`, containing: title, SEO title, excerpt, word count, the full article, and this line: "To publish, open this run in the Claude app (Scheduled → Blog & SEO) and reply: publish. To change something, reply there with what to change."
+10. Email Sia (Gmail connector, to Sia's own Gmail address) with subject `Blog draft ready: <title>`, containing: title, SEO title, excerpt, word count, a one-line description of the cover image (and any inline picture) with its file path in the worktree, the full article, and this line: "To publish, open this run in the Claude app (Scheduled → Blog & SEO) and reply: publish. To change something, reply there with what to change."
 11. Stop. Wait in the run for Sia's reply.
 
 ## Backlinks and traffic

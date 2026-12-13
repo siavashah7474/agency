@@ -4,7 +4,7 @@ The blog agent takes the first topic marked `[ ]`, and marks it `[d]` when its d
 
 Audiences: small businesses, healthcare centers, real estate agencies, local businesses in Amsterdam. Avoid repeating existing posts (WhatsApp automation guide, no-shows, dental patient journey, real estate portal leads, AI receptionist costs, what to automate first).
 
-- [d] Missed-call text-back: what it is and how local businesses use it (published 2026-12-13)
+- [x] Missed-call text-back: what it is and how local businesses use it (published 2026-12-13)
 - [ ] Google Business Profile for Amsterdam businesses: a 20-minute weekly routine
 - [ ] How to reply to Google reviews: examples for clinics, estate agents and shops (no patient details)
 - [ ] Website chat or contact form: which one fits a small business, and how to use both
