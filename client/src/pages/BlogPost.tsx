@@ -111,6 +111,7 @@ export default function BlogPost() {
         keywords={`${post.category.toLowerCase()}, AI automation, business automation, AI agents, Webimot blog`}
         canonicalUrl={`https://webimot.com/blog/${post.slug}`}
         ogType="article"
+        ogImage={post.image ? `https://webimot.com${post.image.src}` : undefined}
         articlePublishedTime={publishedIso}
         articleAuthor="Sia Ahmadi"
         schema={{
@@ -126,7 +127,7 @@ export default function BlogPost() {
               "inLanguage": "en",
               "url": `https://webimot.com/blog/${post.slug}`,
               "mainEntityOfPage": `https://webimot.com/blog/${post.slug}`,
-              "image": "https://webimot.com/og-image.png",
+              "image": post.image ? `https://webimot.com${post.image.src}` : "https://webimot.com/og-image.png",
               "author": {
                 "@type": "Person",
                 "@id": "https://webimot.com/about#founder",
@@ -214,6 +215,23 @@ export default function BlogPost() {
             <div className="container mx-auto px-6">
               <div className="grid lg:grid-cols-3 gap-12">
                 <article className="lg:col-span-2 min-w-0">
+                  {post.image && (
+                    <figure className="mb-10">
+                      <img
+                        src={post.image.src}
+                        srcSet={`${post.image.src.replace(/\.webp$/, "-800.webp")} 800w, ${post.image.src} 1600w`}
+                        sizes="(min-width: 1024px) 760px, 100vw"
+                        alt={post.image.alt}
+                        width={1600}
+                        height={900}
+                        loading="eager"
+                        decoding="async"
+                        className="aspect-video w-full rounded-2xl border object-cover"
+                        data-testid="img-blog-cover"
+                      />
+                      {post.image.credit && <figcaption className="mt-2 text-xs text-muted-foreground">{post.image.credit}</figcaption>}
+                    </figure>
+                  )}
                   <div 
                     className="prose prose-lg max-w-none dark:prose-invert
                       prose-headings:font-bold prose-headings:text-foreground
@@ -385,6 +403,12 @@ function formatContent(content: string): string {
   return content
     .split('\n')
     .map(line => {
+      // A line that is only an image: ![alt](/blog/file.webp "optional caption")
+      const image = /^!\[([^\]]*)\]\((\/[^\s)]+|https:\/\/[^\s)]+)(?:\s+"([^"]*)")?\)$/.exec(line.trim());
+      if (image) {
+        const [, alt, src, caption] = image;
+        return `<figure class="my-8"><img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" class="w-full rounded-xl border" />${caption ? `<figcaption class="mt-2 text-sm text-center">${escapeHtml(caption)}</figcaption>` : ""}</figure>`;
+      }
       if (line.startsWith('## ')) {
         return `<h2>${escapeHtml(line.slice(3))}</h2>`;
       }
