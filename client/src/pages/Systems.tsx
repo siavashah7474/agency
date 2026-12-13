@@ -12,6 +12,8 @@ import { useTranslation } from "react-i18next";
 import { SYSTEMS } from "@/data/systemsData";
 import { LEGACY_ANCHORS, OFFERINGS, useLocalizedOfferings, type Offering, type OfferingId, type OfferingKind } from "@/data/offeringsData";
 import { serviceData } from "@/data/servicesData";
+import AnsweringPhoneIllustration from "@/components/three/AnsweringPhoneIllustration";
+import CtaWaveLayer from "@/components/three/CtaWaveLayer";
 
 const CANONICAL = "https://webimot.com/systems";
 
@@ -96,6 +98,7 @@ function OfferingBlock({ offering: o, next, dark = false, labels }: OfferingBloc
             <span className="font-semibold">{labels.replaces}</span>
             <span>{o.replaces}</span>
           </p>
+          {o.id === "lead-follow-up" && <AnsweringPhoneIllustration story="call" tone={dark ? "dark" : "light"} className="mt-8 max-w-[340px]" />}
         </div>
 
         {/* Right: what it does and what is in it */}
@@ -499,6 +502,7 @@ export default function Systems() {
           {/* CTA */}
           <section className="relative overflow-hidden bg-[#020817] py-16 md:py-24">
             <div className="absolute inset-0 neural-grid pointer-events-none" />
+            <CtaWaveLayer />
             <div className="absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-3xl pointer-events-none" />
             <div className="container relative z-10 mx-auto max-w-3xl px-6 text-center">
               <h2 className="mb-4 text-3xl font-bold tracking-tight text-white md:text-4xl">{t("systemsPage.cta.title", "Not sure which system to start with?")}</h2>

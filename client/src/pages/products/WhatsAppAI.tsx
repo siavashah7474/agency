@@ -35,6 +35,8 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import ChatMockup from "@/components/whatsapp-ai/ChatMockup";
 import DemoVideo from "@/components/whatsapp-ai/DemoVideo";
+import AnsweringPhoneIllustration from "@/components/three/AnsweringPhoneIllustration";
+import CtaWaveLayer from "@/components/three/CtaWaveLayer";
 import { useBookingModal } from "@/hooks/use-booking-modal";
 import { useDir } from "@/i18n/useDir";
 import { systemById } from "@/data/systemsData";
@@ -402,6 +404,7 @@ export default function WhatsAppAIPage() {
                 lead={t("whatsappAiPage.solution.lead", "We connect an AI assistant to your WhatsApp Business number and set it up around your services, prices and opening hours. It handles each message as it arrives, in the customer's language, day or night.")}
                 className="mb-10"
               />
+              <AnsweringPhoneIllustration story="message" className="mx-auto -mt-2 mb-8 max-w-[380px]" />
               <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {solutions.map((s) => (
                   <li key={s.title} className="surface-card flex flex-col p-6">
@@ -712,6 +715,7 @@ export default function WhatsAppAIPage() {
           {/* Final call to action: the free AI audit */}
           <section className="relative overflow-hidden bg-[#020817] py-16 md:py-24" aria-labelledby="demo-title">
             <div className="absolute inset-0 neural-grid pointer-events-none" />
+            <CtaWaveLayer />
             <div className="absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-3xl pointer-events-none" />
             <div className="container relative z-10 mx-auto max-w-3xl px-6 text-center">
               <p className="mb-4 inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-secondary md:text-xs">

@@ -12,6 +12,7 @@ import AIOpsHub from "@/components/AIOpsHub";
 import StatsStrip from "@/components/StatsStrip";
 import HomeVideosSection from "@/components/HomeVideosSection";
 import RiskFreeStartSection from "@/components/RiskFreeStartSection";
+import HeroBubblesLayer from "@/components/three/HeroBubblesLayer";
 import {
   Accordion,
   AccordionContent,
@@ -91,6 +92,7 @@ export default function Home() {
             <div className="absolute top-0 right-0 h-[600px] w-[600px] rounded-full bg-secondary/10 blur-3xl animate-float-orb pointer-events-none" />
             <div className="absolute bottom-0 left-0 h-[400px] w-[400px] rounded-full bg-accent/10 blur-3xl animate-float-orb-2 pointer-events-none" />
             <div className="absolute inset-0 neural-grid-adaptive pointer-events-none" />
+            <HeroBubblesLayer />
 
             <div className="container relative z-10 mx-auto px-6">
               <div className="grid items-center gap-14 lg:grid-cols-2">
