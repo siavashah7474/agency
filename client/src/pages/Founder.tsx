@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { useBookingModal } from "@/hooks/use-booking-modal";
 import { useDir } from "@/i18n/useDir";
 import { caseStudies } from "@/data/caseStudiesData";
+import { FounderOrbitLayer } from "@/components/three/PageScenes";
 
 const CANONICAL = "https://webimot.com/sia-ahmadi";
 const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/sia-ahmadi/";
@@ -268,16 +269,19 @@ export default function Founder() {
                     </a>
                   </div>
                 </div>
-                <img
-                  src="/sia-ahmadi-720.webp"
-                  srcSet="/sia-ahmadi-480.webp 480w, /sia-ahmadi-720.webp 720w"
-                  sizes="(min-width: 768px) 380px, 260px"
-                  alt={t("founderPage.hero.imageAlt", "Sia Ahmadi, entrepreneur and founder of Webimot Agency")}
-                  width={1200}
-                  height={1600}
-                  decoding="async"
-                  className="order-first mx-auto h-auto w-full max-w-[260px] rounded-2xl border border-slate-200 object-cover shadow-lg md:order-none md:max-w-none"
-                />
+                <div className="relative order-first mx-auto w-full max-w-[260px] md:order-none md:max-w-none">
+                  <FounderOrbitLayer />
+                  <img
+                    src="/sia-ahmadi-720.webp"
+                    srcSet="/sia-ahmadi-480.webp 480w, /sia-ahmadi-720.webp 720w"
+                    sizes="(min-width: 768px) 380px, 260px"
+                    alt={t("founderPage.hero.imageAlt", "Sia Ahmadi, entrepreneur and founder of Webimot Agency")}
+                    width={1200}
+                    height={1600}
+                    decoding="async"
+                    className="relative h-auto w-full rounded-2xl border border-slate-200 object-cover shadow-lg"
+                  />
+                </div>
               </div>
             </div>
           </section>
