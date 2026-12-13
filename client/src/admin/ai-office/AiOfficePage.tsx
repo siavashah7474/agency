@@ -1,5 +1,5 @@
 import { useReducedMotion } from "framer-motion";
-import { ClipboardList, LayoutList, LogOut, Map as MapIcon, Moon, Sun, UserPlus } from "lucide-react";
+import { ClipboardList, LayoutList, LogOut, Map as MapIcon, Moon, Sun, UserPlus, BarChart3 } from "lucide-react";
 import { Suspense, lazy, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ActivityFeed, Approvals } from "./ActivityFeed";
 import AgentList from "./AgentList";
@@ -120,6 +120,9 @@ export default function AiOfficePage({ account }: { account?: { email: string; o
         </dl>
 
         <div className="ml-auto flex items-center gap-2">
+          <a href="/admin/blog-analytics" className="hidden h-9 items-center gap-1.5 rounded-full border border-slate-300 px-3 text-xs font-semibold text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 sm:inline-flex">
+            <BarChart3 className="h-4 w-4" /> Blog analytics
+          </a>
           <div className="flex rounded-full border border-slate-300 p-0.5 dark:border-slate-700" role="group" aria-label="View">
             <button type="button" aria-pressed={view === "map"} onClick={() => setView("map")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "map" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
               <MapIcon className="h-3.5 w-3.5" /> Office

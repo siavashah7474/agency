@@ -17,6 +17,8 @@ import { Suspense, lazy, useEffect, useState, type FormEvent } from "react";
 // because a gate in the browser only decides what the page shows.
 
 const AiOfficePage = lazy(() => import("./ai-office/AiOfficePage"));
+const BlogAnalyticsPage = lazy(() => import("./blog-analytics/BlogAnalyticsPage"));
+const onBlogAnalytics = () => window.location.pathname.startsWith("/admin/blog-analytics");
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
@@ -167,11 +169,23 @@ export default function AdminGate() {
   }, [session]);
 
   if (!supabase) {
-    if (devDemo) return <Suspense fallback={<Loading label="Opening the office…" />}><AiOfficePage /></Suspense>;
+    if (devDemo) return <Suspense fallback={<Loading label="Opening…" />}>{onBlogAnalytics() ? <BlogAnalyticsPage /> : <AiOfficePage />}</Suspense>;
     return <NotConfigured onDemo={import.meta.env.DEV ? () => setDevDemo(true) : undefined} />;
   }
   if (session === undefined) return <Loading label="Checking your sign-in…" />;
   if (!session || !allowed(session.user.email)) return <SignIn client={supabase} notice={notice} />;
+
+  const onSignOut = () => {
+    setNotice(undefined);
+    void supabase.auth.signOut();
+  };
+  if (onBlogAnalytics()) {
+    return (
+      <Suspense fallback={<Loading label="Opening blog analytics…" />}>
+        <BlogAnalyticsPage account={{ email: session.user.email ?? "", token: session.access_token, onSignOut }} />
+      </Suspense>
+    );
+  }
 
   return (
     <Suspense fallback={<Loading label="Opening the office…" />}>
