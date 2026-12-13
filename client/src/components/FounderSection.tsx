@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { HomeFounderOrbitLayer } from "@/components/three/PageScenes";
 
 // Home page "About the founder" block: photo, a short bio, a link to his full profile on /sia-ahmadi
 // and the "Meet Sia" video (client/public/videos/; nothing downloads until play is pressed).
@@ -11,17 +12,20 @@ export default function FounderSection() {
       <div className="container mx-auto max-w-4xl px-6">
         <div className="surface-card p-6 md:p-10">
         <div className="grid items-center gap-8 md:grid-cols-[240px_1fr] md:gap-10">
-          <img
-            src="/sia-ahmadi-720.webp"
-            srcSet="/sia-ahmadi-480.webp 480w, /sia-ahmadi-720.webp 720w"
-            sizes="(min-width: 768px) 240px, 240px"
-            alt={t("homePage.founder.imageAlt", "Sia Ahmadi, founder of Webimot Agency")}
-            width={1200}
-            height={1600}
-            loading="lazy"
-            decoding="async"
-            className="mx-auto w-full max-w-[240px] rounded-2xl border border-slate-200 object-cover md:mx-0"
-          />
+          <div className="relative mx-auto w-full max-w-[240px] md:mx-0">
+            <HomeFounderOrbitLayer />
+            <img
+              src="/sia-ahmadi-720.webp"
+              srcSet="/sia-ahmadi-480.webp 480w, /sia-ahmadi-720.webp 720w"
+              sizes="(min-width: 768px) 240px, 240px"
+              alt={t("homePage.founder.imageAlt", "Sia Ahmadi, founder of Webimot Agency")}
+              width={1200}
+              height={1600}
+              loading="lazy"
+              decoding="async"
+              className="relative w-full rounded-2xl border border-slate-200 object-cover"
+            />
+          </div>
           <div className="min-w-0">
             <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-slate-500">
               {t("home.founder.badge")}

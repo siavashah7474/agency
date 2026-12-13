@@ -6,6 +6,7 @@ import { useRef } from "react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { caseStudies } from "@/data/caseStudiesData";
 import { SectionHeader } from "@/components/SectionEyebrow";
+import { HomeSectionBand } from "@/components/three/PageScenes";
 
 // Home page "Our work" block. It shows only what was built for each client project
 // (see caseStudiesData): no metrics, ratings or quotes.
@@ -26,8 +27,9 @@ export default function ClientResultsSection() {
   const arrowClass =
     "flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 transition-colors hover:border-slate-900 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
   return (
-    <section className="bg-slate-50 py-14 md:py-20">
-      <div className="container mx-auto max-w-6xl px-6">
+    <section className="relative overflow-hidden bg-slate-50 py-14 md:py-20">
+      <HomeSectionBand scene="work" className="h-[260px]" />
+      <div className="container relative z-10 mx-auto max-w-6xl px-6">
         <SectionHeader
           eyebrow={t("ourWork.badge", "Our work")}
           title={t("ourWork.title", "Work by our founder")}

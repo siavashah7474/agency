@@ -24,6 +24,8 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useDir } from "@/i18n/useDir";
 import { PROMISE, SYSTEMS } from "@/data/systemsData";
+import { HomeSectionBand } from "@/components/three/PageScenes";
+import CtaWaveLayer from "@/components/three/CtaWaveLayer";
 
 const SITE_URL = "https://webimot.com";
 
@@ -167,8 +169,9 @@ export default function Home() {
           <RiskFreeStartSection />
 
           {/* 8. FAQ */}
-          <section className="py-16 md:py-24 bg-muted/30" aria-labelledby="faq-heading">
-            <div className="container mx-auto px-6 max-w-3xl">
+          <section className="relative overflow-hidden py-16 md:py-24 bg-muted/30" aria-labelledby="faq-heading">
+            <HomeSectionBand scene="faq" className="h-[280px]" />
+            <div className="container relative z-10 mx-auto px-6 max-w-3xl">
               <div className="text-center mb-12">
                 <div className="inline-flex items-center gap-2 bg-primary/10 text-primary rounded-full px-4 py-1.5 mb-4">
                   <HelpCircle className="w-4 h-4" aria-hidden="true" />
@@ -196,6 +199,7 @@ export default function Home() {
           <section className="relative overflow-hidden bg-slate-50 py-20 md:py-28" aria-labelledby="cta-heading">
             <div className="absolute inset-0 neural-grid-adaptive pointer-events-none" />
             <div className="absolute top-1/2 left-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary/10 blur-3xl pointer-events-none" />
+            <CtaWaveLayer light />
             <div className="container relative mx-auto px-6 text-center">
               <h2 id="cta-heading" className="mb-6 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl lg:text-5xl">{t("home.ctaTitle")}</h2>
               <p className="mx-auto mb-8 max-w-2xl text-lg text-slate-600 md:text-xl">{t("home.ctaSubtitle")}</p>

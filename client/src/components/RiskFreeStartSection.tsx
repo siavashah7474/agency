@@ -2,6 +2,7 @@ import { ArrowRight, Check, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useBookingModal } from "@/hooks/use-booking-modal";
 import { useTranslation } from "react-i18next";
+import { HomeSectionBand } from "@/components/three/PageScenes";
 
 const promises = [
   { title: "Free AI audit in 3 days", desc: "We review how calls, messages, follow-up and admin work run today and name your top 5 automation opportunities, free of charge." },
@@ -19,8 +20,9 @@ export default function RiskFreeStartSection() {
   return (
     <section className="bg-white py-16 md:py-24 dark:bg-[#020817]" aria-labelledby="risk-free-heading">
       <div className="container mx-auto px-6">
-        <div className="rounded-3xl border border-emerald-200 bg-gradient-to-b from-emerald-50 to-white px-5 py-12 sm:px-8 md:px-12 md:py-16 dark:border-emerald-500/20 dark:from-emerald-500/10 dark:to-transparent">
-          <div className="mx-auto mb-10 max-w-2xl text-center">
+        <div className="relative overflow-hidden rounded-3xl border border-emerald-200 bg-gradient-to-b from-emerald-50 to-white px-5 py-12 sm:px-8 md:px-12 md:py-16 dark:border-emerald-500/20 dark:from-emerald-500/10 dark:to-transparent">
+          <HomeSectionBand scene="riskFree" className="h-[320px]" />
+          <div className="relative z-10 mx-auto mb-10 max-w-2xl text-center">
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-white px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-emerald-800 md:text-xs dark:border-emerald-500/30 dark:bg-transparent dark:text-emerald-400">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> {t("homePage.riskFree.eyebrow", "Risk-free start")}
             </p>
@@ -32,7 +34,7 @@ export default function RiskFreeStartSection() {
             </p>
           </div>
 
-          <ul className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="relative z-10 mx-auto grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {promises.map((p, i) => (
               <li key={i} className="surface-card border-emerald-100 p-6 dark:border-white/10 dark:bg-white/5">
                 <span className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-500/15" aria-hidden="true">

@@ -4,16 +4,19 @@ import { useThreeMode } from "./gate";
 const CtaWave = lazy(() => import("./CtaWave"));
 
 /**
- * Decorative 3D wave for the dark closing call-to-action sections. Loads only when the
+ * Decorative 3D wave for the closing call-to-action sections (`light` for a light background). Loads only when the
  * section comes near the viewport; otherwise (and when 3D is off) the section keeps its
  * CSS grid and glow. Place it inside a `relative overflow-hidden` section, before the content.
  */
-export default function CtaWaveLayer() {
+export default function CtaWaveLayer({ light = false }: { light?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const mode = useThreeMode(ref);
   const [shown, setShown] = useState(false);
   // Calm at the top where the heading sits, fully visible toward the bottom.
-  const mask = "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 35%, #000 70%)";
+  // On a light background the dots read more strongly, so they start lower, below the text.
+  const mask = light
+    ? "linear-gradient(to bottom, transparent 0%, transparent 55%, rgba(0,0,0,0.6) 75%, #000 92%)"
+    : "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 35%, #000 70%)";
 
   return (
     <div
@@ -24,7 +27,7 @@ export default function CtaWaveLayer() {
     >
       {mode !== "off" && (
         <Suspense fallback={null}>
-          <CtaWave lite={mode === "lite"} onReady={() => setShown(true)} />
+          <CtaWave lite={mode === "lite"} light={light} onReady={() => setShown(true)} />
         </Suspense>
       )}
     </div>

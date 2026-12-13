@@ -15,7 +15,9 @@ const ServicePagesScene = lazy(() => import("./SheetsScene").then((m) => ({ defa
 const MapPinScene = lazy(() => import("./MapPinScene"));
 const GlobeScene = lazy(() => import("./GlobeScene"));
 const OrbitScene = lazy(() => import("./OrbitScene"));
-const fromService = (name: "ChatScene" | "GearsScene" | "WindowScene" | "SearchScene" | "StarsScene" | "ShapesScene") =>
+const fromService = (
+  name: "ChatScene" | "GearsScene" | "WindowScene" | "SearchScene" | "StarsScene" | "ShapesScene" | "TownScene" | "ChecksScene",
+) =>
   lazy(() => import("./ServiceScene").then((m) => ({ default: m[name] })));
 const SERVICE_SCENES = {
   chat: fromService("ChatScene"),
@@ -24,9 +26,11 @@ const SERVICE_SCENES = {
   search: fromService("SearchScene"),
   stars: fromService("StarsScene"),
   shapes: fromService("ShapesScene"),
+  town: fromService("TownScene"),
+  checks: fromService("ChecksScene"),
 };
 // which object each service page shows; blog and content services get the blank pages
-const SERVICE_KIND: Record<string, keyof typeof SERVICE_SCENES | "pages"> = {
+const SERVICE_KIND: Record<string, Exclude<keyof typeof SERVICE_SCENES, "town" | "checks"> | "pages"> = {
   "whatsapp-ai-agent": "chat",
   "seo-blog-generator": "pages",
   "content-creation": "pages",
@@ -114,6 +118,35 @@ export function LegalPagesLayer() {
 /** 404: the paper plane from the Contact page, looping behind the card. */
 export function NotFoundPlaneLayer() {
   return <SceneLayer Scene={PaperPlaneScene} />;
+}
+
+/**
+ * Home page sections: objects drifting at both sides of the centred section heading, in a band
+ * across the top of the section. Desktop only: on a phone the heading fills the width and the
+ * cards follow straight after, so there is no free space. Loads when the section comes near.
+ */
+const HOME_BAND = {
+  audience: SERVICE_SCENES.town,
+  systems: SERVICE_SCENES.gears,
+  work: ProjectCardsScene,
+  riskFree: SERVICE_SCENES.checks,
+  faq: SERVICE_SCENES.chat,
+};
+export function HomeSectionBand({ scene, className = "h-[300px]" }: { scene: keyof typeof HOME_BAND; className?: string }) {
+  return (
+    <SceneLayer
+      Scene={HOME_BAND[scene]}
+      nearView
+      desktopOnly
+      className={`absolute inset-x-0 top-8 ${className}`}
+      mask={SERVICE_MASK}
+    />
+  );
+}
+
+/** Home founder card: the founder-page orbit, kept tight so it stays in the gap beside the text. */
+export function HomeFounderOrbitLayer() {
+  return <SceneLayer Scene={OrbitScene} nearView className="absolute -inset-x-6 -inset-y-6" />;
 }
 
 /** About hero: a map pin over abstract canal rings, to the right of the heading. */
