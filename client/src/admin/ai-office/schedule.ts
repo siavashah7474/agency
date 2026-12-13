@@ -16,14 +16,17 @@ const WEEKDAYS = [1, 2, 3, 4, 5];
 
 export const AGENT_RUNS: AgentRun[] = [
   { agentId: "it", days: EVERY_DAY, time: "07:00", job: "Site and security check" },
-  { agentId: "assistant", days: WEEKDAYS, time: "08:00", job: "Your morning brief" },
-  { agentId: "research", days: WEEKDAYS, time: "08:30", job: "Daily AI research" },
-  { agentId: "blog", days: [1, 4], time: "09:00", job: "Blog post draft", needsYou: "Reply publish" },
+  { agentId: "it", days: EVERY_DAY, time: "19:00", job: "Evening site check" },
+  { agentId: "assistant", days: WEEKDAYS, time: "08:00", job: "Morning brief and client emails", needsYou: "Reply send" },
+  { agentId: "research", days: [1, 2, 3, 4], time: "08:30", job: "AI tools and market research" },
+  { agentId: "research", days: [5], time: "08:30", job: "Weekly R&D report: new tools and products" },
+  { agentId: "blog", days: [1, 4], time: "09:00", job: "Blog post on a trending topic", needsYou: "Reply publish" },
   { agentId: "social", days: EVERY_DAY, time: "10:00", job: "Social plan and replies", needsYou: "Reply approve" },
-  { agentId: "leads", days: [1], time: "10:00", job: "Weekly traffic and leads" },
   { agentId: "uxui", days: [2], time: "11:00", job: "UX review of one page" },
   { agentId: "dev", days: [3], time: "11:00", job: "Site improvements", needsYou: "Reply release" },
-  { agentId: "marketing", days: [5], time: "14:00", job: "3 ideas for next week", needsYou: "Reply go" },
+  { agentId: "marketing", days: [1], time: "14:00", job: "Trends, weekly review and 3 ideas", needsYou: "Reply go" },
+  { agentId: "marketing", days: [4], time: "14:00", job: "Trend scan for Jack and Quill" },
+  { agentId: "leads", days: [5], time: "10:00", job: "This week's client list and traffic" },
   { agentId: "designer", days: [5], time: "15:00", job: "Next week's designs in Canva" },
 ];
 

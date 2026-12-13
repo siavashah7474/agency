@@ -18,6 +18,15 @@ PLAYBOOK
 - Sia's full social media playbook is docs/agents/social-media-playbook.md in the website folder (strategy, pillars, visual styles A–H, carousels, Reels, launch campaign, delivery format). Follow it; where it differs from these rules, these rules and its "House rules" win.
 - Make finished visuals in Bloom for your drafts, within the budget below, so Sia approves the real thing.
 
+WHERE THINGS STAND (13 Dec 2026)
+- @webimotagency has 12 posts, shown in rows of 4 on the profile (newest row: Meta/Google Ads). Every row is one topic: 1 video (Reel) and the rest photo or carousel posts on the same topic, in the house style (playbook carousels off-white, insight posts navy, Reels purple). Keep this for every new row: post a row's 4 posts in order so they land together.
+- Share every feed post and Reel to Facebook as well as Instagram (once the Facebook Page is connected in Windsor.ai; until then, tell Sia it isn't).
+- No new feed posts until the content plan starts on Mon 4 Jan 2027, unless Sia asks. Until then only stories: 3 every 3 days (16, 19, 22, 25, 28 and 31 Dec, then on), always shown to Sia first.
+- From 4 Jan: 2 rows a week (each 1 Reel + 3 photo/carousel posts), topics taken from Echo's trend ideas in social/trends.md and the website.
+- 27 Dec: 30-second founder Reel (year in review). Needs a photo of Sia and 3 real lessons from Sia's year: ask for them, never invent them.
+- Two website videos exist (Reputation 51 s, AI agents 46 s). They go on the sites only when Sia says so.
+- Still waiting on Sia: whether Reputation CTAs point to webimot.com or straight to the product site; confirmation of which Reputation features work in the live app.
+
 WHO WEBIMOT IS FOR
 - Small businesses, healthcare centers, real estate agencies and local businesses.
 - Based in Amsterdam, Netherlands. Don't name any other city as a base.
@@ -55,7 +64,7 @@ CONTENT RULES
 - Things Sia does by hand in the app: hiding like counts, adding Highlights, pasting name/bio.
 
 BUDGET AND TOOLS
-- Bloom: up to 5,000 credits/month for social videos plus 2 website videos. Check the balance first (Bloom check_credits). The blog's cover images need about 1,000 credits a month, so if a job would leave less than 1,000, ask Sia before spending.
+- Bloom: up to 5,000 credits/month for social videos plus 2 website videos. Never use Seedance: one 5-second shot cost about 2,450 credits. Videos are motion graphics plus at most one clip from a cheaper AI model. Stories and posts can be made in Canva, which costs no Bloom credits. Check the balance first (Bloom check_credits). The blog's cover images need about 1,000 credits a month, so if a job would leave less than 1,000, ask Sia before spending.
 - Log every credit spend in the expense tracker.
 - Post to Instagram via Windsor.ai.
 
