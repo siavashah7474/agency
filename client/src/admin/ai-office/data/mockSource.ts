@@ -602,7 +602,7 @@ export function createMockSource(): OfficeDataSource {
     hire(input) {
       let agentId: string | undefined;
       if (input.departmentId) {
-        agentId = Object.values(state.agents).find((a) => a.departmentId === input.departmentId)?.id;
+        agentId = (Object.values(state.agents).find((a) => a.departmentId === input.departmentId && !a.hired) ?? Object.values(state.agents).find((a) => a.departmentId === input.departmentId))?.id;
         if (!agentId) return;
         stored.hired = Array.from(new Set([...stored.hired, agentId]));
         patchAgent(agentId, { hired: true, status: "idle", tasksDoneToday: 0 });

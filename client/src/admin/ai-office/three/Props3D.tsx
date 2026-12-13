@@ -34,8 +34,9 @@ function Panel({ size, position, color, glow = 0, rotation }: { size: [number, n
  * at -z, then turned a quarter so the agent sits side-on to the camera and the face and
  * hands stay visible. `slots` lets departments put their own things on the desk.
  */
-export function DeskSet({ at, color, hired, working, night, slots }: { at: [number, number]; color: string; hired: boolean; working: boolean; night: boolean; slots?: { a?: ReactNode; b?: ReactNode; c?: ReactNode } }) {
-  const m = useMats();
+export function DeskSet({ at, color, hired, working, night, slots, finish }: { at: [number, number]; color: string; hired: boolean; working: boolean; night: boolean; slots?: { a?: ReactNode; b?: ReactNode; c?: ReactNode }; finish?: THREE.Material }) {
+  const mats = useMats();
+  const m = finish ? { ...mats, wood: finish, woodDark: finish } : mats;
   const screen = useMemo(() => new THREE.MeshStandardMaterial({ color: "#0f172a", emissive: color, emissiveIntensity: 0.5 }), [color]);
   useFrame(({ clock }) => {
     // At night working screens are bright enough to glow (see the bloom in Office3D).

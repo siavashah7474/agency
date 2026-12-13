@@ -51,6 +51,8 @@ export interface Department {
   span?: 1 | 2;
   /** Short line shown on the empty desk of a role that is not hired yet. */
   comingSoon?: string;
+  /** "warm" furnishes the room as a private office: wood, panelled walls, blinds, a lamp. */
+  style?: "warm";
 }
 
 /** Original character look. All values are plain colours; nothing is a copied sprite. */
@@ -64,6 +66,8 @@ export interface AvatarSpec {
 export interface Agent {
   id: string;
   departmentId: string;
+  /** Which desk in the room (rooms with span 2 have three desks). Default 0. */
+  desk?: number;
   name: string;
   role: string;
   avatar: AvatarSpec;
@@ -106,6 +110,8 @@ export interface Task {
   doneAt?: string;
   /** Who created it: an agent flow, a handoff, or a person through "Assign task". */
   source: "flow" | "handoff" | "human";
+  /** Set when the approval happens somewhere else (e.g. "Reply publish in the Claude app run"). */
+  approvalNote?: string;
 }
 
 export interface Handoff {
@@ -200,4 +206,10 @@ export interface OfficeState {
   chats: Record<string, ChatMessage[]>;
   /** true while any shown activity is simulated. */
   demo: boolean;
+  /** Live mode: the server has an OFFICE_REPORT_TOKEN, so agents can report. */
+  reporting?: boolean;
+  /** Live mode: a problem loading or saving, shown at the top of the page. */
+  notice?: string;
+  /** Live mode: the first load hasn't finished yet. */
+  loading?: boolean;
 }

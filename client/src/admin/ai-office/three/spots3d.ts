@@ -16,19 +16,24 @@ export interface Spot3 {
   pose: "sit" | "stand";
 }
 
-/** Centre of the desk set (desk, laptop, chair) in a desk room. */
-export const deskCenter = (r: RoomBox): Pt => ({ x: r.x0 + 3.5, y: r.y0 + 2.5 });
-export const seat3 = (r: RoomBox): Pt => ({ x: r.x0 + 2.72, y: r.y0 + 2.5 });
+/** Desk centres inside a desk room (room-local x): one desk, or three in a wide room. */
+export const deskSlots = (r: RoomBox): number[] => (r.w > 6 ? [2.9, 6.3, 9.6] : [3.5]);
+/** Centre of desk `i` (desk, laptop, chair) in a desk room. */
+export const deskCenter = (r: RoomBox, i = 0): Pt => {
+  const xs = deskSlots(r);
+  return { x: r.x0 + xs[Math.min(i, xs.length - 1)], y: r.y0 + 2.5 };
+};
+export const seat3 = (r: RoomBox, i = 0): Pt => ({ x: deskCenter(r, i).x - 0.78, y: r.y0 + 2.5 });
 /** Just inside the room's open front corner: every walk in or out passes here. */
 export const door3 = (r: RoomBox): Pt => ({ x: r.x0 + r.w - 0.6, y: r.y0 + 4.4 });
 
-export function spot3(agentDeptId: string, loc: AgentLocation, layout: FloorLayout): Spot3 | null {
+export function spot3(agentDeptId: string, loc: AgentLocation, layout: FloorLayout, desk = 0): Spot3 | null {
   const byId = (id: string) => layout.rooms.find((r) => r.dept.id === id);
   const home = byId(agentDeptId);
   if (!home) return null;
   switch (loc.kind) {
     case "desk": {
-      const p = seat3(home);
+      const p = seat3(home, desk);
       return { room: home, point: p, inside: [{ x: p.x, y: home.y0 + 4.4 }, p], facing: Math.PI / 2, pose: "sit" };
     }
     case "visit": {
@@ -38,7 +43,7 @@ export function spot3(agentDeptId: string, loc: AgentLocation, layout: FloorLayo
     }
     case "meeting": {
       const r = layout.rooms.find((x) => x.dept.kind === "meeting");
-      if (!r) return spot3(agentDeptId, { kind: "desk" }, layout);
+      if (!r) return spot3(agentDeptId, { kind: "desk" }, layout, desk);
       const seats = meetingSeats(r);
       const p = seats[loc.seat % seats.length];
       const t = meetingTable(r);
@@ -48,7 +53,7 @@ export function spot3(agentDeptId: string, loc: AgentLocation, layout: FloorLayo
     }
     case "coffee": {
       const r = layout.rooms.find((x) => x.dept.kind === "coffee");
-      if (!r) return spot3(agentDeptId, { kind: "desk" }, layout);
+      if (!r) return spot3(agentDeptId, { kind: "desk" }, layout, desk);
       const p = coffeeSeats(r)[loc.seat % 3];
       const table = { x: r.x0 + 2.5, y: r.y0 + 2.6 };
       return { room: r, point: p, inside: [p], facing: Math.atan2(table.x - p.x, table.y - p.y), pose: "sit" };

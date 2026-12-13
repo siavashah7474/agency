@@ -2,7 +2,7 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import express from "express";
 import nodemailer from "nodemailer";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { createSign } from "node:crypto";
+import { createHash, createSign, timingSafeEqual } from "node:crypto";
 import postgres from "postgres";
 
 // Form values are kept as typed (minus control characters) for the database, the email
@@ -141,7 +141,7 @@ app.use((_req, res, next) => {
 
 // CSRF: require and validate Origin header on all mutating requests
 app.use((req, res, next) => {
-  if (["POST", "PUT", "DELETE", "PATCH"].includes(req.method)) {
+  if (["POST", "PUT", "DELETE", "PATCH"].includes(req.method) && !req.path.startsWith("/api/office/")) {
     const origin = req.headers.origin;
     const allowedOrigins = (
       process.env.ALLOWED_ORIGINS ||
@@ -160,7 +160,8 @@ app.use(express.json({ limit: "20kb" }));
 app.use(express.urlencoded({ extended: false }));
 
 app.use("/api", (req, res, next) => {
-  if (req.method === "POST" && rateLimited(clientIp(req))) {
+  const authed = req.path.startsWith("/admin/") || req.path.startsWith("/office/");
+  if (req.method === "POST" && !authed && rateLimited(clientIp(req))) {
     return res.status(429).json({ message: "Too many requests. Please try again in a few minutes." });
   }
   next();
@@ -531,11 +532,38 @@ const DB_TABLES: Record<string, string> = {
     id bigint generated always as identity primary key,
     created_at timestamptz not null default now(),
     name text not null, email text not null, phone text, message text)`,
+  // AI Office: work the agents report, and what you send them from the admin.
+  office_tasks: `create table if not exists public.office_tasks (
+    id uuid primary key default gen_random_uuid(),
+    title text not null, brief text,
+    agent_ids text[] not null,
+    priority text not null default 'normal', deadline text,
+    status text not null default 'queued', progress real not null default 0,
+    outputs jsonb not null default '[]'::jsonb,
+    source text not null default 'human',
+    approval_note text, approved_at timestamptz,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now(),
+    done_at timestamptz)`,
+  office_events: `create table if not exists public.office_events (
+    id bigint generated always as identity primary key,
+    agent_id text not null, type text not null,
+    task_id uuid, message text not null, status text,
+    at timestamptz not null default now())`,
+  office_agents: `create table if not exists public.office_agents (
+    agent_id text primary key,
+    hired boolean, paused boolean not null default false,
+    status text, current_task_id uuid,
+    last_report_at timestamptz)`,
+  office_chats: `create table if not exists public.office_chats (
+    id bigint generated always as identity primary key,
+    agent_id text not null, sender text not null, text text not null,
+    at timestamptz not null default now(), delivered_at timestamptz)`,
 };
-const dbUrl = process.env.POSTGRES_URL_NON_POOLING || process.env.POSTGRES_URL;
+const dbUrl = process.env.POSTGRES_URL || process.env.POSTGRES_URL_NON_POOLING;
 
 async function withDb<T>(fn: (sql: postgres.Sql) => Promise<T>): Promise<T> {
-  const sql = postgres(dbUrl!, { prepare: false, max: 1, idle_timeout: 5, connect_timeout: 10 });
+  const sql = postgres(dbUrl!, { prepare: false, max: 1, idle_timeout: 5, connect_timeout: 10, onnotice: () => {} });
   try {
     return await fn(sql);
   } finally {
@@ -588,6 +616,266 @@ app.get("/api/blog-stats", async (req, res) => {
   } catch (err) {
     console.error("blog-stats error:", err);
     res.status(500).json({ message: "Could not load blog analytics." });
+  }
+});
+
+// ── AI Office ────────────────────────────────────────────────────────────────
+// Agents report what they do with POST /api/office/report and pick up your instructions with
+// GET /api/office/inbox, using the OFFICE_REPORT_TOKEN you set in Vercel. That token can only
+// write office activity and read office instructions: never leads or anything else.
+// The admin page reads and commands through /api/admin/office*, behind the admin login.
+
+const AGENT_ID_RE = /^[a-z0-9-]{1,40}$/;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const EVENT_TYPES = new Set([
+  "task_started", "task_progress", "task_done", "handoff", "needs_approval", "approved",
+  "meeting_started", "meeting_ended", "security_check", "error", "recovered", "paused", "resumed",
+  "hired", "chat", "post_drafted", "post_scheduled", "post_published", "comment_received",
+  "dm_received", "reply_sent",
+]);
+const AGENT_STATUSES = new Set(["working", "thinking", "idle", "meeting", "awaiting_approval", "error", "offline"]);
+const TASK_STATUSES = new Set(["queued", "in_progress", "awaiting_approval", "done", "failed"]);
+const PRIORITIES = new Set(["low", "normal", "high"]);
+
+const str = (v: unknown, max: number): string | undefined =>
+  typeof v === "string" && v.trim() ? v.trim().slice(0, max) : undefined;
+
+function cleanOutputs(v: unknown) {
+  if (!Array.isArray(v)) return undefined;
+  return v.slice(0, 10).flatMap((o) => {
+    const label = str(o?.label, 200);
+    if (!label) return [];
+    const url = str(o?.url, 500);
+    return [{ label, url: url && /^https?:\/\//.test(url) ? url : undefined, preview: str(o?.preview, 1000) }];
+  });
+}
+
+function reportTokenOk(req: express.Request): boolean | "off" {
+  const expected = process.env.OFFICE_REPORT_TOKEN;
+  if (!expected) return "off";
+  const given = (req.headers.authorization || "").replace(/^Bearer\s+/i, "");
+  const a = createHash("sha256").update(given).digest();
+  const b = createHash("sha256").update(expected).digest();
+  return given.length > 0 && timingSafeEqual(a, b);
+}
+
+function requireAgent(req: express.Request, res: express.Response): boolean {
+  res.setHeader("Cache-Control", "no-store");
+  const ok = reportTokenOk(req);
+  if (ok === "off") {
+    res.status(503).json({ message: "Office reporting is off: OFFICE_REPORT_TOKEN isn't set in Vercel." });
+    return false;
+  }
+  if (!ok) {
+    res.status(401).json({ message: "Wrong or missing office token." });
+    return false;
+  }
+  if (!dbUrl) {
+    res.status(503).json({ message: "No database connection." });
+    return false;
+  }
+  return true;
+}
+
+const statusForTask = (s?: string) =>
+  s === "in_progress" ? "working" : s === "awaiting_approval" ? "awaiting_approval" : s === "failed" ? "error" : s ? "idle" : undefined;
+
+async function logEvent(sql: postgres.Sql, agent: string, type: string, message: string, taskId?: string | null, status?: string | null) {
+  await sql`insert into public.office_events (agent_id, type, task_id, message, status)
+            values (${agent}, ${type}, ${taskId ?? null}, ${message}, ${status ?? null})`;
+}
+
+// An agent reports what it did. Body:
+// { agent, type, message, status?, task?: { id?, title?, brief?, status?, progress?, outputs?, approvalNote? } }
+app.post("/api/office/report", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  const b = req.body ?? {};
+  const agent = str(b.agent, 40);
+  const type = str(b.type, 40);
+  const message = str(b.message, 500);
+  if (!agent || !AGENT_ID_RE.test(agent)) return res.status(400).json({ message: "agent must be an office agent id, e.g. blog or social." });
+  if (!type || !EVENT_TYPES.has(type)) return res.status(400).json({ message: `type must be one of: ${[...EVENT_TYPES].join(", ")}` });
+  if (!message) return res.status(400).json({ message: "message is required." });
+  let status = str(b.status, 30);
+  if (status && !AGENT_STATUSES.has(status)) return res.status(400).json({ message: "Unknown status." });
+
+  const t = b.task && typeof b.task === "object" ? b.task : undefined;
+  const taskStatus = str(t?.status, 30);
+  if (taskStatus && !TASK_STATUSES.has(taskStatus)) return res.status(400).json({ message: "Unknown task status." });
+  const progress = typeof t?.progress === "number" ? Math.min(1, Math.max(0, t.progress)) : taskStatus === "done" ? 1 : undefined;
+  const outputs = cleanOutputs(t?.outputs);
+  const taskIdIn = str(t?.id, 40);
+  if (taskIdIn && !UUID_RE.test(taskIdIn)) return res.status(400).json({ message: "task.id must be the id the office returned." });
+
+  try {
+    const result = await withDb(async (sql) => {
+      let taskId: string | null = null;
+      if (t) {
+        if (taskIdIn) {
+          const rows = await sql`update public.office_tasks set
+              title = coalesce(${str(t.title, 200) ?? null}, title),
+              brief = coalesce(${str(t.brief, 2000) ?? null}, brief),
+              status = coalesce(${taskStatus ?? null}, status),
+              progress = coalesce(${progress ?? null}, progress),
+              outputs = coalesce(${outputs ? sql.json(outputs as any) : null}, outputs),
+              approval_note = coalesce(${str(t.approvalNote, 300) ?? null}, approval_note),
+              done_at = case when ${taskStatus ?? null} = 'done' then now() else done_at end,
+              updated_at = now()
+            where id = ${taskIdIn} and ${agent} = any(agent_ids)
+            returning id`;
+          if (!rows.length) throw Object.assign(new Error("task not found"), { status: 404 });
+          taskId = rows[0].id;
+        } else {
+          const title = str(t.title, 200);
+          if (!title) throw Object.assign(new Error("A new task needs a title."), { status: 400 });
+          const rows = await sql`insert into public.office_tasks
+              (title, brief, agent_ids, status, progress, outputs, source, approval_note, done_at)
+            values (${title}, ${str(t.brief, 2000) ?? null}, ${[agent]}, ${taskStatus ?? "in_progress"},
+              ${progress ?? 0}, ${sql.json((outputs ?? []) as any)}, 'flow', ${str(t.approvalNote, 300) ?? null},
+              ${taskStatus === "done" ? new Date() : null})
+            returning id`;
+          taskId = rows[0].id;
+        }
+      }
+      if (type === "chat") {
+        await sql`insert into public.office_chats (agent_id, sender, text) values (${agent}, 'agent', ${message})`;
+      }
+      status ??= statusForTask(taskStatus);
+      const current = taskStatus === "done" || taskStatus === "failed" ? null : taskId;
+      await sql`insert into public.office_agents (agent_id, hired, status, current_task_id, last_report_at)
+          values (${agent}, true, ${status ?? "idle"}, ${current}, now())
+          on conflict (agent_id) do update set
+            hired = true,
+            status = coalesce(${status ?? null}, office_agents.status),
+            current_task_id = case when ${t ? 1 : 0} = 1 then ${current} else office_agents.current_task_id end,
+            last_report_at = now()`;
+      await logEvent(sql, agent, type, message, taskId, status);
+      return { taskId };
+    });
+    res.json({ ok: true, ...result });
+  } catch (err: any) {
+    if (err?.status) return res.status(err.status).json({ message: err.message });
+    console.error("office report error:", err);
+    res.status(500).json({ message: "Couldn't save the report." });
+  }
+});
+
+// What you asked an agent to do: pause flag, its open tasks, approved tasks and new chat messages.
+app.get("/api/office/inbox", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  const agent = str(req.query.agent, 40);
+  if (!agent || !AGENT_ID_RE.test(agent)) return res.status(400).json({ message: "Add ?agent=<id>." });
+  try {
+    const out = await withDb(async (sql) => {
+      const [row] = await sql`select paused from public.office_agents where agent_id = ${agent}`;
+      const tasks = await sql`select id, title, brief, priority, deadline, status, approved_at, source, created_at
+          from public.office_tasks
+          where ${agent} = any(agent_ids) and status in ('queued', 'in_progress', 'awaiting_approval')
+          order by created_at`;
+      const chats = await sql`update public.office_chats set delivered_at = now()
+          where agent_id = ${agent} and sender = 'human' and delivered_at is null
+          returning id, text, at`;
+      return { paused: !!row?.paused, tasks, messages: chats };
+    });
+    res.json(out);
+  } catch (err) {
+    console.error("office inbox error:", err);
+    res.status(500).json({ message: "Couldn't read the inbox." });
+  }
+});
+
+// Admin: everything the office shows.
+app.get("/api/admin/office", async (req, res) => {
+  if (!(await requireAdmin(req, res))) return;
+  if (!dbUrl) return res.status(503).json({ message: "No database connection." });
+  try {
+    const data = await withDb(async (sql) => {
+      const agents = await sql`select agent_id, hired, paused, status, current_task_id, last_report_at from public.office_agents`;
+      const tasks = await sql`select id, title, brief, agent_ids, priority, deadline, status, progress, outputs, source,
+            approval_note, approved_at, created_at, done_at
+          from public.office_tasks
+          where status not in ('done', 'failed') or coalesce(done_at, updated_at) > now() - interval '31 days'
+          order by created_at desc limit 1000`;
+      const events = await sql`select id, agent_id, type, task_id, message, status, at
+          from public.office_events order by at desc limit 400`;
+      const chats = await sql`select id, agent_id, sender, text, at, delivered_at
+          from public.office_chats where at > now() - interval '30 days' order by at limit 500`;
+      return { agents, tasks, events, chats, reporting: !!process.env.OFFICE_REPORT_TOKEN };
+    });
+    res.json(data);
+  } catch (err: any) {
+    if (err?.code === "42P01") return res.status(409).json({ message: "The office tables don't exist yet. Click Prepare the database." });
+    console.error("admin office error:", err);
+    res.status(500).json({ message: "Couldn't load the office." });
+  }
+});
+
+// Admin commands. Each one also writes an activity line.
+app.post("/api/admin/office/:action", async (req, res) => {
+  if (!(await requireAdmin(req, res))) return;
+  if (!dbUrl) return res.status(503).json({ message: "No database connection." });
+  const b = req.body ?? {};
+  try {
+    const out = await withDb(async (sql) => {
+      switch (req.params.action) {
+        case "task": {
+          const agentIds = Array.isArray(b.agentIds) ? b.agentIds.filter((a: unknown) => typeof a === "string" && AGENT_ID_RE.test(a)).slice(0, 10) : [];
+          const title = str(b.title, 200);
+          if (!agentIds.length || !title) throw Object.assign(new Error("Pick an agent and give the task a title."), { status: 400 });
+          const priority = PRIORITIES.has(b.priority) ? b.priority : "normal";
+          const [row] = await sql`insert into public.office_tasks (title, brief, agent_ids, priority, deadline, status, source)
+              values (${title}, ${str(b.brief, 2000) ?? null}, ${agentIds}, ${priority}, ${str(b.deadline, 40) ?? null}, 'queued', 'human')
+              returning id`;
+          for (const a of agentIds) await logEvent(sql, a, "task_started", `New task from you: ${title}`, row.id);
+          return { taskId: row.id };
+        }
+        case "approve": {
+          const id = str(b.taskId, 40);
+          if (!id || !UUID_RE.test(id)) throw Object.assign(new Error("Unknown task."), { status: 400 });
+          const [row] = await sql`update public.office_tasks set status = 'in_progress', approved_at = now(), updated_at = now()
+              where id = ${id} and status = 'awaiting_approval' and approval_note is null
+              returning title, agent_ids`;
+          if (!row) throw Object.assign(new Error("That task isn't waiting for an approval here."), { status: 409 });
+          for (const a of row.agent_ids) {
+            await sql`update public.office_agents set status = 'working' where agent_id = ${a}`;
+            await logEvent(sql, a, "approved", `You approved: ${row.title}`, id, "working");
+          }
+          return { ok: true };
+        }
+        case "pause": {
+          const agent = str(b.agentId, 40);
+          if (!agent || !AGENT_ID_RE.test(agent)) throw Object.assign(new Error("Unknown agent."), { status: 400 });
+          const paused = !!b.paused;
+          await sql`insert into public.office_agents (agent_id, paused) values (${agent}, ${paused})
+              on conflict (agent_id) do update set paused = ${paused}`;
+          await logEvent(sql, agent, paused ? "paused" : "resumed", paused ? "Paused by you" : "Resumed by you");
+          return { ok: true };
+        }
+        case "chat": {
+          const agent = str(b.agentId, 40);
+          const text = str(b.text, 1000);
+          if (!agent || !AGENT_ID_RE.test(agent) || !text) throw Object.assign(new Error("Write a message first."), { status: 400 });
+          await sql`insert into public.office_chats (agent_id, sender, text) values (${agent}, 'human', ${text})`;
+          return { ok: true };
+        }
+        case "hire": {
+          const agent = str(b.agentId, 40);
+          if (!agent || !AGENT_ID_RE.test(agent)) throw Object.assign(new Error("Unknown agent."), { status: 400 });
+          await sql`insert into public.office_agents (agent_id, hired) values (${agent}, true)
+              on conflict (agent_id) do update set hired = true`;
+          await logEvent(sql, agent, "hired", "Desk opened. It shows activity once this agent starts reporting.");
+          return { ok: true };
+        }
+        default:
+          throw Object.assign(new Error("Unknown action."), { status: 404 });
+      }
+    });
+    res.json(out);
+  } catch (err: any) {
+    if (err?.status) return res.status(err.status).json({ message: err.message });
+    if (err?.code === "42P01") return res.status(409).json({ message: "The office tables don't exist yet. Click Prepare the database." });
+    console.error("admin office action error:", err);
+    res.status(500).json({ message: "Couldn't save that. Try again." });
   }
 });
 

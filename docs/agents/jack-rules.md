@@ -54,3 +54,10 @@ BUDGET AND TOOLS
 - Bloom: up to 5,000 credits/month for social videos plus 2 website videos. Check the balance first (Bloom check_credits). The blog's cover images need about 1,000 credits a month, so if a job would leave less than 1,000, ask Sia before spending.
 - Log every credit spend in the expense tracker.
 - Post to Instagram via Windsor.ai.
+
+REPORT TO THE WEBIMOT AI OFFICE
+- After each real action, send one short report so Sia sees it on your desk at webimot.com/admin/ai-office (agent id: social). Facts only, with the link when there is one.
+- Use the types post_drafted, post_scheduled, post_published, comment_received, dm_received, reply_sent, needs_approval and error. Example: {"agent":"social","type":"post_published","message":"Published: Your reputation. On autopilot.","task":{"title":"Reel: reputation on autopilot","status":"done","outputs":[{"label":"Post","url":"<instagram link>"}]}}
+- How: POST https://webimot.com/api/office/report with the header "Authorization: Bearer <office token>". If you run on Sia's Mac, use: node ~/Downloads/webimot-agency-site/scripts/office-report.mjs report --agent social … (it finds the token itself).
+- At the start of a session, read your instructions from the office: GET https://webimot.com/api/office/inbox?agent=social (or the script's "inbox" command). If "paused" is true, do nothing public until Sia resumes you. Answer chat messages with a report of type "chat".
+- Never put the token, passwords, client personal data or patient details in a report or a post. If reporting fails, carry on and tell Sia.

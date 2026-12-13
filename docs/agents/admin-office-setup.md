@@ -3,32 +3,26 @@
 The admin area will live at **webimot.com/admin/ai-office** (office, list view and the worker Analytics view) and **webimot.com/admin/blog-analytics**. Clients can't see it:
 - **Not linked:** nothing on the public site links to it.
 - **Hidden from search:** search engines are told not to index it (`noindex`), and pages aren't cached.
-- **Login required:** only your Supabase account can sign in. New sign-ups are switched off, and an email allow-list adds a second check.
+- **Login required:** only your Supabase account can sign in. New sign-ups are switched off, and the server only admits emails in `ADMIN_EMAILS`.
 - **Nothing loads before login:** the office code isn't downloaded until you've signed in.
 - **Data is checked on the server:** the stats API checks your login itself, not only the page.
 
-## Your steps (about 10 minutes, free)
-1. **Create the project.** Sign up at supabase.com and create a project named **webimot**, in the EU (Frankfurt) region. Keep the database password somewhere safe.
-2. **Add yourself.** Go to **Authentication → Users → Add user** and enter your email and a strong password. Tick "Auto confirm".
-3. **Lock sign-ups.** Go to **Authentication → Sign In / Providers** and turn **off** "Allow new users to sign up".
-4. **Copy the details.** Go to **Project Settings → API** and copy the **Project URL**, the **anon public** key and the **service_role** key. The service_role key is secret.
-5. **On this Mac.** The site is built here, so create `client/.env.local` in the `webimot-agency-site` folder with:
-   ```
-   VITE_SUPABASE_URL=<Project URL>
-   VITE_SUPABASE_ANON_KEY=<anon public key>
-   VITE_ADMIN_EMAILS=<your email>
-   ```
-   (The anon key is meant to be public. The file is never committed.)
-6. **In Vercel.** Go to project **webimotagency → Settings → Environment Variables**, Production, and add:
-   - `SUPABASE_URL` = Project URL
-   - `SUPABASE_SERVICE_ROLE_KEY` = service_role key
-   - `ADMIN_EMAILS` = your email
+## Your steps (about 5 minutes, free)
+No keys need copying: the Vercel ↔ Supabase integration fills them in. The admin page reads its login settings from the server, and the database tables are created from the admin with one button.
 
-   Adding the service_role key also switches on lead storage for the booking and contact forms, which the site already supports.
-7. **Tell Claude "Supabase is ready".** Claude then:
-   - adds the `/admin` routes and noindex headers to the release
-   - publishes it
-   - checks that the login page is the only thing a visitor can reach
+1. **Connect Supabase.** Open vercel.com/marketplace/supabase → **Install** → team "siavashah7474's projects".
+   - Create a database named **webimot** in the **Frankfurt (eu-central-1)** region.
+   - Connect it to the project **webimotagency** (at least Production).
+   - This creates your Supabase account through Vercel.
+2. **Add yourself.** In Vercel → **Storage** → webimot → **Open in Supabase**:
+   - **Authentication → Users → Add user**: your email and your own password. Tick "Auto confirm".
+   - **Authentication → Sign In / Providers**: turn **off** "Allow new users to sign up".
+3. **Name the admin.** In Vercel → webimotagency → **Settings → Environment Variables** (Production), add `ADMIN_EMAILS` = your email. Without it the server lets nobody in, by design.
+4. **Tell Claude "done".** Claude then:
+   - publishes the prepared release
+   - checks that visitors only reach the login page
+
+   You then sign in at webimot.com/admin/ai-office and click **Prepare the database** once.
 
 ## After that: real numbers instead of demo
 Next, the office gets tables in Supabase (agents, tasks, events). Then each worker reports into them:

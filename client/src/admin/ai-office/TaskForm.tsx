@@ -162,7 +162,9 @@ export function HireDialog({
         <DialogHeader>
           <DialogTitle>Hire an agent</DialogTitle>
           <DialogDescription>
-            In this demo, hiring only adds the agent to the office on this computer. Connecting a real agent comes later.
+            {state.demo
+              ? "In this demo, hiring only adds the agent to the office on this computer."
+              : "This opens the agent's desk. It stays offline until a real agent (for example a scheduled task in the Claude app) reports to the office."}
           </DialogDescription>
         </DialogHeader>
         <form

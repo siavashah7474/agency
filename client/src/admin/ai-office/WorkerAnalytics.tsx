@@ -92,7 +92,9 @@ export default function WorkerAnalytics({ state, filter, onSelect }: { state: Of
     <section className="space-y-4 p-4" aria-labelledby="ao-analytics-title">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="ao-analytics-title" className="text-base font-semibold text-slate-900 dark:text-white">How your workers are doing</h2>
-        {state.demo && <p className="text-xs text-slate-500 dark:text-slate-400">Demo numbers, counted since this page opened. Real numbers arrive once the agents report in.</p>}
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          {state.demo ? "Demo numbers, counted since this page opened." : "Counted from what the agents reported to the office (tasks from the last 30 days)."}
+        </p>
       </div>
 
       <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
@@ -104,7 +106,42 @@ export default function WorkerAnalytics({ state, filter, onSelect }: { state: Of
         ))}
       </dl>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+      {/* phones: one card per worker instead of a wide table */}
+      <ul className="space-y-2 md:hidden" aria-label="Workers">
+        {rows.map((r) => (
+          <li key={r.agent.id}>
+            <button type="button" onClick={() => onSelect(r.agent.id)} className="w-full rounded-2xl border border-slate-200 bg-white p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b76f6] dark:border-slate-800 dark:bg-slate-900">
+              <span className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: r.color }} aria-hidden />
+                <span className="min-w-0 flex-1 truncate font-medium text-slate-900 dark:text-white">
+                  {r.agent.name}
+                  {r.agent.paused ? " (paused)" : ""} <span className="font-normal text-slate-500 dark:text-slate-400">{r.dept}</span>
+                </span>
+                <span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">{STATUS_TEXT[r.agent.status]}</span>
+              </span>
+              <span className="mt-3 grid grid-cols-4 gap-2 text-center">
+                {[
+                  ["Done today", r.doneToday, ""],
+                  ["In progress", r.inProgress, ""],
+                  ["To approve", r.toApprove, r.toApprove ? "text-orange-600 dark:text-orange-400" : ""],
+                  ["Avg time", mins(r.avgMinutes), ""],
+                ].map(([label, value, tone]) => (
+                  <span key={label as string} className="flex flex-col-reverse">
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">{label}</span>
+                    <span className={`text-lg font-semibold tabular-nums text-slate-900 dark:text-white ${tone}`}>{value}</span>
+                  </span>
+                ))}
+              </span>
+              <span className="mt-2 block text-xs text-slate-500 dark:text-slate-400">
+                {r.failed ? <span className="text-red-600 dark:text-red-400">{r.failed} failed · </span> : null}
+                {r.handoffs} handoffs · {r.lastActive ? `last active ${ago(r.lastActive)}` : "no activity yet"}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <div className="hidden overflow-x-auto rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 md:block">
         <table className="w-full text-sm">
           <caption className="sr-only">Tasks, approvals and activity per worker. Select a worker to give them a task, pause them or chat.</caption>
           <thead className="border-b border-slate-200 bg-slate-50 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-400">

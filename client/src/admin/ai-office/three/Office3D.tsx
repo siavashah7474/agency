@@ -13,7 +13,7 @@ import { FLOOR_COLUMNS } from "../office.config";
 import { Character3D } from "./Character3D";
 import { MatsProvider, useMaterials, useMats } from "./materials";
 import { Room3D, WALL_H } from "./Room3D";
-import { route3, spot3, type Spot3 } from "./spots3d";
+import { deskCenter, route3, spot3, type Spot3 } from "./spots3d";
 
 // The AI Office as a real 3D scene (three.js through react-three-fiber). It draws the same
 // OfficeState as the flat map: rooms come from the departments, agents sit, stand and walk
@@ -53,9 +53,16 @@ export default function Office3D({ state, night, selectedId, filter, reduced, on
     return () => mq.removeEventListener("change", on);
   }, []);
   const agents = Object.values(state.agents);
-  const agentByDept = useMemo(() => {
-    const map: Record<string, Agent> = {};
-    for (const a of Object.values(state.agents)) map[a.departmentId] = a;
+  // Per room, one letter per desk: "w" hired and working, "h" hired, "-" empty desk.
+  const deskMask = useMemo(() => {
+    const map: Record<string, string> = {};
+    const byDept: Record<string, Agent[]> = {};
+    for (const a of Object.values(state.agents)) (byDept[a.departmentId] ??= []).push(a);
+    for (const [dept, list] of Object.entries(byDept)) {
+      const slots: string[] = [];
+      for (const a of list) slots[a.desk ?? 0] = !a.hired ? "-" : a.status === "working" && !a.paused ? "w" : "h";
+      map[dept] = Array.from(slots, (c) => c ?? "-").join("");
+    }
     return map;
   }, [state.agents]);
   // A steady callback, so rooms only redraw when something about them changes.
@@ -91,7 +98,7 @@ export default function Office3D({ state, night, selectedId, filter, reduced, on
     });
 
   return (
-    <div className="relative h-full w-full overflow-hidden" style={{ background: night ? "linear-gradient(180deg,#0b1324,#121c31)" : "linear-gradient(180deg,#eef3fb,#dce5f2)" }}>
+    <div className="relative h-full w-full overflow-hidden" style={{ background: night ? "linear-gradient(180deg,#141218,#1d1a22)" : "linear-gradient(180deg,#f3efe8,#e4ddd1)" }}>
       <Canvas shadows dpr={[1, 1.75]} gl={{ antialias: false, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.05 }} className="touch-none" aria-hidden="true">
         <Scene night={night}>
           <OrthographicCamera makeDefault position={[W / 2 + VIEW_DIR.x * CAMERA_DISTANCE, VIEW_DIR.y * CAMERA_DISTANCE, D / 2 + VIEW_DIR.z * CAMERA_DISTANCE]} zoom={30} near={0.1} far={200} />
@@ -110,16 +117,14 @@ export default function Office3D({ state, night, selectedId, filter, reduced, on
           <Lights night={night} cx={W / 2} cz={D / 2} span={Math.max(W, D) * 0.8} />
           <FloorSlab W={W} D={D} />
           {layout.rooms.map((r) => {
-            const agent = agentByDept[r.dept.id];
             return (
               <Room3D
                 key={r.dept.id}
                 room={r}
                 night={night}
-                hired={!!agent?.hired}
-                working={!!agent && agent.status === "working" && !agent.paused}
+                desks={deskMask[r.dept.id] ?? "-"}
                 dim={filter !== "all" && r.dept.kind === "desk" && r.dept.id !== filter}
-                live={r.dept.id === "social" && !!agent?.live}
+                live={r.dept.id === "social" && !!state.agents.social?.live}
                 comingSoon={r.dept.comingSoon}
                 onHire={hire}
               />
@@ -443,7 +448,7 @@ interface WalkPath {
 }
 
 const Agent3D = memo(function Agent3D({ agent, color, loc, locKey, layout, reduced, selected, showBubble, compact, text, night, onSelect }: Agent3DProps) {
-  const spot = useMemo(() => spot3(agent.departmentId, loc, layout), [agent.departmentId, locKey, layout]); // eslint-disable-line react-hooks/exhaustive-deps
+  const spot = useMemo(() => spot3(agent.departmentId, loc, layout, agent.desk ?? 0), [agent.departmentId, agent.desk, locKey, layout]); // eslint-disable-line react-hooks/exhaustive-deps
   const group = useRef<THREE.Group>(null);
   const prev = useRef<Spot3 | null>(null);
   const walk = useRef<WalkPath | null>(null);
@@ -588,16 +593,18 @@ function Bubble({ agent, text, compact, color, y, night }: { agent: Agent; text:
 
 // ── handoffs: work flies from one desk to the next ───────────────────────────
 
-function deskPoint(layout: FloorLayout, deptId: string): THREE.Vector3 | null {
-  const r = layout.rooms.find((x) => x.dept.id === deptId);
-  return r ? new THREE.Vector3(r.x0 + 3.3, 1.0, r.y0 + 2.5) : null;
+function deskPoint(layout: FloorLayout, agent: Agent): THREE.Vector3 | null {
+  const r = layout.rooms.find((x) => x.dept.id === agent.departmentId);
+  if (!r) return null;
+  const c = deskCenter(r, agent.desk ?? 0);
+  return new THREE.Vector3(c.x - 0.2, 1.0, c.y);
 }
 
 function HandoffFlight({ h, state, layout, reduced, onArrived }: { h: Handoff; state: OfficeState; layout: FloorLayout; reduced: boolean; onArrived: (id: string) => void }) {
   const from = state.agents[h.fromAgentId];
   const to = state.agents[h.toAgentId];
-  const a = from && deskPoint(layout, from.departmentId);
-  const b = to && deskPoint(layout, to.departmentId);
+  const a = from && deskPoint(layout, from);
+  const b = to && deskPoint(layout, to);
   const color = state.departments.find((d) => d.id === to?.departmentId)?.color ?? "#3b76f6";
   if (!a || !b) return null;
   return <Flight id={h.id} mode={h.mode} from={a} to={b} color={color} reduced={reduced} onArrived={onArrived} />;

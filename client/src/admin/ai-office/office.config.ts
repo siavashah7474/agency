@@ -11,7 +11,7 @@ import type { Agent, Department } from "@shared/ai-office";
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** Rooms per row on the floor. */
-export const FLOOR_COLUMNS = 4;
+export const FLOOR_COLUMNS = 5;
 
 /**
  * Demo switch: true shows every role in the config as hired, so the office is busy.
@@ -27,9 +27,12 @@ export const DEPARTMENTS: Department[] = [
   { id: "blog", name: "Blog & SEO", kind: "desk", color: "#8b5cf6", props: ["drafts", "magnifier", "bookshelf"] },
   { id: "leads", name: "Leads & Traffic", kind: "desk", color: "#10b981", props: ["chartScreen", "dealBoard", "headset"] },
   { id: "reception", name: "Reception & Inbox", kind: "reception", color: "#64748b", props: ["receptionDesk", "inboxTray", "plant"] },
+  // Sia's own assistant gets a private office (the sample of the warmer room style).
+  { id: "assistant", name: "Personal Assistant", kind: "desk", color: "#0f766e", props: ["plant"], style: "warm" },
   { id: "social", name: "Social Media", kind: "desk", color: "#ec4899", props: ["postPreviews", "contentCalendar", "phoneStand", "ringLight"] },
   { id: "meeting", name: "Meeting Room", kind: "meeting", color: "#3b76f6", props: ["meetingTable"], span: 2 },
-  { id: "marketing", name: "Marketing Team", kind: "desk", color: "#f97316", props: ["whiteboard", "stickyNotes", "plant"] },
+  // A wide room: the marketing lead, a designer and a UX/UI designer work side by side.
+  { id: "marketing", name: "Marketing & Design", kind: "desk", color: "#f97316", props: ["whiteboard", "stickyNotes", "plant"], span: 2 },
   { id: "coffee", name: "Coffee & Break", kind: "coffee", color: "#a16207", props: ["coffeeBar", "sofa", "plant"] },
   { id: "it", name: "IT & Security", kind: "desk", color: "#0ea5e9", props: ["serverRack", "shield", "multiMonitor"] },
   { id: "dev", name: "Web & App Dev", kind: "desk", color: "#6366f1", props: ["multiMonitor", "whiteboard", "plant"] },
@@ -67,10 +70,11 @@ export const AGENTS: AgentSeed[] = [
     name: "Quill",
     role: "Blog & SEO Agent (2 posts a week, search optimisation)",
     avatar: { skin: "#c68642", hair: "#111827", hairStyle: "short" },
-    hired: false,
-    live: false,
-    model: "Claude (demo)",
-    tools: ["GitHub pull requests", "Search Console", "Bloom images"],
+    hired: true,
+    live: true, // the "Blog & SEO" scheduled task in the Claude app, Monday and Thursday 09:00
+    connected: false,
+    model: "Claude scheduled task (Mon & Thu 09:00)",
+    tools: ["Git drafts", "Gmail", "Bloom images", "Vercel"],
   },
   {
     id: "leads",
@@ -93,6 +97,41 @@ export const AGENTS: AgentSeed[] = [
     live: false,
     model: "Claude (demo)",
     tools: ["Research log", "Traffic data", "Idea board"],
+  },
+  {
+    id: "designer",
+    departmentId: "marketing",
+    desk: 1,
+    name: "Iris",
+    role: "Designer (social graphics, ad visuals, brand look)",
+    avatar: { skin: "#ffdbac", hair: "#7c2d12", hairStyle: "long" },
+    hired: false,
+    live: false,
+    model: "Claude (demo)",
+    tools: ["Canva", "Bloom images", "Brand kit"],
+  },
+  {
+    id: "uxui",
+    departmentId: "marketing",
+    desk: 2,
+    name: "Milo",
+    role: "UX/UI Designer (website and app screens)",
+    avatar: { skin: "#e0ac69", hair: "#111827", hairStyle: "short" },
+    hired: false,
+    live: false,
+    model: "Claude (demo)",
+    tools: ["Figma", "Lighthouse", "Vercel previews"],
+  },
+  {
+    id: "assistant",
+    departmentId: "assistant",
+    name: "Ava",
+    role: "Personal Assistant (your inbox, calendar and reminders)",
+    avatar: { skin: "#c68642", hair: "#2b1b12", hairStyle: "bun" },
+    hired: false,
+    live: false,
+    model: "Claude (demo)",
+    tools: ["Gmail", "Google Calendar", "Reminders"],
   },
   {
     id: "it",
@@ -260,6 +299,35 @@ export const FLOWS: Flow[] = [
       { agentId: "dev", verb: "Building: {topic}", needsApproval: true },
     ],
     topics: ["faster mobile home page", "clearer contact form", "booking demo app idea"],
+  },
+  {
+    id: "design-to-social",
+    name: "Design to social",
+    steps: [
+      { agentId: "marketing", verb: "Brief: {topic}", handoff: "document" },
+      { agentId: "designer", verb: "Designing: {topic}", handoff: "document", needsApproval: true },
+      { agentId: "social", verb: "Scheduling: {topic}" },
+    ],
+    topics: ["free AI audit carousel", "missed-call text-back explainer", "Webimot Reputation visuals"],
+  },
+  {
+    id: "ux-review",
+    name: "UX review to build",
+    steps: [
+      { agentId: "uxui", verb: "UX review: {topic}", handoff: "document" },
+      { agentId: "designer", verb: "Visual polish: {topic}", handoff: "document" },
+      { agentId: "dev", verb: "Building: {topic}", needsApproval: true },
+    ],
+    topics: ["contact form on mobile", "services page layout", "booking demo screens"],
+  },
+  {
+    id: "assistant-day",
+    name: "Your day",
+    steps: [
+      { agentId: "assistant", verb: "Morning brief: {topic}", handoff: "envelope" },
+      { agentId: "leads", verb: "Following up: {topic}", needsApproval: true },
+    ],
+    topics: ["today's calendar and inbox", "replies waiting on you"],
   },
   {
     id: "it-to-dev",
