@@ -9,6 +9,7 @@ import { Link } from "wouter";
 import { caseStudies } from "@/data/caseStudiesData";
 import { ArrowRight, CheckCircle, Building } from "lucide-react";
 import { useBookingModal } from "@/hooks/use-booking-modal";
+import { ProjectDetailCardsLayer } from "@/components/three/PageScenes";
 
 export default function CaseStudyDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -61,6 +62,7 @@ export default function CaseStudyDetail() {
             <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-primary/25 rounded-full blur-3xl animate-float-orb pointer-events-none" />
             <div className="absolute bottom-1/4 left-1/6 w-[400px] h-[400px] bg-secondary/15 rounded-full blur-3xl animate-float-orb-2 pointer-events-none" />
             <div className="absolute inset-0 neural-grid pointer-events-none" />
+            <ProjectDetailCardsLayer />
             <div className="container mx-auto px-6 text-white relative z-10">
               <Breadcrumbs items={[
                 { label: "Our work", href: "/case-studies" },

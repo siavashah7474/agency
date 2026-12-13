@@ -2,6 +2,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { LegalPagesLayer } from "@/components/three/PageScenes";
 
 export default function PrivacyPolicy() {
   return (
@@ -20,6 +21,7 @@ export default function PrivacyPolicy() {
             <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-primary/25 rounded-full blur-3xl animate-float-orb pointer-events-none" />
             <div className="absolute bottom-1/4 left-1/6 w-[400px] h-[400px] bg-secondary/15 rounded-full blur-3xl animate-float-orb-2 pointer-events-none" />
             <div className="absolute inset-0 neural-grid pointer-events-none" />
+            <LegalPagesLayer />
             <div className="container mx-auto px-6 max-w-4xl relative z-10">
               <Breadcrumbs variant="dark" items={[{ label: "Privacy Policy" }]} />
               <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl">

@@ -11,6 +11,7 @@ import { useViewsLabel } from "@/hooks/use-blog-views";
 import { useBookingModal } from "@/hooks/use-booking-modal";
 import AuthorBox from "@/components/AuthorBox";
 import { useEffect, useState, type MouseEvent } from "react";
+import { BlogPostPagesLayer } from "@/components/three/PageScenes";
 const WHATSAPP_LINK = "https://wa.me/31628753175";
 
 // Pulls question/answer pairs out of a post's FAQ section. Answers are flattened to plain
@@ -167,6 +168,7 @@ export default function BlogPost() {
             <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-primary/25 rounded-full blur-3xl animate-float-orb pointer-events-none" />
             <div className="absolute bottom-1/4 left-1/6 w-[400px] h-[400px] bg-secondary/15 rounded-full blur-3xl animate-float-orb-2 pointer-events-none" />
             <div className="absolute inset-0 neural-grid pointer-events-none" />
+            <BlogPostPagesLayer />
             <div className="container mx-auto px-6 relative z-10">
               <Link href="/blog" className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 transition-colors">
                 <ArrowLeft className="h-4 w-4 shrink-0" />
