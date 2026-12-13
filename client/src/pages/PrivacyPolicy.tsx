@@ -132,6 +132,11 @@ export default function PrivacyPolicy() {
                   user behavior. You can control cookies through your browser
                   settings.
                 </p>
+                <p className="text-muted-foreground mb-4">
+                  We also use Vercel Web Analytics to count page views. It sets
+                  no cookies and does not store IP addresses; visits are counted
+                  in anonymous, aggregated form only.
+                </p>
               </section>
 
               <section className="mb-8">

@@ -2,6 +2,7 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import express from "express";
 import nodemailer from "nodemailer";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { createSign } from "node:crypto";
 
 // Form values are kept as typed (minus control characters) for the database, the email
 // subject and addresses, and escaped with esc() only where they go into email HTML.
@@ -261,6 +262,235 @@ app.post("/api/contact", async (req, res) => {
   } catch (err) {
     console.error("Contact error:", err);
     res.status(500).json({ message: "Internal server error" });
+  }
+});
+
+// ── Blog analytics ────────────────────────────────────────────────────────────
+// GET /api/blog-views  (public)  views per blog post, for the "N views" labels on the blog.
+// GET /api/blog-stats  (admin)   views, Google impressions, clicks and position per post.
+//
+// Sources, each used only when its environment variables are set in Vercel:
+//   Vercel Web Analytics  VERCEL_ANALYTICS_TOKEN (a read token), optional VERCEL_TEAM_ID.
+//                          Last 30 days (the Hobby plan keeps 31 days).
+//   Google Analytics 4    GOOGLE_SERVICE_ACCOUNT_JSON + GA4_PROPERTY_ID. Views since 2024.
+//   Search Console        GOOGLE_SERVICE_ACCOUNT_JSON + GSC_SITE_URL ("sc-domain:webimot.com"
+//                          or "https://webimot.com/"). Last 28 days.
+// Nothing here writes anywhere; every call is read-only.
+
+
+type PostStats = {
+  vercelViews?: number;
+  gaViews?: number;
+  impressions?: number;
+  clicks?: number;
+  position?: number;
+};
+type StatsResult = {
+  posts: Record<string, PostStats>;
+  sources: { vercel: boolean; ga4: boolean; searchConsole: boolean };
+  errors: string[];
+  updatedAt: string;
+};
+
+const VERCEL_PROJECT_ID = process.env.VERCEL_ANALYTICS_PROJECT_ID || "prj_CxfkMlF5ADwuNkHYEl4edN7WTJmx";
+const VERCEL_TEAM_SLUG = "siavashah7474s-projects";
+const STATS_TTL_MS = 60 * 60 * 1000;
+let statsCache: { at: number; value: StatsResult } | null = null;
+
+// "/blog/foo", "/ar/blog/foo/", "https://webimot.com/blog/foo?x=1" -> "foo"
+function blogSlug(pathOrUrl: string): string | null {
+  let path = pathOrUrl;
+  try {
+    if (/^https?:\/\//.test(pathOrUrl)) path = new URL(pathOrUrl).pathname;
+  } catch {
+    return null;
+  }
+  const m = path.split(/[?#]/)[0].match(/^(?:\/[a-z]{2})?\/blog\/([a-z0-9-]+)\/?$/);
+  return m ? m[1] : null;
+}
+
+function addTo(posts: Record<string, PostStats>, slug: string, key: keyof PostStats, n: number) {
+  const p = (posts[slug] ||= {});
+  p[key] = (p[key] || 0) + n;
+}
+
+function pickCount(row: Record<string, unknown>): number {
+  for (const k of ["pageviews", "pageViews", "count", "visits", "total", "value", "events"]) {
+    const v = Number(row[k]);
+    if (Number.isFinite(v) && row[k] !== undefined && row[k] !== null && row[k] !== "") return v;
+  }
+  return 0;
+}
+
+async function vercelViews(posts: Record<string, PostStats>) {
+  const token = process.env.VERCEL_ANALYTICS_TOKEN;
+  if (!token) return false;
+  const now = Date.now();
+  const params = new URLSearchParams({
+    projectId: VERCEL_PROJECT_ID,
+    since: new Date(now - 30 * 864e5).toISOString(),
+    until: new Date(now).toISOString(),
+    filter: "contains(requestPath, '/blog/')",
+    limit: "100",
+  });
+  params.append("by", "requestPath");
+  if (process.env.VERCEL_TEAM_ID) params.set("teamId", process.env.VERCEL_TEAM_ID);
+  else params.set("slug", VERCEL_TEAM_SLUG);
+  const r = await fetch(`https://api.vercel.com/v1/query/web-analytics/visits/aggregate?${params}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!r.ok) throw new Error(`Vercel Analytics: HTTP ${r.status}`);
+  const body = (await r.json()) as { data?: Record<string, unknown>[] };
+  for (const row of body.data || []) {
+    const slug = blogSlug(String(row.requestPath || ""));
+    if (slug) addTo(posts, slug, "vercelViews", pickCount(row));
+  }
+  return true;
+}
+
+let googleToken: { value: string; exp: number } | null = null;
+async function googleAccessToken(): Promise<string | null> {
+  const raw = process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
+  if (!raw) return null;
+  if (googleToken && googleToken.exp > Date.now() + 60_000) return googleToken.value;
+  const sa = JSON.parse(raw) as { client_email: string; private_key: string };
+  const now = Math.floor(Date.now() / 1000);
+  const b64 = (o: object) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const unsigned = `${b64({ alg: "RS256", typ: "JWT" })}.${b64({
+    iss: sa.client_email,
+    scope: "https://www.googleapis.com/auth/analytics.readonly https://www.googleapis.com/auth/webmasters.readonly",
+    aud: "https://oauth2.googleapis.com/token",
+    iat: now,
+    exp: now + 3600,
+  })}`;
+  const signature = createSign("RSA-SHA256").update(unsigned).sign(sa.private_key.replace(/\\n/g, "\n"), "base64url");
+  const r = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+      assertion: `${unsigned}.${signature}`,
+    }),
+  });
+  if (!r.ok) throw new Error(`Google sign-in: HTTP ${r.status}`);
+  const t = (await r.json()) as { access_token: string; expires_in: number };
+  googleToken = { value: t.access_token, exp: Date.now() + t.expires_in * 1000 };
+  return t.access_token;
+}
+
+async function ga4Views(posts: Record<string, PostStats>) {
+  const property = process.env.GA4_PROPERTY_ID;
+  if (!property || !process.env.GOOGLE_SERVICE_ACCOUNT_JSON) return false;
+  const token = await googleAccessToken();
+  const r = await fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${encodeURIComponent(property)}:runReport`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      dateRanges: [{ startDate: "2024-01-01", endDate: "today" }],
+      dimensions: [{ name: "pagePath" }],
+      metrics: [{ name: "screenPageViews" }],
+      dimensionFilter: { filter: { fieldName: "pagePath", stringFilter: { matchType: "CONTAINS", value: "/blog/" } } },
+      limit: 1000,
+    }),
+  });
+  if (!r.ok) throw new Error(`Google Analytics: HTTP ${r.status}`);
+  const body = (await r.json()) as { rows?: { dimensionValues: { value: string }[]; metricValues: { value: string }[] }[] };
+  for (const row of body.rows || []) {
+    const slug = blogSlug(row.dimensionValues[0]?.value || "");
+    if (slug) addTo(posts, slug, "gaViews", Number(row.metricValues[0]?.value) || 0);
+  }
+  return true;
+}
+
+async function searchConsole(posts: Record<string, PostStats>) {
+  const site = process.env.GSC_SITE_URL;
+  if (!site || !process.env.GOOGLE_SERVICE_ACCOUNT_JSON) return false;
+  const token = await googleAccessToken();
+  const day = (d: number) => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
+  const r = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      startDate: day(28),
+      endDate: day(0),
+      dimensions: ["page"],
+      dimensionFilterGroups: [{ filters: [{ dimension: "page", operator: "contains", expression: "/blog/" }] }],
+      rowLimit: 1000,
+    }),
+  });
+  if (!r.ok) throw new Error(`Search Console: HTTP ${r.status}`);
+  const body = (await r.json()) as { rows?: { keys: string[]; clicks: number; impressions: number; position: number }[] };
+  const weighted: Record<string, number> = {};
+  for (const row of body.rows || []) {
+    const slug = blogSlug(row.keys[0] || "");
+    if (!slug) continue;
+    addTo(posts, slug, "impressions", row.impressions);
+    addTo(posts, slug, "clicks", row.clicks);
+    weighted[slug] = (weighted[slug] || 0) + row.position * row.impressions;
+  }
+  for (const [slug, sum] of Object.entries(weighted)) {
+    const imp = posts[slug].impressions || 0;
+    if (imp > 0) posts[slug].position = Math.round((sum / imp) * 10) / 10;
+  }
+  return true;
+}
+
+async function blogStats(): Promise<StatsResult> {
+  if (statsCache && Date.now() - statsCache.at < STATS_TTL_MS) return statsCache.value;
+  const posts: Record<string, PostStats> = {};
+  const errors: string[] = [];
+  const run = (f: (p: Record<string, PostStats>) => Promise<boolean>) =>
+    f(posts).catch((e: Error) => {
+      errors.push(e.message);
+      return false;
+    });
+  const [vercel, ga4, sc] = await Promise.all([run(vercelViews), run(ga4Views), run(searchConsole)]);
+  const value: StatsResult = {
+    posts,
+    sources: { vercel, ga4, searchConsole: sc },
+    errors,
+    updatedAt: new Date().toISOString(),
+  };
+  if (errors.length === 0) statsCache = { at: Date.now(), value };
+  return value;
+}
+
+// Public: only a view count per post. Google Analytics counts since 2024 win over Vercel's 30 days.
+app.get("/api/blog-views", async (_req, res) => {
+  try {
+    const { posts, sources } = await blogStats();
+    const views: Record<string, number> = {};
+    for (const [slug, p] of Object.entries(posts)) {
+      const n = sources.ga4 ? p.gaViews : p.vercelViews;
+      if (n) views[slug] = n;
+    }
+    res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
+    res.json({ views, period: sources.ga4 ? "all" : sources.vercel ? "30d" : "none" });
+  } catch (err) {
+    console.error("blog-views error:", err);
+    res.status(200).json({ views: {}, period: "none" });
+  }
+});
+
+// Admin: everything, for signed-in admins only (Supabase session + ADMIN_EMAILS / VITE_ADMIN_EMAILS).
+app.get("/api/blog-stats", async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  const token = (req.headers.authorization || "").replace(/^Bearer\s+/i, "");
+  if (!supabase || !token) return res.status(401).json({ message: "Sign in to the admin area first." });
+  const { data, error } = await supabase.auth.getUser(token);
+  const email = data?.user?.email?.toLowerCase();
+  const allow = (process.env.ADMIN_EMAILS || process.env.VITE_ADMIN_EMAILS || "")
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+  if (error || !email || (allow.length > 0 && !allow.includes(email))) {
+    return res.status(403).json({ message: "This account can't see blog analytics." });
+  }
+  try {
+    res.json(await blogStats());
+  } catch (err) {
+    console.error("blog-stats error:", err);
+    res.status(500).json({ message: "Could not load blog analytics." });
   }
 });
 
