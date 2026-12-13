@@ -3,6 +3,7 @@ import express from "express";
 import nodemailer from "nodemailer";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { createSign } from "node:crypto";
+import postgres from "postgres";
 
 // Form values are kept as typed (minus control characters) for the database, the email
 // subject and addresses, and escaped with esc() only where they go into email HTML.
@@ -40,8 +41,14 @@ const transporter =
 
 // Leads are written to Supabase first so a mail outage never loses one.
 // Tables: bookings(name, email, phone, service, message) and contacts(name, email, phone, message).
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+// The Vercel ↔ Supabase integration sets these names itself (no keys are copied by hand).
+const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
+const supabasePublicKey =
+  process.env.SUPABASE_ANON_KEY ||
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+  process.env.SUPABASE_PUBLISHABLE_KEY ||
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 const supabase: SupabaseClient | null =
   supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
 
@@ -472,20 +479,110 @@ app.get("/api/blog-views", async (_req, res) => {
   }
 });
 
-// Admin: everything, for signed-in admins only (Supabase session + ADMIN_EMAILS / VITE_ADMIN_EMAILS).
-app.get("/api/blog-stats", async (req, res) => {
-  res.setHeader("Cache-Control", "no-store");
-  const token = (req.headers.authorization || "").replace(/^Bearer\s+/i, "");
-  if (!supabase || !token) return res.status(401).json({ message: "Sign in to the admin area first." });
-  const { data, error } = await supabase.auth.getUser(token);
-  const email = data?.user?.email?.toLowerCase();
-  const allow = (process.env.ADMIN_EMAILS || process.env.VITE_ADMIN_EMAILS || "")
+// ── Admin area ────────────────────────────────────────────────────────────────
+// Only accounts listed in ADMIN_EMAILS get in. With no list set, nobody does: a stranger who
+// managed to create a Supabase account would otherwise count as an admin.
+const adminEmails = () =>
+  (process.env.ADMIN_EMAILS || process.env.VITE_ADMIN_EMAILS || "")
     .split(",")
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean);
-  if (error || !email || (allow.length > 0 && !allow.includes(email))) {
-    return res.status(403).json({ message: "This account can't see blog analytics." });
+
+async function requireAdmin(req: express.Request, res: express.Response): Promise<string | null> {
+  res.setHeader("Cache-Control", "no-store");
+  const token = (req.headers.authorization || "").replace(/^Bearer\s+/i, "");
+  if (!supabase || !token) {
+    res.status(401).json({ message: "Sign in to the admin area first." });
+    return null;
   }
+  const { data, error } = await supabase.auth.getUser(token);
+  const email = data?.user?.email?.toLowerCase();
+  if (error || !email) {
+    res.status(401).json({ message: "Your sign-in has expired. Sign in again." });
+    return null;
+  }
+  const allow = adminEmails();
+  if (allow.length === 0) {
+    res.status(403).json({ message: "No admin is set yet. Add ADMIN_EMAILS in Vercel." });
+    return null;
+  }
+  if (!allow.includes(email)) {
+    res.status(403).json({ message: "This account doesn't have access to the admin area." });
+    return null;
+  }
+  return email;
+}
+
+// Public values the admin page needs to show its login (the anon key is meant to be public).
+app.get("/api/admin-config", (_req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Robots-Tag", "noindex");
+  res.json(supabaseUrl && supabasePublicKey ? { url: supabaseUrl, anonKey: supabasePublicKey } : {});
+});
+
+// Database tables the site uses. Row-level security is on with no policies, so only the
+// server (service key) can read or write them; the browser never can.
+const DB_TABLES: Record<string, string> = {
+  bookings: `create table if not exists public.bookings (
+    id bigint generated always as identity primary key,
+    created_at timestamptz not null default now(),
+    name text not null, email text not null, phone text, service text, message text)`,
+  contacts: `create table if not exists public.contacts (
+    id bigint generated always as identity primary key,
+    created_at timestamptz not null default now(),
+    name text not null, email text not null, phone text, message text)`,
+};
+const dbUrl = process.env.POSTGRES_URL_NON_POOLING || process.env.POSTGRES_URL;
+
+async function withDb<T>(fn: (sql: postgres.Sql) => Promise<T>): Promise<T> {
+  const sql = postgres(dbUrl!, { prepare: false, max: 1, idle_timeout: 5, connect_timeout: 10 });
+  try {
+    return await fn(sql);
+  } finally {
+    await sql.end({ timeout: 5 });
+  }
+}
+
+async function dbStatus(): Promise<"ready" | "missing" | "no-connection"> {
+  if (!dbUrl) return "no-connection";
+  try {
+    const rows = await withDb((sql) =>
+      sql`select count(*)::int as n from pg_tables where schemaname = 'public' and tablename in ${sql(Object.keys(DB_TABLES))}`,
+    );
+    return rows[0].n === Object.keys(DB_TABLES).length ? "ready" : "missing";
+  } catch (err) {
+    console.error("db status error:", err);
+    return "no-connection";
+  }
+}
+
+app.get("/api/admin/me", async (req, res) => {
+  const email = await requireAdmin(req, res);
+  if (!email) return;
+  res.json({ email, db: await dbStatus() });
+});
+
+app.post("/api/admin/setup-db", async (req, res) => {
+  const email = await requireAdmin(req, res);
+  if (!email) return;
+  if (!dbUrl) return res.status(400).json({ message: "No database connection. Connect Supabase to this project in Vercel." });
+  try {
+    await withDb(async (sql) => {
+      for (const [table, ddl] of Object.entries(DB_TABLES)) {
+        await sql.unsafe(ddl);
+        await sql.unsafe(`alter table public.${table} enable row level security`);
+      }
+    });
+    res.json({ db: await dbStatus() });
+  } catch (err) {
+    console.error("setup-db error:", err);
+    res.status(500).json({ message: "Couldn't prepare the database. See the Vercel function log." });
+  }
+});
+
+// Admin: blog numbers per post.
+app.get("/api/blog-stats", async (req, res) => {
+  if (!(await requireAdmin(req, res))) return;
   try {
     res.json(await blogStats());
   } catch (err) {

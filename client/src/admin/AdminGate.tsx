@@ -5,12 +5,12 @@ import { Suspense, lazy, useEffect, useState, type FormEvent } from "react";
 // The admin area's front door. Nothing behind it loads until someone has signed in with a
 // Supabase account: the office's code is fetched only after login.
 //
-// Setup (once):
-//   1. In Supabase → Authentication → Users, add the admin user (email + password).
-//   2. In Supabase → Authentication → Sign In / Providers, turn off "Allow new users to sign up",
-//      so nobody can create an account from outside.
-//   3. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (and optionally VITE_ADMIN_EMAILS,
-//      a comma-separated allow-list) in client/.env.local for development and in Vercel.
+// Setup (once), see docs/agents/admin-office-setup.md:
+//   1. In Vercel, connect Supabase to the project (Marketplace → Supabase). That sets the keys.
+//   2. In Supabase → Authentication → Users, add the admin user; turn off new sign-ups.
+//   3. In Vercel, set ADMIN_EMAILS (comma-separated). The server lets only those accounts in.
+// For local development, client/.env.local with VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY
+// (and optionally VITE_ADMIN_EMAILS) works too.
 //
 // The office is a demo on simulated data, so there is no private data behind this gate yet.
 // When real data arrives, it must also be protected in Supabase itself (row-level security),
@@ -20,16 +20,31 @@ const AiOfficePage = lazy(() => import("./ai-office/AiOfficePage"));
 const BlogAnalyticsPage = lazy(() => import("./blog-analytics/BlogAnalyticsPage"));
 const onBlogAnalytics = () => window.location.pathname.startsWith("/admin/blog-analytics");
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+// Login settings come from the build (client/.env.local, for development) or, on webimot.com,
+// from /api/admin-config, which reads what the Vercel ↔ Supabase integration set up.
+const buildUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+const buildKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 const allowList = ((import.meta.env.VITE_ADMIN_EMAILS as string | undefined) ?? "")
   .split(",")
   .map((e) => e.trim().toLowerCase())
   .filter(Boolean);
 
-const supabase: SupabaseClient | null = url && anonKey ? createClient(url, anonKey) : null;
+async function loadClient(): Promise<SupabaseClient | null> {
+  if (buildUrl && buildKey) return createClient(buildUrl, buildKey);
+  try {
+    const r = await fetch("/api/admin-config", { cache: "no-store" });
+    const c = (await r.json()) as { url?: string; anonKey?: string };
+    return c.url && c.anonKey ? createClient(c.url, c.anonKey) : null;
+  } catch {
+    return null;
+  }
+}
 
+// The server has the final say (ADMIN_EMAILS, checked in /api/admin/me); this only spares a
+// wrong account the trip.
 const allowed = (email?: string) => !!email && (allowList.length === 0 || allowList.includes(email.toLowerCase()));
+
+type DbState = "ready" | "missing" | "no-connection";
 
 function Loading({ label }: { label: string }) {
   return (
@@ -65,8 +80,7 @@ function NotConfigured({ onDemo }: { onDemo?: () => void }) {
     <Shell>
       <h1 className="text-lg font-semibold">Login isn't set up yet</h1>
       <p className="mt-2 text-sm leading-relaxed text-slate-600">
-        This page needs <code className="rounded bg-slate-100 px-1 text-[12px]">VITE_SUPABASE_URL</code> and{" "}
-        <code className="rounded bg-slate-100 px-1 text-[12px]">VITE_SUPABASE_ANON_KEY</code>. Until they are set, the office stays locked.
+        The admin area stays locked until its login is connected.
       </p>
       {onDemo && (
         <button type="button" onClick={onDemo} className="mt-5 h-10 w-full rounded-full border border-slate-300 text-sm font-semibold text-slate-800 hover:bg-slate-100">
@@ -148,56 +162,113 @@ function SignIn({ client, notice }: { client: SupabaseClient; notice?: string })
   );
 }
 
+function DbBanner({ state, token, onDone }: { state: DbState; token: string; onDone: (s: DbState) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string>();
+  if (state === "ready") return null;
+  const prepare = async () => {
+    setBusy(true);
+    setError(undefined);
+    try {
+      const r = await fetch("/api/admin/setup-db", { method: "POST", headers: { Authorization: `Bearer ${token}` } });
+      const body = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(body.message || `HTTP ${r.status}`);
+      onDone(body.db);
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div role="status" className="fixed bottom-4 left-4 z-50 max-w-sm rounded-2xl border border-amber-200 bg-amber-50 p-4 font-sans text-sm text-amber-950 shadow-lg">
+      {state === "missing" ? (
+        <>
+          <p className="font-semibold">The database isn't prepared yet</p>
+          <p className="mt-1 text-amber-900">This creates the tables that keep booking and contact form leads. It's safe to run more than once.</p>
+          <button type="button" onClick={prepare} disabled={busy} className="mt-3 inline-flex h-9 items-center gap-2 rounded-full bg-slate-900 px-4 text-xs font-semibold text-white hover:bg-slate-700 disabled:opacity-50">
+            {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />} Prepare the database
+          </button>
+        </>
+      ) : (
+        <p>The server can't reach the database. Check that Supabase is connected to this project in Vercel, then redeploy.</p>
+      )}
+      {error && <p role="alert" className="mt-2 text-red-700">{error}</p>}
+    </div>
+  );
+}
+
 export default function AdminGate() {
-  const [session, setSession] = useState<Session | null | undefined>(supabase ? undefined : null);
+  const [client, setClient] = useState<SupabaseClient | null | undefined>(undefined);
+  const [session, setSession] = useState<Session | null | undefined>(undefined);
   const [notice, setNotice] = useState<string>();
   const [devDemo, setDevDemo] = useState(false);
+  const [verified, setVerified] = useState<{ token: string; db: DbState } | null>(null);
 
   useEffect(() => {
-    if (!supabase) return;
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s));
-    return () => data.subscription.unsubscribe();
+    let live = true;
+    void loadClient().then((c) => live && setClient(c));
+    return () => {
+      live = false;
+    };
   }, []);
 
-  // A signed-in account that isn't on the allow-list is signed straight back out.
   useEffect(() => {
-    if (supabase && session && !allowed(session.user.email)) {
-      setNotice("This account doesn't have access to the admin area.");
-      void supabase.auth.signOut();
-    }
-  }, [session]);
+    if (!client) return;
+    client.auth.getSession().then(({ data }) => setSession(data.session));
+    const { data } = client.auth.onAuthStateChange((_event, s) => setSession(s));
+    return () => data.subscription.unsubscribe();
+  }, [client]);
 
-  if (!supabase) {
-    if (devDemo) return <Suspense fallback={<Loading label="Opening…" />}>{onBlogAnalytics() ? <BlogAnalyticsPage /> : <AiOfficePage />}</Suspense>;
+  // A signed-in account is checked by the server; one that isn't an admin is signed straight out.
+  useEffect(() => {
+    if (!client || !session) {
+      setVerified(null);
+      return;
+    }
+    if (!allowed(session.user.email)) {
+      setNotice("This account doesn't have access to the admin area.");
+      void client.auth.signOut();
+      return;
+    }
+    let live = true;
+    fetch("/api/admin/me", { headers: { Authorization: `Bearer ${session.access_token}` } })
+      .then(async (r) => {
+        const body = await r.json().catch(() => ({}));
+        if (!live) return;
+        if (r.ok) setVerified({ token: session.access_token, db: body.db });
+        else {
+          setNotice(body.message || "This account doesn't have access to the admin area.");
+          void client.auth.signOut();
+        }
+      })
+      .catch(() => live && setNotice("Couldn't reach the server. Try again in a moment."));
+    return () => {
+      live = false;
+    };
+  }, [client, session]);
+
+  const onBlog = onBlogAnalytics();
+  if (client === undefined) return <Loading label="Opening…" />;
+  if (!client) {
+    if (devDemo) return <Suspense fallback={<Loading label="Opening…" />}>{onBlog ? <BlogAnalyticsPage /> : <AiOfficePage />}</Suspense>;
     return <NotConfigured onDemo={import.meta.env.DEV ? () => setDevDemo(true) : undefined} />;
   }
   if (session === undefined) return <Loading label="Checking your sign-in…" />;
-  if (!session || !allowed(session.user.email)) return <SignIn client={supabase} notice={notice} />;
+  if (!session) return <SignIn client={client} notice={notice} />;
+  if (!verified) return notice ? <SignIn client={client} notice={notice} /> : <Loading label="Checking your access…" />;
 
   const onSignOut = () => {
     setNotice(undefined);
-    void supabase.auth.signOut();
+    void client.auth.signOut();
   };
-  if (onBlogAnalytics()) {
-    return (
-      <Suspense fallback={<Loading label="Opening blog analytics…" />}>
-        <BlogAnalyticsPage account={{ email: session.user.email ?? "", token: session.access_token, onSignOut }} />
-      </Suspense>
-    );
-  }
-
+  const account = { email: session.user.email ?? "", token: session.access_token, onSignOut };
   return (
-    <Suspense fallback={<Loading label="Opening the office…" />}>
-      <AiOfficePage
-        account={{
-          email: session.user.email ?? "",
-          onSignOut: () => {
-            setNotice(undefined);
-            void supabase.auth.signOut();
-          },
-        }}
-      />
-    </Suspense>
+    <>
+      <Suspense fallback={<Loading label={onBlog ? "Opening blog analytics…" : "Opening the office…"} />}>
+        {onBlog ? <BlogAnalyticsPage account={account} /> : <AiOfficePage account={account} />}
+      </Suspense>
+      <DbBanner state={verified.db} token={verified.token} onDone={(db) => setVerified((v) => (v ? { ...v, db } : v))} />
+    </>
   );
 }
