@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Calendar, Clock } from "lucide-react";
+import type { BlogImage } from "@/data/blog";
 
 interface BlogCardProps {
   title: string;
@@ -11,11 +12,23 @@ interface BlogCardProps {
   date: string;
   slug: string;
   readTime?: string;
+  image?: BlogImage;
 }
 
-export default function BlogCard({ title, excerpt, category, date, slug, readTime }: BlogCardProps) {
+export default function BlogCard({ title, excerpt, category, date, slug, readTime, image }: BlogCardProps) {
   return (
-    <Card className="surface-card-interactive flex h-full flex-col border-card-border">
+    <Card className="surface-card-interactive flex h-full flex-col overflow-hidden border-card-border">
+      {image && (
+        <img
+          src={image.src.replace(/\.webp$/, "-800.webp")}
+          alt=""
+          width={800}
+          height={450}
+          loading="lazy"
+          decoding="async"
+          className="aspect-video w-full object-cover"
+        />
+      )}
       <CardHeader className="flex-1">
         <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <Badge variant="secondary">{category}</Badge>

@@ -11,6 +11,17 @@ export interface BlogPost {
   category: string;
   date: string;
   readTime: string;
+  /** Optional cover image (in client/public/blog/). Shown on the post, its card and in link previews. */
+  image?: BlogImage;
+}
+
+export interface BlogImage {
+  /** Path under the site root, e.g. "/blog/<slug>-hero.webp" (1600 px wide). A "-800" twin is used on cards. */
+  src: string;
+  /** Describes the image for screen readers and search engines. */
+  alt: string;
+  /** Who made it, e.g. "Illustration: Webimot" or a photographer's credit. */
+  credit?: string;
 }
 
 export const blogPosts: BlogPost[] = [
@@ -22,6 +33,11 @@ export const blogPosts: BlogPost[] = [
     category: "Business Automation",
     date: "Dec 13, 2026",
     readTime: "6 min read",
+    image: {
+      src: "/blog/missed-call-text-back-local-business-hero.webp",
+      alt: "A smartphone on a reception counter in an Amsterdam shop, showing a missed call and an automatic text: Sorry we missed your call! Reply here or book online.",
+      credit: "Illustration: Webimot (AI-generated)",
+    },
   },
   {
     slug: "best-digital-marketing-strategies-medical-tourism",
