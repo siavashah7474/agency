@@ -13,6 +13,7 @@ const ProjectCardsScene = lazy(() => import("./SheetsScene").then((m) => ({ defa
 const BlogPagesScene = lazy(() => import("./SheetsScene").then((m) => ({ default: m.BlogPagesScene })));
 const MapPinScene = lazy(() => import("./MapPinScene"));
 const GlobeScene = lazy(() => import("./GlobeScene"));
+const OrbitScene = lazy(() => import("./OrbitScene"));
 
 /** /systems hero: the five offerings as stops on one path. Desktop only; phones keep the list. */
 export function SystemsPathLayer() {
@@ -79,6 +80,11 @@ export function WhatsAppGlobeLayer() {
       mask="linear-gradient(to right, transparent 4%, black 26%)"
     />
   );
+}
+
+/** Founder page: blank bubbles on two orbits around the portrait. Sits behind the photo. */
+export function FounderOrbitLayer() {
+  return <SceneLayer Scene={OrbitScene} className="absolute -inset-x-12 -inset-y-8 md:-inset-x-16 md:-inset-y-10" />;
 }
 
 function StorefrontFallback() {
