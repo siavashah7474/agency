@@ -15,6 +15,15 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "missed-call-text-back-local-business",
+    title: "Missed-Call Text-Back: What It Is and How Local Businesses Use It",
+    seoTitle: "Missed-Call Text-Back for Local Businesses",
+    excerpt: "Missed-call text-back sends an automatic text to callers you couldn't answer, so the enquiry continues. How it works, a good message, and what to check first.",
+    category: "Business Automation",
+    date: "Dec 13, 2026",
+    readTime: "6 min read",
+  },
+  {
     slug: "best-digital-marketing-strategies-medical-tourism",
     title: "Best Digital Marketing Strategies for Medical Tourism Clinics",
     seoTitle: "Digital Marketing Strategies for Medical Tourism Clinics",
