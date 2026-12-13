@@ -6,7 +6,8 @@ import { sortedBlogPosts as blogPosts, getPostBody, loadPostBody } from "@/data/
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Calendar, Clock, ArrowLeft, ArrowRight, MessageSquare } from "lucide-react";
+import { Calendar, Clock, ArrowLeft, ArrowRight, MessageSquare, Eye } from "lucide-react";
+import { useViewsLabel } from "@/hooks/use-blog-views";
 import { useBookingModal } from "@/hooks/use-booking-modal";
 import AuthorBox from "@/components/AuthorBox";
 import { useEffect, useState, type MouseEvent } from "react";
@@ -41,6 +42,7 @@ export default function BlogPost() {
   const [, navigate] = useLocation();
   const { openModal } = useBookingModal();
   const slug = params?.slug;
+  const views = useViewsLabel(slug ?? "");
 
   // blogPosts is sorted newest-first, so "prev" is the newer post and "next" the older one.
   const post = blogPosts.find(p => p.slug === slug);
@@ -183,6 +185,12 @@ export default function BlogPost() {
                     <Clock className="h-3 w-3" />
                     {post.readTime}
                   </span>
+                  {views && (
+                    <span className="text-sm text-white/80 flex items-center gap-1" title={views.title} data-testid="text-post-views">
+                      <Eye className="h-3 w-3" aria-hidden="true" />
+                      {views.text}
+                    </span>
+                  )}
                 </div>
                 <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
                   {post.title}
