@@ -1,8 +1,9 @@
 import { useReducedMotion } from "framer-motion";
-import { ClipboardList, LayoutList, LogOut, Map as MapIcon, Moon, Sun, UserPlus, BarChart3 } from "lucide-react";
+import { Activity, ClipboardList, LayoutList, LogOut, Map as MapIcon, Moon, Sun, UserPlus, BarChart3 } from "lucide-react";
 import { Suspense, lazy, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ActivityFeed, Approvals } from "./ActivityFeed";
 import AgentList from "./AgentList";
+import WorkerAnalytics from "./WorkerAnalytics";
 import AgentPanel from "./AgentPanel";
 import { createMockSource } from "./data/mockSource";
 import OfficeCanvas from "./OfficeCanvas";
@@ -40,7 +41,7 @@ export default function AiOfficePage({ account }: { account?: { email: string; o
   const reduced = !!useReducedMotion();
   const webgl = useMemo(hasWebGL, []);
   const [night, setNight] = useState(() => !isDaytime());
-  const [view, setView] = useState<"map" | "list">(() => (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? "list" : "map"));
+  const [view, setView] = useState<"map" | "list" | "analytics">(() => (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? "list" : "map"));
   const [filter, setFilter] = useState("all");
   const [selectedId, setSelectedId] = useState<string>();
   const [taskOpen, setTaskOpen] = useState(false);
@@ -130,6 +131,9 @@ export default function AiOfficePage({ account }: { account?: { email: string; o
             <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "list" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
               <LayoutList className="h-3.5 w-3.5" /> List
             </button>
+            <button type="button" aria-pressed={view === "analytics"} onClick={() => setView("analytics")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "analytics" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
+              <Activity className="h-3.5 w-3.5" /> Analytics
+            </button>
           </div>
           <label className="sr-only" htmlFor="ao-filter">Show department</label>
           <select id="ao-filter" value={filter} onChange={(e) => setFilter(e.target.value)} className="h-9 rounded-full border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
@@ -184,6 +188,10 @@ export default function AiOfficePage({ account }: { account?: { email: string; o
                   onHandoffArrived={(id) => source.handoffArrived(id)}
                 />
               )}
+            </div>
+          ) : view === "analytics" ? (
+            <div className="lg:h-full lg:overflow-y-auto">
+              <WorkerAnalytics state={state} filter={filter} onSelect={setSelectedId} />
             </div>
           ) : (
             <div className="mx-auto max-w-2xl lg:h-full lg:overflow-y-auto">
