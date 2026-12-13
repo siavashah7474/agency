@@ -56,21 +56,21 @@ export default function CookieConsent() {
       dir={dir}
       aria-live="polite"
       aria-label={t("shell.cookies.ariaLabel", "Cookie consent")}
-      className="fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md z-[90] rounded-xl border bg-background p-5 shadow-2xl"
+      className="fixed bottom-2 left-2 right-2 sm:bottom-4 sm:left-6 sm:right-auto sm:max-w-md z-[90] rounded-xl border bg-background p-3 sm:p-5 shadow-2xl"
       data-testid="cookie-consent"
     >
-      <p className="text-sm text-muted-foreground mb-4">
+      <p className="text-xs leading-snug sm:text-sm text-muted-foreground mb-2 sm:mb-4">
         {t("shell.cookies.textBefore", "We use Google Analytics cookies to understand how visitors use this site and improve it. No marketing cookies are set. See our")}{" "}
         <Link href="/privacy-policy" className="underline underline-offset-2 hover:text-foreground">
           {t("shell.cookies.privacyLink", "privacy policy")}
         </Link>
         {t("shell.cookies.textAfter", ".")}
       </p>
-      <div className="flex flex-col-reverse sm:flex-row gap-2 sm:justify-end">
-        <Button variant="outline" size="sm" onClick={() => decide("denied")} data-testid="button-cookies-decline">
+      <div className="flex flex-row gap-2 justify-end">
+        <Button variant="outline" size="sm" className="flex-1 min-h-11 sm:flex-none sm:min-h-8" onClick={() => decide("denied")} data-testid="button-cookies-decline">
           {t("shell.cookies.decline", "Decline")}
         </Button>
-        <Button size="sm" onClick={() => decide("granted")} data-testid="button-cookies-accept">
+        <Button size="sm" className="flex-1 min-h-11 sm:flex-none sm:min-h-8" onClick={() => decide("granted")} data-testid="button-cookies-accept">
           {t("shell.cookies.accept", "Accept analytics")}
         </Button>
       </div>

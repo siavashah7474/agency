@@ -40,7 +40,7 @@ export default function FounderSection() {
             </ul>
             <Link
               href="/sia-ahmadi"
-              className="inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline"
+              className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline"
               data-testid="link-founder-bio"
             >
               {t("home.founder.link")}
