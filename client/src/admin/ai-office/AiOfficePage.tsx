@@ -1,0 +1,221 @@
+import { useReducedMotion } from "framer-motion";
+import { ClipboardList, LayoutList, LogOut, Map as MapIcon, Moon, Sun, UserPlus } from "lucide-react";
+import { Suspense, lazy, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { ActivityFeed, Approvals } from "./ActivityFeed";
+import AgentList from "./AgentList";
+import AgentPanel from "./AgentPanel";
+import { createMockSource } from "./data/mockSource";
+import OfficeCanvas from "./OfficeCanvas";
+import { HireDialog, TaskForm } from "./TaskForm";
+import { DAY, NIGHT } from "./theme";
+
+// The 3D office loads three.js on its own, after the rest of the page. Browsers without
+// WebGL get the flat map instead.
+const Office3D = lazy(() => import("./three/Office3D"));
+const hasWebGL = () => {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+};
+
+// /admin/ai-office: the AI Office. Everything shown comes from an OfficeDataSource;
+// today that is the demo simulation, so the page says "Demo data" at the top.
+
+const isDaytime = () => {
+  const h = new Date().getHours();
+  return h >= 7 && h < 20;
+};
+
+export default function AiOfficePage({ account }: { account?: { email: string; onSignOut: () => void } } = {}) {
+  const source = useMemo(() => createMockSource(), []);
+  const state = useSyncExternalStore(source.subscribe, source.getState);
+  useEffect(() => {
+    source.start();
+    return () => source.stop();
+  }, [source]);
+
+  const reduced = !!useReducedMotion();
+  const webgl = useMemo(hasWebGL, []);
+  const [night, setNight] = useState(() => !isDaytime());
+  const [view, setView] = useState<"map" | "list">(() => (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? "list" : "map"));
+  const [filter, setFilter] = useState("all");
+  const [selectedId, setSelectedId] = useState<string>();
+  const [taskOpen, setTaskOpen] = useState(false);
+  const [taskAgent, setTaskAgent] = useState<string>();
+  const [hireOpen, setHireOpen] = useState(false);
+  const [hireDept, setHireDept] = useState<string>();
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !taskOpen && !hireOpen) setSelectedId(undefined);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [taskOpen, hireOpen]);
+
+  const agents = Object.values(state.agents);
+  const hired = agents.filter((a) => a.hired);
+  const kpis = [
+    { label: "Active", value: `${hired.filter((a) => !a.paused && a.status !== "error" && a.status !== "offline").length}/${hired.length}` },
+    { label: "Done today", value: hired.reduce((n, a) => n + a.tasksDoneToday, 0) },
+    { label: "To approve", value: Object.values(state.tasks).filter((t) => t.status === "awaiting_approval").length, warn: true },
+    { label: "Handoffs", value: state.events.filter((e) => e.type === "handoff").length },
+    { label: "Errors", value: agents.filter((a) => a.status === "error").length, bad: true },
+  ];
+  const selected = selectedId ? state.agents[selectedId] : undefined;
+  const desks = state.departments.filter((d) => d.kind === "desk");
+
+  const openAssign = (agentId?: string) => {
+    setTaskAgent(agentId);
+    setTaskOpen(true);
+  };
+  const openHire = (deptId?: string) => {
+    setHireDept(deptId);
+    setHireOpen(true);
+  };
+
+  const panel = selected && (
+    <AgentPanel
+      agent={selected}
+      state={state}
+      onClose={() => setSelectedId(undefined)}
+      onPause={(paused) => source.setPaused(selected.id, paused)}
+      onAssign={() => openAssign(selected.id)}
+      onApprove={(taskId) => source.approve(taskId)}
+      onChat={(text) => source.sendChat(selected.id, text)}
+    />
+  );
+
+  return (
+    <div className={`ao-root flex h-dvh flex-col font-sans ${night ? "dark bg-slate-950 text-slate-100" : "bg-slate-50 text-slate-900"}`}>
+      {/* ── top bar ── */}
+      <header className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900 lg:flex-nowrap">
+        <div className="flex items-center gap-3">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#3b76f6] font-['Poppins'] text-lg font-bold text-white" aria-hidden>
+            W
+          </span>
+          <div>
+            <h1 className="text-base font-semibold leading-tight text-slate-900 dark:text-white">AI Office</h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Webimot admin</p>
+          </div>
+          <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-900 dark:bg-amber-500/15 dark:text-amber-300" title="Everything on this page is simulated. No agent is connected yet.">
+            Demo data
+          </span>
+        </div>
+
+        <dl className="order-3 flex w-full gap-2 overflow-x-auto lg:order-none lg:w-auto lg:flex-1 lg:justify-center">
+          {kpis.map((k) => {
+            const n = typeof k.value === "number" ? k.value : 1;
+            const tone = k.bad && n > 0 ? "text-red-600 dark:text-red-400" : k.warn && n > 0 ? "text-orange-600 dark:text-orange-400" : "text-slate-900 dark:text-white";
+            return (
+              <div key={k.label} className="flex shrink-0 flex-col-reverse rounded-xl bg-slate-100 px-3 py-1.5 dark:bg-slate-800/70">
+                <dt className="text-[11px] text-slate-500 dark:text-slate-400">{k.label}</dt>
+                <dd className={`text-base font-semibold tabular-nums ${tone}`}>{k.value}</dd>
+              </div>
+            );
+          })}
+        </dl>
+
+        <div className="ml-auto flex items-center gap-2">
+          <div className="flex rounded-full border border-slate-300 p-0.5 dark:border-slate-700" role="group" aria-label="View">
+            <button type="button" aria-pressed={view === "map"} onClick={() => setView("map")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "map" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
+              <MapIcon className="h-3.5 w-3.5" /> Office
+            </button>
+            <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "list" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
+              <LayoutList className="h-3.5 w-3.5" /> List
+            </button>
+          </div>
+          <label className="sr-only" htmlFor="ao-filter">Show department</label>
+          <select id="ao-filter" value={filter} onChange={(e) => setFilter(e.target.value)} className="h-9 rounded-full border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+            <option value="all">All departments</option>
+            {desks.map((d) => (
+              <option key={d.id} value={d.id}>{d.name}</option>
+            ))}
+          </select>
+          <button type="button" onClick={() => setNight((n) => !n)} className="grid h-9 w-9 place-items-center rounded-full border border-slate-300 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800" aria-label={night ? "Switch to day" : "Switch to night"}>
+            {night ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+          <button type="button" onClick={() => openAssign()} className="hidden h-9 items-center gap-1.5 rounded-full border border-slate-300 px-3 text-xs font-semibold text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 sm:inline-flex">
+            <ClipboardList className="h-4 w-4" /> Assign task
+          </button>
+          <button type="button" onClick={() => openHire()} className="inline-flex h-9 items-center gap-1.5 rounded-full bg-slate-900 px-3 text-xs font-semibold text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200">
+            <UserPlus className="h-4 w-4" /> <span className="hidden sm:inline">Hire new agent</span><span className="sm:hidden">Hire</span>
+          </button>
+          {account && (
+            <button type="button" onClick={account.onSignOut} title={`Signed in as ${account.email}`} className="grid h-9 w-9 place-items-center rounded-full border border-slate-300 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800" aria-label={`Sign out (${account.email})`}>
+              <LogOut className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+      </header>
+
+      <div className="flex min-h-0 flex-1">
+        <main className="relative min-w-0 flex-1 overflow-y-auto lg:overflow-hidden">
+          {view === "map" ? (
+            <div className="h-[62vh] min-h-[360px] lg:h-full">
+              {webgl ? (
+                <Suspense fallback={<div className="grid h-full place-items-center text-sm text-slate-500">Opening the office…</div>}>
+                  <Office3D
+                    state={state}
+                    night={night}
+                    selectedId={selectedId}
+                    filter={filter}
+                    reduced={reduced}
+                    onSelect={setSelectedId}
+                    onHire={openHire}
+                    onHandoffArrived={(id) => source.handoffArrived(id)}
+                  />
+                </Suspense>
+              ) : (
+                <OfficeCanvas
+                  state={state}
+                  palette={night ? NIGHT : DAY}
+                  selectedId={selectedId}
+                  filter={filter}
+                  reduced={reduced}
+                  onSelect={setSelectedId}
+                  onHire={openHire}
+                  onHandoffArrived={(id) => source.handoffArrived(id)}
+                />
+              )}
+            </div>
+          ) : (
+            <div className="mx-auto max-w-2xl lg:h-full lg:overflow-y-auto">
+              <AgentList state={state} filter={filter} selectedId={selectedId} onSelect={setSelectedId} onHire={openHire} />
+            </div>
+          )}
+          {/* on small screens the approvals and activity follow below */}
+          <div className="border-t border-slate-200 dark:border-slate-800 lg:hidden">
+            <Approvals state={state} onApprove={(id) => source.approve(id)} onSelect={setSelectedId} />
+            <ActivityFeed state={state} onSelect={setSelectedId} limit={25} />
+          </div>
+        </main>
+
+        <aside className="hidden w-[360px] shrink-0 flex-col border-l border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 lg:flex" aria-label="Activity and agent details">
+          {panel || (
+            <>
+              <Approvals state={state} onApprove={(id) => source.approve(id)} onSelect={setSelectedId} />
+              <ActivityFeed state={state} onSelect={setSelectedId} />
+            </>
+          )}
+        </aside>
+      </div>
+
+      {/* agent details on small screens */}
+      {selected && (
+        <div className="fixed inset-0 z-40 flex flex-col bg-white dark:bg-slate-900 lg:hidden" role="dialog" aria-modal="true" aria-label={`${selected.name} details`}>
+          {panel}
+        </div>
+      )}
+
+      <TaskForm open={taskOpen} onOpenChange={setTaskOpen} state={state} presetAgentId={taskAgent} onSubmit={(input) => {
+        source.assignTask(input);
+        if (input.agentIds.length === 1) setSelectedId(input.agentIds[0]);
+      }} />
+      <HireDialog open={hireOpen} onOpenChange={setHireOpen} state={state} presetDepartmentId={hireDept} onHire={(input) => source.hire(input)} />
+    </div>
+  );
+}

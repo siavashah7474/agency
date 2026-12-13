@@ -1,0 +1,48 @@
+/* AI Office animations. All of them stop when the visitor prefers reduced motion. */
+
+.ao-root svg text { user-select: none; }
+
+.ao-type { animation: ao-type 0.5s ease-in-out infinite alternate; transform-box: fill-box; }
+.ao-hands { animation: ao-hands 0.28s steps(2) infinite; }
+.ao-breathe { animation: ao-breathe 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.ao-think { animation: ao-think 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.ao-talk { animation: ao-talk 1.1s ease-in-out infinite; }
+.ao-wave { animation: ao-wave 0.9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 0% 100%; }
+.ao-bounce { animation: ao-bounce 0.9s ease-in-out infinite; }
+.ao-pulse { animation: ao-pulse 1.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.ao-blink { animation: ao-blink 1.6s steps(2) infinite; }
+.ao-glow { animation: ao-glow 2.2s ease-in-out infinite; }
+.ao-steam { animation: ao-steam 2.4s ease-in-out infinite; }
+.ao-dots circle { animation: ao-dot 1.2s ease-in-out infinite; }
+.ao-dots circle:nth-child(2) { animation-delay: 0.2s; }
+.ao-dots circle:nth-child(3) { animation-delay: 0.4s; }
+.ao-leg-a { animation: ao-leg 0.36s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0%; }
+.ao-leg-b { animation: ao-leg 0.36s ease-in-out infinite alternate-reverse; transform-box: fill-box; transform-origin: 50% 0%; }
+.ao-live-dot { animation: ao-pulse 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.ao-hire:hover rect, .ao-hire:focus-visible rect { stroke-dasharray: none; stroke-width: 2; }
+.ao-agent { cursor: pointer; }
+.ao-agent:focus { outline: none; }
+.ao-agent:focus-visible .ao-ring { stroke: #3b76f6; stroke-width: 2.5; opacity: 1; }
+.ao-new { animation: ao-new 1.2s ease-out 1; }
+
+@keyframes ao-type { from { transform: translateY(0); } to { transform: translateY(-0.8px); } }
+@keyframes ao-hands { from { transform: translateY(0); } to { transform: translateY(-1.2px); } }
+@keyframes ao-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.03); } }
+@keyframes ao-think { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-3deg); } }
+@keyframes ao-talk { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.4px); } }
+@keyframes ao-wave { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
+@keyframes ao-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes ao-pulse { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(1.8); opacity: 0; } }
+@keyframes ao-blink { 0% { opacity: 1; } 100% { opacity: 0.35; } }
+@keyframes ao-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes ao-steam { 0% { opacity: 0; transform: translateY(2px); } 50% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-4px); } }
+@keyframes ao-dot { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes ao-leg { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@keyframes ao-new { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ao-root *, .ao-root *::before, .ao-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
