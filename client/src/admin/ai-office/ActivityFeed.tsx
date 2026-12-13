@@ -9,7 +9,9 @@ export function timeAgo(iso: string, now = Date.now()): string {
   if (s < 60) return `${s}s ago`;
   const m = Math.round(s / 60);
   if (m < 60) return `${m} min ago`;
-  return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const d = new Date(iso);
+  if (s < 20 * 3600) return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  return d.toLocaleDateString([], { day: "numeric", month: "short" });
 }
 
 const TYPE_LABEL: Partial<Record<ActivityEvent["type"], string>> = {
@@ -54,13 +56,17 @@ function ApprovalRow({ task, state, onApprove, onSelect }: { task: Task; state: 
         <span className="block truncate text-[13px] font-medium text-slate-900 dark:text-white">{task.title}</span>
         <span className="block text-xs text-slate-500 dark:text-slate-400">{agent?.name ?? "Agent"} · {state.departments.find((d) => d.id === agent?.departmentId)?.name}</span>
       </button>
-      <button
-        type="button"
-        onClick={() => onApprove(task.id)}
-        className="inline-flex shrink-0 items-center gap-1 rounded-full bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900"
-      >
-        <Check className="h-3.5 w-3.5" /> Approve
-      </button>
+      {task.approvalNote ? (
+        <span className="max-w-[9rem] shrink-0 text-right text-[11px] leading-snug text-orange-900 dark:text-orange-200">{task.approvalNote}</span>
+      ) : (
+        <button
+          type="button"
+          onClick={() => onApprove(task.id)}
+          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900"
+        >
+          <Check className="h-3.5 w-3.5" /> Approve
+        </button>
+      )}
     </li>
   );
 }

@@ -106,6 +106,8 @@ export interface Task {
   doneAt?: string;
   /** Who created it: an agent flow, a handoff, or a person through "Assign task". */
   source: "flow" | "handoff" | "human";
+  /** Set when the approval happens somewhere else (e.g. "Reply publish in the Claude app run"). */
+  approvalNote?: string;
 }
 
 export interface Handoff {
@@ -200,4 +202,10 @@ export interface OfficeState {
   chats: Record<string, ChatMessage[]>;
   /** true while any shown activity is simulated. */
   demo: boolean;
+  /** Live mode: the server has an OFFICE_REPORT_TOKEN, so agents can report. */
+  reporting?: boolean;
+  /** Live mode: a problem loading or saving, shown at the top of the page. */
+  notice?: string;
+  /** Live mode: the first load hasn't finished yet. */
+  loading?: boolean;
 }

@@ -92,7 +92,9 @@ export default function WorkerAnalytics({ state, filter, onSelect }: { state: Of
     <section className="space-y-4 p-4" aria-labelledby="ao-analytics-title">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="ao-analytics-title" className="text-base font-semibold text-slate-900 dark:text-white">How your workers are doing</h2>
-        {state.demo && <p className="text-xs text-slate-500 dark:text-slate-400">Demo numbers, counted since this page opened. Real numbers arrive once the agents report in.</p>}
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          {state.demo ? "Demo numbers, counted since this page opened." : "Counted from what the agents reported to the office (tasks from the last 14 days)."}
+        </p>
       </div>
 
       <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">

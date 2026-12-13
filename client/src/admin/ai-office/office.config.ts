@@ -67,10 +67,11 @@ export const AGENTS: AgentSeed[] = [
     name: "Quill",
     role: "Blog & SEO Agent (2 posts a week, search optimisation)",
     avatar: { skin: "#c68642", hair: "#111827", hairStyle: "short" },
-    hired: false,
-    live: false,
-    model: "Claude (demo)",
-    tools: ["GitHub pull requests", "Search Console", "Bloom images"],
+    hired: true,
+    live: true, // the "Blog & SEO" scheduled task in the Claude app, Monday and Thursday 09:00
+    connected: false,
+    model: "Claude scheduled task (Mon & Thu 09:00)",
+    tools: ["Git drafts", "Gmail", "Bloom images", "Vercel"],
   },
   {
     id: "leads",

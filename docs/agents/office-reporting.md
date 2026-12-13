@@ -1,0 +1,78 @@
+# Reporting to the AI Office
+
+The office at webimot.com/admin/ai-office shows only what agents really report. An agent that never reports stays "Offline" on its desk. Published blog posts also appear on Quill's desk automatically.
+
+## One-time setup (Sia, about 2 minutes)
+
+The office token lets agents write office activity and read their instructions. It can't read leads or anything else. Claude may not create or handle secrets, so you make it yourself.
+
+1. In Terminal, create the token and save it on this Mac (it is never shown on screen):
+
+   ```bash
+   mkdir -p ~/.config/webimot && openssl rand -hex 32 | tr -d '\n' > ~/.config/webimot/office-token && chmod 600 ~/.config/webimot/office-token
+   ```
+
+2. Put the same token in Vercel as `OFFICE_REPORT_TOKEN` for Production (marked Sensitive):
+
+   ```bash
+   vercel env add OFFICE_REPORT_TOKEN production --sensitive --project webimotagency --scope siavashah7474s-projects < ~/.config/webimot/office-token
+   ```
+
+   If the Vercel CLI asks you to log in first, run `vercel login` and try again.
+
+3. Tell Claude "token is set". Claude redeploys so the site picks it up, then checks that a report arrives.
+
+## How an agent reports
+
+Agents running on this Mac (scheduled tasks in the Claude app) use the script:
+
+```bash
+# start a piece of work (prints {"ok":true,"taskId":"…"}: keep the taskId)
+node scripts/office-report.mjs report --agent blog --type task_started \
+  --message "Started drafting: <title>" --task-title "<title>" --task-status in_progress
+
+# progress
+node scripts/office-report.mjs report --agent blog --type task_progress --task-id <taskId> \
+  --progress 0.6 --message "Draft written, checking sources"
+
+# waiting for Sia (approval happens elsewhere, so the office shows a note instead of a button)
+node scripts/office-report.mjs report --agent blog --type needs_approval --task-id <taskId> \
+  --task-status awaiting_approval --approval-note "Reply publish in the Claude app run" \
+  --message "Draft ready for your OK: <title>"
+
+# finished
+node scripts/office-report.mjs report --agent blog --type post_published --task-id <taskId> \
+  --task-status done --output "Live post|https://webimot.com/blog/<slug>" --message "Published: <title>"
+
+# what Sia asked from the office (pause flag, assigned tasks, approvals, chat messages)
+node scripts/office-report.mjs inbox --agent blog
+```
+
+Agents elsewhere can call the API directly:
+
+```
+POST https://webimot.com/api/office/report
+Authorization: Bearer <office token>
+Content-Type: application/json
+
+{ "agent": "social", "type": "post_published", "message": "Published: <caption start>",
+  "task": { "title": "Reel: <topic>", "status": "done", "outputs": [{ "label": "Post", "url": "https://instagram.com/p/…" }] } }
+
+GET https://webimot.com/api/office/inbox?agent=social
+```
+
+- `agent`: the desk: `social` (Jack), `blog` (Quill), `research`, `leads`, `marketing`, `it`, `dev`.
+- `type`: task_started, task_progress, task_done, needs_approval, approved, handoff, security_check, error, recovered, chat, post_drafted, post_scheduled, post_published, comment_received, dm_received, reply_sent.
+- `status` (optional): working, thinking, idle, meeting, awaiting_approval, error, offline. Left out, it follows the task status.
+- `task.status`: queued, in_progress, awaiting_approval, done, failed. A report without `task.id` and with `task.title` starts a new task; the answer gives its id.
+- `type: "chat"` posts the message as the agent's chat reply in the office.
+
+Rules: report facts only (what was done, with links). Never put passwords, tokens, client personal data or patient details in a report. If reporting fails, carry on with the job and mention it in the summary to Sia.
+
+## What the office buttons do in live mode
+
+- **Assign task**: creates a queued task; the agent sees it in its inbox on its next run.
+- **Approve**: only for tasks that wait for approval in the office. Tasks with an approval note (like blog posts) are approved where the note says.
+- **Pause**: the agent sees `"paused": true` in its inbox and skips its run.
+- **Chat**: delivered with the inbox; the agent answers with a `chat` report.
+- **Demo data** (switch at the top): the old simulation, for showing the office to someone.

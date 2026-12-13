@@ -5,6 +5,7 @@ import { ActivityFeed, Approvals } from "./ActivityFeed";
 import AgentList from "./AgentList";
 import WorkerAnalytics from "./WorkerAnalytics";
 import AgentPanel from "./AgentPanel";
+import { createLiveSource } from "./data/liveSource";
 import { createMockSource } from "./data/mockSource";
 import OfficeCanvas from "./OfficeCanvas";
 import { HireDialog, TaskForm } from "./TaskForm";
@@ -22,16 +23,18 @@ const hasWebGL = () => {
   }
 };
 
-// /admin/ai-office: the AI Office. Everything shown comes from an OfficeDataSource;
-// today that is the demo simulation, so the page says "Demo data" at the top.
+// /admin/ai-office: the AI Office. Everything shown comes from an OfficeDataSource: the live
+// one (Supabase, what the agents really reported) when signed in, or the demo simulation.
 
 const isDaytime = () => {
   const h = new Date().getHours();
   return h >= 7 && h < 20;
 };
 
-export default function AiOfficePage({ account }: { account?: { email: string; onSignOut: () => void } } = {}) {
-  const source = useMemo(() => createMockSource(), []);
+export default function AiOfficePage({ account }: { account?: { email: string; token?: string; onSignOut: () => void } } = {}) {
+  const token = account?.token;
+  const [mode, setMode] = useState<"live" | "demo">(token ? "live" : "demo");
+  const source = useMemo(() => (mode === "live" && token ? createLiveSource(token) : createMockSource()), [mode, token]);
   const state = useSyncExternalStore(source.subscribe, source.getState);
   useEffect(() => {
     source.start();
@@ -102,9 +105,20 @@ export default function AiOfficePage({ account }: { account?: { email: string; o
             <h1 className="text-base font-semibold leading-tight text-slate-900 dark:text-white">AI Office</h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">Webimot admin</p>
           </div>
-          <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-900 dark:bg-amber-500/15 dark:text-amber-300" title="Everything on this page is simulated. No agent is connected yet.">
-            Demo data
-          </span>
+          {token ? (
+            <button
+              type="button"
+              onClick={() => setMode((m) => (m === "live" ? "demo" : "live"))}
+              className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${mode === "live" ? "bg-emerald-100 text-emerald-900 dark:bg-emerald-500/15 dark:text-emerald-300" : "bg-amber-100 text-amber-900 dark:bg-amber-500/15 dark:text-amber-300"}`}
+              title={mode === "live" ? "Showing what the agents really reported. Click to see the demo." : "Showing simulated activity. Click to go back to live data."}
+            >
+              {mode === "live" ? "Live data" : "Demo data · back to live"}
+            </button>
+          ) : (
+            <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-900 dark:bg-amber-500/15 dark:text-amber-300" title="Everything on this page is simulated.">
+              Demo data
+            </span>
+          )}
         </div>
 
         <dl className="order-3 flex w-full gap-2 overflow-x-auto lg:order-none lg:w-auto lg:flex-1 lg:justify-center">
@@ -158,6 +172,13 @@ export default function AiOfficePage({ account }: { account?: { email: string; o
           )}
         </div>
       </header>
+
+      {!state.demo && (state.notice || state.reporting === false) && (
+        <div role="status" className={`border-b px-4 py-2 text-[13px] ${state.notice ? "border-red-200 bg-red-50 text-red-800 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-200" : "border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200"}`}>
+          {state.notice ??
+            "Agents can't report yet: OFFICE_REPORT_TOKEN isn't set in Vercel. Until then you'll only see published blog posts and what you do here. See docs/agents/office-reporting.md."}
+        </div>
+      )}
 
       <div className="flex min-h-0 flex-1">
         <main className="relative min-w-0 flex-1 overflow-y-auto lg:overflow-hidden">
