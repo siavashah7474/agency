@@ -13,8 +13,8 @@ const productLinks = [...SYSTEMS.flatMap((s) => s.products), ...ADD_ONS].filter(
 
 // Shared link styles: one look for every footer link, with a visible keyboard focus ring
 const focusRing = "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-[#020817]";
-const linkClass = `inline-block py-0.5 text-sm text-white/70 transition-colors hover:text-white ${focusRing}`;
-const linkStrongClass = `inline-block py-0.5 text-sm font-medium text-white transition-colors hover:text-secondary ${focusRing}`;
+const linkClass = `inline-flex min-h-11 items-center md:inline-block md:min-h-0 md:py-0.5 text-sm text-white/70 transition-colors hover:text-white ${focusRing}`;
+const linkStrongClass = `inline-flex min-h-11 items-center md:inline-block md:min-h-0 md:py-0.5 text-sm font-medium text-white transition-colors hover:text-secondary ${focusRing}`;
 const headingClass = "mb-4 text-xs font-semibold uppercase tracking-[0.15em] text-white/60";
 
 export default function Footer() {
@@ -51,7 +51,7 @@ export default function Footer() {
           {/* Systems */}
           <div>
             <h3 className={headingClass}>{t("footer.systems", "Systems")}</h3>
-            <ul className="space-y-1.5">
+            <ul className="md:space-y-1.5">
               {systems.map((system) => (
                 <li key={system.id}>
                   <Link href={`/systems#${system.id}`} data-testid={`link-footer-system-${system.id}`} className={linkClass}>
@@ -66,7 +66,7 @@ export default function Footer() {
           {/* Products */}
           <div>
             <h3 className={headingClass}>{t("footer.products", "Products")}</h3>
-            <ul className="space-y-1.5">
+            <ul className="md:space-y-1.5">
               {productLinks.map((product) => (
                 <li key={product.href}>
                   <Link href={product.href} className={linkClass}>{product.emoji} {product.name}</Link>
@@ -78,7 +78,7 @@ export default function Footer() {
           {/* Who we help */}
           <div>
             <h3 className={headingClass}>{t("footer.whoWeHelp", "Who we help")}</h3>
-            <ul className="space-y-1.5">
+            <ul className="md:space-y-1.5">
               {audiences.map((audience) => (
                 <li key={audience.id}>
                   <Link href={audience.href} data-testid={`link-footer-${audience.id}`} className={linkClass}>{audience.name}</Link>
@@ -91,7 +91,7 @@ export default function Footer() {
           {/* Company */}
           <div>
             <h3 className={headingClass}>{t("footer.company")}</h3>
-            <ul className="space-y-1.5">
+            <ul className="md:space-y-1.5">
               <li><Link href="/about" data-testid="link-footer-about" className={linkClass}>{t("footer.aboutUs")}</Link></li>
               <li><Link href="/sia-ahmadi" data-testid="link-footer-founder" className={linkClass}>{t("about.founder.badge")}: {t("about.founder.name")}</Link></li>
               <li><Link href="/blog" data-testid="link-footer-blog" className={linkClass}>{t("nav.blog")}</Link></li>
@@ -102,7 +102,7 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <h3 className={headingClass}>{t("footer.contact")}</h3>
-            <ul className="space-y-3">
+            <ul className="md:space-y-3">
               <li className="flex items-start gap-2.5 text-sm text-white/70">
                 <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-white/50" aria-hidden="true" />
                 <span>{t("shell.footer.locationAmsterdam", "Amsterdam, Netherlands")}</span>
@@ -136,8 +136,8 @@ export default function Footer() {
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-white/60 sm:flex-row">
           <p className="text-center sm:text-start">&copy; {new Date().getFullYear()} Webimot. {t("footer.rights")}</p>
           <nav aria-label={t("shell.footer.legalAria", "Legal")} className="flex items-center gap-6">
-            <Link href="/privacy-policy" data-testid="link-footer-privacy" className={`py-1 transition-colors hover:text-white ${focusRing}`}>{t("footer.privacyPolicy")}</Link>
-            <Link href="/terms-of-service" data-testid="link-footer-terms" className={`py-1 transition-colors hover:text-white ${focusRing}`}>{t("footer.termsOfService")}</Link>
+            <Link href="/privacy-policy" data-testid="link-footer-privacy" className={`inline-flex min-h-11 items-center md:min-h-0 md:py-1 transition-colors hover:text-white ${focusRing}`}>{t("footer.privacyPolicy")}</Link>
+            <Link href="/terms-of-service" data-testid="link-footer-terms" className={`inline-flex min-h-11 items-center md:min-h-0 md:py-1 transition-colors hover:text-white ${focusRing}`}>{t("footer.termsOfService")}</Link>
           </nav>
         </div>
       </div>

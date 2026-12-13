@@ -1,4 +1,5 @@
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Link } from "wouter";
 import { useTranslation } from "react-i18next";
 import { useRef } from "react";
@@ -23,7 +24,7 @@ export default function ClientResultsSection() {
     el.scrollBy({ left: direction * rtl * step, behavior: "smooth" });
   };
   const arrowClass =
-    "flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 transition-colors hover:border-slate-900 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+    "flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 transition-colors hover:border-slate-900 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
   return (
     <section className="bg-slate-50 py-14 md:py-20">
       <div className="container mx-auto max-w-6xl px-6">
@@ -69,7 +70,7 @@ export default function ClientResultsSection() {
               <Link
                 href={`/case-studies/${study.slug}`}
                 data-testid={`button-view-case-study-${index}`}
-                className={buttonVariants({ variant: "outline", size: "sm", className: "self-start rounded-full bg-white" })}
+                className={cn(buttonVariants({ variant: "outline", size: "sm" }), "self-start min-h-11 rounded-full bg-white px-4")}
               >
                 {t("ourWork.readMore", "Read the project write-up")}
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
