@@ -11,6 +11,7 @@ import {
   Beanbag,
   Bookshelf,
   Calculator,
+  Cat,
   CashFlowScreen,
   ChartScreen,
   CoffeeBar,
@@ -354,6 +355,8 @@ function CoffeeRoom({ room, night }: { room: RoomBox; night: boolean }) {
         <Stool key={i} position={[s.x - room.x0, 0, s.y - room.y0]} color={room.dept.color} />
       ))}
       <Sofa position={[0.55, 0, 2.6]} rotation={Math.PI / 2} color="#94a3b8" />
+      {/* Mirmirsu, the office cat, on the sofa cushion nearest the camera */}
+      <Cat position={[0.6, 0.55, 3.05]} rotation={Math.PI / 4} />
       <Plant position={[4.5, 0, 4.4]} scale={0.9} />
     </group>
   );
