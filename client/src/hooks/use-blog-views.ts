@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
-// View counts per blog post from /api/blog-views (Vercel Web Analytics, or Google Analytics
-// once it is connected). Labels stay hidden until a post has MIN_VIEWS_TO_SHOW views, so new
+// View counts per blog post from /api/blog-views (Google Analytics once it is connected,
+// otherwise the last 30 days from Vercel Web Analytics or our own counter). Labels stay hidden until a post has MIN_VIEWS_TO_SHOW views, so new
 // posts don't show "2 views". If the API is unreachable (local dev, prerender), nothing shows.
 export const MIN_VIEWS_TO_SHOW = 10;
 

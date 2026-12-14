@@ -161,7 +161,8 @@ app.use(express.urlencoded({ extended: false }));
 
 app.use("/api", (req, res, next) => {
   const authed = req.path.startsWith("/admin/") || req.path.startsWith("/office/");
-  if (req.method === "POST" && !authed && rateLimited(clientIp(req))) {
+  // Blog view pings have their own, looser limit, so reading posts never blocks the forms.
+  if (req.method === "POST" && !authed && req.path !== "/blog-view" && rateLimited(clientIp(req))) {
     return res.status(429).json({ message: "Too many requests. Please try again in a few minutes." });
   }
   next();
@@ -283,19 +284,24 @@ app.post("/api/contact", async (req, res) => {
 //   Google Analytics 4    GOOGLE_SERVICE_ACCOUNT_JSON + GA4_PROPERTY_ID. Views since 2024.
 //   Search Console        GOOGLE_SERVICE_ACCOUNT_JSON + GSC_SITE_URL ("sc-domain:webimot.com"
 //                          or "https://webimot.com/"). Last 28 days.
-// Nothing here writes anywhere; every call is read-only.
+//   Our own counter       The blog_views table (POSTGRES_URL, already set by the Supabase
+//                          integration). Each post page sends POST /api/blog-view once per visit.
+// Only POST /api/blog-view writes, and only a per-post, per-day count: no IP, cookie or visitor data.
 
 
 type PostStats = {
   vercelViews?: number;
   gaViews?: number;
+  ownViews?: number;
   impressions?: number;
   clicks?: number;
   position?: number;
 };
 type StatsResult = {
   posts: Record<string, PostStats>;
-  sources: { vercel: boolean; ga4: boolean; searchConsole: boolean };
+  sources: { vercel: boolean; ga4: boolean; searchConsole: boolean; own: boolean };
+  /** First day our own counter has a count for (YYYY-MM-DD). */
+  ownSince?: string;
   errors: string[];
   updatedAt: string;
 };
@@ -443,19 +449,80 @@ async function searchConsole(posts: Record<string, PostStats>) {
   return true;
 }
 
+// ── Our own view counter ──────────────────────────────────────────────────────
+// One row per post per day. Bots, link previews and repeat pings from one address are skipped.
+const BLOG_VIEWS_DDL = `create table if not exists public.blog_views (
+    slug text not null, day date not null default current_date,
+    views integer not null default 0, primary key (slug, day))`;
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const BOT_UA = /bot|crawl|spider|slurp|preview|headless|lighthouse|pagespeed|facebookexternalhit|whatsapp|telegram|monitor|curl|wget|python|axios|node-fetch|go-http/i;
+const VIEW_WINDOW_MS = 15 * 60 * 1000;
+const VIEW_MAX_PER_WINDOW = 60;
+const viewHits = new Map<string, number[]>();
+
+function viewLimited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (viewHits.get(ip) ?? []).filter((t) => now - t < VIEW_WINDOW_MS);
+  recent.push(now);
+  viewHits.set(ip, recent);
+  if (viewHits.size > 5000) viewHits.clear();
+  return recent.length > VIEW_MAX_PER_WINDOW;
+}
+
+async function countView(slug: string) {
+  const bump = (sql: postgres.Sql) =>
+    sql`insert into public.blog_views (slug, day, views) values (${slug}, current_date, 1)
+        on conflict (slug, day) do update set views = public.blog_views.views + 1`;
+  await withDb(async (sql) => {
+    try {
+      await bump(sql);
+    } catch (err) {
+      if ((err as { code?: string }).code !== "42P01") throw err; // 42P01: the table isn't there yet
+      await sql.unsafe(BLOG_VIEWS_DDL);
+      await sql.unsafe("alter table public.blog_views enable row level security");
+      await bump(sql);
+    }
+  });
+}
+
+async function ownViews(posts: Record<string, PostStats>): Promise<string | false> {
+  if (!dbUrl) return false;
+  const rows = await withDb(async (sql) => {
+    try {
+      return await sql`select slug, sum(views) filter (where day > current_date - 30)::int as last30,
+          min(day)::text as since from public.blog_views group by slug`;
+    } catch (err) {
+      if ((err as { code?: string }).code === "42P01") return [];
+      throw err;
+    }
+  });
+  let since = new Date().toISOString().slice(0, 10);
+  for (const row of rows) {
+    if (row.last30) addTo(posts, row.slug, "ownViews", row.last30);
+    if (row.since < since) since = row.since;
+  }
+  return since;
+}
+
 async function blogStats(): Promise<StatsResult> {
   if (statsCache && Date.now() - statsCache.at < STATS_TTL_MS) return statsCache.value;
   const posts: Record<string, PostStats> = {};
   const errors: string[] = [];
-  const run = (f: (p: Record<string, PostStats>) => Promise<boolean>) =>
+  const run = <T,>(f: (p: Record<string, PostStats>) => Promise<T>) =>
     f(posts).catch((e: Error) => {
       errors.push(e.message);
-      return false;
+      return false as const;
     });
-  const [vercel, ga4, sc] = await Promise.all([run(vercelViews), run(ga4Views), run(searchConsole)]);
+  const [vercel, ga4, sc, ownSince] = await Promise.all([
+    run(vercelViews),
+    run(ga4Views),
+    run(searchConsole),
+    run((p) => ownViews(p).catch((e: Error) => Promise.reject(new Error(`Webimot counter: ${e.message}`)))),
+  ]);
   const value: StatsResult = {
     posts,
-    sources: { vercel, ga4, searchConsole: sc },
+    sources: { vercel, ga4, searchConsole: sc, own: ownSince !== false },
+    ownSince: ownSince || undefined,
     errors,
     updatedAt: new Date().toISOString(),
   };
@@ -463,17 +530,36 @@ async function blogStats(): Promise<StatsResult> {
   return value;
 }
 
-// Public: only a view count per post. Google Analytics counts since 2024 win over Vercel's 30 days.
+// A blog post page was opened. Always answers 204: the page sends it with keepalive and never
+// waits on it. The count is written before answering, because Vercel stops the function after.
+app.post("/api/blog-view", async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  const slug = typeof req.body?.slug === "string" ? req.body.slug : "";
+  const counts =
+    dbUrl && slug.length <= 120 && SLUG_RE.test(slug) &&
+    !BOT_UA.test(String(req.headers["user-agent"] || "")) && !viewLimited(clientIp(req));
+  if (counts) {
+    try {
+      await countView(slug);
+    } catch (err) {
+      console.error("blog-view error:", err);
+    }
+  }
+  res.status(204).end();
+});
+
+// Public: only a view count per post. Google Analytics counts since 2024 win over 30-day counts
+// (Vercel's, then our own counter's).
 app.get("/api/blog-views", async (_req, res) => {
   try {
     const { posts, sources } = await blogStats();
     const views: Record<string, number> = {};
     for (const [slug, p] of Object.entries(posts)) {
-      const n = sources.ga4 ? p.gaViews : p.vercelViews;
+      const n = sources.ga4 ? p.gaViews : sources.vercel ? p.vercelViews : p.ownViews;
       if (n) views[slug] = n;
     }
     res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
-    res.json({ views, period: sources.ga4 ? "all" : sources.vercel ? "30d" : "none" });
+    res.json({ views, period: sources.ga4 ? "all" : sources.vercel || sources.own ? "30d" : "none" });
   } catch (err) {
     console.error("blog-views error:", err);
     res.status(200).json({ views: {}, period: "none" });

@@ -4,7 +4,10 @@ What it does:
 - **On the public blog:** each post card and post header shows "N views" once the post passes 10 views. The data comes from `/api/blog-views`.
 - **In the admin area:** `/admin/blog-analytics` lists every post with its views, Google search impressions, clicks, CTR and average position. The data comes from `/api/blog-stats`, which only signed-in admins can read.
 
-Each source switches on by itself once its settings are in Vercel (Project **webimotagency** → Settings → Environment Variables, environment **Production**). After adding variables, the next release picks them up.
+## 0. Our own counter (on, nothing to set up)
+Each blog post page sends `POST /api/blog-view` once per browser-tab visit. The server adds 1 to that post's count for today in the Supabase table `blog_views` (slug, day, views), which it creates itself the first time. It keeps no IP address, cookie or visitor data. Bots and link previews are skipped, and one address counts at most 60 views per 15 minutes. It shows as "Views (ours, 30 d)" in the admin, and feeds the public "N views" labels until Vercel or Google Analytics is connected. It only counts from the day it went live (14 Dec 2026).
+
+The other sources each switch on by themselves once their settings are in Vercel (Project **webimotagency** → Settings → Environment Variables, environment **Production**). After adding variables, the next release picks them up.
 
 ## 1. Vercel Web Analytics (views, last 30 days)
 1. Vercel → project **webimotagency** → **Analytics** tab → **Enable**. The site already loads the script (`/_vercel/insights/script.js`). It sets no cookies.
