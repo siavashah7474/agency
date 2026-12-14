@@ -25,9 +25,16 @@ const hydrate = () => {
 // hydrate that HTML in one step, without flashing a loading placeholder.
 // The language comes from the URL (/tr/clinics); its texts are loaded before the first
 // render so a translated page never flashes in English.
+// A visitor who chose another language earlier is moved from the English URL to their
+// language before the first render; that page's text doesn't match the English HTML, so it is
+// rendered fresh instead of hydrated.
+const firstPath = window.location.pathname;
 const start = () => {
-  if (container.hasChildNodes()) {
-    preloadRoute(splitLang(window.location.pathname).path).then(hydrate, hydrate);
+  const page = preloadRoute(splitLang(window.location.pathname).path);
+  if (container.hasChildNodes() && window.location.pathname === firstPath) {
+    page.then(hydrate, hydrate);
+  } else if (container.hasChildNodes()) {
+    page.then(render, render);
   } else {
     render();
   }
