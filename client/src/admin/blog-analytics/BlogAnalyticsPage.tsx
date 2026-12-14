@@ -46,14 +46,17 @@ export default function BlogAnalyticsPage({ account }: { account?: Account }) {
   }, []);
 
   const rows = useMemo(() => {
-    const list = blogPosts.map((p, i) => {
+    const list = blogPosts.map((p) => {
       const s = stats?.posts[p.slug] ?? {};
       const ctr = s.impressions ? (s.clicks ?? 0) / s.impressions : undefined;
       // With our counter on, a post nobody opened yet has 0 views, not "no data".
       const ownViews = stats?.sources.own ? s.ownViews ?? 0 : undefined;
-      return { post: p, order: blogPosts.length - i, ...s, ownViews, ctr };
+      // Sort by the publish date itself: the post list isn't kept in date order.
+      // Posts from the same day keep their list order (the sort is stable).
+      const published = Date.parse(`${p.date} 12:00`) || 0;
+      return { post: p, published, ...s, ownViews, ctr };
     });
-    const val = (r: (typeof list)[number]) => (sort.key === "date" ? r.order : r[sort.key]);
+    const val = (r: (typeof list)[number]) => (sort.key === "date" ? r.published : r[sort.key]);
     return list.sort((a, b) => {
       const x = val(a), y = val(b);
       if (x === undefined && y === undefined) return 0;

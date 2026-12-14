@@ -1,1 +1,0 @@
-import{r as e,b as s}from"./createLucideIcon-CpbAFLHy.js";import{i as u}from"./utils-DXu07zbV.js";var i=s[" useId ".trim().toString()]||(()=>{}),c=0;function f(t){const[r,a]=e.useState(i());return u(()=>{a(o=>o??String(c++))},[t]),t||(r?`radix-${r}`:"")}export{f as u};
