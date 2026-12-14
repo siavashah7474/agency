@@ -67,6 +67,25 @@ export default function BlogPost() {
     };
   }, [post]);
 
+  // Count one view per post per browser tab session (our own counter, /api/blog-view).
+  // No cookies or visitor data: the server only adds 1 to this post's count for today.
+  useEffect(() => {
+    if (!post) return;
+    const key = `webimot-viewed:${post.slug}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch {
+      // Storage blocked: count anyway.
+    }
+    fetch("/api/blog-view", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug: post.slug }),
+      keepalive: true,
+    }).catch(() => {});
+  }, [post]);
+
   // Internal links inside the rendered markdown are plain <a> tags; route them
   // through wouter so they don't trigger a full page reload.
   const handleContentClick = (e: MouseEvent<HTMLDivElement>) => {

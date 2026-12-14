@@ -4,17 +4,19 @@ import { blogPosts } from "@/data/blog";
 
 // Admin → Blog analytics. One row per post: views, Google search impressions, clicks, CTR and
 // average position. Numbers come from /api/blog-stats (server side, admins only), which reads
-// Vercel Web Analytics, Google Analytics 4 and Search Console, each once it is connected.
+// our own counter (blog_views), Vercel Web Analytics, Google Analytics 4 and Search Console,
+// each once it is connected.
 
-type PostStats = { vercelViews?: number; gaViews?: number; impressions?: number; clicks?: number; position?: number };
+type PostStats = { ownViews?: number; vercelViews?: number; gaViews?: number; impressions?: number; clicks?: number; position?: number };
 type Stats = {
   posts: Record<string, PostStats>;
-  sources: { vercel: boolean; ga4: boolean; searchConsole: boolean };
+  sources: { vercel: boolean; ga4: boolean; searchConsole: boolean; own?: boolean };
+  ownSince?: string;
   errors: string[];
   updatedAt: string;
 };
 type Account = { email: string; token: string; onSignOut: () => void };
-type SortKey = "date" | "vercelViews" | "gaViews" | "impressions" | "clicks" | "ctr" | "position";
+type SortKey = "date" | "ownViews" | "vercelViews" | "gaViews" | "impressions" | "clicks" | "ctr" | "position";
 
 const fmt = (n?: number) => (n === undefined ? "—" : n.toLocaleString("en"));
 const pct = (n?: number) => (n === undefined ? "—" : `${(n * 100).toFixed(1)}%`);
@@ -47,7 +49,9 @@ export default function BlogAnalyticsPage({ account }: { account?: Account }) {
     const list = blogPosts.map((p, i) => {
       const s = stats?.posts[p.slug] ?? {};
       const ctr = s.impressions ? (s.clicks ?? 0) / s.impressions : undefined;
-      return { post: p, order: blogPosts.length - i, ...s, ctr };
+      // With our counter on, a post nobody opened yet has 0 views, not "no data".
+      const ownViews = stats?.sources.own ? s.ownViews ?? 0 : undefined;
+      return { post: p, order: blogPosts.length - i, ...s, ownViews, ctr };
     });
     const val = (r: (typeof list)[number]) => (sort.key === "date" ? r.order : r[sort.key]);
     return list.sort((a, b) => {
@@ -68,7 +72,7 @@ export default function BlogAnalyticsPage({ account }: { account?: Account }) {
     };
     const impressions = sum("impressions");
     const clicks = sum("clicks");
-    return { vercelViews: sum("vercelViews"), gaViews: sum("gaViews"), impressions, clicks, ctr: impressions ? (clicks ?? 0) / impressions : undefined };
+    return { ownViews: sum("ownViews"), vercelViews: sum("vercelViews"), gaViews: sum("gaViews"), impressions, clicks, ctr: impressions ? (clicks ?? 0) / impressions : undefined };
   }, [rows]);
 
   const sources = stats?.sources;
@@ -109,6 +113,7 @@ export default function BlogAnalyticsPage({ account }: { account?: Account }) {
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
         <ul className="mb-4 flex flex-wrap gap-2 text-xs" aria-label="Data sources">
           {[
+            { on: sources?.own, name: "Webimot counter", detail: `counting since ${stats?.ownSince ? new Date(`${stats.ownSince}T12:00:00`).toLocaleDateString("en-GB", { dateStyle: "medium" }) : "today"}` },
             { on: sources?.vercel, name: "Vercel views", detail: "last 30 days" },
             { on: sources?.ga4, name: "Google Analytics views", detail: "since 2024" },
             { on: sources?.searchConsole, name: "Search Console", detail: "last 28 days" },
@@ -142,7 +147,8 @@ export default function BlogAnalyticsPage({ account }: { account?: Account }) {
                     Post {sort.key === "date" && (sort.desc ? <ArrowDown className="h-3 w-3" /> : <ArrowUp className="h-3 w-3" />)}
                   </button>
                 </th>
-                <Th k="vercelViews" label="Views (30 d)" hint="Page views in the last 30 days, Vercel Web Analytics" />
+                <Th k="ownViews" label="Views (ours, 30 d)" hint="Post opens in the last 30 days, counted by webimot.com itself (once per visit, bots left out)" />
+                <Th k="vercelViews" label="Views (Vercel, 30 d)" hint="Page views in the last 30 days, Vercel Web Analytics" />
                 <Th k="gaViews" label="Views (GA)" hint="Page views since 2024, Google Analytics" />
                 <Th k="impressions" label="Impressions" hint="Times the post appeared in Google search, last 28 days" />
                 <Th k="clicks" label="Clicks" hint="Clicks from Google search, last 28 days" />
@@ -168,6 +174,7 @@ export default function BlogAnalyticsPage({ account }: { account?: Account }) {
                       </div>
                     </div>
                   </td>
+                  <td className="px-3 py-2.5 text-right tabular-nums">{fmt(r.ownViews)}</td>
                   <td className="px-3 py-2.5 text-right tabular-nums">{fmt(r.vercelViews)}</td>
                   <td className="px-3 py-2.5 text-right tabular-nums">{fmt(r.gaViews)}</td>
                   <td className="px-3 py-2.5 text-right tabular-nums">{fmt(r.impressions)}</td>
@@ -180,6 +187,7 @@ export default function BlogAnalyticsPage({ account }: { account?: Account }) {
             <tfoot className="border-t border-slate-200 bg-slate-50 text-xs font-semibold">
               <tr>
                 <th scope="row" className="px-3 py-2.5 text-left">All {rows.length} posts</th>
+                <td className="px-3 py-2.5 text-right tabular-nums">{fmt(totals.ownViews)}</td>
                 <td className="px-3 py-2.5 text-right tabular-nums">{fmt(totals.vercelViews)}</td>
                 <td className="px-3 py-2.5 text-right tabular-nums">{fmt(totals.gaViews)}</td>
                 <td className="px-3 py-2.5 text-right tabular-nums">{fmt(totals.impressions)}</td>
