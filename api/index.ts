@@ -279,8 +279,7 @@ app.post("/api/contact", async (req, res) => {
 // GET /api/blog-stats  (admin)   views, Google impressions, clicks and position per post.
 //
 // Sources, each used only when its environment variables are set in Vercel:
-//   Vercel Web Analytics  VERCEL_ANALYTICS_TOKEN (a read token), optional VERCEL_TEAM_ID; or,
-//                          with no token that works, the deployment's own OIDC token.
+//   Vercel Web Analytics  VERCEL_ANALYTICS_TOKEN (a read token), optional VERCEL_TEAM_ID.
 //                          Last 30 days (the Hobby plan keeps 31 days).
 //   Google Analytics 4    GOOGLE_SERVICE_ACCOUNT_JSON + GA4_PROPERTY_ID. Views since 2024.
 //   Search Console        GOOGLE_SERVICE_ACCOUNT_JSON + GSC_SITE_URL ("sc-domain:webimot.com"
@@ -340,54 +339,51 @@ function pickCount(row: Record<string, unknown>): number {
   return 0;
 }
 
-// One Web Analytics query. Two credentials are tried in turn:
-//   1. VERCEL_ANALYTICS_TOKEN, an access token saved in the project settings;
-//   2. the deployment's own OIDC token, which Vercel hands every function call in the
-//      x-vercel-oidc-token header. It belongs to this project and rotates by itself, so the
-//      numbers stay live even when the saved token is missing or refused.
-// Vercel answers 403 for a token it doesn't accept (wrong text, account or scope).
-let vercelOidc = "";
-function noteOidc(req: express.Request) {
-  const t = req.headers["x-vercel-oidc-token"];
-  if (typeof t === "string" && t) vercelOidc = t;
+// One Web Analytics query with the saved VERCEL_ANALYTICS_TOKEN.
+// Tried and ruled out on 14 Dec 2026: the deployment's own OIDC token (x-vercel-oidc-token).
+// Vercel's analytics API answers it with 403 invalidToken, so a saved access token is needed.
+//
+// The saved text is tidied first, because a pasted token often carries quotes, spaces, a line
+// break or a "Bearer " prefix, and Vercel then calls it invalid.
+function savedVercelToken(): string {
+  return (process.env.VERCEL_ANALYTICS_TOKEN || "")
+    .trim()
+    .replace(/^(["'`])([\s\S]*)\1$/, "$2")
+    .replace(/^bearer\s+/i, "")
+    .trim();
 }
-const vercelConnected = () => !!(process.env.VERCEL_ANALYTICS_TOKEN || vercelOidc);
-/** Which credential answered last: remembered so the refused one isn't asked on every query. */
-let vercelAuthOk: "token" | "oidc" | null = null;
+const vercelConnected = () => !!savedVercelToken();
+let vercelShapeLogged = false;
 
-async function vercelQuery(base: URLSearchParams): Promise<Record<string, unknown>[]> {
-  const saved = process.env.VERCEL_ANALYTICS_TOKEN;
-  const tries: { kind: "token" | "oidc"; bearer: string; scoped: boolean }[] = [];
-  if (saved) tries.push({ kind: "token", bearer: saved, scoped: true });
-  // The OIDC token already names the team and project; ask with and without the team parameter.
-  if (vercelOidc) tries.push({ kind: "oidc", bearer: vercelOidc, scoped: true }, { kind: "oidc", bearer: vercelOidc, scoped: false });
-  if (vercelAuthOk) tries.sort((x, y) => Number(y.kind === vercelAuthOk) - Number(x.kind === vercelAuthOk));
-  let refusedSaved = false;
-  let lastStatus = 0;
-  for (const t of tries) {
-    const params = new URLSearchParams(base);
-    if (t.scoped) {
-      if (process.env.VERCEL_TEAM_ID) params.set("teamId", process.env.VERCEL_TEAM_ID);
-      else params.set("slug", VERCEL_TEAM_SLUG);
-    }
-    const r = await fetch(`https://api.vercel.com/v1/query/web-analytics/visits/aggregate?${params}`, {
-      headers: { Authorization: `Bearer ${t.bearer}` },
-    });
-    if (r.ok) {
-      if (vercelAuthOk !== t.kind) console.log(`Vercel Analytics: answering with the ${t.kind === "oidc" ? "deployment's own OIDC token" : "saved token"}`);
-      vercelAuthOk = t.kind;
-      const body = (await r.json()) as { data?: Record<string, unknown>[] };
-      return body.data || [];
-    }
-    lastStatus = r.status;
-    if (t.kind === "token") refusedSaved = r.status === 401 || r.status === 403;
-    // Vercel's error code only (never the token): tells a wrong token from a missing permission.
-    const err = (await r.json().catch(() => null)) as { error?: { code?: string; invalidToken?: boolean } } | null;
-    console.warn(`Vercel Analytics: ${t.kind}${t.scoped ? "" : " (no team parameter)"} got HTTP ${r.status} ${err?.error?.code || ""}${err?.error?.invalidToken ? " invalidToken" : ""}`);
-    if (r.status !== 401 && r.status !== 403 && r.status !== 400) break; // a real outage: don't hammer it
+async function vercelQuery(params: URLSearchParams): Promise<Record<string, unknown>[]> {
+  if (process.env.VERCEL_TEAM_ID) params.set("teamId", process.env.VERCEL_TEAM_ID);
+  else params.set("slug", VERCEL_TEAM_SLUG);
+  const token = savedVercelToken();
+  const r = await fetch(`https://api.vercel.com/v1/query/web-analytics/visits/aggregate?${params}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (r.ok) {
+    const body = (await r.json()) as { data?: Record<string, unknown>[] };
+    return body.data || [];
   }
-  if (refusedSaved && lastStatus === 403) throw new Error("Vercel Analytics refused the saved token (HTTP 403)");
-  throw new Error(`Vercel Analytics: HTTP ${lastStatus}`);
+  const err = (await r.json().catch(() => null)) as { error?: { code?: string; invalidToken?: boolean } } | null;
+  if (!vercelShapeLogged) {
+    vercelShapeLogged = true;
+    // Never the token itself: only Vercel's error code and what kind of text was saved, enough to
+    // tell a mis-pasted value from a token that was deleted or has expired.
+    const raw = process.env.VERCEL_ANALYTICS_TOKEN || "";
+    const size = token.length < 20 ? "under 20 characters" : token.length <= 40 ? "20 to 40 characters" : token.length <= 80 ? "41 to 80 characters" : "over 80 characters";
+    console.warn(
+      `Vercel Analytics: HTTP ${r.status} ${err?.error?.code || ""}${err?.error?.invalidToken ? " invalidToken" : ""}; saved text is ${size}, ` +
+        `${/^[A-Za-z0-9_]+$/.test(token) ? "letters, digits and underscores only" : "contains other characters"}` +
+        `${raw !== token ? ", had quotes/spaces/prefix around it (removed)" : ""}` +
+        `${/\s/.test(token) ? ", has spaces or line breaks inside" : ""}` +
+        `${/^https?:|^\{|^prj_|^team_|^dpl_/.test(token) ? ", looks like a URL, JSON or an ID rather than a token" : ""}`,
+    );
+  }
+  if (r.status === 403 && err?.error?.invalidToken) throw new Error("Vercel doesn't recognise the saved analytics token (HTTP 403, invalid token)");
+  if (r.status === 403) throw new Error("Vercel Analytics refused the saved token (HTTP 403)");
+  throw new Error(`Vercel Analytics: HTTP ${r.status}`);
 }
 
 async function vercelViews(posts: Record<string, PostStats>) {
@@ -633,9 +629,7 @@ async function vercelDashboard(): Promise<Dashboard["vercel"]> {
     p.append("by", by);
     return vercelQuery(p);
   };
-  // The first query settles which credential works; the rest then go out together.
-  const days = await q("day", 40);
-  const [countries, devices, pages, referrers] = await Promise.all([q("country", 8), q("deviceType", 5), q("requestPath", 12), q("referrerHostname", 8)]);
+  const [days, countries, devices, pages, referrers] = await Promise.all([q("day", 40), q("country", 8), q("deviceType", 5), q("requestPath", 12), q("referrerHostname", 8)]);
   const n = (v: unknown) => Number(v) || 0;
   return {
     live: true,
@@ -850,8 +844,7 @@ app.post("/api/blog-view", async (req, res) => {
 
 // Public: only a view count per post. Google Analytics counts since 2024 win over 30-day counts
 // (Vercel's, then our own counter's).
-app.get("/api/blog-views", async (req, res) => {
-  noteOidc(req);
+app.get("/api/blog-views", async (_req, res) => {
   try {
     const { posts, sources } = await blogStats();
     const views: Record<string, number> = {};
@@ -998,7 +991,6 @@ app.post("/api/admin/setup-db", async (req, res) => {
 // Admin: blog numbers per post.
 app.get("/api/blog-stats", async (req, res) => {
   if (!(await requireAdmin(req, res))) return;
-  noteOidc(req);
   try {
     // The admin page's refresh button asks for new numbers; otherwise they are kept for an hour.
     res.json(await blogStats(req.query.fresh === "1"));
