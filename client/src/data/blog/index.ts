@@ -22,6 +22,8 @@ export interface BlogImage {
   alt: string;
   /** Who made it, e.g. "Illustration: Webimot" or a photographer's credit. */
   credit?: string;
+  /** A text-only cover that repeats the post title: used on cards and in link previews, not shown again inside the post. */
+  titleCard?: boolean;
 }
 
 export const blogPosts: BlogPost[] = [
@@ -61,6 +63,12 @@ export const blogPosts: BlogPost[] = [
     category: "Digital Marketing",
     date: "Nov 18, 2025",
     readTime: "8 min read",
+    image: {
+      src: "/blog/best-digital-marketing-strategies-medical-tourism-hero.webp",
+      alt: "Webimot title card: Best Digital Marketing Strategies for Medical Tourism Clinics",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "seo-for-clinics-complete-guide",
@@ -69,6 +77,11 @@ export const blogPosts: BlogPost[] = [
     category: "SEO",
     date: "Nov 12, 2025",
     readTime: "12 min read",
+    image: {
+      src: "/blog/seo-for-clinics-complete-guide-hero.webp",
+      alt: "A bright clinic reception in an Amsterdam canal house, with a laptop on the counter showing a search results page and a map pin",
+      credit: "Illustration: Webimot (AI-generated)",
+    },
   },
   {
     slug: "cost-comparison-ai-vs-human-customer-service",
@@ -77,6 +90,12 @@ export const blogPosts: BlogPost[] = [
     category: "Business Strategy",
     date: "Nov 10, 2025",
     readTime: "5 min read",
+    image: {
+      src: "/blog/cost-comparison-ai-vs-human-customer-service-hero.webp",
+      alt: "Webimot title card: Cost Comparison: AI vs Human Customer Service",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "multi-language-marketing-medical-tourism",
@@ -85,6 +104,12 @@ export const blogPosts: BlogPost[] = [
     category: "Marketing Strategy",
     date: "Nov 8, 2025",
     readTime: "7 min read",
+    image: {
+      src: "/blog/multi-language-marketing-medical-tourism-hero.webp",
+      alt: "Webimot title card: Multi-Language Marketing for Medical Tourism Success",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "google-ads-medical-tourism-2025",
@@ -93,6 +118,12 @@ export const blogPosts: BlogPost[] = [
     category: "Paid Advertising",
     date: "Nov 5, 2025",
     readTime: "9 min read",
+    image: {
+      src: "/blog/google-ads-medical-tourism-2025-hero.webp",
+      alt: "Webimot title card: Google Ads for Medical Tourism in 2025: What Works",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "social-media-strategy-healthcare-providers",
@@ -101,6 +132,12 @@ export const blogPosts: BlogPost[] = [
     category: "Social Media",
     date: "Nov 2, 2025",
     readTime: "8 min read",
+    image: {
+      src: "/blog/social-media-strategy-healthcare-providers-hero.webp",
+      alt: "Webimot title card: Social Media Strategy for Healthcare Providers",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "vision-ai-photo-evaluation-medical-tourism",
@@ -109,6 +146,12 @@ export const blogPosts: BlogPost[] = [
     category: "AI Technology",
     date: "Oct 30, 2025",
     readTime: "6 min read",
+    image: {
+      src: "/blog/vision-ai-photo-evaluation-medical-tourism-hero.webp",
+      alt: "Webimot title card: Vision AI: Photo Pre-Qualification in Medical Tourism",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "building-trust-online-medical-tourism",
@@ -117,6 +160,12 @@ export const blogPosts: BlogPost[] = [
     category: "Reputation Management",
     date: "Oct 28, 2025",
     readTime: "7 min read",
+    image: {
+      src: "/blog/building-trust-online-medical-tourism-hero.webp",
+      alt: "Webimot title card: Building Trust Online: Essential for Medical Tourism",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "ai-assistant-plastic-surgery-turkey-guide",
@@ -126,6 +175,12 @@ export const blogPosts: BlogPost[] = [
     category: "AI Automation",
     date: "Mar 28, 2026",
     readTime: "9 min read",
+    image: {
+      src: "/blog/ai-assistant-plastic-surgery-turkey-guide-hero.webp",
+      alt: "Webimot title card: AI Assistants for Plastic Surgery and Hair Transplant Clinics in Turkey: A Procedure-by-Procedure Guide",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "medical-tourism-ai-receptionist-germany-uk-gulf",
@@ -135,6 +190,12 @@ export const blogPosts: BlogPost[] = [
     category: "Medical Tourism",
     date: "Mar 28, 2026",
     readTime: "10 min read",
+    image: {
+      src: "/blog/medical-tourism-ai-receptionist-germany-uk-gulf-hero.webp",
+      alt: "Webimot title card: How AI Receptionists Can Help Clinics Win Patients from Germany, the UK & the Gulf",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "ai-internal-workflow-automation-guide-2025",
@@ -144,6 +205,12 @@ export const blogPosts: BlogPost[] = [
     category: "AI Automation",
     date: "Apr 22, 2026",
     readTime: "9 min read",
+    image: {
+      src: "/blog/ai-internal-workflow-automation-guide-2025-hero.webp",
+      alt: "Webimot title card: 5 Internal Workflows Every Business Should Automate with AI in 2025",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "ai-data-entry-reporting-automation-business",
@@ -153,6 +220,12 @@ export const blogPosts: BlogPost[] = [
     category: "AI Automation",
     date: "Apr 20, 2026",
     readTime: "8 min read",
+    image: {
+      src: "/blog/ai-data-entry-reporting-automation-business-hero.webp",
+      alt: "Webimot title card: How AI Is Eliminating Manual Data Entry and Reporting for Growing Businesses",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "ai-employee-productivity-internal-communication-automation",
@@ -162,6 +235,12 @@ export const blogPosts: BlogPost[] = [
     category: "AI Automation",
     date: "Apr 18, 2026",
     readTime: "10 min read",
+    image: {
+      src: "/blog/ai-employee-productivity-internal-communication-automation-hero.webp",
+      alt: "Webimot title card: AI for Internal Team Productivity: Automating Communication, Task Management, and Knowledge Sharing",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "ai-operations-automation-sme-revenue-2026",
@@ -171,6 +250,12 @@ export const blogPosts: BlogPost[] = [
     category: "Business Strategy",
     date: "May 6, 2026",
     readTime: "9 min read",
+    image: {
+      src: "/blog/ai-operations-automation-sme-revenue-2026-hero.webp",
+      alt: "Webimot title card: How AI Operations Automation Helps SMEs Grow Without Hiring",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "ai-agents-vs-chatbots-2026-business-guide",
@@ -180,6 +265,12 @@ export const blogPosts: BlogPost[] = [
     category: "AI Automation",
     date: "May 26, 2026",
     readTime: "8 min read",
+    image: {
+      src: "/blog/ai-agents-vs-chatbots-2026-business-guide-hero.webp",
+      alt: "Webimot title card: AI Agents vs Chatbots: What's the Real Difference in 2026 (And Why It Matters for Your Business)",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "how-to-automate-your-business-2026-complete-guide",
@@ -189,6 +280,12 @@ export const blogPosts: BlogPost[] = [
     category: "Business Automation",
     date: "May 26, 2026",
     readTime: "10 min read",
+    image: {
+      src: "/blog/how-to-automate-your-business-2026-complete-guide-hero.webp",
+      alt: "Webimot title card: How to Automate Your Business in 2026: The Complete Step-by-Step Guide",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "whatsapp-business-automation-2026-complete-guide",
@@ -198,6 +295,12 @@ export const blogPosts: BlogPost[] = [
     category: "AI Automation",
     date: "May 26, 2026",
     readTime: "9 min read",
+    image: {
+      src: "/blog/whatsapp-business-automation-2026-complete-guide-hero.webp",
+      alt: "Webimot title card: WhatsApp Business Automation in 2026: How to Handle 500 Leads a Month Without Hiring More Staff",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "ai-receptionist-for-clinics-2026-cost-guide",
@@ -207,6 +310,11 @@ export const blogPosts: BlogPost[] = [
     category: "AI Automation",
     date: "Nov 1, 2026",
     readTime: "10 min read",
+    image: {
+      src: "/blog/ai-receptionist-for-clinics-2026-cost-guide-hero.webp",
+      alt: "An empty clinic front desk in the evening with a desk phone, a tablet answering a call next to a booking calendar, coins and a calculator",
+      credit: "Illustration: Webimot (AI-generated)",
+    },
   },
   {
     slug: "ai-automation-for-small-business-2026-what-to-automate-first",
@@ -216,6 +324,11 @@ export const blogPosts: BlogPost[] = [
     category: "Business Automation",
     date: "Oct 28, 2026",
     readTime: "10 min read",
+    image: {
+      src: "/blog/ai-automation-for-small-business-2026-what-to-automate-first-hero.webp",
+      alt: "A laptop on a small shop counter showing ten task tiles, some switched on, next to a card reader, with a canal at dusk outside",
+      credit: "Illustration: Webimot (AI-generated)",
+    },
   },
   {
     slug: "generative-engine-optimization-medical-tourism-clinics-2026",
@@ -225,6 +338,12 @@ export const blogPosts: BlogPost[] = [
     category: "SEO",
     date: "Oct 24, 2026",
     readTime: "11 min read",
+    image: {
+      src: "/blog/generative-engine-optimization-medical-tourism-clinics-2026-hero.webp",
+      alt: "Webimot title card: GEO for Medical Tourism Clinics in 2026: Get Recommended by ChatGPT",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "reduce-patient-no-shows-clinics-ai-whatsapp-2026",
@@ -234,6 +353,11 @@ export const blogPosts: BlogPost[] = [
     category: "AI Automation",
     date: "Oct 31, 2026",
     readTime: "10 min read",
+    image: {
+      src: "/blog/reduce-patient-no-shows-clinics-ai-whatsapp-2026-hero.webp",
+      alt: "A smartphone on a clinic waiting-room table showing an appointment reminder message with a confirm button",
+      credit: "Illustration: Webimot (AI-generated)",
+    },
   },
   {
     slug: "ai-for-dental-clinics-2026-patient-journey-automation",
@@ -243,6 +367,11 @@ export const blogPosts: BlogPost[] = [
     category: "AI Automation",
     date: "Oct 29, 2026",
     readTime: "10 min read",
+    image: {
+      src: "/blog/ai-for-dental-clinics-2026-patient-journey-automation-hero.webp",
+      alt: "A tablet on a dental clinic reception counter showing a patient journey timeline, with a treatment room and dental chair behind it",
+      credit: "Illustration: Webimot (AI-generated)",
+    },
   },
   {
     slug: "ai-for-real-estate-agents-2026-lead-response-automation",
@@ -252,6 +381,11 @@ export const blogPosts: BlogPost[] = [
     category: "Business Automation",
     date: "Oct 30, 2026",
     readTime: "10 min read",
+    image: {
+      src: "/blog/ai-for-real-estate-agents-2026-lead-response-automation-hero.webp",
+      alt: "A real estate office desk at night with house keys, a floor plan and a phone showing a property enquiry with a reply sent, canal houses outside",
+      credit: "Illustration: Webimot (AI-generated)",
+    },
   },
   {
     slug: "ai-document-processing-small-business-2026-invoices-forms-contracts",
@@ -261,6 +395,12 @@ export const blogPosts: BlogPost[] = [
     category: "Business Automation",
     date: "Oct 27, 2026",
     readTime: "10 min read",
+    image: {
+      src: "/blog/ai-document-processing-small-business-2026-invoices-forms-contracts-hero.webp",
+      alt: "Webimot title card: AI Document Processing for Small Business in 2026: Invoices, Forms and Contracts Without Data Entry",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "meta-ads-vs-google-ads-clinics-local-business-2026",
@@ -270,6 +410,12 @@ export const blogPosts: BlogPost[] = [
     category: "Paid Advertising",
     date: "Oct 26, 2026",
     readTime: "10 min read",
+    image: {
+      src: "/blog/meta-ads-vs-google-ads-clinics-local-business-2026-hero.webp",
+      alt: "Webimot title card: Meta Ads vs Google Ads for Clinics and Local Businesses in 2026: The Ad Is Only Half the Funnel",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "medical-tourism-patient-journey-automation-7-stages",
@@ -279,6 +425,11 @@ export const blogPosts: BlogPost[] = [
     category: "Medical Tourism",
     date: "Nov 19, 2026",
     readTime: "9 min read",
+    image: {
+      src: "/blog/medical-tourism-patient-journey-automation-7-stages-hero.webp",
+      alt: "Seven small objects along a curved path on a desk, from a phone with chat bubbles to a calendar, passport, suitcase, clinic, travel pillow and a heart with a check mark",
+      credit: "Illustration: Webimot (AI-generated)",
+    },
   },
   {
     slug: "business-process-automation-readiness-checklist",
@@ -288,6 +439,11 @@ export const blogPosts: BlogPost[] = [
     category: "Business Automation",
     date: "Nov 18, 2026",
     readTime: "8 min read",
+    image: {
+      src: "/blog/business-process-automation-readiness-checklist-hero.webp",
+      alt: "A clipboard checklist with four of six boxes ticked next to a laptop showing a simple flowchart, on a desk by a canal-side window",
+      credit: "Illustration: Webimot (AI-generated)",
+    },
   },
   {
     slug: "workflow-automation-business-growth-bottleneck-method",
@@ -297,6 +453,11 @@ export const blogPosts: BlogPost[] = [
     category: "Business Strategy",
     date: "Nov 17, 2026",
     readTime: "8 min read",
+    image: {
+      src: "/blog/workflow-automation-business-growth-bottleneck-method-hero.webp",
+      alt: "A glass hourglass full of indigo and purple balls that pile up at the narrow neck, next to a laptop showing a bar chart",
+      credit: "Illustration: Webimot (AI-generated)",
+    },
   },
   {
     slug: "why-clinics-lose-international-leads",
@@ -306,6 +467,12 @@ export const blogPosts: BlogPost[] = [
     category: "AI Automation",
     date: "Mar 18, 2026",
     readTime: "6 min read",
+    image: {
+      src: "/blog/why-clinics-lose-international-leads-hero.webp",
+      alt: "Webimot title card: Why Hair Transplant Clinics Lose International Leads (And How to Fix It)",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "whatsapp-automation-medical-tourism",
@@ -315,6 +482,12 @@ export const blogPosts: BlogPost[] = [
     category: "AI Automation",
     date: "Mar 20, 2026",
     readTime: "7 min read",
+    image: {
+      src: "/blog/whatsapp-automation-medical-tourism-hero.webp",
+      alt: "Webimot title card: WhatsApp Automation for Medical Tourism: How Clinics Book More Consultations Without More Staff",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "qualify-international-patients-automatically",
@@ -324,6 +497,12 @@ export const blogPosts: BlogPost[] = [
     category: "AI Automation",
     date: "Mar 22, 2026",
     readTime: "8 min read",
+    image: {
+      src: "/blog/qualify-international-patients-automatically-hero.webp",
+      alt: "Webimot title card: How to Qualify International Patients Automatically (Without Hiring More Staff)",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "turkey-medical-tourism-guide-2026",
@@ -333,6 +512,12 @@ export const blogPosts: BlogPost[] = [
     category: "Medical Tourism",
     date: "Mar 25, 2026",
     readTime: "8 min read",
+    image: {
+      src: "/blog/turkey-medical-tourism-guide-2026-hero.webp",
+      alt: "Webimot title card: Turkey Medical Tourism 2026: Why International Patients Choose Istanbul, and How Clinics Can Win Them",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "thailand-medical-tourism-clinics-guide-2026",
@@ -342,6 +527,12 @@ export const blogPosts: BlogPost[] = [
     category: "Medical Tourism",
     date: "Mar 26, 2026",
     readTime: "9 min read",
+    image: {
+      src: "/blog/thailand-medical-tourism-clinics-guide-2026-hero.webp",
+      alt: "Webimot title card: Thailand Medical Tourism 2026: The Complete Guide for Clinics Serving International Patients",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "best-medical-tourism-destinations-turkey-thailand-dubai",
@@ -351,6 +542,12 @@ export const blogPosts: BlogPost[] = [
     category: "Medical Tourism",
     date: "Mar 27, 2026",
     readTime: "10 min read",
+    image: {
+      src: "/blog/best-medical-tourism-destinations-turkey-thailand-dubai-hero.webp",
+      alt: "Webimot title card: Turkey vs Thailand vs Dubai: Best Medical Tourism Destinations in 2026",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "ai-automation-medical-tourism-clinics",
@@ -360,6 +557,12 @@ export const blogPosts: BlogPost[] = [
     category: "AI Automation",
     date: "Apr 10, 2026",
     readTime: "8 min read",
+    image: {
+      src: "/blog/ai-automation-medical-tourism-clinics-hero.webp",
+      alt: "Webimot title card: AI Automation in Medical Tourism: How Clinics Book More Consultations Without Hiring More Staff",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "ai-assistant-medical-tourism-patient-journey",
@@ -369,6 +572,12 @@ export const blogPosts: BlogPost[] = [
     category: "AI Automation",
     date: "Apr 15, 2026",
     readTime: "9 min read",
+    image: {
+      src: "/blog/ai-assistant-medical-tourism-patient-journey-hero.webp",
+      alt: "Webimot title card: How AI Assistants Guide International Patients from First Inquiry to Booked Consultation",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
   {
     slug: "replace-manual-followup-ai-medical-clinic",
@@ -378,5 +587,11 @@ export const blogPosts: BlogPost[] = [
     category: "AI Automation",
     date: "Apr 20, 2026",
     readTime: "7 min read",
+    image: {
+      src: "/blog/replace-manual-followup-ai-medical-clinic-hero.webp",
+      alt: "Webimot title card: Why Medical Tourism Clinics Are Replacing Manual Follow-Up with AI (And What Happens When They Do)",
+      credit: "Graphic: Webimot",
+      titleCard: true,
+    },
   },
 ];

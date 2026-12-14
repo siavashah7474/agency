@@ -244,7 +244,7 @@ export default function BlogPost() {
             <div className="container mx-auto px-6">
               <div className="grid lg:grid-cols-3 gap-12">
                 <article className="lg:col-span-2 min-w-0">
-                  {post.image && (
+                  {post.image && !post.image.titleCard && (
                     <figure className="mb-10">
                       <img
                         src={post.image.src}
