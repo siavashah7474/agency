@@ -5,7 +5,7 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 //   1. Live traffic from the site's own page counter (every public page, counted by our server).
 //   2. Google search, from Search Console.
 //   3. Other sources (Google Analytics, Vercel), folded away once the counter has numbers.
-// Each panel says where its numbers come from and whether they are live or the 14 Dec 2026
+// Each panel says where its numbers come from and whether they are live or the hand-read
 // snapshot (used until that source is connected).
 
 export type Dashboard = {
@@ -47,6 +47,15 @@ export type Dashboard = {
     position: number;
     daily: { day: string; clicks: number; impressions: number }[];
     queries: { query: string; clicks: number; impressions: number; position: number }[];
+    recent?: {
+      at: string;
+      range: string;
+      clicks: number;
+      impressions: number;
+      position: number;
+      queries: { query: string; impressions: number; position: number }[];
+      pages: { path: string; impressions: number; position: number }[];
+    };
   };
   snapshotAt: string;
 };
@@ -245,6 +254,31 @@ export default function AnalyticsDashboard({ data }: { data: Dashboard }) {
             {!gsc.live && `Read by hand on ${new Date(at).toLocaleDateString("en-GB", { dateStyle: "long" })}; turns live once Google accepts the read-only account.`}
           </p>
         </div>
+
+        {gsc.recent && (
+          <Panel
+            title="Latest: the last 24 hours"
+            source={`Search Console, ${gsc.recent.range}. Fresh numbers that Google may still adjust.`}
+            live={gsc.live}
+            at={gsc.recent.at}
+          >
+            <p className="mb-4 text-sm text-slate-700">
+              <span className="font-semibold tabular-nums text-slate-900">{fmt(gsc.recent.impressions)}</span> impressions,{" "}
+              <span className="font-semibold tabular-nums text-slate-900">{fmt(gsc.recent.clicks)}</span> clicks, average position{" "}
+              <span className="font-semibold tabular-nums text-slate-900">{gsc.recent.position.toFixed(1)}</span>
+            </p>
+            <div className="grid gap-x-8 gap-y-5 lg:grid-cols-2">
+              <div>
+                <h4 className="mb-2 text-xs font-medium text-slate-500">Searches that showed the site</h4>
+                <BarList unit="impressions" rows={gsc.recent.queries.map((q) => ({ label: q.query, value: q.impressions, title: `${q.query} (position ${q.position.toFixed(1)})` }))} />
+              </div>
+              <div>
+                <h4 className="mb-2 text-xs font-medium text-slate-500">Pages Google showed</h4>
+                <BarList unit="impressions" rows={gsc.recent.pages.map((p) => ({ label: p.path, value: p.impressions, title: `${p.path} (position ${p.position.toFixed(1)})` }))} />
+              </div>
+            </div>
+          </Panel>
+        )}
 
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Tile label="Impressions" value={fmt(gsc.impressions)} sub={gsc.range} live={gsc.live} at={at} />

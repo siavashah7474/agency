@@ -300,7 +300,7 @@ type PostStats = {
 type StatsResult = {
   posts: Record<string, PostStats>;
   sources: { vercel: boolean; ga4: boolean; searchConsole: boolean; own: boolean };
-  /** Sources whose per-post numbers come from the 14 Dec snapshot because the live one is off. */
+  /** Sources whose per-post numbers come from the hand-read snapshot because the live one is off. */
   snapshot: { vercel: boolean; ga4: boolean; searchConsole: boolean; at: string };
   dashboard: Dashboard;
   /** First day our own counter has a count for (YYYY-MM-DD). */
@@ -494,7 +494,7 @@ async function searchConsole(posts: Record<string, PostStats>) {
 
 // ── Dashboard: site-wide numbers for the charts on /admin/blog-analytics ─────────
 // Each section is live once its source is connected. Until then it shows the snapshot below,
-// read by hand from the Vercel, Google Analytics and Search Console dashboards on 14 Dec 2026,
+// read by hand from the Vercel, Google Analytics and Search Console dashboards (first on 14 Dec 2026, last on the date in SNAPSHOT.at),
 // and the admin page marks it "Snapshot". Aggregates only: no visitor-level data.
 type Dashboard = {
   /** Our own counter: every public page, live. */
@@ -536,6 +536,16 @@ type Dashboard = {
     position: number;
     daily: { day: string; clicks: number; impressions: number }[];
     queries: { query: string; clicks: number; impressions: number; position: number }[];
+    /** Google's fresh, not yet final numbers for the last day or so. */
+    recent?: {
+      at: string;
+      range: string;
+      clicks: number;
+      impressions: number;
+      position: number;
+      queries: { query: string; impressions: number; position: number }[];
+      pages: { path: string; impressions: number; position: number }[];
+    };
   };
   snapshotAt: string;
 };
@@ -548,15 +558,17 @@ const GSC_DAILY_SNAPSHOT: [string, number, number][] = [
   ["2026-12-11", 0, 11], ["2026-12-12", 0, 22],
 ];
 
+// Last read by hand on 15 Dec 2026, 00:50 Amsterdam time: Search Console and Google Analytics in
+// the browser, Vercel with the CLI login.
 const SNAPSHOT = {
-  at: "2026-12-14T21:30:00Z",
+  at: "2026-12-14T23:50:00Z",
   dashboard: {
     vercel: {
       live: false,
       range: "13–14 Dec 2026 (Vercel Analytics started on 13 Dec)",
       daily: [
         { day: "2026-12-13", visitors: 9, pageviews: 48 },
-        { day: "2026-12-14", visitors: 24, pageviews: 57 },
+        { day: "2026-12-14", visitors: 24, pageviews: 58 },
       ],
       countries: [
         { name: "US", visitors: 10 }, { name: "NL", visitors: 9 }, { name: "SG", visitors: 6 },
@@ -574,18 +586,18 @@ const SNAPSHOT = {
     },
     ga: {
       live: false,
-      range: "16 Nov – 13 Dec 2026",
-      views: 368,
+      range: "17 Nov – 14 Dec 2026",
+      views: 397,
       users: 31,
       pages: [
-        { path: "/", views: 127, users: 23 }, { path: "/systems", views: 37, users: 9 },
+        { path: "/", views: 139, users: 23 }, { path: "/systems", views: 39, users: 9 },
         { path: "/clinics", views: 26, users: 5 }, { path: "/products/whatsapp-ai", views: 26, users: 7 },
-        { path: "/contact", views: 17, users: 8 }, { path: "/case-studies", views: 16, users: 4 },
-        { path: "/services/meta-ads", views: 16, users: 4 }, { path: "/small-business", views: 13, users: 6 },
+        { path: "/contact", views: 18, users: 8 }, { path: "/services/meta-ads", views: 17, users: 4 },
+        { path: "/case-studies", views: 16, users: 4 }, { path: "/small-business", views: 14, users: 6 },
       ],
       channels: [
-        { name: "Direct", sessions: 50 }, { name: "Organic Social", sessions: 10 },
-        { name: "Organic Search", sessions: 4 }, { name: "Unassigned", sessions: 2 },
+        { name: "Direct", sessions: 56 }, { name: "Organic Social", sessions: 10 },
+        { name: "Organic Search", sessions: 4 }, { name: "Unassigned", sessions: 3 },
       ],
     },
     gsc: {
@@ -607,6 +619,37 @@ const SNAPSHOT = {
         { query: "healthcare social media strategy", clicks: 0, impressions: 6, position: 22.5 },
         { query: "i need examples", clicks: 1, impressions: 1, position: 2.0 },
       ],
+      // Search Console's "24 hours" view, read in the browser on 15 Dec 2026 at 00:45 (Amsterdam).
+      recent: {
+        at: "2026-12-14T23:45:00Z",
+        range: "13 Dec 21:00 – 14 Dec 17:00",
+        clicks: 0,
+        impressions: 20,
+        position: 63.9,
+        queries: [
+          { query: "google ads mierlo", impressions: 5, position: 92.0 },
+          { query: "google ads asten", impressions: 2, position: 81.5 },
+          { query: "sitmaai", impressions: 1, position: 13.0 },
+          { query: "merk identiteit agency", impressions: 1, position: 63.0 },
+          { query: "google ads diensten", impressions: 1, position: 67.0 },
+          { query: "merkidentiteit laten ontwerpen", impressions: 1, position: 78.0 },
+          { query: "merkidentiteit laten maken", impressions: 1, position: 84.0 },
+          { query: "meta ads beheer", impressions: 1, position: 87.0 },
+          { query: "ai voor zorgpraktijken", impressions: 1, position: 92.0 },
+        ],
+        pages: [
+          { path: "/nl/services/google-ads", impressions: 8, position: 86.2 },
+          { path: "/nl/services/branding", impressions: 4, position: 66.8 },
+          { path: "/", impressions: 1, position: 4.0 },
+          { path: "/small-business", impressions: 1, position: 7.0 },
+          { path: "/blog/ai-assistant-medical-tourism-patient-journey", impressions: 1, position: 9.0 },
+          { path: "/ar/about", impressions: 1, position: 10.0 },
+          { path: "/ar", impressions: 1, position: 13.0 },
+          { path: "/nl/services/meta-ads", impressions: 1, position: 87.0 },
+          { path: "/nl/clinics", impressions: 1, position: 92.0 },
+          { path: "/services/meta-ads", impressions: 1, position: 99.0 },
+        ],
+      },
     },
   } as Omit<Dashboard, "snapshotAt" | "own">,
   // Per-post numbers for the table, used while the live source is off.
@@ -616,12 +659,12 @@ const SNAPSHOT = {
     "missed-call-text-back-local-business": 1, "workflow-automation-business-growth-bottleneck-method": 1,
   } as Record<string, number>,
   gaBlog: {
-    "missed-call-text-back-local-business": 4, "why-clinics-lose-international-leads": 3,
+    "missed-call-text-back-local-business": 5, "why-clinics-lose-international-leads": 2,
     "whatsapp-automation-medical-tourism": 2, "ai-assistant-medical-tourism-patient-journey": 1,
     "ai-assistant-plastic-surgery-turkey-guide": 1, "ai-automation-medical-tourism-clinics": 1,
     "best-medical-tourism-destinations-turkey-thailand-dubai": 1, "qualify-international-patients-automatically": 1,
     "replace-manual-followup-ai-medical-clinic": 1, "thailand-medical-tourism-clinics-guide-2026": 1,
-    "turkey-medical-tourism-guide-2026": 1,
+    "turkey-medical-tourism-guide-2026": 1, "why-clinics-must-automate-lead-handling": 1,
   } as Record<string, number>,
   // Search Console's top 10 pages (56 pages had impressions); the other posts show "—".
   gscBlog: {
@@ -707,8 +750,31 @@ async function gscDashboard(): Promise<Dashboard["gsc"]> {
     gscQuery({ dimensions: ["query"], rowLimit: 100 }),
   ]);
   const t = totals[0];
+  // Fresh numbers for yesterday and today (dataState "all" includes days Google hasn't finalised).
+  // Extra, so a failure here only hides that panel.
+  const round1 = (n: number) => Math.round(n * 10) / 10;
+  const fresh = { startDate: isoDay(1), endDate: isoDay(0), dataState: "all" };
+  const recent = await Promise.all([
+    gscQuery(fresh),
+    gscQuery({ ...fresh, dimensions: ["query"], rowLimit: 25 }),
+    gscQuery({ ...fresh, dimensions: ["page"], rowLimit: 25 }),
+  ])
+    .then(([rt, rq, rp]): Dashboard["gsc"]["recent"] => ({
+      at: new Date().toISOString(),
+      range: `${nice(isoDay(1))} – ${nice(isoDay(0))}`,
+      clicks: rt[0]?.clicks ?? 0,
+      impressions: rt[0]?.impressions ?? 0,
+      position: round1(rt[0]?.position ?? 0),
+      queries: rq.map((q) => ({ query: q.keys?.[0] || "", impressions: q.impressions, position: round1(q.position) })).sort((a, b) => b.impressions - a.impressions).slice(0, 10),
+      pages: rp
+        .map((q) => ({ path: (q.keys?.[0] || "").replace(/^https?:\/\/[^/]+/, "") || "/", impressions: q.impressions, position: round1(q.position) }))
+        .sort((a, b) => b.impressions - a.impressions)
+        .slice(0, 10),
+    }))
+    .catch(() => undefined);
   return {
     live: true,
+    recent,
     range: `${nice(isoDay(90))} – ${nice(isoDay(0))}`,
     clicks: t?.clicks ?? 0,
     impressions: t?.impressions ?? 0,
