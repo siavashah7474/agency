@@ -694,33 +694,89 @@ const catNose = new THREE.MeshStandardMaterial({ color: "#e89aa8", roughness: 0.
 const catEarInside = new THREE.MeshStandardMaterial({ color: "#3a2f36", roughness: 0.9 });
 
 /**
- * Mirmirsu, the office cat: a small black cat sitting with her tail curled round. She sways
- * her tail, breathes and blinks now and then (all still when reduced motion is on), and
- * shows her name when the pointer is over her.
+ * Mirmirsu, the office cat: a small black cat. Sitting, she sways her tail, breathes and
+ * blinks; walking, her legs step in diagonal pairs and her tail stands up. All still when
+ * reduced motion is on. Her name shows when the pointer is over her. She faces +z.
  */
-export function Cat({ position, rotation = 0, reduced = false }: { position: V3; rotation?: number; reduced?: boolean }) {
+export function Cat({ position = [0, 0, 0], rotation = 0, reduced = false, pose = "sit" }: { position?: V3; rotation?: number; reduced?: boolean; pose?: "sit" | "walk" }) {
   const body = useRef<THREE.Group>(null);
   const tail = useRef<THREE.Group>(null);
   const eyes = useRef<THREE.Group>(null);
   const head = useRef<THREE.Group>(null);
+  const legs = useRef<(THREE.Group | null)[]>([]);
   const [hover, setHover] = useState(false);
   const still = useMemo(() => reduced || (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches), [reduced]);
+  const walking = pose === "walk";
 
   useFrame(({ clock }) => {
     if (still) return;
     const t = clock.getElapsedTime();
-    if (body.current) body.current.scale.y = 1 + Math.sin(t * 1.6) * 0.018;
-    if (tail.current) tail.current.rotation.y = Math.sin(t * 0.9) * 0.28;
-    if (head.current) head.current.rotation.y = Math.sin(t * 0.23) * 0.25;
+    if (walking) {
+      // diagonal pairs: front-left with back-right, front-right with back-left
+      legs.current.forEach((l, i) => {
+        if (l) l.rotation.x = Math.sin(t * 11 + (i === 0 || i === 3 ? 0 : Math.PI)) * 0.55;
+      });
+      if (body.current) body.current.position.y = Math.abs(Math.sin(t * 11)) * 0.008;
+      if (tail.current) tail.current.rotation.z = Math.sin(t * 3) * 0.2;
+      if (head.current) head.current.rotation.y = Math.sin(t * 1.3) * 0.12;
+    } else {
+      if (body.current) body.current.scale.y = 1 + Math.sin(t * 1.6) * 0.018;
+      if (tail.current) tail.current.rotation.y = Math.sin(t * 0.9) * 0.28;
+      if (head.current) head.current.rotation.y = Math.sin(t * 0.23) * 0.25;
+    }
     // a quick blink about every 4.5 seconds
     if (eyes.current) eyes.current.scale.y = t % 4.5 < 0.14 ? 0.1 : 1;
   });
 
-  // tail: a row of small spheres curling round the right side to the front paws
-  const tailBits = useMemo(() => Array.from({ length: 9 }, (_, i) => {
+  // sitting tail: a row of small spheres curling round the right side to the front paws
+  const curl = useMemo(() => Array.from({ length: 9 }, (_, i) => {
     const a = -0.6 + (i / 8) * 2.5;
-    return { x: Math.sin(a) * 0.15, z: -Math.cos(a) * 0.15, r: 0.03 - i * 0.0015 };
+    return { x: Math.sin(a) * 0.15, y: 0, z: -Math.cos(a) * 0.15, r: 0.03 - i * 0.0015 };
   }), []);
+  // walking tail: up from the rump, curving back at the tip
+  const upright = useMemo(() => Array.from({ length: 9 }, (_, i) => {
+    const a = (i / 8) * 1.4;
+    return { x: 0, y: Math.sin(a) * 0.2, z: -0.04 - (1 - Math.cos(a)) * 0.12 + i * 0.004, r: 0.027 - i * 0.0012 };
+  }), []);
+
+  const headParts = (
+    <>
+      <mesh scale={[0.085, 0.075, 0.075]} material={catFur} castShadow>
+        <sphereGeometry args={[1, 20, 16]} />
+      </mesh>
+      {/* muzzle */}
+      <mesh position={[0, -0.02, 0.06]} scale={[0.035, 0.025, 0.025]} material={catFur}>
+        <sphereGeometry args={[1, 12, 10]} />
+      </mesh>
+      <mesh position={[0, -0.008, 0.083]} material={catNose}>
+        <sphereGeometry args={[0.008, 8, 6]} />
+      </mesh>
+      {/* ears */}
+      {[-1, 1].map((s) => (
+        <group key={s} position={[s * 0.05, 0.065, -0.005]} rotation={[0, 0, -s * 0.28]}>
+          <mesh material={catFur} castShadow>
+            <coneGeometry args={[0.032, 0.065, 4]} />
+          </mesh>
+          <mesh position={[0, -0.006, 0.012]} scale={[0.6, 0.7, 0.4]} material={catEarInside}>
+            <coneGeometry args={[0.032, 0.065, 4]} />
+          </mesh>
+        </group>
+      ))}
+      {/* eyes */}
+      <group ref={eyes} position={[0, 0.012, 0.058]}>
+        {[-1, 1].map((s) => (
+          <group key={s} position={[s * 0.032, 0, 0]}>
+            <mesh scale={[0.017, 0.015, 0.01]} material={catEye}>
+              <sphereGeometry args={[1, 12, 10]} />
+            </mesh>
+            <mesh position={[0, 0, 0.008]} scale={[0.005, 0.012, 0.004]} material={catPupil}>
+              <sphereGeometry args={[1, 8, 6]} />
+            </mesh>
+          </group>
+        ))}
+      </group>
+    </>
+  );
 
   return (
     <group
@@ -729,66 +785,62 @@ export function Cat({ position, rotation = 0, reduced = false }: { position: V3;
       onPointerOver={(e) => { e.stopPropagation(); setHover(true); }}
       onPointerOut={() => setHover(false)}
     >
-      <group ref={body}>
-        {/* sitting body and chest */}
-        <mesh position={[0, 0.11, -0.02]} scale={[0.15, 0.14, 0.17]} material={catFur} castShadow>
-          <sphereGeometry args={[1, 20, 16]} />
-        </mesh>
-        <mesh position={[0, 0.17, 0.06]} scale={[0.09, 0.12, 0.08]} material={catFur} castShadow>
-          <sphereGeometry args={[1, 16, 12]} />
-        </mesh>
-        {/* front paws */}
-        {[-1, 1].map((s) => (
-          <mesh key={s} position={[s * 0.04, 0.02, 0.12]} scale={[0.028, 0.022, 0.04]} material={catFur} castShadow>
-            <sphereGeometry args={[1, 10, 8]} />
-          </mesh>
-        ))}
-        {/* head */}
-        <group ref={head} position={[0, 0.29, 0.06]}>
-          <mesh scale={[0.085, 0.075, 0.075]} material={catFur} castShadow>
+      {walking ? (
+        <group ref={body}>
+          {/* long body on four legs */}
+          <mesh position={[0, 0.17, 0]} scale={[0.09, 0.085, 0.19]} material={catFur} castShadow>
             <sphereGeometry args={[1, 20, 16]} />
           </mesh>
-          {/* muzzle */}
-          <mesh position={[0, -0.02, 0.06]} scale={[0.035, 0.025, 0.025]} material={catFur}>
-            <sphereGeometry args={[1, 12, 10]} />
-          </mesh>
-          <mesh position={[0, -0.008, 0.083]} material={catNose}>
-            <sphereGeometry args={[0.008, 8, 6]} />
-          </mesh>
-          {/* ears */}
-          {[-1, 1].map((s) => (
-            <group key={s} position={[s * 0.05, 0.065, -0.005]} rotation={[0, 0, -s * 0.28]}>
-              <mesh material={catFur} castShadow>
-                <coneGeometry args={[0.032, 0.065, 4]} />
+          {[[-1, 1], [1, 1], [-1, -1], [1, -1]].map(([sx, sz], i) => (
+            <group key={i} ref={(g) => { legs.current[i] = g; }} position={[sx * 0.045, 0.16, sz * 0.12]}>
+              <mesh position={[0, -0.075, 0]} material={catFur} castShadow>
+                <cylinderGeometry args={[0.018, 0.016, 0.15, 8]} />
               </mesh>
-              <mesh position={[0, -0.006, 0.012]} scale={[0.6, 0.7, 0.4]} material={catEarInside}>
-                <coneGeometry args={[0.032, 0.065, 4]} />
+              <mesh position={[0, -0.15, 0.01]} scale={[1, 0.6, 1.3]} material={catFur}>
+                <sphereGeometry args={[0.02, 8, 6]} />
               </mesh>
             </group>
           ))}
-          {/* eyes */}
-          <group ref={eyes} position={[0, 0.012, 0.058]}>
-            {[-1, 1].map((s) => (
-              <group key={s} position={[s * 0.032, 0, 0]}>
-                <mesh scale={[0.017, 0.015, 0.01]} material={catEye}>
-                  <sphereGeometry args={[1, 12, 10]} />
-                </mesh>
-                <mesh position={[0, 0, 0.008]} scale={[0.005, 0.012, 0.004]} material={catPupil}>
-                  <sphereGeometry args={[1, 8, 6]} />
-                </mesh>
-              </group>
+          <group ref={head} position={[0, 0.25, 0.2]}>
+            {headParts}
+          </group>
+          <group ref={tail} position={[0, 0.2, -0.17]}>
+            {upright.map((b, i) => (
+              <mesh key={i} position={[b.x, b.y, b.z]} material={catFur} castShadow>
+                <sphereGeometry args={[b.r, 10, 8]} />
+              </mesh>
             ))}
           </group>
         </group>
-      </group>
-      {/* tail */}
-      <group ref={tail} position={[0, 0.03, -0.02]}>
-        {tailBits.map((b, i) => (
-          <mesh key={i} position={[b.x, 0, b.z]} material={catFur} castShadow>
-            <sphereGeometry args={[b.r, 10, 8]} />
-          </mesh>
-        ))}
-      </group>
+      ) : (
+        <>
+          <group ref={body}>
+            {/* sitting body and chest */}
+            <mesh position={[0, 0.11, -0.02]} scale={[0.15, 0.14, 0.17]} material={catFur} castShadow>
+              <sphereGeometry args={[1, 20, 16]} />
+            </mesh>
+            <mesh position={[0, 0.17, 0.06]} scale={[0.09, 0.12, 0.08]} material={catFur} castShadow>
+              <sphereGeometry args={[1, 16, 12]} />
+            </mesh>
+            {/* front paws */}
+            {[-1, 1].map((s) => (
+              <mesh key={s} position={[s * 0.04, 0.02, 0.12]} scale={[0.028, 0.022, 0.04]} material={catFur} castShadow>
+                <sphereGeometry args={[1, 10, 8]} />
+              </mesh>
+            ))}
+            <group ref={head} position={[0, 0.29, 0.06]}>
+              {headParts}
+            </group>
+          </group>
+          <group ref={tail} position={[0, 0.03, -0.02]}>
+            {curl.map((b, i) => (
+              <mesh key={i} position={[b.x, b.y, b.z]} material={catFur} castShadow>
+                <sphereGeometry args={[b.r, 10, 8]} />
+              </mesh>
+            ))}
+          </group>
+        </>
+      )}
       {hover && <Label3D text="Mirmirsu" bg="#111827" height={0.12} position={[0, 0.52, 0.05]} pill />}
     </group>
   );

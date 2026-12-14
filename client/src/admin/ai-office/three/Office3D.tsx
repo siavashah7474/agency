@@ -14,6 +14,7 @@ import { Character3D } from "./Character3D";
 import { MatsProvider, useMaterials, useMats } from "./materials";
 import { Room3D, WALL_H } from "./Room3D";
 import { deskCenter, route3, spot3, type Spot3 } from "./spots3d";
+import { CatWalker, SiaWalker } from "./Wanderers3D";
 
 // The AI Office as a real 3D scene (three.js through react-three-fiber). It draws the same
 // OfficeState as the flat map: rooms come from the departments, agents sit, stand and walk
@@ -148,6 +149,8 @@ export default function Office3D({ state, night, selectedId, filter, reduced, on
               onSelect={onSelect}
             />
           ))}
+          <SiaWalker layout={layout} reduced={reduced} />
+          <CatWalker layout={layout} reduced={reduced} />
           {state.handoffs.map((h) => (
             <HandoffFlight key={h.id} h={h} state={state} layout={layout} reduced={reduced} onArrived={onHandoffArrived} />
           ))}

@@ -6,14 +6,12 @@ import type { PropId } from "@shared/ai-office";
 import { coffeeSeats, meetingTable, meetingSeats, type RoomBox } from "../layout";
 import { deskSlots } from "./spots3d";
 import { carpetTexture, plasterTexture, sunStripesTexture, woodTexture } from "./textures";
-import { Character3D } from "./Character3D";
 import { Label3D } from "./Label3D";
 import { light, tint, useMats } from "./materials";
 import {
   Beanbag,
   Bookshelf,
   Calculator,
-  Cat,
   CashFlowScreen,
   ChartScreen,
   CoffeeBar,
@@ -360,8 +358,6 @@ function CoffeeRoom({ room, night }: { room: RoomBox; night: boolean }) {
         <Stool key={i} position={[s.x - room.x0, 0, s.y - room.y0]} color={room.dept.color} />
       ))}
       <Sofa position={[0.55, 0, 2.6]} rotation={Math.PI / 2} color="#94a3b8" />
-      {/* Mirmirsu, the office cat, on the sofa cushion nearest the camera */}
-      <Cat position={[0.6, 0.55, 3.05]} rotation={Math.PI / 4} />
       <Plant position={[4.5, 0, 4.4]} scale={0.9} />
     </group>
   );
@@ -389,10 +385,9 @@ function ReceptionRoom({ room, night }: { room: RoomBox; night: boolean }) {
 // ── the CEO office: Sia's own room ─────────────────────────────────────────────
 
 /** Sia as drawn in the office: dark suit, white shirt, black tie, short beard, swept-up brown hair. */
-const SIA: AvatarSpec = { skin: "#f1c9a5", hair: "#5b3a24", hairStyle: "quiff", shirt: "#26272d", suit: true, beard: true };
+export const SIA: AvatarSpec = { skin: "#f1c9a5", hair: "#5b3a24", hairStyle: "quiff", shirt: "#26272d", suit: true, beard: true };
 
 function CeoOffice({ room, night }: { room: RoomBox; night: boolean }) {
-  const reduced = useMemo(() => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches, []);
   const mats = useMemo(() => {
     const std = (p: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial(p);
     return {
@@ -479,7 +474,7 @@ function CeoOffice({ room, night }: { room: RoomBox; night: boolean }) {
         <Label3D text="Sia · CEO" bg="#1c1917" fg="#e7c77a" height={0.09} position={[0, 0.84, 0.3]} rotation={[-0.35, 0, 0]} />
       </group>
 
-      {/* tall leather chair, with Sia working at the desk */}
+      {/* tall leather chair (Sia sits here between rounds; she is drawn by Wanderers3D) */}
       <group position={[3.25, 0, 1.0]}>
         <RoundedBox args={[0.62, 0.12, 0.58]} radius={0.04} position={[0, 0.48, 0.05]} material={mats.leather} castShadow />
         <RoundedBox args={[0.62, 0.95, 0.14]} radius={0.06} position={[0, 0.98, -0.22]} rotation={[-0.1, 0, 0]} material={mats.leather} castShadow />
@@ -489,9 +484,6 @@ function CeoOffice({ room, night }: { room: RoomBox; night: boolean }) {
         <mesh position={[0, 0.03, 0]} material={mats.brass}>
           <cylinderGeometry args={[0.3, 0.32, 0.04, 20]} />
         </mesh>
-        <group position={[0, -0.08, 0.12]}>
-          <Character3D avatar={SIA} shirt={SIA.shirt!} status="working" pose="sit" reduced={reduced} />
-        </group>
       </group>
 
       {/* bookshelves on the left wall and a floor lamp in the front corner */}
@@ -538,7 +530,7 @@ function CeoOffice({ room, night }: { room: RoomBox; night: boolean }) {
         ))}
       </group>
       <FloorLamp position={[lx - 1.6, 0, 0.45]} night={night} />
-      <Plant position={[room.w - 0.5, 0, 4.4]} scale={0.9} />
+      <Plant position={[room.w - 0.5, 0, 2.3]} scale={0.9} />
       <Plant position={[lx + 1.4, 0, 0.5]} scale={0.8} />
     </group>
   );
