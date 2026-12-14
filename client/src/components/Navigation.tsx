@@ -215,9 +215,10 @@ export default function Navigation() {
                   <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                 </button>
 
-                {servicesOpen && (
+                {/* Always in the HTML (hidden until opened) so crawlers and the pre-render see these links */}
                   <div
                     id="services-menu"
+                    hidden={!servicesOpen}
                     className="absolute left-1/2 top-full z-50 w-[min(46rem,calc(100vw-2rem))] -translate-x-1/2 pt-3"
                   >
                     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_50px_-12px_rgba(15,23,42,0.25)]">
@@ -278,7 +279,6 @@ export default function Navigation() {
                       </div>
                     </div>
                   </div>
-                )}
               </div>
 
               {simpleLinks.map((link) => {

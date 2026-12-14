@@ -412,6 +412,7 @@
     <loc>https://webimot.com/nl/products/reputation-ai</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/products/reputation-ai"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/products/reputation-ai"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/products/reputation-ai"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/products/reputation-ai"/>
@@ -541,6 +542,15 @@
     <loc>https://webimot.com/privacy-policy</loc>
     <lastmod>2026-12-13</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://webimot.com/products/reputation-ai</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/products/reputation-ai"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/products/reputation-ai"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/products/reputation-ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/products/reputation-ai"/>
   </url>
   <url>
     <loc>https://webimot.com/products/whatsapp-ai</loc>
@@ -712,6 +722,7 @@
     <loc>https://webimot.com/tr/products/reputation-ai</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/products/reputation-ai"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/products/reputation-ai"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://webimot.com/nl/products/reputation-ai"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/products/reputation-ai"/>

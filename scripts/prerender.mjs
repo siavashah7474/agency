@@ -28,6 +28,12 @@ const SEEDS = [
   "/systems",
   "/clinics",
   "/small-business",
+  // Pages in the Services menu (seeded too, in case the menu markup changes)
+  "/products/reputation-ai",
+  "/products/whatsapp-ai",
+  "/services/meta-ads",
+  "/services/google-ads",
+  "/case-studies",
   "/services/branding",
   "/services/content-creation",
   "/services/website-development",
