@@ -232,7 +232,7 @@ export default function ReputationAIPage() {
                   <video
                     className="aspect-video w-full"
                     src="/videos/webimot-reputation.mp4"
-                    poster="/videos/webimot-reputation-poster.jpg"
+                    poster="/videos/webimot-reputation-poster-960.webp"
                     controls
                     playsInline
                     preload="none"

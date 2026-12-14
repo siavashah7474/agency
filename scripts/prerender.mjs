@@ -139,6 +139,20 @@ async function capture(browser, origin, route) {
     await page.waitForFunction(() => document.querySelector('link[rel="canonical"][data-rh], meta[name="robots"][data-rh]'), { timeout: 15000 }).catch(() => {});
     await new Promise((r) => setTimeout(r, 300));
     return await page.evaluate(() => {
+      // React renders `{a}{b}` as separate text nodes, but serialized HTML merges them into
+      // one, which breaks hydration. Put the same empty comment React's server renderer uses
+      // (<!-- -->) between adjacent text nodes so the browser parses them apart again.
+      const root = document.getElementById("root");
+      // Suspense boundaries (marked by App.tsx while pre-rendering) become React's own markers.
+      for (const mark of root.querySelectorAll("template[data-suspense-mark]")) {
+        mark.replaceWith(document.createComment(mark.dataset.suspenseMark === "end" ? "/$" : "$"));
+      }
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const adjacent = [];
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (node.nextSibling && node.nextSibling.nodeType === Node.TEXT_NODE) adjacent.push(node);
+      }
+      for (const node of adjacent) node.after(document.createComment(" "));
       const head = [...document.head.querySelectorAll("[data-rh], #faq-schema")]
         .map((el) => el.outerHTML)
         .join("\n    ");

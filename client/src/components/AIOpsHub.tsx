@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { isPrerendering } from "@/lib/prerender";
+import { useLiveRender } from "@/lib/prerender";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -48,7 +48,8 @@ function position(i: number) {
 export default function AIOpsHub() {
   const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
-  const animate = !reduceMotion && !isPrerendering;
+  const live = useLiveRender();
+  const animate = !reduceMotion && live;
   const [step, setStep] = useState(0);
   const [thinking, setThinking] = useState(false);
 

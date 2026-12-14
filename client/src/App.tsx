@@ -8,7 +8,7 @@ import { lazy, Suspense, useEffect, useState, type ComponentType } from "react";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import CookieConsent from "@/components/CookieConsent";
-import { isPrerendering } from "@/lib/prerender";
+import { endHydration, isPrerendering, useLiveRender } from "@/lib/prerender";
 import LangRouter from "@/i18n/LangRouter";
 import { useTranslation } from "react-i18next";
 
@@ -120,8 +120,16 @@ function PageLoader() {
   );
 }
 
+// While pre-rendering, marks where this Suspense boundary sits; scripts/prerender.mjs turns the
+// markers into the <!--$--> / <!--/$--> comments React expects when it hydrates a boundary.
+function SuspenseMark({ end = false }: { end?: boolean }) {
+  return isPrerendering ? <template data-suspense-mark={end ? "end" : "start"} /> : null;
+}
+
 function Router() {
   return (
+    <>
+    <SuspenseMark />
     <Suspense fallback={<PageLoader />}>
       <Switch>
         <Route path="/" component={Home} />
@@ -145,6 +153,8 @@ function Router() {
         <Route component={NotFound} />
       </Switch>
     </Suspense>
+    <SuspenseMark end />
+    </>
   );
 }
 
@@ -216,6 +226,22 @@ function WhatsAppButton() {
 }
 
 export default function App() {
+  const live = useLiveRender();
+  // Hydration of a pre-rendered page (including lazy parts inside it) is over once the page
+  // has loaded; components that mount after that (client-side navigation) render live from
+  // the start. Rendering static first is always safe, so ending this a little late is fine.
+  useEffect(() => {
+    let timer = 0;
+    const done = () => {
+      timer = window.setTimeout(endHydration, 1000);
+    };
+    if (document.readyState === "complete") done();
+    else window.addEventListener("load", done, { once: true });
+    return () => {
+      window.removeEventListener("load", done);
+      window.clearTimeout(timer);
+    };
+  }, []);
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
@@ -225,13 +251,13 @@ export default function App() {
               <GoogleAnalytics />
               <ScrollManager />
               <Router />
-              {!isPrerendering && (
+              {live && (
                 <Suspense fallback={null}>
                   <SiteChat />
                   <ExitIntentPopup />
                 </Suspense>
               )}
-              {!isPrerendering && <CookieConsent />}
+              {live && <CookieConsent />}
               <WhatsAppButton />
               <Toaster />
             </LangRouter>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { isPrerendering } from "@/lib/prerender";
+import { useLiveRender } from "@/lib/prerender";
 
 interface CountUpProps {
   /** Display value such as "50+", "+40%", "-62%" or "<30s". Non-numeric values render as-is. */
@@ -20,7 +20,8 @@ export default function CountUp({ value, className, durationMs = 1200 }: CountUp
   const reduceMotion = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
   const match = NUMERIC.exec(value.trim());
-  const animatable = Boolean(match) && !reduceMotion && !isPrerendering;
+  const live = useLiveRender();
+  const animatable = Boolean(match) && !reduceMotion && live;
   const [display, setDisplay] = useState(() =>
     animatable && match ? `${match[1]}0${match[3]}` : value,
   );

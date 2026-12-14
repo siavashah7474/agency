@@ -38,7 +38,6 @@
     <link rel="apple-touch-icon" href="/logo1.png" />
 
     <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FV6M9N8FQ3"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -59,6 +58,18 @@
       })();
       gtag('js', new Date());
       gtag('config', 'G-FV6M9N8FQ3');
+      // The gtag library (~180 KiB) loads after the page has finished loading, so it doesn't
+      // compete with the page itself. Calls above are queued in dataLayer until it arrives.
+      (function () {
+        function loadGtag() {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-FV6M9N8FQ3';
+          document.head.appendChild(s);
+        }
+        if (document.readyState === 'complete') loadGtag();
+        else window.addEventListener('load', loadGtag, { once: true });
+      })();
     </script>
 
     <!-- Vercel Web Analytics: cookieless page view counts (feeds the blog view labels) -->
@@ -71,10 +82,19 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Loaded without blocking the first paint (text shows in the fallback font, then swaps). -->
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      />
+    </noscript>
 
     <!-- ===== SCHEMA: Organization + WebSite (site-wide) ===== -->
     <script type="application/ld+json">

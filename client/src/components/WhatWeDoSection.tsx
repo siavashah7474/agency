@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { motion, useReducedMotion } from "framer-motion";
 import { SectionHeader } from "@/components/SectionEyebrow";
 import { SYSTEMS, useLocalizedSystemsData } from "@/data/systemsData";
-import { isPrerendering } from "@/lib/prerender";
+import { useLiveRender } from "@/lib/prerender";
 import { useDir } from "@/i18n/useDir";
 import { HomeSectionBand } from "@/components/three/PageScenes";
 
@@ -27,7 +27,8 @@ export default function WhatWeDoSection() {
   const reduceMotion = useReducedMotion();
   // Right-to-left: the rail draws from the right and step 1 sits on the right, like the grid.
   const rtl = useDir() === "rtl";
-  const animate = !reduceMotion && !isPrerendering;
+  const live = useLiveRender();
+  const animate = !reduceMotion && live;
   const viewport = { once: true, amount: 0.35 } as const;
 
   return (

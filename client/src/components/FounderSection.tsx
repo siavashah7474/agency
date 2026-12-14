@@ -57,7 +57,7 @@ export default function FounderSection() {
           <video
             className="block aspect-video w-full rounded-2xl border border-slate-200 bg-slate-950"
             src="/videos/meet-sia.mp4"
-            poster="/videos/meet-sia-poster.jpg"
+            poster="/videos/meet-sia-poster-960.webp"
             controls
             playsInline
             preload="none"

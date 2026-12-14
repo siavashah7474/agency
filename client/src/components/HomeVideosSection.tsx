@@ -34,7 +34,7 @@ const VIDEOS: VideoDef[] = [
   {
     id: "reputation",
     src: "/videos/webimot-reputation.mp4",
-    poster: "/videos/webimot-reputation-poster.jpg",
+    poster: "/videos/webimot-reputation-poster-960.webp",
     duration: "0:48",
     tab: "Review management",
     description:
@@ -53,7 +53,7 @@ const VIDEOS: VideoDef[] = [
   {
     id: "agents",
     src: "/videos/webimot-ai-agents.mp4",
-    poster: "/videos/webimot-ai-agents-poster.jpg",
+    poster: "/videos/webimot-ai-agents-poster-960.webp",
     duration: "0:43",
     tab: "AI agents for daily work",
     description:
