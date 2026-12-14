@@ -25,7 +25,8 @@ import { useDir } from "@/i18n/useDir";
 
 // Webimot Reputation AI on one page: everything the separate demo site
 // (webimot-reputation-ai.vercel.app) shows, gathered here, with links into the live demo.
-// No prices: pricing is quoted after the free AI audit. English only for now (t() defaults).
+// No prices: pricing is quoted after the free AI audit. English is inline as t() defaults;
+// Turkish and Dutch live in locales/<lng>-pages/reputationAi.json.
 
 const CANONICAL = "https://webimot.com/products/reputation-ai";
 const DEMO = "https://webimot-reputation-ai.vercel.app";
@@ -74,7 +75,9 @@ const PLANS = [
 ];
 
 export default function ReputationAIPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // The demo has English and Turkish; open it in Turkish from the Turkish page.
+  const demo = (path: string) => `${DEMO}${path}?lang=${i18n.language === "tr" ? "tr" : "en"}`;
   const dir = useDir();
   const { openModal } = useBookingModal();
   const book = () => openModal();
@@ -127,7 +130,7 @@ export default function ReputationAIPage() {
                 />
                 <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                   <Button asChild size="lg" className="rounded-full bg-slate-900 px-7 text-white hover:bg-slate-800">
-                    <a href={`${DEMO}/app`} target="_blank" rel="noopener noreferrer" data-testid="button-reputation-demo">
+                    <a href={demo("/app")} target="_blank" rel="noopener noreferrer" data-testid="button-reputation-demo">
                       {t(k("cta.demo"), "Open the live demo")} <ExternalLink className="ms-2 h-4 w-4" aria-hidden="true" />
                     </a>
                   </Button>
@@ -189,7 +192,7 @@ export default function ReputationAIPage() {
                 {SCREENS.map((s, i) => (
                   <li key={s.path}>
                     <a
-                      href={`${DEMO}${s.path}`}
+                      href={demo(s.path)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-300 hover:bg-sky-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -214,7 +217,7 @@ export default function ReputationAIPage() {
                   </div>
                 </div>
                 <Button asChild size="lg" variant="outline" className="rounded-full border-slate-300 px-7 text-slate-900">
-                  <a href={`${DEMO}/audit`} target="_blank" rel="noopener noreferrer">
+                  <a href={demo("/audit")} target="_blank" rel="noopener noreferrer">
                     {t(k("audit.cta"), "Run the free check")} <ExternalLink className="ms-2 h-4 w-4" aria-hidden="true" />
                   </a>
                 </Button>
@@ -299,7 +302,7 @@ export default function ReputationAIPage() {
               </p>
               <div className="flex flex-col justify-center gap-3 sm:flex-row">
                 <Button asChild size="lg" className="rounded-full bg-white px-7 text-slate-900 hover:bg-white/90 focus-visible:ring-offset-[#020817]">
-                  <a href={`${DEMO}/app`} target="_blank" rel="noopener noreferrer">
+                  <a href={demo("/app")} target="_blank" rel="noopener noreferrer">
                     {t(k("cta.demo"), "Open the live demo")} <ExternalLink className="ms-2 h-4 w-4" aria-hidden="true" />
                   </a>
                 </Button>

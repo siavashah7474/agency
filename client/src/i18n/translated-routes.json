@@ -16,7 +16,8 @@
     "/services/funnel-automation",
     "/services/reputation-management",
     "/services/shopify-ecommerce-automation",
-    "/products/whatsapp-ai"
+    "/products/whatsapp-ai",
+    "/products/reputation-ai"
   ],
   "nl": [
     "/",
@@ -35,7 +36,8 @@
     "/services/funnel-automation",
     "/services/reputation-management",
     "/services/shopify-ecommerce-automation",
-    "/products/whatsapp-ai"
+    "/products/whatsapp-ai",
+    "/products/reputation-ai"
   ],
   "es": ["/", "/about", "/sia-ahmadi", "/products/whatsapp-ai"],
   "ar": ["/", "/about", "/sia-ahmadi", "/products/whatsapp-ai"]
