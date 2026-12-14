@@ -30,10 +30,10 @@ export default function BlogAnalyticsPage({ account }: { account?: Account }) {
   const [message, setMessage] = useState("");
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: "date", desc: true });
 
-  const load = async () => {
+  const load = async (fresh = false) => {
     setState("loading");
     try {
-      const r = await fetch("/api/blog-stats", { headers: account ? { Authorization: `Bearer ${account.token}` } : {} });
+      const r = await fetch(`/api/blog-stats${fresh ? "?fresh=1" : ""}`, { headers: account ? { Authorization: `Bearer ${account.token}` } : {} });
       const body = await r.json().catch(() => null);
       if (!r.ok || !body?.posts) throw new Error(body?.message || "The stats service isn't reachable here. It runs on webimot.com.");
       setStats(body as Stats);
@@ -107,7 +107,7 @@ export default function BlogAnalyticsPage({ account }: { account?: Account }) {
           <a href="/admin/ai-office" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-300 px-3 text-xs font-semibold text-slate-800 hover:bg-slate-100">
             <Building2 className="h-4 w-4" /> AI Office
           </a>
-          <button type="button" onClick={() => void load()} className="grid h-9 w-9 place-items-center rounded-full border border-slate-300 text-slate-700 hover:bg-slate-100" aria-label="Refresh">
+          <button type="button" onClick={() => void load(true)} className="grid h-9 w-9 place-items-center rounded-full border border-slate-300 text-slate-700 hover:bg-slate-100" aria-label="Refresh">
             <RefreshCw className={`h-4 w-4 ${state === "loading" ? "animate-spin" : ""}`} />
           </button>
           {account && (

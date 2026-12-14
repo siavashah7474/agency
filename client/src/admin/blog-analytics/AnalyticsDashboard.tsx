@@ -11,6 +11,8 @@ export type Dashboard = {
     daily: { day: string; visitors: number; pageviews: number }[];
     countries: { name: string; visitors: number }[];
     devices: { name: string; visitors: number }[];
+    pages?: { path: string; views: number; visitors: number }[];
+    referrers?: { name: string; visitors: number }[];
   };
   ga: {
     live: boolean;
@@ -108,6 +110,18 @@ function BarList({ rows, unit }: { rows: { label: string; value: number; title?:
   );
 }
 
+function VisitTooltip({ active, payload, label }: { active?: boolean; payload?: { payload: { visitors: number; pageviews: number } }[]; label?: string }) {
+  if (!active || !payload?.length) return null;
+  const p = payload[0].payload;
+  return (
+    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs shadow-sm">
+      <p className="font-medium text-slate-900">{label ? shortDay(label) : ""}</p>
+      <p className="text-slate-600">{fmt(p.visitors)} visitors</p>
+      <p className="text-slate-600">{fmt(p.pageviews)} page views</p>
+    </div>
+  );
+}
+
 function SearchTooltip({ active, payload, label }: { active?: boolean; payload?: { payload: { impressions: number; clicks: number } }[]; label?: string }) {
   if (!active || !payload?.length) return null;
   const p = payload[0].payload;
@@ -124,20 +138,38 @@ export default function AnalyticsDashboard({ data }: { data: Dashboard }) {
   const { vercel, ga, gsc, snapshotAt: at } = data;
   const anySnapshot = !vercel.live || !ga.live || !gsc.live;
   const devices = vercel.devices.reduce((s, d) => s + d.visitors, 0);
+  // Live Vercel numbers win over the Google Analytics snapshot for the traffic panels.
+  const traffic = vercel.live && !ga.live;
+  const vViews = vercel.daily.reduce((s, d) => s + d.pageviews, 0);
+  // Visitors can't be added up across days (one person on two days counts twice), so take
+  // the device split, which counts each visitor once for the whole period.
+  const vVisitors = devices || vercel.daily.reduce((s, d) => s + d.visitors, 0);
+  const firstDay = vercel.daily.find((d) => d.pageviews > 0)?.day;
+  // Don't draw the empty days before Vercel Analytics was switched on.
+  const vDaily = firstDay ? vercel.daily.filter((d) => d.day >= firstDay) : vercel.daily;
+  const vRange = `Vercel, ${vercel.range}${firstDay && traffic ? ` (counting since ${shortDay(firstDay)})` : ""}`;
 
   return (
     <div className="mb-6 space-y-4">
       {anySnapshot && (
         <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-900">
-          Panels marked “Snapshot” were read from Vercel, Google Analytics and Search Console on{" "}
-          {new Date(at).toLocaleDateString("en-GB", { dateStyle: "long" })}. Each one turns live by itself once its connection works
-          (Google: the read-only service account and its key; Vercel: a token Vercel accepts).
+          Panels marked “Snapshot” were read by hand on {new Date(at).toLocaleDateString("en-GB", { dateStyle: "long" })}. Each one turns
+          live by itself once its source is connected{vercel.live ? " (Google: the read-only service account and its key)" : ""}.
         </p>
       )}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Tile label="Page views" value={fmt(ga.views)} sub={`Google Analytics, ${ga.range}`} live={ga.live} at={at} />
-        <Tile label="Visitors" value={fmt(ga.users)} sub={`Google Analytics, ${ga.range}`} live={ga.live} at={at} />
+        {traffic ? (
+          <>
+            <Tile label="Page views" value={fmt(vViews)} sub={vRange} live at={at} />
+            <Tile label="Visitors" value={fmt(vVisitors)} sub={vRange} live at={at} />
+          </>
+        ) : (
+          <>
+            <Tile label="Page views" value={fmt(ga.views)} sub={`Google Analytics, ${ga.range}`} live={ga.live} at={at} />
+            <Tile label="Visitors" value={fmt(ga.users)} sub={`Google Analytics, ${ga.range}`} live={ga.live} at={at} />
+          </>
+        )}
         <Tile label="Google search impressions" value={fmt(gsc.impressions)} sub={gsc.range} live={gsc.live} at={at} />
         <Tile
           label="Google search clicks"
@@ -147,6 +179,22 @@ export default function AnalyticsDashboard({ data }: { data: Dashboard }) {
           at={at}
         />
       </div>
+
+      {vercel.live && vercel.daily.length > 0 && (
+        <Panel title="Visitors per day" source={`Vercel Web Analytics, ${vercel.range}${firstDay ? `, counting since ${shortDay(firstDay)}` : ""}`} live at={at}>
+          <div className="h-56" role="img" aria-label={`Visitors per day, ${vercel.range}. ${fmt(vVisitors)} visitors and ${fmt(vViews)} page views in total.`}>
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={vDaily} margin={{ top: 4, right: 4, bottom: 0, left: -16 }} barCategoryGap={2}>
+                <CartesianGrid vertical={false} stroke={GRID} />
+                <XAxis dataKey="day" tickFormatter={shortDay} tick={{ fontSize: 11, fill: AXIS }} tickLine={false} axisLine={{ stroke: GRID }} minTickGap={16} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: AXIS }} tickLine={false} axisLine={false} />
+                <Tooltip content={<VisitTooltip />} cursor={{ fill: "#f1f5f9" }} />
+                <Bar dataKey="visitors" fill={BLUE} radius={[4, 4, 0, 0]} maxBarSize={28} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </Panel>
+      )}
 
       <Panel title="Google search impressions per day" source={`Search Console, ${gsc.range}`} live={gsc.live} at={at}>
         {gsc.daily.length ? (
@@ -167,13 +215,25 @@ export default function AnalyticsDashboard({ data }: { data: Dashboard }) {
       </Panel>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Panel title="Most viewed pages" source={`Google Analytics, ${ga.range}, page views`} live={ga.live} at={at}>
-          <BarList unit="views" rows={ga.pages.map((p) => ({ label: p.path, value: p.views, title: `${p.path} (${fmt(p.users)} visitors)` }))} />
-        </Panel>
+        {traffic && vercel.pages?.length ? (
+          <Panel title="Most viewed pages" source={`Vercel Web Analytics, ${vercel.range}, page views`} live at={at}>
+            <BarList unit="views" rows={vercel.pages.map((p) => ({ label: p.path, value: p.views, title: `${p.path} (${fmt(p.visitors)} visitors)` }))} />
+          </Panel>
+        ) : (
+          <Panel title="Most viewed pages" source={`Google Analytics, ${ga.range}, page views`} live={ga.live} at={at}>
+            <BarList unit="views" rows={ga.pages.map((p) => ({ label: p.path, value: p.views, title: `${p.path} (${fmt(p.users)} visitors)` }))} />
+          </Panel>
+        )}
 
-        <Panel title="How visitors arrive" source={`Google Analytics, ${ga.range}, sessions by channel`} live={ga.live} at={at}>
-          <BarList unit="sessions" rows={ga.channels.map((c) => ({ label: c.name, value: c.sessions }))} />
-        </Panel>
+        {traffic && vercel.referrers?.length ? (
+          <Panel title="How visitors arrive" source={`Vercel Web Analytics, ${vercel.range}, visitors by referring site`} live at={at}>
+            <BarList unit="visitors" rows={vercel.referrers.map((r) => ({ label: r.name, value: r.visitors }))} />
+          </Panel>
+        ) : (
+          <Panel title="How visitors arrive" source={`Google Analytics, ${ga.range}, sessions by channel`} live={ga.live} at={at}>
+            <BarList unit="sessions" rows={ga.channels.map((c) => ({ label: c.name, value: c.sessions }))} />
+          </Panel>
+        )}
 
         <Panel title="Top Google searches" source={`Search Console, ${gsc.range}`} live={gsc.live} at={at}>
           {gsc.queries.length ? (

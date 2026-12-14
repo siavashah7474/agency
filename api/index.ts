@@ -279,7 +279,8 @@ app.post("/api/contact", async (req, res) => {
 // GET /api/blog-stats  (admin)   views, Google impressions, clicks and position per post.
 //
 // Sources, each used only when its environment variables are set in Vercel:
-//   Vercel Web Analytics  VERCEL_ANALYTICS_TOKEN (a read token), optional VERCEL_TEAM_ID.
+//   Vercel Web Analytics  VERCEL_ANALYTICS_TOKEN (a read token), optional VERCEL_TEAM_ID; or,
+//                          with no token that works, the deployment's own OIDC token.
 //                          Last 30 days (the Hobby plan keeps 31 days).
 //   Google Analytics 4    GOOGLE_SERVICE_ACCOUNT_JSON + GA4_PROPERTY_ID. Views since 2024.
 //   Search Console        GOOGLE_SERVICE_ACCOUNT_JSON + GSC_SITE_URL ("sc-domain:webimot.com"
@@ -339,23 +340,58 @@ function pickCount(row: Record<string, unknown>): number {
   return 0;
 }
 
-// One Web Analytics query. A 403 means Vercel refused the saved token itself (wrong account or
-// scope): the request is right, since the same query works with the CLI login.
-async function vercelQuery(token: string, params: URLSearchParams): Promise<Record<string, unknown>[]> {
-  if (process.env.VERCEL_TEAM_ID) params.set("teamId", process.env.VERCEL_TEAM_ID);
-  else params.set("slug", VERCEL_TEAM_SLUG);
-  const r = await fetch(`https://api.vercel.com/v1/query/web-analytics/visits/aggregate?${params}`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  if (r.status === 403) throw new Error("Vercel Analytics refused the saved token (HTTP 403)");
-  if (!r.ok) throw new Error(`Vercel Analytics: HTTP ${r.status}`);
-  const body = (await r.json()) as { data?: Record<string, unknown>[] };
-  return body.data || [];
+// One Web Analytics query. Two credentials are tried in turn:
+//   1. VERCEL_ANALYTICS_TOKEN, an access token saved in the project settings;
+//   2. the deployment's own OIDC token, which Vercel hands every function call in the
+//      x-vercel-oidc-token header. It belongs to this project and rotates by itself, so the
+//      numbers stay live even when the saved token is missing or refused.
+// Vercel answers 403 for a token it doesn't accept (wrong text, account or scope).
+let vercelOidc = "";
+function noteOidc(req: express.Request) {
+  const t = req.headers["x-vercel-oidc-token"];
+  if (typeof t === "string" && t) vercelOidc = t;
+}
+const vercelConnected = () => !!(process.env.VERCEL_ANALYTICS_TOKEN || vercelOidc);
+/** Which credential answered last: remembered so the refused one isn't asked on every query. */
+let vercelAuthOk: "token" | "oidc" | null = null;
+
+async function vercelQuery(base: URLSearchParams): Promise<Record<string, unknown>[]> {
+  const saved = process.env.VERCEL_ANALYTICS_TOKEN;
+  const tries: { kind: "token" | "oidc"; bearer: string; scoped: boolean }[] = [];
+  if (saved) tries.push({ kind: "token", bearer: saved, scoped: true });
+  // The OIDC token already names the team and project; ask with and without the team parameter.
+  if (vercelOidc) tries.push({ kind: "oidc", bearer: vercelOidc, scoped: true }, { kind: "oidc", bearer: vercelOidc, scoped: false });
+  if (vercelAuthOk) tries.sort((x, y) => Number(y.kind === vercelAuthOk) - Number(x.kind === vercelAuthOk));
+  let refusedSaved = false;
+  let lastStatus = 0;
+  for (const t of tries) {
+    const params = new URLSearchParams(base);
+    if (t.scoped) {
+      if (process.env.VERCEL_TEAM_ID) params.set("teamId", process.env.VERCEL_TEAM_ID);
+      else params.set("slug", VERCEL_TEAM_SLUG);
+    }
+    const r = await fetch(`https://api.vercel.com/v1/query/web-analytics/visits/aggregate?${params}`, {
+      headers: { Authorization: `Bearer ${t.bearer}` },
+    });
+    if (r.ok) {
+      if (vercelAuthOk !== t.kind) console.log(`Vercel Analytics: answering with the ${t.kind === "oidc" ? "deployment's own OIDC token" : "saved token"}`);
+      vercelAuthOk = t.kind;
+      const body = (await r.json()) as { data?: Record<string, unknown>[] };
+      return body.data || [];
+    }
+    lastStatus = r.status;
+    if (t.kind === "token") refusedSaved = r.status === 401 || r.status === 403;
+    // Vercel's error code only (never the token): tells a wrong token from a missing permission.
+    const err = (await r.json().catch(() => null)) as { error?: { code?: string; invalidToken?: boolean } } | null;
+    console.warn(`Vercel Analytics: ${t.kind}${t.scoped ? "" : " (no team parameter)"} got HTTP ${r.status} ${err?.error?.code || ""}${err?.error?.invalidToken ? " invalidToken" : ""}`);
+    if (r.status !== 401 && r.status !== 403 && r.status !== 400) break; // a real outage: don't hammer it
+  }
+  if (refusedSaved && lastStatus === 403) throw new Error("Vercel Analytics refused the saved token (HTTP 403)");
+  throw new Error(`Vercel Analytics: HTTP ${lastStatus}`);
 }
 
 async function vercelViews(posts: Record<string, PostStats>) {
-  const token = process.env.VERCEL_ANALYTICS_TOKEN;
-  if (!token) return false;
+  if (!vercelConnected()) return false;
   const now = Date.now();
   const params = new URLSearchParams({
     projectId: VERCEL_PROJECT_ID,
@@ -365,7 +401,7 @@ async function vercelViews(posts: Record<string, PostStats>) {
     limit: "100",
   });
   params.append("by", "requestPath");
-  const rows = await vercelQuery(token, params);
+  const rows = await vercelQuery(params);
   for (const row of rows) {
     const slug = blogSlug(String(row.requestPath || ""));
     if (slug) addTo(posts, slug, "vercelViews", pickCount(row));
@@ -471,6 +507,8 @@ type Dashboard = {
     daily: { day: string; visitors: number; pageviews: number }[];
     countries: { name: string; visitors: number }[];
     devices: { name: string; visitors: number }[];
+    pages: { path: string; views: number; visitors: number }[];
+    referrers: { name: string; visitors: number }[];
   };
   ga: {
     live: boolean;
@@ -517,6 +555,13 @@ const SNAPSHOT = {
         { name: "HK", visitors: 1 }, { name: "SE", visitors: 1 },
       ],
       devices: [{ name: "Desktop", visitors: 28 }, { name: "Mobile", visitors: 5 }],
+      pages: [
+        { path: "/", views: 36, visitors: 22 }, { path: "/blog", views: 6, visitors: 4 },
+        { path: "/products/reputation-ai", views: 6, visitors: 2 }, { path: "/systems", views: 5, visitors: 3 },
+        { path: "/services/ai-ops-autopilot", views: 5, visitors: 2 }, { path: "/services/meta-ads", views: 4, visitors: 4 },
+        { path: "/contact", views: 4, visitors: 3 }, { path: "/small-business", views: 3, visitors: 3 },
+      ],
+      referrers: [{ name: "Direct", visitors: 32 }, { name: "facebook.com", visitors: 1 }],
     },
     ga: {
       live: false,
@@ -582,21 +627,28 @@ const isoDay = (d: number) => new Date(Date.now() - d * 864e5).toISOString().sli
 const nice = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
 async function vercelDashboard(): Promise<Dashboard["vercel"]> {
-  const token = process.env.VERCEL_ANALYTICS_TOKEN as string;
   const now = Date.now();
   const q = (by: string, limit: number) => {
     const p = new URLSearchParams({ projectId: VERCEL_PROJECT_ID, since: new Date(now - 30 * 864e5).toISOString(), until: new Date(now).toISOString(), limit: String(limit) });
     p.append("by", by);
-    return vercelQuery(token, p);
+    return vercelQuery(p);
   };
-  const [days, countries, devices] = await Promise.all([q("day", 40), q("country", 8), q("deviceType", 5)]);
+  // The first query settles which credential works; the rest then go out together.
+  const days = await q("day", 40);
+  const [countries, devices, pages, referrers] = await Promise.all([q("country", 8), q("deviceType", 5), q("requestPath", 12), q("referrerHostname", 8)]);
   const n = (v: unknown) => Number(v) || 0;
   return {
     live: true,
-    range: "Last 30 days",
+    range: "last 30 days",
     daily: days.map((r) => ({ day: String(r.timestamp || "").slice(0, 10), visitors: n(r.visitors), pageviews: n(r.pageviews) })),
     countries: countries.filter((r) => r.country).map((r) => ({ name: String(r.country), visitors: n(r.visitors) })),
     devices: devices.map((r) => ({ name: String(r.deviceType || "other").replace(/^./, (c) => c.toUpperCase()), visitors: n(r.visitors) })),
+    pages: pages
+      .filter((r) => r.requestPath && r.requestPath !== "Others")
+      .map((r) => ({ path: String(r.requestPath), views: n(r.pageviews), visitors: n(r.visitors) }))
+      .sort((x, y) => y.views - x.views)
+      .slice(0, 8),
+    referrers: referrers.map((r) => ({ name: String(r.referrerHostname || "") || "Direct", visitors: n(r.visitors) })).sort((x, y) => y.visitors - x.visitors),
   };
 }
 
@@ -736,8 +788,8 @@ async function ownViews(posts: Record<string, PostStats>): Promise<string | fals
   return since;
 }
 
-async function blogStats(): Promise<StatsResult> {
-  if (statsCache && Date.now() - statsCache.at < STATS_TTL_MS) return statsCache.value;
+async function blogStats(fresh = false): Promise<StatsResult> {
+  if (!fresh && statsCache && Date.now() - statsCache.at < STATS_TTL_MS) return statsCache.value;
   const posts: Record<string, PostStats> = {};
   const errors: string[] = [];
   const run = <T,>(f: (p: Record<string, PostStats>) => Promise<T>) =>
@@ -762,7 +814,7 @@ async function blogStats(): Promise<StatsResult> {
       posts[slug].position = position;
     }
   const dashboard = await buildDashboard(
-    { vercel: !!process.env.VERCEL_ANALYTICS_TOKEN, google: !!process.env.GOOGLE_SERVICE_ACCOUNT_JSON },
+    { vercel: vercelConnected(), google: !!process.env.GOOGLE_SERVICE_ACCOUNT_JSON },
     errors,
   );
   const value: StatsResult = {
@@ -798,7 +850,8 @@ app.post("/api/blog-view", async (req, res) => {
 
 // Public: only a view count per post. Google Analytics counts since 2024 win over 30-day counts
 // (Vercel's, then our own counter's).
-app.get("/api/blog-views", async (_req, res) => {
+app.get("/api/blog-views", async (req, res) => {
+  noteOidc(req);
   try {
     const { posts, sources } = await blogStats();
     const views: Record<string, number> = {};
@@ -945,8 +998,10 @@ app.post("/api/admin/setup-db", async (req, res) => {
 // Admin: blog numbers per post.
 app.get("/api/blog-stats", async (req, res) => {
   if (!(await requireAdmin(req, res))) return;
+  noteOidc(req);
   try {
-    res.json(await blogStats());
+    // The admin page's refresh button asks for new numbers; otherwise they are kept for an hour.
+    res.json(await blogStats(req.query.fresh === "1"));
   } catch (err) {
     console.error("blog-stats error:", err);
     res.status(500).json({ message: "Could not load blog analytics." });
