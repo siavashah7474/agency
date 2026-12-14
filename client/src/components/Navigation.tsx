@@ -33,6 +33,9 @@ export default function Navigation() {
   // Menu labels are longer in the translated languages. Between 1024 and 1280px the desktop row only fits
   // if it is tightened: the Home link is dropped (the logo links home) and the language shows as its code.
   const compact = i18n.language !== "en";
+  // The translated menus are wider: they switch to the full desktop row only from 1280px (xl).
+  const deskShow = compact ? "xl:flex" : "lg:flex";
+  const deskHide = compact ? "xl:hidden" : "lg:hidden";
 
   // Each language has its own URLs (/tr/clinics). Go to this page in the chosen language, or
   // to that language's home page when this page only exists in English.
@@ -90,6 +93,7 @@ export default function Navigation() {
     { href: "/clinics", label: t("nav.clinics", "Clinics") },
     { href: "/small-business", label: t("nav.smallBusiness", "Small Business") },
     { href: "/services/meta-ads", label: t("nav.ads", "Ads") },
+    { href: "/products/reputation-ai", label: t("nav.reputationAi", "Reputation AI") },
     { href: "/case-studies", label: t("nav.work", "Work") },
     { href: "/blog", label: t("nav.blog", "Blog") },
     { href: "/contact", label: t("nav.contact", "Contact") },
@@ -102,7 +106,7 @@ export default function Navigation() {
     const isAdsPage = location === "/services/meta-ads" || location === "/services/google-ads";
     if (href === "/services/meta-ads") return isAdsPage;
     if (location === href || location.startsWith(`${href}/`)) return true;
-    if (href === "/systems") return !isAdsPage && (location.startsWith("/products/") || location.startsWith("/services/"));
+    if (href === "/systems") return !isAdsPage && location !== "/products/reputation-ai" && (location.startsWith("/products/") || location.startsWith("/services/"));
     return false;
   };
 
@@ -126,7 +130,7 @@ export default function Navigation() {
               <span className="text-xl font-bold tracking-tight text-slate-900">Webimot</span>
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-1" aria-label={t("shell.nav.mainAria", "Main")}>
+            <nav className={`hidden ${deskShow} items-center gap-1`} aria-label={t("shell.nav.mainAria", "Main")}>
               {navLinks.map((link) => {
                 const active = isActive(link.href);
                 return (
@@ -135,7 +139,7 @@ export default function Navigation() {
                     href={link.href}
                     data-testid={`link-nav-${link.href.replace("/", "") || "home"}`}
                     aria-current={active ? "page" : undefined}
-                    className={`relative ${compact && link.href === "/" ? "hidden xl:inline-flex" : "inline-flex"} min-h-10 items-center whitespace-nowrap rounded-md ${compact ? "px-1.5" : "px-2"} xl:px-3 text-sm font-medium transition-colors ${focusRing} ${
+                    className={`relative ${link.href === "/" ? (compact ? "hidden" : "hidden xl:inline-flex") : "inline-flex"} min-h-10 items-center whitespace-nowrap rounded-md px-1.5 xl:px-3 text-sm font-medium transition-colors ${focusRing} ${
                       active ? "text-slate-900" : "text-slate-600 hover:text-slate-900"
                     } after:absolute after:inset-x-3 after:-bottom-[1px] after:h-0.5 after:rounded-full after:bg-secondary after:transition-opacity ${
                       active ? "after:opacity-100" : "after:opacity-0"
@@ -147,7 +151,7 @@ export default function Navigation() {
               })}
             </nav>
 
-            <div className="hidden lg:flex items-center gap-2">
+            <div className={`hidden ${deskShow} items-center gap-2`}>
               <div ref={langRef} className="relative">
                 <button
                   type="button"
@@ -190,7 +194,7 @@ export default function Navigation() {
             <button
               type="button"
               data-testid="button-mobile-menu"
-              className={`lg:hidden -me-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-900 transition-colors hover:bg-slate-100 ${focusRing}`}
+              className={`${deskHide} -me-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-900 transition-colors hover:bg-slate-100 ${focusRing}`}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? t("shell.nav.closeMenu", "Close menu") : t("shell.nav.openMenu", "Open menu")} aria-expanded={mobileMenuOpen} aria-controls="mobile-menu"
             >
@@ -203,7 +207,7 @@ export default function Navigation() {
 
       {/* Rendered outside <header>: backdrop-filter on the header would otherwise become the containing block for this fixed panel */}
         {mobileMenuOpen && (
-          <div id="mobile-menu" dir={dir} className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-slate-200 bg-background">
+          <div id="mobile-menu" dir={dir} className={`${deskHide} fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-slate-200 bg-background`}>
             <nav className="container mx-auto flex flex-col px-4 py-4 sm:px-6" aria-label={t("shell.nav.mainAria", "Main")}>
               {navLinks.map((link) => {
                 const active = isActive(link.href);

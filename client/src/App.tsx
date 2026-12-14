@@ -62,6 +62,8 @@ const importNotFound = () => import("@/pages/not-found");
 const NotFound = lazyWithPreload(importNotFound);
 const importWhatsAppAIPage = () => import("@/pages/products/WhatsAppAI");
 const WhatsAppAIPage = lazyWithPreload(importWhatsAppAIPage);
+const importReputationAIPage = () => import("@/pages/products/ReputationAI");
+const ReputationAIPage = lazyWithPreload(importReputationAIPage);
 const AriaChat = lazy(() => import("@/components/whatsapp-ai/AriaChat"));
 
 // One chat on every page: Aria, a guided lead chat. Clinic pages get the clinic questions.
@@ -92,6 +94,7 @@ const routeImporters: [string, PreloadableComponent][] = [
   ["/privacy-policy", PrivacyPolicy],
   ["/terms-of-service", TermsOfService],
   ["/products/whatsapp-ai", WhatsAppAIPage],
+  ["/products/reputation-ai", ReputationAIPage],
 ];
 
 export function preloadRoute(pathname: string): Promise<unknown> {
@@ -138,6 +141,7 @@ function Router() {
         <Route path="/privacy-policy" component={PrivacyPolicy} />
         <Route path="/terms-of-service" component={TermsOfService} />
         <Route path="/products/whatsapp-ai" component={WhatsAppAIPage} />
+        <Route path="/products/reputation-ai" component={ReputationAIPage} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>
