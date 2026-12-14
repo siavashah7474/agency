@@ -26,6 +26,20 @@ export interface BlogImage {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "google-business-profile-holiday-hours-christmas-netherlands",
+    title: "Google Business Profile Holiday Hours: A Christmas and New Year Checklist for Dutch Businesses",
+    seoTitle: "Google Business Profile Holiday Hours: Christmas 2026",
+    excerpt: "How to set Google Business Profile holiday hours for Christmas and New Year in the Netherlands, and what to do with calls and messages while you're closed.",
+    category: "SEO",
+    date: "Dec 14, 2026",
+    readTime: "6 min read",
+    image: {
+      src: "/blog/google-business-profile-holiday-hours-christmas-netherlands-hero.webp",
+      alt: "A small Amsterdam canal-side shop at dusk with a 'Closed 25 Dec' card in the window, and a hand holding a smartphone that shows a map listing with opening hours",
+      credit: "Illustration: Webimot (AI-generated)",
+    },
+  },
+  {
     slug: "missed-call-text-back-local-business",
     title: "Missed-Call Text-Back: What It Is and How Local Businesses Use It",
     seoTitle: "Missed-Call Text-Back for Local Businesses",
