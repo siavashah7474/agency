@@ -121,7 +121,7 @@ export default function BlogAnalyticsPage({ account }: { account?: Account }) {
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
         <ul className="mb-4 flex flex-wrap gap-2 text-xs" aria-label="Data sources">
           {[
-            { on: sources?.own, name: "Webimot counter", detail: `counting since ${stats?.ownSince ? new Date(`${stats.ownSince}T12:00:00`).toLocaleDateString("en-GB", { dateStyle: "medium" }) : "today"}` },
+            { on: sources?.own, name: "Blog post counter", detail: `counting since ${stats?.ownSince ? new Date(`${stats.ownSince}T12:00:00`).toLocaleDateString("en-GB", { dateStyle: "medium" }) : "today"}` },
             { on: sources?.vercel, snap: snap?.vercel, name: "Vercel views", detail: "last 30 days" },
             { on: sources?.ga4, snap: snap?.ga4, name: "Google Analytics views", detail: "since 2024" },
             { on: sources?.searchConsole, snap: snap?.searchConsole, name: "Search Console", detail: "last 28 days" },

@@ -7,6 +7,7 @@ import { BookingModalProvider } from "@/hooks/use-booking-modal";
 import { lazy, Suspense, useEffect, useState, type ComponentType } from "react";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import PageViewCounter from "@/components/PageViewCounter";
 import CookieConsent from "@/components/CookieConsent";
 import { endHydration, isPrerendering, useLiveRender } from "@/lib/prerender";
 import LangRouter from "@/i18n/LangRouter";
@@ -249,6 +250,7 @@ export default function App() {
           <BookingModalProvider>
             <LangRouter>
               <GoogleAnalytics />
+              <PageViewCounter />
               <ScrollManager />
               <Router />
               {live && (

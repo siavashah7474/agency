@@ -139,6 +139,14 @@ export default function PrivacyPolicy() {
                   no cookies and does not store IP addresses; visits are counted
                   in anonymous, aggregated form only.
                 </p>
+                <p className="text-muted-foreground mb-4">
+                  We also keep our own simple count. When a page opens, our
+                  server adds one to that page's total for the day and, at the
+                  start of a visit, to the day's totals per country, device type
+                  (phone, tablet or computer) and referring website. It sets no
+                  cookies, stores nothing in your browser, and saves no IP
+                  address or anything else that could identify you.
+                </p>
               </section>
 
               <section className="mb-8">

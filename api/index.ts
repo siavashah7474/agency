@@ -162,7 +162,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use("/api", (req, res, next) => {
   const authed = req.path.startsWith("/admin/") || req.path.startsWith("/office/");
   // Blog view pings have their own, looser limit, so reading posts never blocks the forms.
-  if (req.method === "POST" && !authed && req.path !== "/blog-view" && rateLimited(clientIp(req))) {
+  if (req.method === "POST" && !authed && req.path !== "/blog-view" && req.path !== "/page-view" && rateLimited(clientIp(req))) {
     return res.status(429).json({ message: "Too many requests. Please try again in a few minutes." });
   }
   next();
@@ -497,6 +497,19 @@ async function searchConsole(posts: Record<string, PostStats>) {
 // read by hand from the Vercel, Google Analytics and Search Console dashboards on 14 Dec 2026,
 // and the admin page marks it "Snapshot". Aggregates only: no visitor-level data.
 type Dashboard = {
+  /** Our own counter: every public page, live. */
+  own: {
+    live: boolean;
+    since: string | null;
+    views: number;
+    visits: number;
+    today: number;
+    daily: { day: string; views: number; visits: number }[];
+    pages: { path: string; views: number }[];
+    referrers: { name: string; visits: number }[];
+    countries: { name: string; visits: number }[];
+    devices: { name: string; visits: number }[];
+  };
   vercel: {
     live: boolean;
     range: string;
@@ -595,7 +608,7 @@ const SNAPSHOT = {
         { query: "i need examples", clicks: 1, impressions: 1, position: 2.0 },
       ],
     },
-  } as Omit<Dashboard, "snapshotAt">,
+  } as Omit<Dashboard, "snapshotAt" | "own">,
   // Per-post numbers for the table, used while the live source is off.
   vercelBlog: {
     "best-digital-marketing-strategies-medical-tourism": 2, "google-ads-medical-tourism-2025": 2,
@@ -715,16 +728,21 @@ async function buildDashboard(on: { vercel: boolean; google: boolean }, errors: 
   const live = <T,>(enabled: boolean, f: () => Promise<T>, fallback: T) =>
     enabled
       ? f().catch((e: Error) => {
-          if (!errors.includes(e.message)) errors.push(e.message);
+          if (!/^Vercel doesn't recognise/.test(e.message) && !errors.includes(e.message)) errors.push(e.message);
           return fallback;
         })
       : Promise.resolve(fallback);
-  const [vercel, ga, gsc] = await Promise.all([
+  const noOwn: Dashboard["own"] = { live: false, since: null, views: 0, visits: 0, today: 0, daily: [], pages: [], referrers: [], countries: [], devices: [] };
+  const [own, vercel, ga, gsc] = await Promise.all([
+    ownDashboard().catch((e: Error) => {
+      errors.push(`Webimot page counter: ${e.message}`);
+      return noOwn;
+    }),
     live(on.vercel, vercelDashboard, snap.vercel),
     live(on.google && !!process.env.GA4_PROPERTY_ID, gaDashboard, snap.ga),
     live(on.google && !!process.env.GSC_SITE_URL, gscDashboard, snap.gsc),
   ]);
-  return { vercel, ga, gsc, snapshotAt: SNAPSHOT.at };
+  return { own, vercel, ga, gsc, snapshotAt: SNAPSHOT.at };
 }
 
 // ── Our own view counter ──────────────────────────────────────────────────────
@@ -738,12 +756,14 @@ const VIEW_WINDOW_MS = 15 * 60 * 1000;
 const VIEW_MAX_PER_WINDOW = 60;
 const viewHits = new Map<string, number[]>();
 
-function viewLimited(ip: string): boolean {
+const pageHits = new Map<string, number[]>();
+
+function viewLimited(ip: string, hits = viewHits): boolean {
   const now = Date.now();
-  const recent = (viewHits.get(ip) ?? []).filter((t) => now - t < VIEW_WINDOW_MS);
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < VIEW_WINDOW_MS);
   recent.push(now);
-  viewHits.set(ip, recent);
-  if (viewHits.size > 5000) viewHits.clear();
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
   return recent.length > VIEW_MAX_PER_WINDOW;
 }
 
@@ -782,13 +802,18 @@ async function ownViews(posts: Record<string, PostStats>): Promise<string | fals
   return since;
 }
 
-async function blogStats(fresh = false): Promise<StatsResult> {
-  if (!fresh && statsCache && Date.now() - statsCache.at < STATS_TTL_MS) return statsCache.value;
+async function blogStats(maxAgeMs = STATS_TTL_MS): Promise<StatsResult> {
+  if (statsCache && Date.now() - statsCache.at < maxAgeMs) return statsCache.value;
   const posts: Record<string, PostStats> = {};
   const errors: string[] = [];
+  // A Vercel token that Vercel doesn't know is simply "not connected": since 15 Dec 2026 the
+  // page counter covers traffic, so it isn't reported as a failure (it stays in the log).
+  const note = (message: string) => {
+    if (!/^Vercel doesn't recognise/.test(message) && !errors.includes(message)) errors.push(message);
+  };
   const run = <T,>(f: (p: Record<string, PostStats>) => Promise<T>) =>
     f(posts).catch((e: Error) => {
-      errors.push(e.message);
+      note(e.message);
       return false as const;
     });
   const [vercel, ga4, sc, ownSince] = await Promise.all([
@@ -823,6 +848,132 @@ async function blogStats(fresh = false): Promise<StatsResult> {
   if (errors.length === 0) statsCache = { at: Date.now(), value };
   return value;
 }
+
+// ── Our own page counter (every public page) ──────────────────────────────────
+// POST /api/page-view, sent by each public page when it opens. It only adds 1 to counts:
+//   page_views  one row per page path per day;
+//   page_dims   one row per day per kind + name, for visits and, per visit, the referring
+//               site, the country (from Vercel's x-vercel-ip-country header) and the device type.
+// No IP address, cookie, user agent or any other visitor data is stored, so nothing in these
+// tables can be tied to a person. Bots and link previews are skipped, one address counts at
+// most 60 views per 15 minutes, and a day holds at most MAX_NAMES_PER_DAY different names per
+// table, so made-up paths can't fill the database.
+const PAGE_DDL = [
+  `create table if not exists public.page_views (
+    path text not null, day date not null default current_date,
+    views integer not null default 0, primary key (path, day))`,
+  `create table if not exists public.page_dims (
+    day date not null default current_date, kind text not null, name text not null,
+    n integer not null default 0, primary key (day, kind, name))`,
+  "alter table public.page_views enable row level security",
+  "alter table public.page_dims enable row level security",
+];
+const PATH_RE = /^\/[A-Za-z0-9\-_/]{0,119}$/;
+const HOST_RE = /^[a-z0-9](?:[a-z0-9.-]{0,78}[a-z0-9])?$/;
+const MAX_NAMES_PER_DAY = 400;
+
+function cleanPath(v: unknown): string | null {
+  if (typeof v !== "string") return null;
+  const path = v.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+  if (!PATH_RE.test(path) || /^\/(admin|api)(\/|$)/.test(path)) return null;
+  return path;
+}
+
+function refName(v: unknown): string {
+  if (typeof v !== "string" || !v) return "Direct";
+  const host = v.toLowerCase().replace(/^(www|m|l|lm|mobile)\./, "");
+  if (!HOST_RE.test(host) || host === "webimot.com" || host.endsWith(".vercel.app") || host === "localhost") return "Direct";
+  return host;
+}
+
+function deviceName(ua: string): string {
+  if (/ipad|tablet|(android(?!.*mobile))/i.test(ua)) return "Tablet";
+  if (/mobi|iphone|ipod|android/i.test(ua)) return "Mobile";
+  return "Desktop";
+}
+
+async function countPage(path: string, visit: { ref: string; country: string; device: string } | null) {
+  const run = async (sql: postgres.Sql) => {
+    // A new name is only accepted while the day is under its limit; known names always count.
+    await sql`insert into public.page_views (path, day, views)
+        select ${path}::text, current_date, 1
+        where exists (select 1 from public.page_views where path = ${path}::text and day = current_date)
+           or (select count(*) from public.page_views where day = current_date) < ${MAX_NAMES_PER_DAY}::int
+        on conflict (path, day) do update set views = public.page_views.views + 1`;
+    if (!visit) return;
+    const dims: [string, string][] = [["visit", "all"], ["ref", visit.ref], ["country", visit.country], ["device", visit.device]];
+    for (const [kind, name] of dims) {
+      await sql`insert into public.page_dims (day, kind, name, n)
+          select current_date, ${kind}::text, ${name}::text, 1
+          where exists (select 1 from public.page_dims where day = current_date and kind = ${kind}::text and name = ${name}::text)
+             or (select count(*) from public.page_dims where day = current_date) < ${MAX_NAMES_PER_DAY}::int
+          on conflict (day, kind, name) do update set n = public.page_dims.n + 1`;
+    }
+  };
+  await withDb(async (sql) => {
+    try {
+      await run(sql);
+    } catch (err) {
+      if ((err as { code?: string }).code !== "42P01") throw err; // 42P01: the tables aren't there yet
+      for (const ddl of PAGE_DDL) await sql.unsafe(ddl);
+      await run(sql);
+    }
+  });
+}
+
+async function ownDashboard(): Promise<Dashboard["own"]> {
+  const empty: Dashboard["own"] = { live: true, since: null, views: 0, visits: 0, today: 0, daily: [], pages: [], referrers: [], countries: [], devices: [] };
+  if (!dbUrl) return { ...empty, live: false };
+  return withDb(async (sql) => {
+    try {
+      const daily = await sql`
+        select d.day::text as day, coalesce(v.views, 0)::int as views, coalesce(s.n, 0)::int as visits
+        from (select generate_series(greatest(current_date - 29, (select min(day) from public.page_views)), current_date, interval '1 day')::date as day) d
+        left join (select day, sum(views) as views from public.page_views group by day) v on v.day = d.day
+        left join (select day, sum(n) as n from public.page_dims where kind = 'visit' group by day) s on s.day = d.day
+        order by d.day`;
+      const pages = await sql`select path, sum(views)::int as views from public.page_views
+        where day > current_date - 30 group by path order by views desc, path limit 8`;
+      const dims = await sql`select kind, name, sum(n)::int as n from public.page_dims
+        where day > current_date - 30 and kind <> 'visit' group by kind, name order by n desc, name`;
+      const of = (kind: string, limit: number) => dims.filter((r) => r.kind === kind).slice(0, limit).map((r) => ({ name: String(r.name), visits: Number(r.n) }));
+      const rows = daily.map((r) => ({ day: String(r.day), views: Number(r.views), visits: Number(r.visits) }));
+      if (!rows.some((r) => r.views > 0)) return empty; // the tables exist but nothing was counted in 30 days
+      return {
+        live: true,
+        since: rows[0]?.day ?? null,
+        views: rows.reduce((s, r) => s + r.views, 0),
+        visits: rows.reduce((s, r) => s + r.visits, 0),
+        today: rows[rows.length - 1]?.views ?? 0,
+        daily: rows,
+        pages: pages.map((r) => ({ path: String(r.path), views: Number(r.views) })),
+        referrers: of("ref", 8),
+        countries: of("country", 8),
+        devices: of("device", 3),
+      };
+    } catch (err) {
+      if ((err as { code?: string }).code === "42P01") return empty; // nothing counted yet
+      throw err;
+    }
+  });
+}
+
+// A public page was opened. Always answers 204, like /api/blog-view.
+app.post("/api/page-view", async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  const path = cleanPath(req.body?.path);
+  const ua = String(req.headers["user-agent"] || "");
+  if (dbUrl && path && !BOT_UA.test(ua) && !viewLimited(clientIp(req), pageHits)) {
+    const country = String(req.headers["x-vercel-ip-country"] || "").toUpperCase();
+    const visit = req.body?.visit === true ? { ref: refName(req.body?.ref), country: /^[A-Z]{2}$/.test(country) ? country : "Unknown", device: deviceName(ua) } : null;
+    try {
+      await countPage(path, visit);
+    } catch (err) {
+      console.error("page-view error:", err);
+    }
+  }
+  res.status(204).end();
+});
 
 // A blog post page was opened. Always answers 204: the page sends it with keepalive and never
 // waits on it. The count is written before answering, because Vercel stops the function after.
@@ -992,8 +1143,9 @@ app.post("/api/admin/setup-db", async (req, res) => {
 app.get("/api/blog-stats", async (req, res) => {
   if (!(await requireAdmin(req, res))) return;
   try {
-    // The admin page's refresh button asks for new numbers; otherwise they are kept for an hour.
-    res.json(await blogStats(req.query.fresh === "1"));
+    // The admin page shows the live counter, so its numbers are at most a minute old, and the
+    // refresh button asks for new ones. The public view labels keep theirs for an hour.
+    res.json(await blogStats(req.query.fresh === "1" ? 0 : 60_000));
   } catch (err) {
     console.error("blog-stats error:", err);
     res.status(500).json({ message: "Could not load blog analytics." });

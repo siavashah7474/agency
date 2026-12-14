@@ -45,3 +45,27 @@ To refresh the snapshot before the live sources work: read the same numbers agai
 - **Read-only:** everything is read-only. Numbers are cached for 1 hour.
 - **Before data arrives:** labels stay hidden, and the admin page shows "—" with each source marked "not connected".
 - **Using the numbers:** the Blog & SEO agent and Jack can use the admin numbers to choose topics and which posts to promote.
+
+## Site-wide page counter (since 15 Dec 2026)
+
+Sia chose to count traffic without Vercel's token. Every public page now reports a view to our
+own API, and the "Live traffic" section of `/admin/blog-analytics` reads from it.
+
+- **Browser:** `client/src/components/PageViewCounter.tsx` posts `{path}` to `/api/page-view` on
+  every page open (first load and in-app navigation). The first page of a visit also sends
+  `visit: true` and the referring site's host name. A visit starts when someone arrives from
+  outside webimot.com; a reload, the back button or an internal link continues the same visit.
+  Nothing is stored in the browser. Admin pages, pre-rendering, and browsers signed in to the
+  admin area send nothing.
+- **Server:** `/api/page-view` in `api/index.ts` adds 1 to `public.page_views (path, day)` and,
+  for a visit, to `public.page_dims (day, kind, name)` with kind `visit`, `ref`, `country`
+  (Vercel's `x-vercel-ip-country` header) and `device` (from the user agent). No IP address, user
+  agent or identifier is stored. Bots are skipped, one address counts at most 60 views per
+  15 minutes, and a day holds at most 400 different names per table. The tables are created on
+  the first view and have row level security on with no policies, like `blog_views`.
+- **What it can't tell you:** unique visitors (it counts visits, not people), time on page, or
+  anything about one visitor. A language switch on the same page is not a new view.
+- The privacy policy (section 5) describes the counter. Keep the two in step.
+- The Vercel token is optional now. If a valid `VERCEL_ANALYTICS_TOKEN` is ever saved, the Vercel
+  panels under "Earlier numbers" turn live by themselves.
+
