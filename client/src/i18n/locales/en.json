@@ -14,7 +14,20 @@
     "systems": "Systems",
     "clinics": "Clinics",
     "smallBusiness": "Small Business",
-    "bookDemo": "Free AI audit"
+    "bookDemo": "Free AI audit",
+    "groupWho": "Who we help",
+    "groupAgents": "AI agents",
+    "groupAds": "Ads",
+    "whatsappAi": "WhatsApp AI",
+    "metaAds": "Meta Ads",
+    "googleAds": "Google Ads",
+    "ourWork": "Our work",
+    "descClinics": "Appointment requests answered day or night",
+    "descSmallBusiness": "Calls and messages answered, follow-up sent",
+    "descReputationAi": "A drafted reply for every review",
+    "descWhatsappAi": "An AI assistant on your WhatsApp Business number",
+    "descMetaAds": "Facebook and Instagram ads",
+    "descGoogleAds": "Google search ads"
   },
   "footer": {
     "tagline": "AI automation for small and local businesses",
@@ -30,7 +43,6 @@
     "termsOfService": "Terms of Service",
     "rights": "All rights reserved.",
     "systems": "Systems",
-    "allSystems": "All systems",
     "products": "Products",
     "whoWeHelp": "Who we help"
   },

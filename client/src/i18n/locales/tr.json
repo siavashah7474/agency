@@ -14,7 +14,20 @@
     "systems": "Sistemler",
     "clinics": "Klinikler",
     "smallBusiness": "Küçük İşletmeler",
-    "bookDemo": "Ücretsiz AI analizi"
+    "bookDemo": "Ücretsiz AI analizi",
+    "groupWho": "Kimlere hizmet veriyoruz",
+    "groupAgents": "Yapay zekâ asistanları",
+    "groupAds": "Reklamlar",
+    "whatsappAi": "WhatsApp AI",
+    "metaAds": "Meta Ads",
+    "googleAds": "Google Ads",
+    "ourWork": "Projelerimiz",
+    "descClinics": "Randevu talepleri gece gündüz yanıtlanır",
+    "descSmallBusiness": "Aramalar ve mesajlar yanıtlanır, takip yapılır",
+    "descReputationAi": "Her yoruma hazır bir yanıt taslağı",
+    "descWhatsappAi": "WhatsApp Business numaranızda bir yapay zekâ asistanı",
+    "descMetaAds": "Facebook ve Instagram reklamları",
+    "descGoogleAds": "Google arama reklamları"
   },
   "footer": {
     "tagline": "Küçük ve yerel işletmeler için yapay zekâ otomasyonu",
@@ -30,7 +43,6 @@
     "termsOfService": "Kullanım Koşulları",
     "rights": "Tüm hakları saklıdır.",
     "systems": "Sistemler",
-    "allSystems": "Tüm sistemler",
     "products": "Ürünler",
     "whoWeHelp": "Kimlere yardım ediyoruz"
   },

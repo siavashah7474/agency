@@ -14,7 +14,20 @@
     "systems": "الأنظمة",
     "clinics": "العيادات",
     "smallBusiness": "الشركات الصغيرة",
-    "bookDemo": "تدقيق مجاني"
+    "bookDemo": "تدقيق مجاني",
+    "groupWho": "لمن نعمل",
+    "groupAgents": "مساعدو الذكاء الاصطناعي",
+    "groupAds": "الإعلانات",
+    "whatsappAi": "WhatsApp AI",
+    "metaAds": "Meta Ads",
+    "googleAds": "Google Ads",
+    "ourWork": "أعمالنا",
+    "descClinics": "الرد على طلبات المواعيد ليلًا ونهارًا",
+    "descSmallBusiness": "الرد على المكالمات والرسائل مع المتابعة",
+    "descReputationAi": "مسودة رد جاهزة لكل مراجعة",
+    "descWhatsappAi": "مساعد ذكاء اصطناعي على رقم واتساب للأعمال",
+    "descMetaAds": "إعلانات فيسبوك وإنستغرام",
+    "descGoogleAds": "إعلانات بحث Google"
   },
   "footer": {
     "tagline": "أتمتة بالذكاء الاصطناعي للشركات الصغيرة والمحلية",
@@ -30,7 +43,6 @@
     "termsOfService": "شروط الخدمة",
     "rights": "جميع الحقوق محفوظة.",
     "systems": "الأنظمة",
-    "allSystems": "جميع الأنظمة",
     "products": "المنتجات",
     "whoWeHelp": "من نخدم"
   },

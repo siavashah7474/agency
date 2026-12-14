@@ -14,7 +14,20 @@
     "systems": "Sistemas",
     "clinics": "Clínicas",
     "smallBusiness": "Pequeñas empresas",
-    "bookDemo": "Auditoría gratis"
+    "bookDemo": "Auditoría gratis",
+    "groupWho": "A quién ayudamos",
+    "groupAgents": "Asistentes de IA",
+    "groupAds": "Anuncios",
+    "whatsappAi": "WhatsApp AI",
+    "metaAds": "Meta Ads",
+    "googleAds": "Google Ads",
+    "ourWork": "Nuestro trabajo",
+    "descClinics": "Solicitudes de cita respondidas día y noche",
+    "descSmallBusiness": "Llamadas y mensajes respondidos, con seguimiento",
+    "descReputationAi": "Un borrador de respuesta para cada reseña",
+    "descWhatsappAi": "Un asistente de IA en su número de WhatsApp Business",
+    "descMetaAds": "Anuncios en Facebook e Instagram",
+    "descGoogleAds": "Anuncios en la búsqueda de Google"
   },
   "footer": {
     "tagline": "Automatización con IA para pequeñas empresas y negocios locales",
@@ -30,7 +43,6 @@
     "termsOfService": "Términos de Servicio",
     "rights": "Todos los derechos reservados.",
     "systems": "Sistemas",
-    "allSystems": "Todos los sistemas",
     "products": "Productos",
     "whoWeHelp": "A quién ayudamos"
   },

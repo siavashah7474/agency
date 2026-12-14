@@ -14,7 +14,20 @@
     "systems": "Systemen",
     "clinics": "Klinieken",
     "smallBusiness": "Kleine bedrijven",
-    "bookDemo": "Gratis AI-audit"
+    "bookDemo": "Gratis AI-audit",
+    "groupWho": "Voor wie",
+    "groupAgents": "AI-assistenten",
+    "groupAds": "Advertenties",
+    "whatsappAi": "WhatsApp AI",
+    "metaAds": "Meta Ads",
+    "googleAds": "Google Ads",
+    "ourWork": "Ons werk",
+    "descClinics": "Afspraakverzoeken dag en nacht beantwoord",
+    "descSmallBusiness": "Telefoontjes en berichten beantwoord, opvolging verstuurd",
+    "descReputationAi": "Een antwoordvoorstel voor elke review",
+    "descWhatsappAi": "Een AI-assistent op uw WhatsApp Business-nummer",
+    "descMetaAds": "Advertenties op Facebook en Instagram",
+    "descGoogleAds": "Zoekadvertenties in Google"
   },
   "footer": {
     "tagline": "AI-automatisering voor kleine en lokale bedrijven",
@@ -30,7 +43,6 @@
     "termsOfService": "Servicevoorwaarden",
     "rights": "Alle rechten voorbehouden.",
     "systems": "Systemen",
-    "allSystems": "Alle systemen",
     "products": "Producten",
     "whoWeHelp": "Voor wie"
   },
