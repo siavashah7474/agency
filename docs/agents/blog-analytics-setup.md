@@ -36,6 +36,11 @@ The admin area uses Supabase login, as explained in `client/src/admin/AdminGate.
 
 The admin area is not on webimot.com yet: it lives on the `ai-office` branch.
 
+## Dashboard (since 15 Dec 2026)
+Above the post table, `/admin/blog-analytics` shows page views, visitors, Google search impressions and clicks, impressions per day, most viewed pages, how visitors arrive, top Google searches and visitor countries. Each panel turns live by itself once its source is connected. Until then it shows a snapshot read by hand from the Vercel, Google Analytics and Search Console dashboards on 14 Dec 2026 (`SNAPSHOT` in `api/index.ts`), marked "Snapshot 14 Dec". The same snapshot fills the per-post columns of a source that is off.
+
+To refresh the snapshot before the live sources work: read the same numbers again (Vercel via `vercel api /v1/query/web-analytics/visits/aggregate`, Google in the browser), update `SNAPSHOT` and its `at` date, and release.
+
 ## Notes
 - **Read-only:** everything is read-only. Numbers are cached for 1 hour.
 - **Before data arrives:** labels stay hidden, and the admin page shows "—" with each source marked "not connected".

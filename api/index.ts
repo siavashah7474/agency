@@ -300,6 +300,9 @@ type PostStats = {
 type StatsResult = {
   posts: Record<string, PostStats>;
   sources: { vercel: boolean; ga4: boolean; searchConsole: boolean; own: boolean };
+  /** Sources whose per-post numbers come from the 14 Dec snapshot because the live one is off. */
+  snapshot: { vercel: boolean; ga4: boolean; searchConsole: boolean; at: string };
+  dashboard: Dashboard;
   /** First day our own counter has a count for (YYYY-MM-DD). */
   ownSince?: string;
   errors: string[];
@@ -336,6 +339,20 @@ function pickCount(row: Record<string, unknown>): number {
   return 0;
 }
 
+// One Web Analytics query. A 403 means Vercel refused the saved token itself (wrong account or
+// scope): the request is right, since the same query works with the CLI login.
+async function vercelQuery(token: string, params: URLSearchParams): Promise<Record<string, unknown>[]> {
+  if (process.env.VERCEL_TEAM_ID) params.set("teamId", process.env.VERCEL_TEAM_ID);
+  else params.set("slug", VERCEL_TEAM_SLUG);
+  const r = await fetch(`https://api.vercel.com/v1/query/web-analytics/visits/aggregate?${params}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (r.status === 403) throw new Error("Vercel Analytics refused the saved token (HTTP 403)");
+  if (!r.ok) throw new Error(`Vercel Analytics: HTTP ${r.status}`);
+  const body = (await r.json()) as { data?: Record<string, unknown>[] };
+  return body.data || [];
+}
+
 async function vercelViews(posts: Record<string, PostStats>) {
   const token = process.env.VERCEL_ANALYTICS_TOKEN;
   if (!token) return false;
@@ -348,14 +365,8 @@ async function vercelViews(posts: Record<string, PostStats>) {
     limit: "100",
   });
   params.append("by", "requestPath");
-  if (process.env.VERCEL_TEAM_ID) params.set("teamId", process.env.VERCEL_TEAM_ID);
-  else params.set("slug", VERCEL_TEAM_SLUG);
-  const r = await fetch(`https://api.vercel.com/v1/query/web-analytics/visits/aggregate?${params}`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  if (!r.ok) throw new Error(`Vercel Analytics: HTTP ${r.status}`);
-  const body = (await r.json()) as { data?: Record<string, unknown>[] };
-  for (const row of body.data || []) {
+  const rows = await vercelQuery(token, params);
+  for (const row of rows) {
     const slug = blogSlug(String(row.requestPath || ""));
     if (slug) addTo(posts, slug, "vercelViews", pickCount(row));
   }
@@ -449,6 +460,227 @@ async function searchConsole(posts: Record<string, PostStats>) {
   return true;
 }
 
+// ── Dashboard: site-wide numbers for the charts on /admin/blog-analytics ─────────
+// Each section is live once its source is connected. Until then it shows the snapshot below,
+// read by hand from the Vercel, Google Analytics and Search Console dashboards on 14 Dec 2026,
+// and the admin page marks it "Snapshot". Aggregates only: no visitor-level data.
+type Dashboard = {
+  vercel: {
+    live: boolean;
+    range: string;
+    daily: { day: string; visitors: number; pageviews: number }[];
+    countries: { name: string; visitors: number }[];
+    devices: { name: string; visitors: number }[];
+  };
+  ga: {
+    live: boolean;
+    range: string;
+    views: number;
+    users: number;
+    pages: { path: string; views: number; users: number }[];
+    channels: { name: string; sessions: number }[];
+  };
+  gsc: {
+    live: boolean;
+    range: string;
+    clicks: number;
+    impressions: number;
+    ctr: number;
+    position: number;
+    daily: { day: string; clicks: number; impressions: number }[];
+    queries: { query: string; clicks: number; impressions: number; position: number }[];
+  };
+  snapshotAt: string;
+};
+
+const GSC_DAILY_SNAPSHOT: [string, number, number][] = [
+  ["2026-11-25", 0, 1], ["2026-11-26", 0, 0], ["2026-11-27", 0, 14], ["2026-11-28", 0, 44],
+  ["2026-11-29", 0, 52], ["2026-11-30", 0, 84], ["2026-12-01", 0, 51], ["2026-12-02", 0, 31],
+  ["2026-12-03", 0, 21], ["2026-12-04", 0, 21], ["2026-12-05", 0, 12], ["2026-12-06", 0, 5],
+  ["2026-12-07", 0, 9], ["2026-12-08", 0, 5], ["2026-12-09", 1, 9], ["2026-12-10", 1, 9],
+  ["2026-12-11", 0, 11], ["2026-12-12", 0, 22],
+];
+
+const SNAPSHOT = {
+  at: "2026-12-14T21:30:00Z",
+  dashboard: {
+    vercel: {
+      live: false,
+      range: "13–14 Dec 2026 (Vercel Analytics started on 13 Dec)",
+      daily: [
+        { day: "2026-12-13", visitors: 9, pageviews: 48 },
+        { day: "2026-12-14", visitors: 24, pageviews: 57 },
+      ],
+      countries: [
+        { name: "US", visitors: 10 }, { name: "NL", visitors: 9 }, { name: "SG", visitors: 6 },
+        { name: "GB", visitors: 2 }, { name: "CN", visitors: 1 }, { name: "FR", visitors: 1 },
+        { name: "HK", visitors: 1 }, { name: "SE", visitors: 1 },
+      ],
+      devices: [{ name: "Desktop", visitors: 28 }, { name: "Mobile", visitors: 5 }],
+    },
+    ga: {
+      live: false,
+      range: "16 Nov – 13 Dec 2026",
+      views: 368,
+      users: 31,
+      pages: [
+        { path: "/", views: 127, users: 23 }, { path: "/systems", views: 37, users: 9 },
+        { path: "/clinics", views: 26, users: 5 }, { path: "/products/whatsapp-ai", views: 26, users: 7 },
+        { path: "/contact", views: 17, users: 8 }, { path: "/case-studies", views: 16, users: 4 },
+        { path: "/services/meta-ads", views: 16, users: 4 }, { path: "/small-business", views: 13, users: 6 },
+      ],
+      channels: [
+        { name: "Direct", sessions: 50 }, { name: "Organic Social", sessions: 10 },
+        { name: "Organic Search", sessions: 4 }, { name: "Unassigned", sessions: 2 },
+      ],
+    },
+    gsc: {
+      live: false,
+      range: "25 Nov – 12 Dec 2026",
+      clicks: 2,
+      impressions: 401,
+      ctr: 0.005,
+      position: 42.2,
+      daily: GSC_DAILY_SNAPSHOT.map(([day, clicks, impressions]) => ({ day, clicks, impressions })),
+      queries: [
+        { query: "seo for clinics", clicks: 0, impressions: 36, position: 66.6 },
+        { query: "clinic seo", clicks: 0, impressions: 25, position: 71.0 },
+        { query: "seo for medical clinics", clicks: 0, impressions: 24, position: 77.4 },
+        { query: "medical clinic seo", clicks: 0, impressions: 16, position: 68.7 },
+        { query: "internal workflows", clicks: 0, impressions: 12, position: 39.4 },
+        { query: "healthcare social media experts", clicks: 0, impressions: 10, position: 10.3 },
+        { query: "seo medical clinic", clicks: 0, impressions: 7, position: 77.0 },
+        { query: "healthcare social media strategy", clicks: 0, impressions: 6, position: 22.5 },
+        { query: "i need examples", clicks: 1, impressions: 1, position: 2.0 },
+      ],
+    },
+  } as Omit<Dashboard, "snapshotAt">,
+  // Per-post numbers for the table, used while the live source is off.
+  vercelBlog: {
+    "best-digital-marketing-strategies-medical-tourism": 2, "google-ads-medical-tourism-2025": 2,
+    "social-media-strategy-healthcare-providers": 2, "ai-agents-vs-chatbots-2026-business-guide": 1,
+    "missed-call-text-back-local-business": 1, "workflow-automation-business-growth-bottleneck-method": 1,
+  } as Record<string, number>,
+  gaBlog: {
+    "missed-call-text-back-local-business": 4, "why-clinics-lose-international-leads": 3,
+    "whatsapp-automation-medical-tourism": 2, "ai-assistant-medical-tourism-patient-journey": 1,
+    "ai-assistant-plastic-surgery-turkey-guide": 1, "ai-automation-medical-tourism-clinics": 1,
+    "best-medical-tourism-destinations-turkey-thailand-dubai": 1, "qualify-international-patients-automatically": 1,
+    "replace-manual-followup-ai-medical-clinic": 1, "thailand-medical-tourism-clinics-guide-2026": 1,
+    "turkey-medical-tourism-guide-2026": 1,
+  } as Record<string, number>,
+  // Search Console's top 10 pages (56 pages had impressions); the other posts show "—".
+  gscBlog: {
+    "ai-automation-medical-tourism-clinics": [1, 9, 50.8], "seo-for-clinics-complete-guide": [0, 169, 65.3],
+    "ai-internal-workflow-automation-guide-2025": [0, 32, 28.8], "social-media-strategy-healthcare-providers": [0, 26, 25.9],
+    "reduce-patient-no-shows-clinics-ai-whatsapp-2026": [0, 16, 23.2], "best-digital-marketing-strategies-medical-tourism": [0, 16, 31.9],
+    "whatsapp-automation-medical-tourism": [0, 7, 21.9], "medical-tourism-patient-journey-automation-7-stages": [0, 6, 7.8],
+  } as Record<string, [number, number, number]>,
+};
+
+const isoDay = (d: number) => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
+const nice = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+async function vercelDashboard(): Promise<Dashboard["vercel"]> {
+  const token = process.env.VERCEL_ANALYTICS_TOKEN as string;
+  const now = Date.now();
+  const q = (by: string, limit: number) => {
+    const p = new URLSearchParams({ projectId: VERCEL_PROJECT_ID, since: new Date(now - 30 * 864e5).toISOString(), until: new Date(now).toISOString(), limit: String(limit) });
+    p.append("by", by);
+    return vercelQuery(token, p);
+  };
+  const [days, countries, devices] = await Promise.all([q("day", 40), q("country", 8), q("deviceType", 5)]);
+  const n = (v: unknown) => Number(v) || 0;
+  return {
+    live: true,
+    range: "Last 30 days",
+    daily: days.map((r) => ({ day: String(r.timestamp || "").slice(0, 10), visitors: n(r.visitors), pageviews: n(r.pageviews) })),
+    countries: countries.filter((r) => r.country).map((r) => ({ name: String(r.country), visitors: n(r.visitors) })),
+    devices: devices.map((r) => ({ name: String(r.deviceType || "other").replace(/^./, (c) => c.toUpperCase()), visitors: n(r.visitors) })),
+  };
+}
+
+async function gaReport(body: object) {
+  const token = await googleAccessToken();
+  const r = await fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${encodeURIComponent(process.env.GA4_PROPERTY_ID || "")}:runReport`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ dateRanges: [{ startDate: "28daysAgo", endDate: "yesterday" }], ...body }),
+  });
+  if (!r.ok) throw new Error(`Google Analytics: HTTP ${r.status}`);
+  const res = (await r.json()) as { rows?: { dimensionValues?: { value: string }[]; metricValues: { value: string }[] }[] };
+  return (res.rows || []).map((row) => ({ dims: (row.dimensionValues || []).map((d) => d.value), vals: row.metricValues.map((m) => Number(m.value) || 0) }));
+}
+
+async function gaDashboard(): Promise<Dashboard["ga"]> {
+  const [totals, pages, channels] = await Promise.all([
+    gaReport({ metrics: [{ name: "screenPageViews" }, { name: "totalUsers" }] }),
+    gaReport({ dimensions: [{ name: "pagePath" }], metrics: [{ name: "screenPageViews" }, { name: "totalUsers" }], orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }], limit: 8 }),
+    gaReport({ dimensions: [{ name: "sessionDefaultChannelGroup" }], metrics: [{ name: "sessions" }], orderBys: [{ metric: { metricName: "sessions" }, desc: true }], limit: 6 }),
+  ]);
+  return {
+    live: true,
+    range: "Last 28 days",
+    views: totals[0]?.vals[0] ?? 0,
+    users: totals[0]?.vals[1] ?? 0,
+    pages: pages.map((p) => ({ path: p.dims[0], views: p.vals[0], users: p.vals[1] })),
+    channels: channels.map((c) => ({ name: c.dims[0], sessions: c.vals[0] })),
+  };
+}
+
+async function gscQuery(body: object) {
+  const token = await googleAccessToken();
+  const site = process.env.GSC_SITE_URL || "";
+  const r = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ startDate: isoDay(90), endDate: isoDay(0), ...body }),
+  });
+  if (!r.ok) throw new Error(`Search Console: HTTP ${r.status}`);
+  const res = (await r.json()) as { rows?: { keys?: string[]; clicks: number; impressions: number; ctr: number; position: number }[] };
+  return res.rows || [];
+}
+
+async function gscDashboard(): Promise<Dashboard["gsc"]> {
+  const [totals, daily, queries] = await Promise.all([
+    gscQuery({}),
+    gscQuery({ dimensions: ["date"], rowLimit: 100 }),
+    gscQuery({ dimensions: ["query"], rowLimit: 100 }),
+  ]);
+  const t = totals[0];
+  return {
+    live: true,
+    range: `${nice(isoDay(90))} – ${nice(isoDay(0))}`,
+    clicks: t?.clicks ?? 0,
+    impressions: t?.impressions ?? 0,
+    ctr: t?.ctr ?? 0,
+    position: Math.round((t?.position ?? 0) * 10) / 10,
+    daily: daily.map((d) => ({ day: d.keys?.[0] || "", clicks: d.clicks, impressions: d.impressions })).sort((a, b) => a.day.localeCompare(b.day)),
+    queries: queries
+      .map((q) => ({ query: q.keys?.[0] || "", clicks: q.clicks, impressions: q.impressions, position: Math.round(q.position * 10) / 10 }))
+      .sort((a, b) => b.impressions - a.impressions || b.clicks - a.clicks)
+      .slice(0, 10),
+  };
+}
+
+// Live sections where a source is connected and answers, the snapshot for the rest.
+async function buildDashboard(on: { vercel: boolean; google: boolean }, errors: string[]): Promise<Dashboard> {
+  const snap = SNAPSHOT.dashboard;
+  const live = <T,>(enabled: boolean, f: () => Promise<T>, fallback: T) =>
+    enabled
+      ? f().catch((e: Error) => {
+          if (!errors.includes(e.message)) errors.push(e.message);
+          return fallback;
+        })
+      : Promise.resolve(fallback);
+  const [vercel, ga, gsc] = await Promise.all([
+    live(on.vercel, vercelDashboard, snap.vercel),
+    live(on.google && !!process.env.GA4_PROPERTY_ID, gaDashboard, snap.ga),
+    live(on.google && !!process.env.GSC_SITE_URL, gscDashboard, snap.gsc),
+  ]);
+  return { vercel, ga, gsc, snapshotAt: SNAPSHOT.at };
+}
+
 // ── Our own view counter ──────────────────────────────────────────────────────
 // One row per post per day. Bots, link previews and repeat pings from one address are skipped.
 const BLOG_VIEWS_DDL = `create table if not exists public.blog_views (
@@ -519,8 +751,24 @@ async function blogStats(): Promise<StatsResult> {
     run(searchConsole),
     run((p) => ownViews(p).catch((e: Error) => Promise.reject(new Error(`Webimot counter: ${e.message}`)))),
   ]);
+  // Fill in from the snapshot where a live source is off or didn't answer.
+  const snap = { vercel: vercel === false, ga4: ga4 === false, searchConsole: sc === false, at: SNAPSHOT.at };
+  if (snap.vercel) for (const [slug, n] of Object.entries(SNAPSHOT.vercelBlog)) addTo(posts, slug, "vercelViews", n);
+  if (snap.ga4) for (const [slug, n] of Object.entries(SNAPSHOT.gaBlog)) addTo(posts, slug, "gaViews", n);
+  if (snap.searchConsole)
+    for (const [slug, [clicks, impressions, position]] of Object.entries(SNAPSHOT.gscBlog)) {
+      addTo(posts, slug, "clicks", clicks);
+      addTo(posts, slug, "impressions", impressions);
+      posts[slug].position = position;
+    }
+  const dashboard = await buildDashboard(
+    { vercel: !!process.env.VERCEL_ANALYTICS_TOKEN, google: !!process.env.GOOGLE_SERVICE_ACCOUNT_JSON },
+    errors,
+  );
   const value: StatsResult = {
     posts,
+    snapshot: snap,
+    dashboard,
     sources: { vercel, ga4, searchConsole: sc, own: ownSince !== false },
     ownSince: ownSince || undefined,
     errors,

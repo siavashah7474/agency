@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, Building2, ExternalLink, Loader2, LogOut, RefreshCw } from "lucide-react";
 import { blogPosts } from "@/data/blog";
+import AnalyticsDashboard, { type Dashboard } from "./AnalyticsDashboard";
 
 // Admin → Blog analytics. One row per post: views, Google search impressions, clicks, CTR and
 // average position. Numbers come from /api/blog-stats (server side, admins only), which reads
@@ -11,6 +12,8 @@ type PostStats = { ownViews?: number; vercelViews?: number; gaViews?: number; im
 type Stats = {
   posts: Record<string, PostStats>;
   sources: { vercel: boolean; ga4: boolean; searchConsole: boolean; own?: boolean };
+  snapshot?: { vercel: boolean; ga4: boolean; searchConsole: boolean; at: string };
+  dashboard?: Dashboard;
   ownSince?: string;
   errors: string[];
   updatedAt: string;
@@ -79,6 +82,8 @@ export default function BlogAnalyticsPage({ account }: { account?: Account }) {
   }, [rows]);
 
   const sources = stats?.sources;
+  const snap = stats?.snapshot;
+  const snapDay = snap ? new Date(snap.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
   const Th = ({ k, label, hint }: { k: SortKey; label: string; hint: string }) => (
     <th scope="col" aria-sort={sort.key === k ? (sort.desc ? "descending" : "ascending") : "none"} className="whitespace-nowrap px-3 py-2.5 text-right font-medium">
       <button type="button" title={hint} onClick={() => setSort((s) => ({ key: k, desc: s.key === k ? !s.desc : true }))} className="inline-flex items-center gap-1 rounded hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b76f6]">
@@ -94,7 +99,7 @@ export default function BlogAnalyticsPage({ account }: { account?: Account }) {
         <div className="flex items-center gap-3">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#3b76f6] font-['Poppins'] text-lg font-bold text-white" aria-hidden>W</span>
           <div>
-            <h1 className="text-base font-semibold leading-tight">Blog analytics</h1>
+            <h1 className="text-base font-semibold leading-tight">Website & blog analytics</h1>
             <p className="text-xs text-slate-500">Webimot admin</p>
           </div>
         </div>
@@ -117,13 +122,13 @@ export default function BlogAnalyticsPage({ account }: { account?: Account }) {
         <ul className="mb-4 flex flex-wrap gap-2 text-xs" aria-label="Data sources">
           {[
             { on: sources?.own, name: "Webimot counter", detail: `counting since ${stats?.ownSince ? new Date(`${stats.ownSince}T12:00:00`).toLocaleDateString("en-GB", { dateStyle: "medium" }) : "today"}` },
-            { on: sources?.vercel, name: "Vercel views", detail: "last 30 days" },
-            { on: sources?.ga4, name: "Google Analytics views", detail: "since 2024" },
-            { on: sources?.searchConsole, name: "Search Console", detail: "last 28 days" },
+            { on: sources?.vercel, snap: snap?.vercel, name: "Vercel views", detail: "last 30 days" },
+            { on: sources?.ga4, snap: snap?.ga4, name: "Google Analytics views", detail: "since 2024" },
+            { on: sources?.searchConsole, snap: snap?.searchConsole, name: "Search Console", detail: "last 28 days" },
           ].map((s) => (
-            <li key={s.name} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium ${s.on ? "bg-emerald-50 text-emerald-800" : "bg-slate-200/70 text-slate-600"}`}>
-              <span className={`h-1.5 w-1.5 rounded-full ${s.on ? "bg-emerald-500" : "bg-slate-400"}`} aria-hidden />
-              {s.name}: {s.on ? s.detail : "not connected"}
+            <li key={s.name} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium ${s.on ? "bg-emerald-50 text-emerald-800" : s.snap ? "bg-amber-50 text-amber-800" : "bg-slate-200/70 text-slate-600"}`}>
+              <span className={`h-1.5 w-1.5 rounded-full ${s.on ? "bg-emerald-500" : s.snap ? "bg-amber-500" : "bg-slate-400"}`} aria-hidden />
+              {s.name}: {s.on ? s.detail : s.snap ? `snapshot ${snapDay}` : "not connected"}
             </li>
           ))}
           {stats && <li className="ml-auto self-center text-slate-500">Updated {new Date(stats.updatedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</li>}
@@ -135,10 +140,14 @@ export default function BlogAnalyticsPage({ account }: { account?: Account }) {
           </p>
         )}
         {stats?.errors.length ? (
-          <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
-            A source didn't answer: {stats.errors.join("; ")}.
+          <p role="status" className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            A source didn't answer: {stats.errors.join("; ")}. Its numbers below come from the snapshot.
           </p>
         ) : null}
+
+        {stats?.dashboard && <AnalyticsDashboard data={stats.dashboard} />}
+
+        <h2 className="mb-2 text-sm font-semibold text-slate-900">Blog posts</h2>
 
         <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
           <table className="w-full text-sm">
