@@ -252,7 +252,7 @@ export function buildRoom(room: RoomBox, ctx: RoomContext): { back: ReactNode; i
   }
 
   // ── reception ──
-  if (dept.kind === "reception") {
+  if (dept.kind === "reception" || dept.kind === "ceo") {
     add("rdesk", x0 + 2.5 + y0 + 2.9, (
       <g>
         <IsoBox x={x0 + 1.1} y={y0 + 2.5} w={2.8} d={0.8} h={0.75} colors={[p.wallTop, shade(dept.color, 0.55), shade(dept.color, 0.35)]} />
@@ -439,7 +439,7 @@ function wallDecor(room: RoomBox, p: Palette, working: boolean): ReactNode {
       </g>
     ));
   }
-  if (dept.kind === "reception") {
+  if (dept.kind === "reception" || dept.kind === "ceo") {
     back("logo", (
       <g>
         <rect x={2.6} y={0.2} width={0.6} height={0.6} rx={0.12} fill="#3b76f6" />

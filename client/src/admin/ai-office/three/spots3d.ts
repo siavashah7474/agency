@@ -59,7 +59,7 @@ export function spot3(agentDeptId: string, loc: AgentLocation, layout: FloorLayo
       return { room: r, point: p, inside: [p], facing: Math.atan2(table.x - p.x, table.y - p.y), pose: "sit" };
     }
     case "entrance": {
-      const r = layout.rooms.find((x) => x.dept.kind === "reception") ?? home;
+      const r = layout.rooms.find((x) => x.dept.kind === "reception" || x.dept.kind === "ceo") ?? home;
       const p = { x: r.x0 + 2.5, y: r.y0 + 4.5 };
       return { room: r, point: p, inside: [p], facing: 0, pose: "stand" };
     }

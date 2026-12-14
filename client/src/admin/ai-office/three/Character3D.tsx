@@ -56,14 +56,15 @@ export function Character3D({ avatar, shirt, status, paused, pose, reduced }: Pr
       skin: new THREE.MeshStandardMaterial({ color: skin, roughness: 0.6 }),
       hair: new THREE.MeshStandardMaterial({ color: hair, roughness: 0.55 }),
       shirt: new THREE.MeshStandardMaterial({ color: top, roughness: 0.85 }),
-      pants: new THREE.MeshStandardMaterial({ color: "#334155", roughness: 0.8 }),
+      pants: new THREE.MeshStandardMaterial({ color: avatar.suit && !off ? top : "#334155", roughness: 0.8 }),
+      tie: new THREE.MeshStandardMaterial({ color: "#0b0c0f", roughness: 0.45 }),
       shoes: new THREE.MeshStandardMaterial({ color: "#111827", roughness: 0.5 }),
       eye: new THREE.MeshStandardMaterial({ color: "#1f2937", roughness: 0.3 }),
       white: new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.8 }),
       mouth: new THREE.MeshStandardMaterial({ color: "#9f1239", roughness: 0.5 }),
       cheek: new THREE.MeshStandardMaterial({ color: "#fb7185", transparent: true, opacity: off ? 0 : 0.35 }),
     }),
-    [skin, hair, top, off],
+    [skin, hair, top, off, avatar.suit],
   );
 
   const hips = useRef<THREE.Group>(null);
@@ -153,6 +154,20 @@ export function Character3D({ avatar, shirt, status, paused, pose, reduced }: Pr
           <mesh position={[0, 0.26, 0]} scale={[1.08, 1, 0.78]} material={mats.shirt} castShadow>
             <capsuleGeometry args={[0.2, 0.32, 8, 18]} />
           </mesh>
+          {avatar.suit && (
+            <group>
+              {/* white shirt front in the open jacket, and a black tie */}
+              <mesh position={[0, 0.4, 0.152]} rotation={[-0.12, 0, 0]} material={mats.white}>
+                <planeGeometry args={[0.13, 0.2]} />
+              </mesh>
+              <mesh position={[0, 0.39, 0.158]} rotation={[-0.12, 0, 0]} material={mats.tie}>
+                <boxGeometry args={[0.04, 0.2, 0.01]} />
+              </mesh>
+              <mesh position={[0, 0.475, 0.155]} rotation={[-0.12, 0, Math.PI / 4]} material={mats.tie}>
+                <boxGeometry args={[0.035, 0.035, 0.014]} />
+              </mesh>
+            </group>
+          )}
           <mesh position={[0, 0.49, 0.03]} rotation={[Math.PI / 2, 0, 0]} material={mats.white}>
             <torusGeometry args={[0.075, 0.022, 8, 18]} />
           </mesh>
@@ -180,6 +195,17 @@ export function Character3D({ avatar, shirt, status, paused, pose, reduced }: Pr
                 <sphereGeometry args={[0.03, 10, 8]} />
               </mesh>
             ))}
+            {avatar.beard && (
+              <group>
+                {/* short beard: along the jaw and a little fuller on the chin */}
+                <mesh position={[0, 0.075, 0.02]} rotation={[Math.PI / 2 - 0.35, 0, 0]} material={mats.hair}>
+                  <torusGeometry args={[0.15, 0.022, 6, 22, Math.PI]} />
+                </mesh>
+                <mesh position={[0, 0.03, 0.15]} scale={[1.3, 0.75, 0.7]} material={mats.hair}>
+                  <sphereGeometry args={[0.045, 12, 8]} />
+                </mesh>
+              </group>
+            )}
             <mesh position={[0, 0.1, 0.178]} rotation={[0.2, 0, Math.PI]} material={mats.mouth}>
               <torusGeometry args={[0.04, 0.009, 6, 14, Math.PI]} />
             </mesh>
@@ -231,6 +257,12 @@ function Hair({ style, mat }: { style: AvatarSpec["hairStyle"]; mat: THREE.Mater
       {style === "long" && (
         <mesh position={[0, 0.07, -0.12]} material={mat} castShadow>
           <capsuleGeometry args={[0.15, 0.16, 8, 14]} />
+        </mesh>
+      )}
+      {style === "quiff" && (
+        // swept up and back at the front
+        <mesh position={[0.01, 0.37, 0.07]} rotation={[-0.5, 0, 0.1]} scale={[1.25, 0.6, 1]} material={mat} castShadow>
+          <sphereGeometry args={[0.1, 14, 10]} />
         </mesh>
       )}
       {style === "bun" && (

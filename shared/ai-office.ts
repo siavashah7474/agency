@@ -42,8 +42,8 @@ export type PropId =
 export interface Department {
   id: string;
   name: string;
-  /** "desk" holds one agent; "meeting" | "coffee" | "reception" are shared spaces. */
-  kind: "desk" | "meeting" | "coffee" | "reception";
+  /** "desk" holds one agent; "meeting" | "coffee" | "reception" are shared spaces; "ceo" is Sia's own office. */
+  kind: "desk" | "meeting" | "coffee" | "reception" | "ceo";
   /** Accent colour for the sign, floor tint and the agent's shirt (hex). */
   color: string;
   props: PropId[];
@@ -59,8 +59,12 @@ export interface Department {
 export interface AvatarSpec {
   skin: string;
   hair: string;
-  hairStyle: "short" | "long" | "bun" | "curly" | "bald";
+  hairStyle: "short" | "long" | "bun" | "curly" | "bald" | "quiff";
   shirt?: string; // defaults to the department colour
+  /** A dark suit: white shirt front, black tie and matching trousers (the shirt colour is the jacket). */
+  suit?: boolean;
+  /** A short beard along the jaw, in the hair colour. */
+  beard?: boolean;
 }
 
 export interface Agent {

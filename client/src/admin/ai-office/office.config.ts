@@ -23,17 +23,20 @@ export const DEMO_HIRE_ALL = true;
 // R&D (research), Blog & SEO in one room (2 posts a week), leads & traffic, your own social
 // media agent, marketing team, a daily IT & security check and website & app development.
 export const DEPARTMENTS: Department[] = [
+  // Five rooms a row. Row 1: four desk rooms and Social Media; row 2: the CEO office, the
+  // meeting room and the coffee room; row 3: Marketing & Design, IT and Web & App Dev.
   { id: "research", name: "R&D", kind: "desk", color: "#f59e0b", props: ["stickyNotes", "bookshelf", "plant"] },
   { id: "blog", name: "Blog & SEO", kind: "desk", color: "#8b5cf6", props: ["drafts", "magnifier", "bookshelf"] },
   { id: "leads", name: "Leads & Traffic", kind: "desk", color: "#10b981", props: ["chartScreen", "dealBoard", "headset"] },
-  { id: "reception", name: "Reception & Inbox", kind: "reception", color: "#64748b", props: ["receptionDesk", "inboxTray", "plant"] },
   // Sia's own assistant gets a private office (the sample of the warmer room style).
   { id: "assistant", name: "Personal Assistant", kind: "desk", color: "#0f766e", props: ["plant"], style: "warm" },
   { id: "social", name: "Social Media", kind: "desk", color: "#ec4899", props: ["postPreviews", "contentCalendar", "phoneStand", "ringLight"] },
+  // Sia's own office (double width), in place of the old Reception & Inbox room (2026-12-14).
+  { id: "ceo", name: "CEO Office", kind: "ceo", color: "#a17a2f", props: ["plant"], span: 2 },
   { id: "meeting", name: "Meeting Room", kind: "meeting", color: "#3b76f6", props: ["meetingTable"], span: 2 },
+  { id: "coffee", name: "Coffee & Break", kind: "coffee", color: "#a16207", props: ["coffeeBar", "sofa", "plant"] },
   // A wide room: the marketing lead, a designer and a UX/UI designer work side by side.
   { id: "marketing", name: "Marketing & Design", kind: "desk", color: "#f97316", props: ["whiteboard", "stickyNotes", "plant"], span: 2 },
-  { id: "coffee", name: "Coffee & Break", kind: "coffee", color: "#a16207", props: ["coffeeBar", "sofa", "plant"] },
   { id: "it", name: "IT & Security", kind: "desk", color: "#0ea5e9", props: ["serverRack", "shield", "multiMonitor"] },
   { id: "dev", name: "Web & App Dev", kind: "desk", color: "#6366f1", props: ["multiMonitor", "whiteboard", "plant"] },
 ];

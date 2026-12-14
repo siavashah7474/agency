@@ -1,10 +1,12 @@
 import { Html, RoundedBox } from "@react-three/drei";
 import { memo, useEffect, useMemo } from "react";
+import type { AvatarSpec } from "@shared/ai-office";
 import * as THREE from "three";
 import type { PropId } from "@shared/ai-office";
 import { coffeeSeats, meetingTable, meetingSeats, type RoomBox } from "../layout";
 import { deskSlots } from "./spots3d";
 import { carpetTexture, plasterTexture, sunStripesTexture, woodTexture } from "./textures";
+import { Character3D } from "./Character3D";
 import { Label3D } from "./Label3D";
 import { light, tint, useMats } from "./materials";
 import {
@@ -66,20 +68,22 @@ export const Room3D = memo(function Room3D({ room, night, desks, dim, live, comi
   const { dept, w, d } = room;
   const has = (p: PropId) => dept.props.includes(p);
   const kind = dept.kind;
-  const window = kind === "desk" || kind === "coffee";
+  const window = kind === "desk" || kind === "coffee" || kind === "ceo";
   const warm = dept.style === "warm";
+  const ceo = kind === "ceo";
   // Every room: muted, painted wall panels in a soft version of the department colour,
   // a warm oak floor and dark wood skirting. The private office keeps its sage walls and carpet.
-  const wallHex = warm ? (night ? "#55655a" : "#a9b79f") : mute(dept.color, night);
+  // The CEO office has deep navy walls and a dark walnut floor.
+  const wallHex = warm ? (night ? "#55655a" : "#a9b79f") : ceo ? (night ? "#2c3650" : "#56658a") : mute(dept.color, night);
   // Painted plaster walls in every room; a carpet in the private office, oak planks elsewhere.
   const surf = useMemo(
     () => ({
       wall: new THREE.MeshStandardMaterial({ map: plasterTexture(wallHex), roughness: 0.92 }),
       floor: warm
         ? new THREE.MeshStandardMaterial({ map: carpetTexture(night ? "#3d4150" : "#8a847e", [4, 4]), roughness: 1 })
-        : new THREE.MeshStandardMaterial({ map: woodTexture(night ? "#5a4636" : "#c9a37c", 5, [w / 2.5, d / 2.5]), roughness: 0.6 }),
+        : new THREE.MeshStandardMaterial({ map: woodTexture(ceo ? (night ? "#3b2a1e" : "#6e4a30") : night ? "#5a4636" : "#c9a37c", 5, [w / 2.5, d / 2.5]), roughness: ceo ? 0.45 : 0.6 }),
     }),
-    [warm, wallHex, night, w, d],
+    [warm, ceo, wallHex, night, w, d],
   );
   useEffect(() => () => {
     surf.wall.dispose();
@@ -136,6 +140,7 @@ export const Room3D = memo(function Room3D({ room, night, desks, dim, live, comi
       {kind === "meeting" && <MeetingRoom room={room} />}
       {kind === "coffee" && <CoffeeRoom room={room} night={night} />}
       {kind === "reception" && <ReceptionRoom room={room} night={night} />}
+      {kind === "ceo" && <CeoOffice room={room} night={night} />}
 
       {/* the sign stands on top of the back wall */}
       <Label3D text={dept.name} bg={dept.color} position={[0.25, WALL_H + 0.29, -0.04]} anchor="left" />
@@ -377,6 +382,164 @@ function ReceptionRoom({ room, night }: { room: RoomBox; night: boolean }) {
       <Plant position={[0.5, 0, 0.5]} />
       <Plant position={[4.5, 0, 0.5]} scale={0.85} />
       <Sofa position={[0.55, 0, 3.4]} rotation={Math.PI / 2} color={room.dept.color} />
+    </group>
+  );
+}
+
+// ── the CEO office: Sia's own room ─────────────────────────────────────────────
+
+/** Sia as drawn in the office: dark suit, white shirt, black tie, short beard, swept-up brown hair. */
+const SIA: AvatarSpec = { skin: "#f1c9a5", hair: "#5b3a24", hairStyle: "quiff", shirt: "#26272d", suit: true, beard: true };
+
+function CeoOffice({ room, night }: { room: RoomBox; night: boolean }) {
+  const reduced = useMemo(() => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches, []);
+  const mats = useMemo(() => {
+    const std = (p: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial(p);
+    return {
+      walnut: std({ map: woodTexture(night ? "#3a2618" : "#4f3220", 21), roughness: 0.4 }),
+      leather: std({ color: "#1c1917", roughness: 0.4, metalness: 0.05 }),
+      brass: std({ color: "#c9a253", roughness: 0.3, metalness: 0.85 }),
+      glass: std({ color: "#e2e8f0", roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.35 }),
+      laptop: std({ color: "#c7cbd1", roughness: 0.25, metalness: 0.75 }),
+      white: std({ color: "#f3f4f6", roughness: 0.4 }),
+      screen: std({ color: "#0f172a", emissive: "#60a5fa", emissiveIntensity: night ? 0.9 : 0.4 }),
+      shade: std({ color: "#f5deb3", emissive: "#ffb347", emissiveIntensity: night ? 2 : 0.5, roughness: 0.6, side: THREE.DoubleSide }),
+    };
+  }, [night]);
+  useEffect(() => () => Object.values(mats).forEach((m) => m.dispose()), [mats]);
+  const gold = room.dept.color;
+  // the lounge sits in the right half of the double-width room
+  const lx = Math.max(room.w - 3.6, 6.5);
+
+  return (
+    <group>
+      {/* navy rug with a gold border under the desk */}
+      <mesh position={[3.2, 0.033, 1.9]} rotation={[-Math.PI / 2, 0, 0]} material={tint(gold)} receiveShadow>
+        <planeGeometry args={[3.0, 2.5]} />
+      </mesh>
+      <mesh position={[3.2, 0.035, 1.9]} rotation={[-Math.PI / 2, 0, 0]} material={tint(night ? "#1e2a44" : "#24365c")} receiveShadow>
+        <planeGeometry args={[2.85, 2.35]} />
+      </mesh>
+
+      {/* the Webimot name on a walnut panel behind the desk */}
+      <RoundedBox args={[1.5, 0.42, 0.04]} radius={0.01} position={[3.2, 1.62, 0.03]} material={mats.walnut} />
+      <Label3D text="Webimot" bg={night ? "#3a2618" : "#4f3220"} fg="#e7c77a" height={0.3} position={[3.2, 1.62, 0.06]} />
+
+      {/* executive desk: walnut top, two pedestals, brass edge, facing the room */}
+      <group position={[3.2, 0, 1.9]}>
+        <RoundedBox args={[1.9, 0.06, 0.85]} radius={0.015} position={[0, 0.76, 0]} material={mats.walnut} castShadow receiveShadow />
+        {[-0.72, 0.72].map((x) => (
+          <RoundedBox key={x} args={[0.42, 0.73, 0.78]} radius={0.015} position={[x, 0.365, 0]} material={mats.walnut} castShadow receiveShadow />
+        ))}
+        <RoundedBox args={[1.05, 0.5, 0.04]} radius={0.01} position={[0, 0.48, 0.38]} material={mats.walnut} castShadow />
+        <mesh position={[0, 0.735, 0.428]} material={mats.brass}>
+          <boxGeometry args={[1.9, 0.012, 0.01]} />
+        </mesh>
+        {/* iMac facing Sia, with a keyboard and mouse */}
+        <group position={[0.05, 0.79, 0.12]}>
+          <mesh position={[0, 0.005, 0]} material={mats.laptop} castShadow>
+            <boxGeometry args={[0.2, 0.01, 0.16]} />
+          </mesh>
+          <mesh position={[0, 0.12, 0.03]} rotation={[-0.12, 0, 0]} material={mats.laptop} castShadow>
+            <boxGeometry args={[0.15, 0.24, 0.012]} />
+          </mesh>
+          <group position={[0, 0.42, 0]}>
+            <RoundedBox args={[0.78, 0.5, 0.025]} radius={0.012} material={mats.laptop} castShadow />
+            <mesh position={[0, 0.035, -0.0135]} rotation={[0, Math.PI, 0]} material={mats.screen}>
+              <planeGeometry args={[0.72, 0.4]} />
+            </mesh>
+          </group>
+        </group>
+        <mesh position={[0.05, 0.795, -0.2]} material={mats.white} castShadow>
+          <boxGeometry args={[0.42, 0.012, 0.13]} />
+        </mesh>
+        <mesh position={[0.38, 0.8, -0.2]} scale={[1, 0.45, 1.5]} material={mats.white} castShadow>
+          <sphereGeometry args={[0.035, 12, 8]} />
+        </mesh>
+        {/* brass desk lamp */}
+        <group position={[-0.72, 0.79, -0.2]}>
+          <mesh position={[0, 0.01, 0]} material={mats.brass}>
+            <cylinderGeometry args={[0.08, 0.09, 0.02, 18]} />
+          </mesh>
+          <mesh position={[0, 0.2, 0]} material={mats.brass}>
+            <cylinderGeometry args={[0.012, 0.012, 0.38, 8]} />
+          </mesh>
+          <mesh position={[0, 0.4, 0.03]} rotation={[0.3, 0, 0]} material={mats.shade}>
+            <cylinderGeometry args={[0.06, 0.12, 0.14, 18, 1, true]} />
+          </mesh>
+        </group>
+        {/* a coffee cup and a closed notebook */}
+        <mesh position={[0.6, 0.84, 0.05]} material={tint("#ffffff")} castShadow>
+          <cylinderGeometry args={[0.04, 0.035, 0.09, 14]} />
+        </mesh>
+        <mesh position={[-0.35, 0.795, 0.1]} rotation={[0, 0.2, 0]} material={tint("#1f2937")} castShadow>
+          <boxGeometry args={[0.2, 0.02, 0.28]} />
+        </mesh>
+        {/* nameplate on the front edge */}
+        <Label3D text="Sia · CEO" bg="#1c1917" fg="#e7c77a" height={0.09} position={[0, 0.84, 0.3]} rotation={[-0.35, 0, 0]} />
+      </group>
+
+      {/* tall leather chair, with Sia working at the desk */}
+      <group position={[3.25, 0, 1.0]}>
+        <RoundedBox args={[0.62, 0.12, 0.58]} radius={0.04} position={[0, 0.48, 0.05]} material={mats.leather} castShadow />
+        <RoundedBox args={[0.62, 0.95, 0.14]} radius={0.06} position={[0, 0.98, -0.22]} rotation={[-0.1, 0, 0]} material={mats.leather} castShadow />
+        <mesh position={[0, 0.24, 0]} material={mats.brass}>
+          <cylinderGeometry args={[0.035, 0.035, 0.42, 10]} />
+        </mesh>
+        <mesh position={[0, 0.03, 0]} material={mats.brass}>
+          <cylinderGeometry args={[0.3, 0.32, 0.04, 20]} />
+        </mesh>
+        <group position={[0, -0.08, 0.12]}>
+          <Character3D avatar={SIA} shirt={SIA.shirt!} status="working" pose="sit" reduced={reduced} />
+        </group>
+      </group>
+
+      {/* bookshelves on the left wall and a floor lamp in the front corner */}
+      <Bookshelf position={[0.22, 0, 1.2]} color={gold} />
+      <Bookshelf position={[0.22, 0, 2.7]} color={gold} />
+      <FloorLamp position={[0.45, 0, 4.5]} night={night} />
+
+      {/* lounge on the right: leather sofa under a framed print, a glass table, two armchairs */}
+      <group position={[lx, 0, 0]}>
+        <Sofa position={[0, 0, 0.55]} color="#3b2a20" />
+        <group position={[0, 1.35, 0.04]}>
+          <RoundedBox args={[1.3, 0.75, 0.035]} radius={0.008} material={mats.walnut} />
+          <mesh position={[0, 0, 0.02]} material={tint("#f5efe4")}>
+            <planeGeometry args={[1.18, 0.63]} />
+          </mesh>
+          <mesh position={[-0.2, -0.05, 0.022]} material={tint(gold, 0.05)}>
+            <circleGeometry args={[0.2, 28]} />
+          </mesh>
+          <mesh position={[0.22, 0.06, 0.023]} material={tint(night ? "#1e2a44" : "#24365c")}>
+            <planeGeometry args={[0.36, 0.36]} />
+          </mesh>
+        </group>
+        <group position={[0, 0, 1.85]}>
+          <mesh position={[0, 0.38, 0]} material={mats.glass}>
+            <boxGeometry args={[1.0, 0.03, 0.55]} />
+          </mesh>
+          {[[-0.45, -0.24], [0.45, -0.24], [-0.45, 0.24], [0.45, 0.24]].map(([x, z]) => (
+            <mesh key={`${x}${z}`} position={[x, 0.19, z]} material={mats.brass}>
+              <cylinderGeometry args={[0.012, 0.012, 0.38, 6]} />
+            </mesh>
+          ))}
+          <mesh position={[0.2, 0.42, 0]} material={tint("#e7c77a")}>
+            <cylinderGeometry args={[0.07, 0.05, 0.06, 16]} />
+          </mesh>
+        </group>
+        {[-0.85, 0.85].map((x) => (
+          <group key={x} position={[x, 0, 3.1]} rotation={[0, Math.PI + (x < 0 ? -0.35 : 0.35), 0]}>
+            <RoundedBox args={[0.8, 0.4, 0.75]} radius={0.08} position={[0, 0.24, 0]} material={mats.leather} castShadow receiveShadow />
+            <RoundedBox args={[0.8, 0.5, 0.18]} radius={0.08} position={[0, 0.6, -0.3]} material={mats.leather} castShadow />
+            {[-1, 1].map((sd) => (
+              <RoundedBox key={sd} args={[0.16, 0.5, 0.75]} radius={0.07} position={[sd * 0.38, 0.36, 0]} material={mats.leather} castShadow />
+            ))}
+          </group>
+        ))}
+      </group>
+      <FloorLamp position={[lx - 1.6, 0, 0.45]} night={night} />
+      <Plant position={[room.w - 0.5, 0, 4.4]} scale={0.9} />
+      <Plant position={[lx + 1.4, 0, 0.5]} scale={0.8} />
     </group>
   );
 }

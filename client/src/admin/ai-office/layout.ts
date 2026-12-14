@@ -149,7 +149,7 @@ export function spotFor(
       return { room: r, point: p, inside: [p] };
     }
     case "entrance": {
-      const r = layout.rooms.find((x) => x.dept.kind === "reception") ?? home;
+      const r = layout.rooms.find((x) => x.dept.kind === "reception" || x.dept.kind === "ceo") ?? home;
       const p = { x: r.x0 + 2.5, y: r.y0 + 4.6 };
       return { room: r, point: p, inside: [p] };
     }
