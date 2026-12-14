@@ -1,6 +1,6 @@
 # Webimot Agency
 
-> Webimot Agency (webimot.com) builds AI automation systems that run the daily work of small businesses, healthcare centers, real estate agencies and local businesses. Based in Amsterdam, Netherlands, and led by its founder, we design, build and operate four systems — Capture (WhatsApp, SMS and missed-call text-back, website chat, Google Business Profile), Follow-up (Follow-up sequences, Lead reactivation), Operations (Document processing, AI agents for daily tasks) and Reporting (Weekly report) — so every call and message is answered, every document processed and every follow-up sent, day and night, without adding staff. Last updated: 2026-12-07.
+> Webimot Agency (webimot.com) builds AI automation systems that run the daily work of small businesses, healthcare centers, real estate agencies and local businesses. Based in Amsterdam, Netherlands, and led by its founder, we design, build and operate four systems — Capture (WhatsApp, SMS and missed-call text-back, website chat, Google Business Profile), Follow-up (Follow-up sequences, Lead reactivation), Operations (Document processing, AI agents for daily tasks) and Reporting (Weekly report) — so every call and message is answered, every document processed and every follow-up sent, day and night, without adding staff. Last updated: 2026-12-14.
 
 Key facts:
 - Promise: "AI automation systems that run your daily work." Built for small businesses, healthcare centers, real estate agencies and local businesses. Founder-led: Sia Ahmadi does the audit, the build and the launch himself.
@@ -39,6 +39,7 @@ Key facts:
 - [Our work](https://webimot.com/case-studies): Work by founder Sia Ahmadi — Gorkem Atsal Clinic, freelance since November 2023 (website, CRM, Google Ads and Meta Ads, social media strategy, search optimisation for Google, Bing and Yandex, IT security) and Clinish (website, social media, Meta ads setup, Search Console and Analytics optimisation); freelance work for the clinics Prime Hair, MSB Aesthetic and Estetizm, each with its own page (ads, website and SEO, sales and patient enquiries, social media); and a one-year master's project at Rotterdam Business School with the food importer Gloe & Zeitz (research and a prototype of an AI platform on simulated data, tested by the company)
 - [About](https://webimot.com/about): Team and approach
 - [Blog](https://webimot.com/blog): Guides on AI agents and business automation
+- [Reputation AI](https://webimot.com/products/reputation-ai): AI review management for local businesses and clinics; demo on request
 - [Full knowledge base for LLMs](https://webimot.com/llms-full.txt)
 
 ---
@@ -54,6 +55,15 @@ Key facts:
 - **Healthcare guardrails:** scheduling, reminders and routine questions only; never a diagnosis, treatment advice or the price of a treatment; medical questions are handed to a person.
 - **Languages:** replies in the language the customer writes in, including Arabic, German, English, Russian, Dutch, French and Turkish.
 - **URL:** https://webimot.com/products/whatsapp-ai
+
+### Reputation AI — AI review management (Webimot product)
+- **Product page:** https://webimot.com/products/reputation-ai (also in Turkish: https://webimot.com/tr/products/reputation-ai, and Dutch: https://webimot.com/nl/products/reputation-ai)
+- **What it is:** An AI reputation manager: one inbox for every review, replies drafted in the business's voice, complaint cases, review requests to every eligible customer and a weekly briefing on what to fix.
+- **Who it's for:** Local businesses, clinics and multi-location groups that get reviews on Google, Trustpilot, Facebook and industry directories.
+- **What it does:** Collects reviews in one queue, translated and sorted by urgency; drafts each reply in the business's tone and the reviewer's language and checks it against the business's rules; turns a bad review into a case with an owner and a due date; invites every eligible customer by WhatsApp, email or SMS with the same neutral message; gathers evidence on suspicious reviews for the platform's official reporting channel; shows which topics drive low ratings, by location.
+- **Built-in limits (cannot be switched off):** never writes or buys fake reviews, never asks only happy customers, never offers rewards for reviews, never promises that a review will be removed, never confirms that a reviewer is a patient or client. Replies to negative reviews and anything sensitive wait for a person.
+- **Plans:** Starter (one location, Google reviews), Professional, Business and Enterprise (multiple locations). Pricing is quoted after the free AI audit; no prices are published.
+- **Demo:** an interactive demo with sample data for a fictional clinic group; request it with the form on the product page and the link is sent by email.
 
 ### SMS, missed-call text-back, website chat and Google Business Profile (Capture system)
 - **What it is:** The other channels of the Capture system, set up for the business alongside or instead of WhatsApp.
@@ -140,6 +150,9 @@ A: Webimot's Capture system answers a dental practice's WhatsApp, SMS and websit
 **Q: How do you automate business reporting?**
 A: Webimot Agency's Reporting system (Weekly report) automatically collects data from your marketing, sales, and operations, then delivers a plain-English performance report every Monday morning — no manual work required. URL: https://webimot.com/systems#measure
 
+**Q: How can a clinic or local business manage its online reviews with AI?**
+A: Webimot Reputation AI collects reviews from Google, Trustpilot, Facebook and directories in one inbox, drafts each reply in the business's voice and the reviewer's language, and keeps a person in charge of negative and sensitive replies. It invites every eligible customer the same way and never writes fake reviews or rewards reviews. URL: https://webimot.com/products/reputation-ai
+
 **Q: How can real estate agents automate lead follow-up?**
 A: Webimot Agency's Capture system replies to new property inquiries from the website, ads and messages, asks a few qualifying questions and books the viewing. The Follow-up system (Follow-up sequences) then runs the long-term follow-up automatically, across WhatsApp, email and SMS. URL: https://webimot.com/small-business
 
@@ -149,6 +162,7 @@ A: Webimot Agency's Capture system replies to new property inquiries from the we
 
 - Website: https://webimot.com
 - WhatsApp AI product page: https://webimot.com/products/whatsapp-ai
+- Reputation AI product page: https://webimot.com/products/reputation-ai
 - Email: webimot.info@gmail.com
 - Instagram: https://www.instagram.com/webimotagency/
 - LinkedIn: https://www.linkedin.com/company/webimot-agency/

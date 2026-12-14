@@ -2,21 +2,25 @@
   "seoMeta": {
     "products__reputation-ai": {
       "title": "Reputation AI: Yerel İşletmeler için Yapay Zekâ Yorum Yönetimi",
-      "description": "Webimot Reputation AI her yorumu okur, yanıt taslağını hazırlar, sorun olduğunda vaka açar ve gerçek müşterilerinizi yorum yazmaya davet eder. Canlı demoyu deneyin."
+      "description": "Webimot Reputation AI her yorumu okur, yanıt taslağını hazırlar, sorun olduğunda vaka açar ve gerçek müşterilerinizi yorum yazmaya davet eder. Demoyu isteyin."
     }
   },
   "reputationAiPage": {
-    "breadcrumb": { "systems": "Sistemler" },
+    "breadcrumb": {
+      "systems": "Sistemler"
+    },
     "hero": {
       "eyebrow": "Reputation AI · Yorum yönetimi",
       "title": "Yanıtlayan, takip eden ve",
       "titleHighlight": "neyi düzeltmeniz gerektiğini söyleyen bir yapay zekâ itibar yöneticisi",
       "lead": "Webimot Reputation AI her yorumu okur, yanıtın taslağını hazırlar, bir sorun olduğunda vaka açar ve gerçek müşterilerinizi görüşlerini paylaşmaya davet eder. Hassas konularda karar her zaman sizdedir.",
-      "note": "Demo örnek verilerle çalışır, tarayıcınızda açılır ve kayıt gerektirmez."
+      "note": "Demo örnek verilerle çalışır, tarayıcınızda açılır ve kayıt gerektirmez.",
+      "noteRequest": "E-posta adresinizi bırakın, demo bağlantısını size gönderelim. Demo örnek verilerle çalışır, tarayıcınızda açılır ve kayıt gerektirmez."
     },
     "cta": {
       "demo": "Canlı demoyu açın",
-      "audit": "Ücretsiz AI analizinizi alın"
+      "audit": "Ücretsiz AI analizinizi alın",
+      "request": "Demoyu isteyin"
     },
     "video": {
       "label": "Webimot Reputation AI tanıtım videosu",
@@ -26,12 +30,30 @@
       "eyebrow": "Ne yapar",
       "title": "Bir itibar yöneticisinin altı işi, her gün yapılıyor",
       "items": [
-        { "title": "Tüm yorumlar için tek gelen kutusu", "text": "Google, Trustpilot, Facebook ve sektör rehberleri tek bir sırada; çevrilmiş ve aciliyete göre sıralanmış." },
-        { "title": "Sizin üslubunuzla yazılan yanıtlar", "text": "Yapay zekâ taslağı yazar, her yanıtı kurallarınıza göre kontrol eder ve hassas her konuda onayınızı bekler." },
-        { "title": "Daha fazla gerçek yorum", "text": "Uygun her müşteriyi WhatsApp, e-posta veya SMS ile davet edin. Herkese aynı tarafsız mesaj." },
-        { "title": "Şikâyetler sadece yanıtlanmaz, çözülür", "text": "Kötü bir yorumu sorumlusu, bitiş tarihi ve çözüm adımları olan bir vakaya dönüştürün." },
-        { "title": "Şüpheli yorumlar için kanıt", "text": "Uyarı işaretlerini fark edin, kanıt toplayın ve platformun resmi kanalı için bir bildirim hazırlayın." },
-        { "title": "Neyi düzelteceğinizi bilin", "text": "Düşük puanlara hangi konuların yol açtığını şube bazında görün ve sade dilde haftalık bir özet alın." }
+        {
+          "title": "Tüm yorumlar için tek gelen kutusu",
+          "text": "Google, Trustpilot, Facebook ve sektör rehberleri tek bir sırada; çevrilmiş ve aciliyete göre sıralanmış."
+        },
+        {
+          "title": "Sizin üslubunuzla yazılan yanıtlar",
+          "text": "Yapay zekâ taslağı yazar, her yanıtı kurallarınıza göre kontrol eder ve hassas her konuda onayınızı bekler."
+        },
+        {
+          "title": "Daha fazla gerçek yorum",
+          "text": "Uygun her müşteriyi WhatsApp, e-posta veya SMS ile davet edin. Herkese aynı tarafsız mesaj."
+        },
+        {
+          "title": "Şikâyetler sadece yanıtlanmaz, çözülür",
+          "text": "Kötü bir yorumu sorumlusu, bitiş tarihi ve çözüm adımları olan bir vakaya dönüştürün."
+        },
+        {
+          "title": "Şüpheli yorumlar için kanıt",
+          "text": "Uyarı işaretlerini fark edin, kanıt toplayın ve platformun resmi kanalı için bir bildirim hazırlayın."
+        },
+        {
+          "title": "Neyi düzelteceğinizi bilin",
+          "text": "Düşük puanlara hangi konuların yol açtığını şube bazında görün ve sade dilde haftalık bir özet alın."
+        }
       ]
     },
     "screens": {
@@ -39,15 +61,41 @@
       "title": "Canlı demonun istediğiniz ekranını açın",
       "lead": "Her bağlantı demonun o bölümünü yeni bir sekmede, kurgusal bir klinik grubunun örnek verileriyle açar. Komuta Merkezi ve Yorum Gelen Kutusu Türkçedir; diğer ekranlar şimdilik İngilizcedir.",
       "items": [
-        { "title": "Komuta Merkezi", "text": "İtibar puanı, günün özeti ve öncelik sırası." },
-        { "title": "Yorum Gelen Kutusu", "text": "Tüm yorumlar tek yerde; yapay zekâ yanıt stüdyosu ve kural kontrolleriyle." },
-        { "title": "Müşteri Geri Kazanımı", "text": "Memnun olmayan müşteriler için sorumlusu ve bitiş tarihi olan vakalar." },
-        { "title": "Yorum Kampanyaları", "text": "Uygun her müşteriye aynı şekilde gönderilen yorum davetleri." },
-        { "title": "İtibar Savunması", "text": "Şüpheli yorumlar, uyarı işaretleri ve kanıt dosyaları." },
-        { "title": "Yapay Zekâ Otopilot", "text": "Yapay zekânın ne kadarını kendi başına yapacağını seçin ve yaptığı her şeyi görün." },
-        { "title": "Raporlar", "text": "Sade dilde haftalık ve aylık raporlar." },
-        { "title": "Müşteri Deneyimi", "text": "Müşterilerin yorumlarında konu konu neden bahsettiği." }
-      ]
+        {
+          "title": "Komuta Merkezi",
+          "text": "İtibar puanı, günün özeti ve öncelik sırası."
+        },
+        {
+          "title": "Yorum Gelen Kutusu",
+          "text": "Tüm yorumlar tek yerde; yapay zekâ yanıt stüdyosu ve kural kontrolleriyle."
+        },
+        {
+          "title": "Müşteri Geri Kazanımı",
+          "text": "Memnun olmayan müşteriler için sorumlusu ve bitiş tarihi olan vakalar."
+        },
+        {
+          "title": "Yorum Kampanyaları",
+          "text": "Uygun her müşteriye aynı şekilde gönderilen yorum davetleri."
+        },
+        {
+          "title": "İtibar Savunması",
+          "text": "Şüpheli yorumlar, uyarı işaretleri ve kanıt dosyaları."
+        },
+        {
+          "title": "Yapay Zekâ Otopilot",
+          "text": "Yapay zekânın ne kadarını kendi başına yapacağını seçin ve yaptığı her şeyi görün."
+        },
+        {
+          "title": "Raporlar",
+          "text": "Sade dilde haftalık ve aylık raporlar."
+        },
+        {
+          "title": "Müşteri Deneyimi",
+          "text": "Müşterilerin yorumlarında konu konu neden bahsettiği."
+        }
+      ],
+      "titleInside": "Demoda neler göreceksiniz",
+      "leadInside": "Kurgusal bir klinik grubunun örnek verileriyle dolu sekiz ekran. Komuta Merkezi ve Yorum Gelen Kutusu Türkçedir; diğer ekranlar şimdilik İngilizcedir."
     },
     "audit": {
       "title": "Kendi Google profilinizi kontrol edin",
@@ -80,15 +128,105 @@
       "title": "Tek şubeyle başlayın, çok şubeye doğru büyüyün",
       "lead": "Fiyat, ücretsiz yapay zekâ analizinden sonra teklif olarak verilir; yalnızca ihtiyacınız olan için ödersiniz.",
       "items": [
-        { "tagline": "Tek şube, Google yorumları, yapay zekâ yanıtları.", "includes": ["Tek işletme şubesi", "Google yorum yönetimi", "Birleşik gelen kutusu", "Yapay zekâ yanıt taslakları", "Temel yorum kampanyaları", "Temel analizler"] },
-        { "tagline": "Desteklenen tüm platformlar, savunma ve geri kazanım.", "includes": ["Birden fazla yorum platformu", "WhatsApp otomasyonu", "Gelişmiş yorum kampanyaları", "İtibar savunması", "Şikâyet yönetimi", "Genişletilmiş yapay zekâ kullanımı"] },
-        { "tagline": "Eksiksiz yapay zekâ itibar yöneticisi.", "includes": ["Gelişmiş yapay zekâ itibar yöneticisi", "Rakip analizi", "CRM entegrasyonları", "İş akışı otomasyonu", "Gelişmiş raporlama", "Erken uyarı sistemi"] },
-        { "tagline": "Çok şubeli yönetim ve özel entegrasyonlar.", "includes": ["Birden fazla şube", "Gelişmiş yetkiler", "Özel entegrasyonlar", "Kurumsal raporlama", "Özel destek", "Özel kullanım limitleri"] }
+        {
+          "tagline": "Tek şube, Google yorumları, yapay zekâ yanıtları.",
+          "includes": [
+            "Tek işletme şubesi",
+            "Google yorum yönetimi",
+            "Birleşik gelen kutusu",
+            "Yapay zekâ yanıt taslakları",
+            "Temel yorum kampanyaları",
+            "Temel analizler"
+          ]
+        },
+        {
+          "tagline": "Desteklenen tüm platformlar, savunma ve geri kazanım.",
+          "includes": [
+            "Birden fazla yorum platformu",
+            "WhatsApp otomasyonu",
+            "Gelişmiş yorum kampanyaları",
+            "İtibar savunması",
+            "Şikâyet yönetimi",
+            "Genişletilmiş yapay zekâ kullanımı"
+          ]
+        },
+        {
+          "tagline": "Eksiksiz yapay zekâ itibar yöneticisi.",
+          "includes": [
+            "Gelişmiş yapay zekâ itibar yöneticisi",
+            "Rakip analizi",
+            "CRM entegrasyonları",
+            "İş akışı otomasyonu",
+            "Gelişmiş raporlama",
+            "Erken uyarı sistemi"
+          ]
+        },
+        {
+          "tagline": "Çok şubeli yönetim ve özel entegrasyonlar.",
+          "includes": [
+            "Birden fazla şube",
+            "Gelişmiş yetkiler",
+            "Özel entegrasyonlar",
+            "Kurumsal raporlama",
+            "Özel destek",
+            "Özel kullanım limitleri"
+          ]
+        }
       ]
     },
     "closing": {
       "title": "Bir haftalık itibar çalışmasını on dakikada görün",
       "text": "Demoyu açıp rehberli turu takip edin ya da ücretsiz AI analizi için randevu alın; sistemi kendi işletmenize göre kuralım."
+    },
+    "faq": {
+      "eyebrow": "Sorular",
+      "title": "Sık sorulan sorular",
+      "items": [
+        {
+          "q": "Yorumlara yapay zekâ ile yanıt vermek kurallara uygun mu?",
+          "a": "Evet. Google gibi platformlar işletmelerin kendi yorumlarına yanıt vermesine izin verir. Kuralların yasakladığı şey sahte yorumlar, yorum karşılığı ödül ve yalnızca memnun müşterilerden yorum istemektir. Reputation AI yanıt taslaklarını hazırlar; bu kestirmeler üründe engellenmiştir ve kapatılamaz."
+        },
+        {
+          "q": "Yanıtları benim onayım olmadan yayınlar mı?",
+          "a": "Yalnızca siz izin verirseniz. AI Autopilot'ta yapay zekânın kendi başına ne kadar iş yapacağını siz seçersiniz ve yaptığı her şeyi görebilirsiniz. Olumsuz yorumlara ve hassas konulara verilen yanıtlar her zaman bir kişinin onayını bekler."
+        },
+        {
+          "q": "Hangi yorum platformlarını kapsıyor?",
+          "a": "Google, Trustpilot, Facebook ve sektör rehberleri, tek bir gelen kutusunda. Starter planı tek bir lokasyon için Google yorumlarını kapsar; diğer planlar daha fazla platform ve lokasyon ekler."
+        },
+        {
+          "q": "Müşterilerimin dilinde yanıt verebilir mi?",
+          "a": "Evet. Yorumlar gelen kutusunda çevrilir, böylece ekibiniz hepsini okuyabilir; yapay zekâ her yanıtı sizin üslubunuzla ve yorumcunun dilinde hazırlar, ardından kurallarınıza göre kontrol eder."
+        },
+        {
+          "q": "Kötü ya da sahte yorumları kaldırabilir mi?",
+          "a": "Bunu kimse garanti edemez, bu yüzden Reputation AI de vaat etmez. Şüpheli yorumlar için uyarı işaretlerini ve kanıtları toplar ve platformun resmî kanalı için bir rapor hazırlar. Kararı platform verir."
+        },
+        {
+          "q": "Klinikler ve sağlık kuruluşları için uygun mu?",
+          "a": "Evet. Yanıtlar kimsenin hasta ya da müşteri olduğunu doğrulamaz, hassas yanıtlarda karar her zaman bir kişide kalır ve yorum talepleri uygun her hastaya aynı şekilde gönderilir. Demo, kurgusal bir klinik grubunun örnek verileriyle doludur."
+        },
+        {
+          "q": "Demoyu nasıl görebilirim ve ücreti nedir?",
+          "a": "Bu sayfadaki forma bilgilerinizi bırakın, demo bağlantısını size e-postayla gönderelim. Demo örnek verilerle çalışır, tarayıcınızda açılır ve kayıt gerektirmez. Fiyat, ücretsiz AI analizinden sonra belirlenir; yalnızca ihtiyacınız olan için ödersiniz."
+        }
+      ]
+    },
+    "form": {
+      "title": "Demo e-posta kutunuza gelsin",
+      "text": "Nereye göndereceğimizi söyleyin. Rehberli turuyla birlikte tam demonun bağlantısını alırsınız; kendi işletmeniz için kurulumunu görmek istediğinizde ücretsiz AI analizi için randevu alabilirsiniz.",
+      "name": "Adınız",
+      "email": "E-posta adresiniz",
+      "business": "İşletme veya klinik adı",
+      "phone": "Telefon veya WhatsApp",
+      "optional": "(isteğe bağlı)",
+      "submit": "Demoyu bana gönderin",
+      "sending": "Gönderiliyor…",
+      "sentTitle": "Teşekkürler, talebiniz bize ulaştı",
+      "sentText": "Demo bağlantısını size e-postayla göndereceğiz. Bir iş günü içinde gelmezse spam klasörünüze bakın ya da webimot.info@gmail.com adresine yazın.",
+      "error": "Talep gönderilemedi. Lütfen tekrar deneyin ya da webimot.info@gmail.com adresine yazın.",
+      "privacy": "Bilgilerinizi yalnızca demoyu göndermek ve bununla ilgili sizinle iletişime geçmek için kullanırız.",
+      "privacyLink": "Gizlilik politikası"
     }
   }
 }

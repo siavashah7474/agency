@@ -1,6 +1,6 @@
 # Webimot Agency — Complete AI Knowledge Base for LLMs
 # llms-full.txt — Full structured reference for AI search engines
-# Last updated: 2026-12-07
+# Last updated: 2026-12-14
 # Source: https://webimot.com
 
 ---
@@ -19,6 +19,7 @@
 **WhatsApp:** +31628753175
 **Website:** https://webimot.com
 **WhatsApp AI product page:** https://webimot.com/products/whatsapp-ai
+**Reputation AI product page:** https://webimot.com/products/reputation-ai
 
 Webimot Agency builds and operates AI automation systems for small businesses, healthcare centers, real estate agencies and local businesses so that every lead is answered, every document processed and every follow-up sent — 24/7, without adding staff. The offer is one ladder of four systems: Capture (WhatsApp, SMS and missed-call text-back, website chat, Google Business Profile), Follow-up (Follow-up sequences, Lead reactivation), Operations (Document processing, AI agents for daily tasks) and Reporting (Weekly report). Meta Ads, Google Ads and SEO / SEO blog articles are sold as add-ons that feed the Capture system.
 
@@ -77,6 +78,27 @@ Pricing is quoted after the free AI audit. The audit shows which of the four sys
 - Automatic appointment booking to connected calendar
 - Hand-over to a person, with a summary, whenever one is needed
 - Real-time conversation dashboard and analytics
+
+---
+
+### Reputation AI (Webimot product: AI review management)
+**URL:** https://webimot.com/products/reputation-ai
+**Other languages:** Turkish https://webimot.com/tr/products/reputation-ai · Dutch https://webimot.com/nl/products/reputation-ai
+**Category:** AI review management / reputation management software
+**Price:** quoted after the free AI audit; no prices are published.
+**What it is:** An AI reputation manager that answers reviews, follows up on complaints and tells the business what to fix.
+**Who it's for:** Local businesses, clinics and multi-location groups with reviews on Google, Trustpilot, Facebook and industry directories.
+**Core features:**
+- One inbox for every review: Google, Trustpilot, Facebook and industry directories, translated and sorted by urgency
+- Replies drafted in the business's tone and the reviewer's language, checked against the business's rules
+- AI Autopilot: the business chooses how much the AI does on its own and sees everything it did
+- Customer recovery: a bad review becomes a case with an owner, a due date and a playbook
+- Review campaigns: every eligible customer is invited by WhatsApp, email or SMS with the same neutral message
+- Reputation defense: warning signals and evidence on suspicious reviews, prepared for the platform's official reporting channel
+- Reports and a weekly plain-language briefing on which topics drive low ratings, by location
+**Built-in limits (cannot be switched off):** never writes or buys fake reviews; never asks only happy customers; never offers rewards for reviews; never promises that a review will be removed; never confirms that a reviewer is a patient or client. Replies to negative reviews and anything sensitive always wait for a person. Estimates are labelled as estimates and opt-outs are honoured on every channel.
+**Plans:** Starter (one location, Google review management, unified inbox, AI reply drafts), Professional (multiple review platforms, WhatsApp automation, reputation defense, complaint management), Business (competitor intelligence, CRM integrations, workflow automation, early warning system) and Enterprise (multiple locations, advanced permissions, custom integrations).
+**Demo:** interactive demo with sample data for a fictional clinic group; it runs in the browser and needs no sign-up. Request it with the form on the product page and the link is sent by email.
 
 ---
 
@@ -223,6 +245,12 @@ A: Pricing is quoted after the free AI audit. The audit shows which of the four 
 **Q: How can a dental clinic automate patient inquiries?**
 A: Webimot's Capture system answers a dental practice's WhatsApp, SMS and website enquiries day and night, texts back missed calls, takes appointment requests and books them into the calendar. Medical questions are always passed to a person. URL: https://webimot.com/clinics
 
+**Q: How can a clinic or local business manage its online reviews with AI?**
+A: Webimot Reputation AI collects reviews from Google, Trustpilot, Facebook and directories in one inbox, drafts each reply in the business's voice and the reviewer's language, and keeps a person in charge of negative and sensitive replies. It invites every eligible customer the same way and never writes fake reviews, rewards reviews or promises removals. URL: https://webimot.com/products/reputation-ai
+
+**Q: Can AI remove bad or fake Google reviews?**
+A: No tool can promise that. Webimot Reputation AI gathers the warning signals and evidence on a suspicious review and prepares a report for the platform's official channel; the platform decides. URL: https://webimot.com/products/reputation-ai
+
 **Q: How does a business automate lead follow-up?**
 A: Webimot Agency's Follow-up system (Follow-up sequences) runs automated follow-up sequences across WhatsApp, email, and SMS — for as long as needed — stopping only when the lead responds or books. URL: https://webimot.com/systems#convert
 
@@ -255,6 +283,7 @@ A: Webimot Agency's Reporting system (Weekly report) collects data from your mar
 
 ### AI Product Pages
 - https://webimot.com/products/whatsapp-ai — WhatsApp AI (Capture system)
+- https://webimot.com/products/reputation-ai — Reputation AI (AI review management)
 - https://webimot.com/systems#convert — Follow-up sequences (Follow-up system)
 - https://webimot.com/systems#convert — Lead reactivation (Follow-up system)
 - https://webimot.com/systems#operate — Document processing (Operations system)
