@@ -646,9 +646,12 @@ export function createMockSource(): OfficeDataSource {
       const a = state.agents[agentId];
       if (!a) return;
       const mine = { id: uid("chat"), agentId, from: "human" as const, text, at: iso() };
-      set({ chats: { ...state.chats, [agentId]: [...(state.chats[agentId] ?? []), mine] } });
+      set({ chats: { ...state.chats, [agentId]: [...(state.chats[agentId] ?? []), mine] }, chatBusy: [...(state.chatBusy ?? []), agentId] });
       emit();
       later(1100, () => {
+        const busy = [...(state.chatBusy ?? [])];
+        busy.splice(busy.indexOf(agentId), 1);
+        set({ chatBusy: busy });
         const current = a.currentTaskId && state.tasks[a.currentTaskId];
         const reply = current
           ? `Got it. I'm finishing “${short(current.title, 40)}” first, then I'll pick this up.`

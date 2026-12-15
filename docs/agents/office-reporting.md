@@ -74,5 +74,5 @@ Rules: report facts only (what was done, with links). Never put passwords, token
 - **Assign task**: creates a queued task; the agent sees it in its inbox on its next run.
 - **Approve**: only for tasks that wait for approval in the office. Tasks with an approval note (like blog posts) are approved where the note says.
 - **Pause**: the agent sees `"paused": true` in its inbox and skips its run.
-- **Chat**: delivered with the inbox; the agent answers with a `chat` report.
+- **Chat**: the office has a Chat view. Sia's message is normally answered at once by the site (a small Claude model speaking as the agent from the office records), so it is already marked delivered and does not reach the inbox. Work Sia asks for in chat arrives as a normal assigned task (source `chat`). Only when the instant reply is unavailable is the message delivered with the inbox; the agent then answers with a `chat` report.
 - **Demo data** (switch at the top): the old simulation, for showing the office to someone.

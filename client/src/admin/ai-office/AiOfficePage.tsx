@@ -1,5 +1,5 @@
 import { useReducedMotion } from "framer-motion";
-import { Activity, CalendarDays, ClipboardList, FileText, LayoutList, LogOut, Map as MapIcon, Moon, Sun, UserPlus, BarChart3 } from "lucide-react";
+import { Activity, CalendarDays, ClipboardList, FileText, LayoutList, LogOut, Map as MapIcon, MessagesSquare, Moon, Sun, UserPlus, BarChart3 } from "lucide-react";
 import { Suspense, lazy, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ActivityFeed, Approvals } from "./ActivityFeed";
 import AgentList from "./AgentList";
@@ -7,6 +7,7 @@ import WorkerAnalytics from "./WorkerAnalytics";
 import AgentPanel from "./AgentPanel";
 import Reports from "./Reports";
 import CalendarView from "./CalendarView";
+import ChatView from "./ChatView";
 import { createLiveSource } from "./data/liveSource";
 import { createMockSource } from "./data/mockSource";
 import OfficeCanvas from "./OfficeCanvas";
@@ -28,6 +29,16 @@ const hasWebGL = () => {
 // /admin/ai-office: the AI Office. Everything shown comes from an OfficeDataSource: the live
 // one (Supabase, what the agents really reported) when signed in, or the demo simulation.
 
+// Chat: the newest message per agent that Sia has seen, kept in this browser.
+const SEEN_KEY = "ao-chat-seen";
+const readSeen = (): Record<string, string> => {
+  try {
+    return JSON.parse(localStorage.getItem(SEEN_KEY) || "{}") ?? {};
+  } catch {
+    return {};
+  }
+};
+
 const isDaytime = () => {
   const h = new Date().getHours();
   return h >= 7 && h < 20;
@@ -47,9 +58,11 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
   const webgl = useMemo(hasWebGL, []);
   const [night, setNight] = useState(() => !isDaytime());
   // Phones open on Reports: the quickest way to see what the agents did.
-  const [view, setView] = useState<"map" | "list" | "analytics" | "reports" | "calendar">(() => (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? "reports" : "map"));
+  const [view, setView] = useState<"map" | "list" | "analytics" | "reports" | "calendar" | "chat">(() => (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? "reports" : "map"));
   const [filter, setFilter] = useState("all");
   const [selectedId, setSelectedId] = useState<string>();
+  const [chatAgent, setChatAgent] = useState<string>();
+  const [seen, setSeen] = useState(readSeen);
   const [taskOpen, setTaskOpen] = useState(false);
   const [taskAgent, setTaskAgent] = useState<string>();
   const [taskDay, setTaskDay] = useState<string>();
@@ -81,6 +94,27 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
     setTaskDay(day);
     setTaskOpen(true);
   };
+  const openChat = (agentId?: string) => {
+    setChatAgent(agentId);
+    setSelectedId(undefined);
+    setView("chat");
+  };
+  const markSeen = (agentId: string, at: string) =>
+    setSeen((s) => {
+      if ((s[agentId] ?? "") >= at) return s;
+      const next = { ...s, [agentId]: at };
+      try {
+        localStorage.setItem(SEEN_KEY, JSON.stringify(next));
+      } catch {
+        /* private mode: the dots just come back after a reload */
+      }
+      return next;
+    });
+  // Agents with a reply Sia hasn't opened yet (for the dot on the Chat button).
+  const unreadChats = hired.filter((a) => {
+    const m = state.chats[a.id]?.[state.chats[a.id].length - 1];
+    return !!m && m.from === "agent" && m.at > (seen[a.id] ?? "") && !(view === "chat" && chatAgent === a.id);
+  }).length;
   const openHire = (deptId?: string) => {
     setHireDept(deptId);
     setHireOpen(true);
@@ -94,14 +128,14 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
       onPause={(paused) => source.setPaused(selected.id, paused)}
       onAssign={() => openAssign(selected.id)}
       onApprove={(taskId) => source.approve(taskId)}
-      onChat={(text) => source.sendChat(selected.id, text)}
+      onChat={() => openChat(selected.id)}
     />
   );
 
   return (
     <div className={`ao-root flex h-dvh flex-col font-sans ${night ? "dark bg-slate-950 text-slate-100" : "bg-slate-50 text-slate-900"}`}>
       {/* ── top bar ── */}
-      <header className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900 lg:flex-nowrap">
+      <header className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900 min-[1900px]:flex-nowrap">
         <div className="flex items-center gap-3">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#3b76f6] font-['Poppins'] text-lg font-bold text-white" aria-hidden>
             W
@@ -126,7 +160,8 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
           )}
         </div>
 
-        <dl className={`order-3 w-full gap-2 overflow-x-auto lg:order-none lg:flex lg:w-auto lg:flex-1 lg:justify-center ${view === "reports" ? "hidden" : "flex"}`}>
+        {/* The figures get their own row until the screen is wide enough to hold them beside the buttons. */}
+        <dl className={`order-3 w-full gap-2 overflow-x-auto min-[1900px]:order-none min-[1900px]:w-auto min-[1900px]:flex-1 min-[1900px]:justify-center ${view === "reports" || view === "chat" ? "hidden" : "flex"}`}>
           {kpis.map((k) => {
             const n = typeof k.value === "number" ? k.value : 1;
             const tone = k.bad && n > 0 ? "text-red-600 dark:text-red-400" : k.warn && n > 0 ? "text-orange-600 dark:text-orange-400" : "text-slate-900 dark:text-white";
@@ -139,24 +174,28 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
           })}
         </dl>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2">
           <a href="/admin/blog-analytics" className="hidden h-9 items-center gap-1.5 rounded-full border border-slate-300 px-3 text-xs font-semibold text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 sm:inline-flex">
             <BarChart3 className="h-4 w-4" /> Blog analytics
           </a>
-          <div className="flex rounded-full border border-slate-300 p-0.5 dark:border-slate-700" role="group" aria-label="View">
-            <button type="button" aria-pressed={view === "map"} onClick={() => setView("map")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "map" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
+          <div className="flex max-w-full overflow-x-auto rounded-full border border-slate-300 p-0.5 dark:border-slate-700" role="group" aria-label="View">
+            <button type="button" aria-pressed={view === "map"} onClick={() => setView("map")} className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "map" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
               <MapIcon className="h-3.5 w-3.5" /> Office
             </button>
-            <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "list" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
+            <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")} className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "list" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
               <LayoutList className="h-3.5 w-3.5" /> List
             </button>
-            <button type="button" aria-pressed={view === "reports"} onClick={() => setView("reports")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "reports" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
+            <button type="button" aria-pressed={view === "chat"} onClick={() => openChat(chatAgent)} className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "chat" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
+              <MessagesSquare className="h-3.5 w-3.5" /> Chat
+              {unreadChats > 0 && <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-blue-600 ring-2 ring-white dark:ring-slate-900" aria-label={`${unreadChats} new ${unreadChats === 1 ? "reply" : "replies"}`} />}
+            </button>
+            <button type="button" aria-pressed={view === "reports"} onClick={() => setView("reports")} className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "reports" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
               <FileText className="h-3.5 w-3.5" /> Reports
             </button>
-            <button type="button" aria-pressed={view === "calendar"} onClick={() => setView("calendar")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "calendar" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
+            <button type="button" aria-pressed={view === "calendar"} onClick={() => setView("calendar")} className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "calendar" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
               <CalendarDays className="h-3.5 w-3.5" /> Calendar
             </button>
-            <button type="button" aria-pressed={view === "analytics"} onClick={() => setView("analytics")} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "analytics" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
+            <button type="button" aria-pressed={view === "analytics"} onClick={() => setView("analytics")} className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "analytics" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
               <Activity className="h-3.5 w-3.5" /> Analytics
             </button>
           </div>
@@ -225,6 +264,8 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
             <div className="min-h-full bg-[#f7f3ec] dark:bg-[#17151a] lg:h-full lg:overflow-y-auto">
               <Reports state={state} onApprove={(id) => source.approve(id)} onSelect={setSelectedId} />
             </div>
+          ) : view === "chat" ? (
+            <ChatView state={state} filter={filter} agentId={chatAgent} seen={seen} onAgent={setChatAgent} onSeen={markSeen} onSend={(id, text) => source.sendChat(id, text)} onOpenDesk={setSelectedId} />
           ) : view === "calendar" ? (
             <div className="lg:h-full lg:overflow-y-auto">
               <CalendarView state={state} filter={filter} onSelect={setSelectedId} onAddTask={(day) => openAssign(undefined, day)} />
@@ -239,13 +280,13 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
             </div>
           )}
           {/* on small screens the approvals and activity follow below */}
-          <div className={`border-t border-slate-200 dark:border-slate-800 lg:hidden ${view === "reports" ? "hidden" : ""}`}>
+          <div className={`border-t border-slate-200 dark:border-slate-800 lg:hidden ${view === "reports" || view === "chat" ? "hidden" : ""}`}>
             <Approvals state={state} onApprove={(id) => source.approve(id)} onSelect={setSelectedId} />
             <ActivityFeed state={state} onSelect={setSelectedId} limit={25} />
           </div>
         </main>
 
-        <aside className={`hidden w-[360px] shrink-0 flex-col border-l border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 ${view === "calendar" && !panel ? "" : "lg:flex"}`} aria-label="Activity and agent details">
+        <aside className={`hidden w-[360px] shrink-0 flex-col border-l border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 ${(view === "calendar" || view === "chat") && !panel ? "" : "lg:flex"}`} aria-label="Activity and agent details">
           {panel || (
             <>
               <Approvals state={state} onApprove={(id) => source.approve(id)} onSelect={setSelectedId} />

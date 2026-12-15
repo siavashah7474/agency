@@ -1,5 +1,5 @@
-import { ArrowLeft, Check, ClipboardList, MessageSquare, Pause, Play, Send, ShieldCheck, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, Check, ClipboardList, MessageSquare, Pause, Play, ShieldCheck } from "lucide-react";
+import { useEffect, useRef } from "react";
 import type { Agent, OfficeState } from "@shared/ai-office";
 import { timeAgo } from "./ActivityFeed";
 
@@ -22,7 +22,8 @@ interface Props {
   onPause: (paused: boolean) => void;
   onAssign: () => void;
   onApprove: (taskId: string) => void;
-  onChat: (text: string) => void;
+  /** Opens the office chat on this agent. */
+  onChat: () => void;
 }
 
 export default function AgentPanel({ agent, state, onClose, onPause, onAssign, onApprove, onChat }: Props) {
@@ -34,12 +35,10 @@ export default function AgentPanel({ agent, state, onClose, onPause, onAssign, o
     .slice(0, 4);
   const waiting = Object.values(state.tasks).filter((t) => t.agentIds.includes(agent.id) && t.status === "awaiting_approval" && !t.approvalNote);
   const status = agent.paused ? { text: "Paused", tone: "bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300" } : STATUS_LABEL[agent.status];
-  const [chatOpen, setChatOpen] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     headingRef.current?.focus();
-    setChatOpen(false);
   }, [agent.id]);
 
   return (
@@ -81,7 +80,7 @@ export default function AgentPanel({ agent, state, onClose, onPause, onAssign, o
           <button type="button" onClick={onAssign} className="inline-flex items-center justify-center gap-1.5 rounded-full bg-slate-900 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200">
             <ClipboardList className="h-4 w-4" /> Assign task
           </button>
-          <button type="button" onClick={() => setChatOpen((v) => !v)} aria-expanded={chatOpen} className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
+          <button type="button" onClick={onChat} className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
             <MessageSquare className="h-4 w-4" /> Chat
           </button>
           <button
@@ -93,8 +92,6 @@ export default function AgentPanel({ agent, state, onClose, onPause, onAssign, o
             <Check className="h-4 w-4" /> Approve{waiting.length > 1 ? ` (${waiting.length})` : ""}
           </button>
         </div>
-
-        {chatOpen && <Chat agent={agent} state={state} onSend={onChat} onClose={() => setChatOpen(false)} />}
 
         <Block title="Current task">
           {task ? (
@@ -230,55 +227,5 @@ function SocialStats({ state }: { state: OfficeState }) {
         {s.latestCaption}
       </p>
     </Block>
-  );
-}
-
-function Chat({ agent, state, onSend, onClose }: { agent: Agent; state: OfficeState; onSend: (text: string) => void; onClose: () => void }) {
-  const [text, setText] = useState("");
-  const messages = state.chats[agent.id] ?? [];
-  const listRef = useRef<HTMLOListElement>(null);
-  useEffect(() => {
-    listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
-  }, [messages.length]);
-  return (
-    <div className="rounded-xl border border-slate-200 dark:border-slate-800">
-      <div className="flex items-center justify-between border-b border-slate-200 px-3 py-2 dark:border-slate-800">
-        <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-          Chat with {agent.name} {state.demo ? "(demo replies)" : "(it reads this on its next run)"}
-        </p>
-        <button type="button" onClick={onClose} className="grid h-6 w-6 place-items-center rounded-full text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Close chat">
-          <X className="h-3.5 w-3.5" />
-        </button>
-      </div>
-      <ol ref={listRef} className="max-h-48 space-y-2 overflow-y-auto p-3" aria-live="polite">
-        {messages.length === 0 && <li className="text-xs text-slate-500">Ask {agent.name} about its work or give a quick instruction.</li>}
-        {messages.map((m) => (
-          <li key={m.id} className={`max-w-[85%] rounded-2xl px-3 py-1.5 text-[13px] ${m.from === "human" ? "ml-auto bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200"}`}>
-            {m.text}
-          </li>
-        ))}
-      </ol>
-      <form
-        className="flex gap-2 border-t border-slate-200 p-2 dark:border-slate-800"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (!text.trim()) return;
-          onSend(text.trim());
-          setText("");
-        }}
-      >
-        <label className="sr-only" htmlFor="ao-chat-input">Message to {agent.name}</label>
-        <input
-          id="ao-chat-input"
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder={`Message ${agent.name}`}
-          className="min-w-0 flex-1 rounded-full border border-slate-300 bg-transparent px-3 py-1.5 text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-slate-700 dark:text-white"
-        />
-        <button type="submit" className="grid h-8 w-8 place-items-center rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900" aria-label="Send">
-          <Send className="h-3.5 w-3.5" />
-        </button>
-      </form>
-    </div>
   );
 }

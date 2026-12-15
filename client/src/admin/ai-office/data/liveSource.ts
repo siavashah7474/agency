@@ -1,6 +1,7 @@
 import type { ActivityEvent, Agent, AgentLocation, AgentStatus, ChatMessage, OfficeState, SocialStats, Task } from "@shared/ai-office";
 import { blogPosts } from "@/data/blog";
 import { AGENTS, DEPARTMENTS } from "../office.config";
+import { nextRun } from "../schedule";
 import type { AssignTaskInput, HireInput, OfficeDataSource } from "./OfficeDataSource";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -8,6 +9,8 @@ import type { AssignTaskInput, HireInput, OfficeDataSource } from "./OfficeDataS
 // Agents write there with POST /api/office/report; this page polls every 15 seconds.
 // Nothing is simulated: an agent that hasn't reported yet shows as offline with no activity.
 // Besides the reports, published blog posts (from the site's own post list) show on Quill's desk.
+// Chat: the server answers a message within seconds as that agent (see /api/admin/office/chat).
+// When it can't, the message waits in the agent's inbox for its next run.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const POLL_MS = 15_000;
@@ -23,6 +26,13 @@ interface OfficeResponse {
   chats: Row[];
   reporting: boolean;
 }
+
+// Why a chat message got no instant reply, by the server's reason code.
+const NO_REPLY: Record<string, string> = {
+  off: "Instant replies aren't switched on for this site yet.",
+  limit: "Today's instant replies are used up.",
+  "no-answer": "No instant reply came back this time.",
+};
 
 const iso = (v: unknown) => (v ? new Date(v as string).toISOString() : undefined);
 const startOfToday = () => {
@@ -144,6 +154,16 @@ export function createLiveSource(token: string): OfficeDataSource {
   let alive = false;
   let state: OfficeState = { ...build(undefined, {} as OfficeState), loading: true };
 
+  // Chat messages on their way to the server: shown at once, dropped when the server has them.
+  let sending: ChatMessage[] = [];
+  const withSending = (s: OfficeState): OfficeState => {
+    const extra = sending.filter((m) => !(s.chats[m.agentId] ?? []).some((c) => c.from === "human" && c.text === m.text && c.at >= m.at.slice(0, 16)));
+    if (!extra.length) return s;
+    const chats = { ...s.chats };
+    for (const m of extra) chats[m.agentId] = [...(chats[m.agentId] ?? []), m];
+    return { ...s, chats };
+  };
+
   const emit = () => listeners.forEach((l) => l());
   const setNotice = (notice?: string) => {
     state = { ...state, notice };
@@ -165,7 +185,7 @@ export function createLiveSource(token: string): OfficeDataSource {
   const refresh = async () => {
     try {
       const data = (await call("/api/admin/office")) as OfficeResponse;
-      state = { ...build(data, state), notice: undefined };
+      state = withSending({ ...build(data, state), notice: undefined });
     } catch (e) {
       state = { ...state, loading: false, notice: `Couldn't load the office: ${(e as Error).message}` };
     }
@@ -216,7 +236,28 @@ export function createLiveSource(token: string): OfficeDataSource {
       act("/api/admin/office/hire", { agentId: agent.id });
     },
     sendChat(agentId, text) {
-      act("/api/admin/office/chat", { agentId, text });
+      const mine: ChatMessage = { id: `sending-${Date.now()}`, agentId, from: "human", text, at: new Date().toISOString() };
+      sending.push(mine);
+      const { [agentId]: _cleared, ...notes } = state.chatNote ?? {};
+      state = withSending({ ...state, chatBusy: [...(state.chatBusy ?? []), agentId], chatNote: notes });
+      emit();
+      const name = AGENTS.find((a) => a.id === agentId)?.name ?? "The agent";
+      let note: string | undefined;
+      call("/api/admin/office/chat", { agentId, text, nextRun: nextRun(agentId)?.toISOString() })
+        .then((r) => {
+          if (!r.live) note = `${NO_REPLY[r.reason] ?? NO_REPLY["no-answer"]} ${name} reads your message at the next run.`;
+        })
+        .catch((e) => {
+          note = `Your message wasn't sent: ${(e as Error).message}`;
+        })
+        .finally(async () => {
+          sending = sending.filter((m) => m !== mine);
+          await refresh();
+          const busy = [...(state.chatBusy ?? [])];
+          busy.splice(busy.indexOf(agentId), 1);
+          state = { ...state, chatBusy: busy, chatNote: note ? { ...state.chatNote, [agentId]: note } : state.chatNote };
+          emit();
+        });
     },
     handoffArrived() {
       /* live mode draws no handoff animations yet */

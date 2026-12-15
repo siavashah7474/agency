@@ -112,8 +112,8 @@ export interface Task {
   securityChecked?: boolean;
   createdAt: string;
   doneAt?: string;
-  /** Who created it: an agent flow, a handoff, or a person through "Assign task". */
-  source: "flow" | "handoff" | "human";
+  /** Who created it: an agent flow, a handoff, a person through "Assign task", or the agent itself when asked in the chat. */
+  source: "flow" | "handoff" | "human" | "chat";
   /** Set when the approval happens somewhere else (e.g. "Reply publish in the Claude app run"). */
   approvalNote?: string;
 }
@@ -208,6 +208,10 @@ export interface OfficeState {
   locations: Record<string, AgentLocation>;
   social: SocialStats;
   chats: Record<string, ChatMessage[]>;
+  /** Agents that are writing a chat reply right now. */
+  chatBusy?: string[];
+  /** Per agent: why the last chat message got no instant reply. */
+  chatNote?: Record<string, string>;
   /** true while any shown activity is simulated. */
   demo: boolean;
   /** Live mode: the server has an OFFICE_REPORT_TOKEN, so agents can report. */
