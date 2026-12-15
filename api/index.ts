@@ -558,8 +558,8 @@ const GSC_DAILY_SNAPSHOT: [string, number, number][] = [
   ["2026-12-11", 0, 11], ["2026-12-12", 0, 22],
 ];
 
-// Last read by hand on 15 Dec 2026, 00:50 Amsterdam time: Search Console and Google Analytics in
-// the browser, Vercel with the CLI login.
+// Last read by hand on 15 Dec 2026 (Amsterdam time): Google Analytics in the browser and Vercel
+// with the CLI login at 00:50, Search Console in the browser again at 01:50.
 const SNAPSHOT = {
   at: "2026-12-14T23:50:00Z",
   dashboard: {
@@ -619,13 +619,13 @@ const SNAPSHOT = {
         { query: "healthcare social media strategy", clicks: 0, impressions: 6, position: 22.5 },
         { query: "i need examples", clicks: 1, impressions: 1, position: 2.0 },
       ],
-      // Search Console's "24 hours" view, read in the browser on 15 Dec 2026 at 00:45 (Amsterdam).
+      // Search Console's "24 hours" view, read in the browser on 15 Dec 2026 at 01:50 (Amsterdam).
       recent: {
-        at: "2026-12-14T23:45:00Z",
-        range: "13 Dec 21:00 – 14 Dec 17:00",
+        at: "2026-12-15T00:50:00Z",
+        range: "13 Dec 22:00 – 14 Dec 18:00",
         clicks: 0,
         impressions: 20,
-        position: 63.9,
+        position: 64.1,
         queries: [
           { query: "google ads mierlo", impressions: 5, position: 92.0 },
           { query: "google ads asten", impressions: 2, position: 81.5 },
@@ -640,7 +640,7 @@ const SNAPSHOT = {
         pages: [
           { path: "/nl/services/google-ads", impressions: 8, position: 86.2 },
           { path: "/nl/services/branding", impressions: 4, position: 66.8 },
-          { path: "/", impressions: 1, position: 4.0 },
+          { path: "/blog/ai-automation-medical-tourism-clinics", impressions: 1, position: 7.0 },
           { path: "/small-business", impressions: 1, position: 7.0 },
           { path: "/blog/ai-assistant-medical-tourism-patient-journey", impressions: 1, position: 9.0 },
           { path: "/ar/about", impressions: 1, position: 10.0 },
