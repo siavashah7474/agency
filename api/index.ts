@@ -1582,7 +1582,9 @@ app.post("/api/admin/office/chat", async (req, res) => {
     }
     await withDb(async (sql) => {
       await sql`insert into public.office_chats (agent_id, sender, text) values (${agent}, 'agent', ${out.reply.slice(0, 4000)})`;
-      await sql`update public.office_chats set delivered_at = now() where id = ${ctx.id}`;
+      // The reply read the whole thread, so every message still waiting for this agent is answered too.
+      await sql`update public.office_chats set delivered_at = now()
+          where agent_id = ${agent} and sender = 'human' and delivered_at is null`;
     });
     res.json({ ok: true, live: true, task: out.task });
   } catch (err: any) {

@@ -282,7 +282,7 @@ function Thread({
             );
           })}
 
-          {busy && (
+          {busy && messages[messages.length - 1]?.from !== "agent" && (
             <div className="flex items-end gap-2 self-start" role="status" aria-label={`${agent.name} is writing`}>
               <Portrait agent={agent} color={color} size={28} />
               <p className="flex gap-1 rounded-2xl rounded-bl-md border border-slate-200 bg-white px-3.5 py-3 dark:border-slate-800 dark:bg-slate-900">
