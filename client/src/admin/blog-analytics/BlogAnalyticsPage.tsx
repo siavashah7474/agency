@@ -84,6 +84,9 @@ export default function BlogAnalyticsPage({ account }: { account?: Account }) {
   const sources = stats?.sources;
   const snap = stats?.snapshot;
   const snapDay = snap ? new Date(snap.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
+  // Before the first answer nothing is known yet, so the chips must not claim "not connected".
+  const pending = !stats && state === "loading";
+  const offLabel = stats ? "not connected" : pending ? "checking…" : "no answer";
   const Th = ({ k, label, hint }: { k: SortKey; label: string; hint: string }) => (
     <th scope="col" aria-sort={sort.key === k ? (sort.desc ? "descending" : "ascending") : "none"} className="whitespace-nowrap px-3 py-2.5 text-right font-medium">
       <button type="button" title={hint} onClick={() => setSort((s) => ({ key: k, desc: s.key === k ? !s.desc : true }))} className="inline-flex items-center gap-1 rounded hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b76f6]">
@@ -128,9 +131,14 @@ export default function BlogAnalyticsPage({ account }: { account?: Account }) {
           ].map((s) => (
             <li key={s.name} className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium ${s.on ? "bg-emerald-50 text-emerald-800" : s.snap ? "bg-amber-50 text-amber-800" : "bg-slate-200/70 text-slate-600"}`}>
               <span className={`h-1.5 w-1.5 rounded-full ${s.on ? "bg-emerald-500" : s.snap ? "bg-amber-500" : "bg-slate-400"}`} aria-hidden />
-              {s.name}: {s.on ? s.detail : s.snap ? `snapshot ${snapDay}` : "not connected"}
+              {s.name}: {s.on ? s.detail : s.snap ? `snapshot ${snapDay}` : offLabel}
             </li>
           ))}
+          {pending && (
+            <li className="ml-auto inline-flex items-center gap-1.5 self-center text-slate-500" role="status">
+              <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading numbers…
+            </li>
+          )}
           {stats && <li className="ml-auto self-center text-slate-500">Updated {new Date(stats.updatedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</li>}
         </ul>
 
@@ -210,9 +218,6 @@ export default function BlogAnalyticsPage({ account }: { account?: Account }) {
             </tfoot>
           </table>
         </div>
-        {state === "loading" && !stats && (
-          <p className="mt-3 inline-flex items-center gap-2 text-xs text-slate-500" role="status"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading numbers…</p>
-        )}
         <p className="mt-3 text-xs text-slate-500">
           On the public blog, a post shows its view count once it passes 10 views. Impressions, clicks and position stay here only.
         </p>
