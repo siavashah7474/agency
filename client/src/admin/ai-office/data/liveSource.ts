@@ -154,10 +154,17 @@ export function createLiveSource(token: string): OfficeDataSource {
   let alive = false;
   let state: OfficeState = { ...build(undefined, {} as OfficeState), loading: true };
 
-  // Chat messages on their way to the server: shown at once, dropped when the server has them.
+  // Chat messages the office list doesn't hold yet: ones on their way to the server, and the reply that just came
+  // back with the send. Shown at once, dropped when the server's list has them.
   let sending: ChatMessage[] = [];
   const withSending = (s: OfficeState): OfficeState => {
-    const extra = sending.filter((m) => !(s.chats[m.agentId] ?? []).some((c) => c.from === "human" && c.text === m.text && c.at >= m.at.slice(0, 16)));
+    const extra = sending.filter((m) => {
+      const have = s.chats[m.agentId] ?? [];
+      return m.id.startsWith("sending-")
+        ? !have.some((c) => c.from === "human" && c.text === m.text && c.at >= m.at.slice(0, 16))
+        : !have.some((c) => c.id === m.id);
+    });
+    sending = extra;
     if (!extra.length) return s;
     const chats = { ...s.chats };
     for (const m of extra) chats[m.agentId] = [...(chats[m.agentId] ?? []), m];
@@ -243,20 +250,28 @@ export function createLiveSource(token: string): OfficeDataSource {
       emit();
       const name = AGENTS.find((a) => a.id === agentId)?.name ?? "The agent";
       let note: string | undefined;
+      // The answer comes back with the send, so it is shown straight away; the office list catches up in the background.
+      const settle = (r?: { sent?: { id: string; at: string }; reply?: { id: string; at: string; text: string } }) => {
+        const arrived: ChatMessage[] = [];
+        if (r?.sent) arrived.push({ ...mine, id: `chat-${r.sent.id}`, at: iso(r.sent.at) ?? mine.at });
+        if (r?.reply) arrived.push({ id: `chat-${r.reply.id}`, agentId, from: "agent", text: r.reply.text, at: iso(r.reply.at) ?? new Date().toISOString() });
+        // A failed send leaves nothing to show; a sent one swaps its placeholder for the stored message.
+        sending = [...sending.filter((m) => m !== mine), ...arrived];
+        const chats = { ...state.chats, [agentId]: (state.chats[agentId] ?? []).filter((m) => m !== mine && !arrived.some((a) => a.id === m.id)) };
+        const busy = [...(state.chatBusy ?? [])];
+        busy.splice(busy.indexOf(agentId), 1);
+        state = withSending({ ...state, chats, chatBusy: busy, chatNote: note ? { ...state.chatNote, [agentId]: note } : state.chatNote });
+        emit();
+        void refresh();
+      };
       call("/api/admin/office/chat", { agentId, text, nextRun: nextRun(agentId)?.toISOString() })
         .then((r) => {
           if (!r.live) note = `${NO_REPLY[r.reason] ?? NO_REPLY["no-answer"]} ${name} reads your message at the next run.`;
+          settle(r);
         })
         .catch((e) => {
           note = `Your message wasn't sent: ${(e as Error).message}`;
-        })
-        .finally(async () => {
-          sending = sending.filter((m) => m !== mine);
-          await refresh();
-          const busy = [...(state.chatBusy ?? [])];
-          busy.splice(busy.indexOf(agentId), 1);
-          state = { ...state, chatBusy: busy, chatNote: note ? { ...state.chatNote, [agentId]: note } : state.chatNote };
-          emit();
+          settle();
         });
     },
     handoffArrived() {

@@ -2,6 +2,7 @@
   "version": 2,
   "buildCommand": "echo \"Using prebuilt dist/public (prerendered locally)\"",
   "outputDirectory": "dist/public",
+  "regions": ["fra1"],
   "rewrites": [
     {
       "source": "/api/(.*)",

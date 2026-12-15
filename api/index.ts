@@ -1496,7 +1496,7 @@ Your latest reports, newest first:
 ${ctx.events.length ? ctx.events.map((e) => `- ${amsterdam(e.at)}, ${e.type.replace(/_/g, " ")}: ${e.message}`).join("\n") : "- none yet"}`;
 }
 
-async function officeChatReply(live: { client: Anthropic; model: string }, agent: string, ctx: ChatContext, nextRun?: Date) {
+async function officeChatReply(sql: postgres.Sql, live: { client: Anthropic; model: string }, agent: string, ctx: ChatContext, nextRun?: Date) {
   // The chat so far, oldest first, as alternating turns that start and end with Sia.
   const messages: Anthropic.MessageParam[] = [];
   for (const m of ctx.history) {
@@ -1533,13 +1533,10 @@ async function officeChatReply(live: { client: Anthropic; model: string }, agent
       } else if (task) {
         results.push({ type: "tool_result", tool_use_id: c.id, is_error: true, content: "Not added: one item per message. Ask Sia if the rest should go on the list too." });
       } else {
-        const id = await withDb(async (sql) => {
-          const [row] = await sql`insert into public.office_tasks (title, brief, agent_ids, status, source)
-              values (${title}, ${str(input.brief, 600) ?? null}, ${[agent]}, 'queued', 'chat') returning id`;
-          await logEvent(sql, agent, "task_started", `New task from your chat: ${title}`, row.id);
-          return row.id as string;
-        });
-        task = { id, title };
+        const [row] = await sql`insert into public.office_tasks (title, brief, agent_ids, status, source)
+            values (${title}, ${str(input.brief, 600) ?? null}, ${[agent]}, 'queued', 'chat') returning id`;
+        await logEvent(sql, agent, "task_started", `New task from your chat: ${title}`, row.id);
+        task = { id: row.id as string, title };
         results.push({ type: "tool_result", tool_use_id: c.id, content: `On your list as "${title}". Your next run picks it up.` });
       }
     }
@@ -1559,34 +1556,41 @@ app.post("/api/admin/office/chat", async (req, res) => {
   const next = new Date(str(b.nextRun, 40) ?? "");
   const nextRun = Number.isFinite(+next) && +next > Date.now() && +next < Date.now() + 14 * 86_400_000 ? next : undefined;
   try {
-    const ctx = await withDb(async (sql) => {
-      const [msg] = await sql`insert into public.office_chats (agent_id, sender, text) values (${agent}, 'human', ${text}) returning id`;
-      const [row] = await sql<NonNullable<ChatContext["row"]>[]>`select paused, status, last_report_at from public.office_agents where agent_id = ${agent}`;
-      const tasks = await sql<ChatContext["tasks"]>`select title, brief, status, deadline from public.office_tasks
-          where ${agent} = any(agent_ids) and status in ('queued', 'in_progress', 'awaiting_approval') order by created_at limit 12`;
-      const events = await sql<ChatContext["events"]>`select type, message, at from public.office_events where agent_id = ${agent} order by at desc limit 15`;
-      const history = await sql<ChatContext["history"]>`select sender, text from (select id, sender, text from public.office_chats
-          where agent_id = ${agent} order by id desc limit 16) recent order by id`;
-      const [count] = await sql`select count(*)::int as n from public.office_chats where sender = 'human' and at > now() - interval '24 hours'`;
-      return { id: msg.id as string, today: count.n as number, row, tasks: [...tasks], events: [...events], history: [...history] };
-    });
-    const live = OFFICE_TEAM[agent] && ctx.today <= CHAT_DAILY_LIMIT ? chatClient(req) : null;
-    if (!live) return res.json({ ok: true, live: false, reason: ctx.today > CHAT_DAILY_LIMIT ? "limit" : "off" });
-    let out: Awaited<ReturnType<typeof officeChatReply>>;
-    try {
-      out = await officeChatReply(live, agent, ctx, nextRun);
-      if (!out.reply) throw new Error("empty reply");
-    } catch (err: any) {
-      console.error("office chat reply error:", err?.status ?? "", err?.message ?? err);
-      return res.json({ ok: true, live: false, reason: "no-answer" });
-    }
+    // One connection for the whole request, and one query each way: the server and the database sit in the same region,
+    // so nearly all of the wait is the model writing its answer.
     await withDb(async (sql) => {
-      await sql`insert into public.office_chats (agent_id, sender, text) values (${agent}, 'agent', ${out.reply.slice(0, 4000)})`;
+      // The new message doesn't show up in this statement's own reads, so it is added to the history and the count by hand.
+      const [c] = await sql`
+        with msg as (insert into public.office_chats (agent_id, sender, text) values (${agent}, 'human', ${text}) returning id, at)
+        select (select id from msg) as id, (select at from msg) as at,
+          (select row_to_json(a) from (select paused, status, last_report_at from public.office_agents where agent_id = ${agent}) a) as "row",
+          (select coalesce(json_agg(t), '[]'::json) from (select title, brief, status, deadline from public.office_tasks
+              where ${agent} = any(agent_ids) and status in ('queued', 'in_progress', 'awaiting_approval') order by created_at limit 12) t) as tasks,
+          (select coalesce(json_agg(e), '[]'::json) from (select type, message, at from public.office_events
+              where agent_id = ${agent} order by at desc limit 15) e) as events,
+          (select coalesce(json_agg(h), '[]'::json) from (select sender, text from (select id, sender, text from public.office_chats
+              where agent_id = ${agent} order by id desc limit 15) recent order by id) h) as history,
+          (select count(*)::int from public.office_chats where sender = 'human' and at > now() - interval '24 hours') as today`;
+      const ctx: ChatContext = { row: c.row ?? undefined, tasks: c.tasks, events: c.events, history: [...c.history, { sender: "human", text }] };
+      const sent = { id: String(c.id), at: c.at as Date };
+      const today = (c.today as number) + 1;
+      const live = OFFICE_TEAM[agent] && today <= CHAT_DAILY_LIMIT ? chatClient(req) : null;
+      if (!live) return res.json({ ok: true, live: false, reason: today > CHAT_DAILY_LIMIT ? "limit" : "off", sent });
+      let out: Awaited<ReturnType<typeof officeChatReply>>;
+      try {
+        out = await officeChatReply(sql, live, agent, ctx, nextRun);
+        if (!out.reply) throw new Error("empty reply");
+      } catch (err: any) {
+        console.error("office chat reply error:", err?.status ?? "", err?.message ?? err);
+        return res.json({ ok: true, live: false, reason: "no-answer", sent });
+      }
       // The reply read the whole thread, so every message still waiting for this agent is answered too.
-      await sql`update public.office_chats set delivered_at = now()
-          where agent_id = ${agent} and sender = 'human' and delivered_at is null`;
+      const [saved] = await sql`
+        with done as (update public.office_chats set delivered_at = now()
+            where agent_id = ${agent} and sender = 'human' and delivered_at is null)
+        insert into public.office_chats (agent_id, sender, text) values (${agent}, 'agent', ${out.reply.slice(0, 4000)}) returning id, at, text`;
+      res.json({ ok: true, live: true, task: out.task, sent, reply: { id: String(saved.id), at: saved.at, text: saved.text } });
     });
-    res.json({ ok: true, live: true, task: out.task });
   } catch (err: any) {
     if (err?.code === "42P01") return res.status(409).json({ message: "The office tables don't exist yet. Click Prepare the database." });
     console.error("office chat error:", err);
