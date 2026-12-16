@@ -5,6 +5,7 @@ import { FaLinkedin } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import { useDir } from "@/i18n/useDir";
 import { SYSTEMS, ADD_ONS, useLocalizedSystemsData } from "@/data/systemsData";
+import { LEGACY_ANCHORS } from "@/data/offeringsData";
 
 // Pages a visitor can open from the footer: the two products and the ads/SEO services.
 const productLinks = [...SYSTEMS.flatMap((s) => s.products), ...ADD_ONS].filter(
@@ -54,7 +55,7 @@ export default function Footer() {
             <ul className="md:space-y-1.5">
               {systems.map((system) => (
                 <li key={system.id}>
-                  <Link href={`/systems#${system.id}`} data-testid={`link-footer-system-${system.id}`} className={linkClass}>
+                  <Link href={`/systems#${LEGACY_ANCHORS[system.id] ?? system.id}`} data-testid={`link-footer-system-${system.id}`} className={linkClass}>
                     {system.emoji} {system.name}
                   </Link>
                 </li>

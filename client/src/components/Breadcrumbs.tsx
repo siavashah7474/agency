@@ -50,7 +50,7 @@ export default function Breadcrumbs({ items, variant = "light", className = "" }
           <li>
             <Link
               href="/"
-              className={`inline-flex min-h-8 items-center rounded-md px-1 transition-colors ${linkClass}`}
+              className={`-ms-2.5 inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-1 transition-colors md:ms-0 md:min-h-8 md:min-w-0 ${linkClass}`}
               data-testid="breadcrumb-home"
             >
               <Home className="h-4 w-4" aria-hidden="true" />
@@ -63,7 +63,7 @@ export default function Breadcrumbs({ items, variant = "light", className = "" }
               {item.href ? (
                 <Link
                   href={item.href}
-                  className={`inline-flex min-h-8 items-center rounded-md px-1 transition-colors ${linkClass}`}
+                  className={`inline-flex min-h-11 items-center rounded-md px-1 transition-colors md:min-h-8 ${linkClass}`}
                   data-testid={`breadcrumb-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
                 >
                   {item.label}

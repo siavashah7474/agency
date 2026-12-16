@@ -217,7 +217,7 @@ export default function Systems() {
     row.scrollTo({ left: chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2, behavior: "smooth" });
   }, [active]);
   const jumpChip = (id: string) =>
-    `inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+    `inline-flex min-h-11 items-center gap-2 md:min-h-9 whitespace-nowrap rounded-full border px-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
       active === id
         ? "border-slate-900 bg-slate-900 text-white"
         : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-slate-900"
@@ -233,10 +233,12 @@ export default function Systems() {
     };
     // Wait a frame so the page has laid out before measuring.
     const frame = requestAnimationFrame(scrollToHash);
-    window.addEventListener("hashchange", scrollToHash);
+    // The router changes the address with pushState, which fires no hashchange; it sends its own event.
+    const events = ["hashchange", "pushState", "replaceState"];
+    events.forEach((e) => window.addEventListener(e, scrollToHash));
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("hashchange", scrollToHash);
+      events.forEach((e) => window.removeEventListener(e, scrollToHash));
     };
   }, []);
 
@@ -336,10 +338,12 @@ export default function Systems() {
             </div>
           </section>
 
+          {/* The jump row and the sections it lists share one wrapper, so the row lets go when "More services" starts */}
+          <div>
           {/* Jump row: sits under the sticky site header; scrolls sideways on a phone instead of stacking */}
           <nav aria-label={t("systemsPage.jumpAria", "Systems on this page")} className="sticky top-16 z-40 border-y border-slate-200 bg-white/90 backdrop-blur-md">
             <div className="container mx-auto px-6">
-              <ol ref={jumpRow} className="relative flex items-center gap-2 overflow-x-auto py-3 [scrollbar-width:none] lg:justify-center [&::-webkit-scrollbar]:hidden">
+              <ol ref={jumpRow} className="relative flex items-center gap-2 overflow-x-auto py-2 [scrollbar-width:none] md:py-3 lg:justify-center [&::-webkit-scrollbar]:hidden">
                 {offerings.map((o) => (
                   <li key={o.id} className="flex-shrink-0">
                     <a
@@ -440,6 +444,7 @@ export default function Systems() {
               </div>
             </div>
           </section>
+          </div>
 
           {/* Services that are not a step on the path */}
           <section className="bg-white py-16 md:py-24" aria-labelledby="more-title">
