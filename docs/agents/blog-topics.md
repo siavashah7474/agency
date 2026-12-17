@@ -7,7 +7,7 @@ Audiences: small businesses, healthcare centers, real estate agencies, local bus
 - [x] How to set Christmas and New Year hours on your Google Business Profile (Netherlands dates 2026–27), and what to do with calls and messages while closed (trend: page-1 seasonal guides for 'google business profile holiday hours' all US/UK-focused; Echo flagged it 13 Dec) (published 2026-12-14)
 - [x] Missed-call text-back: what it is and how local businesses use it (published 2026-12-13)
 - [ ] Google Business Profile for Amsterdam businesses: a 20-minute weekly routine
-- [ ] How to reply to Google reviews: examples for clinics, estate agents and shops (no patient details)
+- [d] How to reply to Google reviews: examples for clinics, estate agents and shops (no patient details)
 - [ ] Website chat or contact form: which one fits a small business, and how to use both
 - [ ] Speed to lead: why the first reply matters more than the perfect reply
 - [ ] WhatsApp for physiotherapy practices: bookings, reminders and rebooking

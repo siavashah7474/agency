@@ -28,6 +28,20 @@ export interface BlogImage {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "how-to-reply-to-google-reviews-clinics-estate-agents-shops",
+    title: "How to Reply to Google Reviews: Examples for Clinics, Estate Agents and Shops",
+    seoTitle: "How to Reply to Google Reviews: Clinic and Shop Examples",
+    excerpt: "How to reply to Google reviews for clinics, estate agents and shops: a simple method, example replies and privacy rules.",
+    category: "Reputation Management",
+    date: "Dec 17, 2026",
+    readTime: "6 min read",
+    image: {
+      src: "/blog/how-to-reply-to-google-reviews-clinics-estate-agents-shops-hero.webp",
+      alt: "Illustration of a five-star customer review card with a card below it labelled 'Reply from the owner' and a check mark",
+      credit: "Illustration: Webimot",
+    },
+  },
+  {
     slug: "google-business-profile-holiday-hours-christmas-netherlands",
     title: "Google Business Profile Holiday Hours: A Christmas and New Year Checklist for Dutch Businesses",
     seoTitle: "Google Business Profile Holiday Hours: Christmas 2026",
