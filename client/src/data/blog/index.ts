@@ -37,8 +37,8 @@ export const blogPosts: BlogPost[] = [
     readTime: "6 min read",
     image: {
       src: "/blog/how-to-reply-to-google-reviews-clinics-estate-agents-shops-hero.webp",
-      alt: "Illustration of a five-star customer review card with a card below it labelled 'Reply from the owner' and a check mark",
-      credit: "Illustration: Webimot",
+      alt: "A hand holding a tablet that shows five gold stars and a short draft reply, on a wooden counter by a shop window overlooking an Amsterdam canal",
+      credit: "Illustration: Webimot (AI-generated)",
     },
   },
   {
