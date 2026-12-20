@@ -1384,6 +1384,50 @@ app.get("/api/office/inbox", async (req, res) => {
   }
 });
 
+// What people type into Google when the site shows up, for the agents' idea work: search terms,
+// counts and page paths from Search Console. No visitor data.
+app.get("/api/office/search-queries", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  if (!process.env.GSC_SITE_URL || !process.env.GOOGLE_SERVICE_ACCOUNT_JSON) {
+    return res.status(503).json({ message: "Search Console isn't connected." });
+  }
+  try {
+    const round1 = (n: number) => Math.round(n * 10) / 10;
+    const path = (url: string) => url.replace(/^https?:\/\/[^/]+/, "") || "/";
+    const [totals, queries, pairs, pages] = await Promise.all([
+      gscQuery({}),
+      gscQuery({ dimensions: ["query"], rowLimit: 200 }),
+      gscQuery({ dimensions: ["query", "page"], rowLimit: 1000 }),
+      gscQuery({ dimensions: ["page"], rowLimit: 200 }),
+    ]);
+    // The page Google showed most often for each search.
+    const best: Record<string, { page: string; impressions: number }> = {};
+    for (const r of pairs) {
+      const [q, page] = r.keys || [];
+      if (q && page && (!best[q] || r.impressions > best[q].impressions)) best[q] = { page: path(page), impressions: r.impressions };
+    }
+    const byShown = <T extends { impressions: number; clicks: number }>(a: T, b: T) => b.impressions - a.impressions || b.clicks - a.clicks;
+    const t = totals[0];
+    res.json({
+      from: isoDay(90),
+      to: isoDay(0),
+      totals: { impressions: t?.impressions ?? 0, clicks: t?.clicks ?? 0, position: round1(t?.position ?? 0) },
+      queries: queries
+        .map((r) => ({ query: r.keys?.[0] || "", impressions: r.impressions, clicks: r.clicks, position: round1(r.position), page: best[r.keys?.[0] || ""]?.page ?? null }))
+        .filter((r) => r.query)
+        .sort(byShown)
+        .slice(0, 40),
+      pages: pages
+        .map((r) => ({ page: path(r.keys?.[0] || ""), impressions: r.impressions, clicks: r.clicks, position: round1(r.position) }))
+        .sort(byShown)
+        .slice(0, 15),
+    });
+  } catch (err) {
+    console.error("office search-queries error:", (err as Error).message);
+    res.status(502).json({ message: "Couldn't read Search Console." });
+  }
+});
+
 // Admin: everything the office shows.
 app.get("/api/admin/office", async (req, res) => {
   if (!(await requireAdmin(req, res))) return;
