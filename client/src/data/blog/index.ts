@@ -28,6 +28,20 @@ export interface BlogImage {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "google-business-profile-weekly-routine-amsterdam",
+    title: "Google Business Profile Weekly Routine: 20 Minutes a Week for Amsterdam Businesses",
+    seoTitle: "Google Business Profile Weekly Routine (20 Minutes)",
+    excerpt: "A Google Business Profile weekly routine in 20 minutes: reviews, customer updates, facts and one post. A practical checklist for Amsterdam businesses.",
+    category: "SEO",
+    date: "Dec 20, 2026",
+    readTime: "7 min read",
+    image: {
+      src: "/blog/google-business-profile-weekly-routine-amsterdam-hero.webp",
+      alt: "Illustration of a smartphone showing a map pin and a five-star listing, next to a weekly planner with four ticked-off tasks on Monday and a 20 min timer",
+      credit: "Illustration: Webimot",
+    },
+  },
+  {
     slug: "how-to-reply-to-google-reviews-clinics-estate-agents-shops",
     title: "How to Reply to Google Reviews: Examples for Clinics, Estate Agents and Shops",
     seoTitle: "How to Reply to Google Reviews: Clinic and Shop Examples",
