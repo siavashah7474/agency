@@ -26,6 +26,20 @@ export interface BlogImage {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "ai-reputation-management-small-business-2026",
+    title: "AI Reputation Management for Small Businesses: Two Meanings and Where to Start",
+    seoTitle: "AI Reputation Management for Small Businesses (2026)",
+    excerpt: "AI reputation management covers Google reviews and what AI assistants say about your business. A practical start for Amsterdam small businesses and clinics.",
+    category: "Reputation Management",
+    date: "Dec 21, 2026",
+    readTime: "6 min read",
+    image: {
+      src: "/blog/ai-reputation-management-small-business-2026-hero.webp",
+      alt: "Illustration of two cards side by side: a five-star review with a drafted reply waiting for approval, and an AI assistant answer built from a map listing, a website and reviews",
+      credit: "Illustration: Webimot",
+    },
+  },
+  {
     slug: "google-business-profile-weekly-routine-amsterdam",
     title: "Google Business Profile Weekly Routine: 20 Minutes a Week for Amsterdam Businesses",
     seoTitle: "Google Business Profile Weekly Routine (20 Minutes)",
