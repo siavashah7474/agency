@@ -114,7 +114,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "seo-for-clinics-complete-guide",
-    title: "SEO for Clinics: The Complete 2025 Guide",
+    title: "SEO for Clinics: The Complete Guide",
     excerpt: "Everything you need to know about ranking your medical tourism clinic on Google. From keyword research to technical SEO and link building.",
     category: "SEO",
     date: "Nov 12, 2025",
@@ -155,14 +155,14 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "google-ads-medical-tourism-2025",
-    title: "Google Ads for Medical Tourism in 2025: What Works",
+    title: "Google Ads for Medical Tourism: What Works",
     excerpt: "Practical strategies for running Google Ads campaigns in the medical tourism industry: campaign structure, keywords, ad copy, landing pages and tracking.",
     category: "Paid Advertising",
     date: "Nov 5, 2025",
     readTime: "9 min read",
     image: {
       src: "/blog/google-ads-medical-tourism-2025-hero.webp",
-      alt: "Webimot title card: Google Ads for Medical Tourism in 2025: What Works",
+      alt: "Webimot title card: Google Ads for Medical Tourism: What Works",
       credit: "Graphic: Webimot",
       titleCard: true,
     },
