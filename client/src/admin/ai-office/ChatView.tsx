@@ -2,7 +2,7 @@ import { ArrowLeft, ClipboardList, Send, UserRound } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Agent, ChatMessage, OfficeState, Task } from "@shared/ai-office";
 import { AgentFigure } from "./AgentSprite";
-import { nextRun } from "./schedule";
+import { ON_REQUEST, nextRun } from "./schedule";
 import { alpha } from "./theme";
 
 // The office's chat: one conversation per agent. In live mode the server answers within
@@ -211,7 +211,7 @@ function Thread({
             <span className="h-1.5 w-1.5 rounded-full" style={{ background: agent.paused ? "#f97316" : status.dot }} aria-hidden />
             {agent.paused ? "Paused" : status.text}
           </p>
-          {next && <p>Next run {WHEN.format(next)}</p>}
+          {next ? <p>Next run {WHEN.format(next)}</p> : !state.demo && ON_REQUEST.includes(agent.id) ? <p>Starts when you press Run now in the Claude app</p> : null}
         </div>
         <button type="button" onClick={() => onOpenDesk(agent.id)} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-slate-300 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
           <UserRound className="h-3.5 w-3.5" /> Desk

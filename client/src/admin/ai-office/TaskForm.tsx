@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { OfficeState, PropId, Task } from "@shared/ai-office";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import type { AssignTaskInput, HireInput } from "./data/OfficeDataSource";
-import { nextRun } from "./schedule";
+import { ON_REQUEST, nextRun } from "./schedule";
 
 const input =
   "w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20";
@@ -98,7 +98,7 @@ export function TaskForm({
                   const late = next && deadline && next.toISOString().slice(0, 10) > deadline;
                   return (
                     <li key={id} className={late ? "text-amber-700" : undefined}>
-                      {state.agents[id]?.name}: {next ? `next run ${WHEN.format(next)}` : "no schedule yet"}
+                      {state.agents[id]?.name}: {next ? `next run ${WHEN.format(next)}` : ON_REQUEST.includes(id) ? "starts when you press Run now in the Claude app" : "no schedule yet"}
                       {late ? ", after your date" : ""}
                     </li>
                   );

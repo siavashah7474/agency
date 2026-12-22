@@ -1,5 +1,5 @@
 import { useReducedMotion } from "framer-motion";
-import { Activity, CalendarDays, ClipboardList, FileText, LayoutList, LogOut, Map as MapIcon, MessagesSquare, Moon, Sun, UserPlus, BarChart3 } from "lucide-react";
+import { Activity, CalendarDays, ClipboardList, FileText, Globe, LayoutList, LogOut, Map as MapIcon, MessagesSquare, Moon, Sun, UserPlus, BarChart3 } from "lucide-react";
 import { Suspense, lazy, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ActivityFeed, Approvals } from "./ActivityFeed";
 import AgentList from "./AgentList";
@@ -8,6 +8,7 @@ import AgentPanel from "./AgentPanel";
 import Reports from "./Reports";
 import CalendarView from "./CalendarView";
 import ChatView from "./ChatView";
+import WebsiteView from "./WebsiteView";
 import { createLiveSource } from "./data/liveSource";
 import { createMockSource } from "./data/mockSource";
 import OfficeCanvas from "./OfficeCanvas";
@@ -58,7 +59,7 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
   const webgl = useMemo(hasWebGL, []);
   const [night, setNight] = useState(() => !isDaytime());
   // Phones open on Reports: the quickest way to see what the agents did.
-  const [view, setView] = useState<"map" | "list" | "analytics" | "reports" | "calendar" | "chat">(() => (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? "reports" : "map"));
+  const [view, setView] = useState<"map" | "list" | "analytics" | "reports" | "calendar" | "chat" | "website">(() => (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches ? "reports" : "map"));
   const [filter, setFilter] = useState("all");
   const [selectedId, setSelectedId] = useState<string>();
   const [chatAgent, setChatAgent] = useState<string>();
@@ -161,7 +162,7 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
         </div>
 
         {/* The figures get their own row until the screen is wide enough to hold them beside the buttons. */}
-        <dl className={`order-3 w-full gap-2 overflow-x-auto min-[1900px]:order-none min-[1900px]:w-auto min-[1900px]:flex-1 min-[1900px]:justify-center ${view === "reports" || view === "chat" ? "hidden" : "flex"}`}>
+        <dl className={`order-3 w-full gap-2 overflow-x-auto min-[1900px]:order-none min-[1900px]:w-auto min-[1900px]:flex-1 min-[1900px]:justify-center ${view === "reports" || view === "chat" || view === "website" ? "hidden" : "flex"}`}>
           {kpis.map((k) => {
             const n = typeof k.value === "number" ? k.value : 1;
             const tone = k.bad && n > 0 ? "text-red-600 dark:text-red-400" : k.warn && n > 0 ? "text-orange-600 dark:text-orange-400" : "text-slate-900 dark:text-white";
@@ -197,6 +198,9 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
             </button>
             <button type="button" aria-pressed={view === "analytics"} onClick={() => setView("analytics")} className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "analytics" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
               <Activity className="h-3.5 w-3.5" /> Analytics
+            </button>
+            <button type="button" aria-pressed={view === "website"} onClick={() => setView("website")} className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "website" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
+              <Globe className="h-3.5 w-3.5" /> Website
             </button>
           </div>
           <label className="sr-only" htmlFor="ao-filter">Show department</label>
@@ -266,6 +270,8 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
             </div>
           ) : view === "chat" ? (
             <ChatView state={state} filter={filter} agentId={chatAgent} seen={seen} onAgent={setChatAgent} onSeen={markSeen} onSend={(id, text) => source.sendChat(id, text)} onOpenDesk={setSelectedId} />
+          ) : view === "website" ? (
+            <WebsiteView />
           ) : view === "calendar" ? (
             <div className="lg:h-full lg:overflow-y-auto">
               <CalendarView state={state} filter={filter} onSelect={setSelectedId} onAddTask={(day) => openAssign(undefined, day)} />
@@ -280,13 +286,13 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
             </div>
           )}
           {/* on small screens the approvals and activity follow below */}
-          <div className={`border-t border-slate-200 dark:border-slate-800 lg:hidden ${view === "reports" || view === "chat" ? "hidden" : ""}`}>
+          <div className={`border-t border-slate-200 dark:border-slate-800 lg:hidden ${view === "reports" || view === "chat" || view === "website" ? "hidden" : ""}`}>
             <Approvals state={state} onApprove={(id) => source.approve(id)} onSelect={setSelectedId} />
             <ActivityFeed state={state} onSelect={setSelectedId} limit={25} />
           </div>
         </main>
 
-        <aside className={`hidden w-[360px] shrink-0 flex-col border-l border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 ${(view === "calendar" || view === "chat") && !panel ? "" : "lg:flex"}`} aria-label="Activity and agent details">
+        <aside className={`hidden w-[360px] shrink-0 flex-col border-l border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 ${(view === "calendar" || view === "chat" || view === "website") && !panel ? "" : "lg:flex"}`} aria-label="Activity and agent details">
           {panel || (
             <>
               <Approvals state={state} onApprove={(id) => source.approve(id)} onSelect={setSelectedId} />

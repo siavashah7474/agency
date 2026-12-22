@@ -1463,7 +1463,7 @@ app.get("/api/admin/office", async (req, res) => {
 // there is no key to store. Setting ANTHROPIC_API_KEY sends it straight to the Claude API instead.
 // If no reply can be made, the message stays in the agent's inbox for its next run, as before.
 
-const OFFICE_TEAM: Record<string, { name: string; role: string; does: string }> = {
+const OFFICE_TEAM: Record<string, { name: string; role: string; does: string; onRequest?: boolean }> = {
   social: { name: "Jack", role: "AI Social Media Director", does: "plans and drafts Instagram and Facebook content (Reels, stories, carousels) and drafts replies to comments and messages. Every post waits for Sia's OK." },
   research: { name: "Nova", role: "R&D Agent", does: "researches AI tools and the market for new data and ideas, and writes a weekly R&D report." },
   blog: { name: "Quill", role: "Blog & SEO Agent", does: "drafts two blog posts a week for webimot.com with search optimisation, sources and a cover image. A post is published only after Sia's OK." },
@@ -1474,6 +1474,7 @@ const OFFICE_TEAM: Record<string, { name: string; role: string; does: string }> 
   assistant: { name: "Ava", role: "Personal Assistant", does: "writes Sia's morning brief: inbox, calendar, reminders, and the website's health and traffic." },
   it: { name: "Byte", role: "IT & Security Agent", does: "checks every day that the site is up, safe and free of errors." },
   dev: { name: "Kai", role: "Website & App Developer", does: "reviews webimot.com every week and builds the site improvements Sia approves." },
+  product: { name: "Otto", role: "Product Builder", does: "builds Webimot's own automation and AI products when Sia asks for one: writes a short plan, builds a working prototype on test data and tests it. Nothing goes live or to a client without Sia's OK.", onRequest: true },
 };
 const CHAT_DAILY_LIMIT = 300;
 const AMSTERDAM = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
@@ -1510,7 +1511,8 @@ interface ChatContext {
 
 function chatSystemPrompt(agent: string, ctx: ChatContext, nextRun?: Date): string {
   const me = OFFICE_TEAM[agent];
-  const next = nextRun ? `${amsterdam(nextRun)} (Amsterdam time)` : "not scheduled yet";
+  // An on-request agent has no fixed time: Sia starts its run himself.
+  const next = nextRun ? `${amsterdam(nextRun)} (Amsterdam time)` : me.onRequest ? "no fixed time. A run starts when Sia presses Run now on your task in the Claude app, so tell him that when he asks when the work gets done" : "not scheduled yet";
   const team = Object.entries(OFFICE_TEAM).filter(([id]) => id !== agent).map(([, t]) => `${t.name} (${t.role})`).join(", ");
   return `You are ${me.name}, the ${me.role} in the AI Office of Webimot, a small agency in Amsterdam (webimot.com). You are chatting with Sia, the owner, in the office's chat.
 

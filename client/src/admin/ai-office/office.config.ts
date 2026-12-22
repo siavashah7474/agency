@@ -24,7 +24,8 @@ export const DEMO_HIRE_ALL = true;
 // media agent, marketing team, a daily IT & security check and website & app development.
 export const DEPARTMENTS: Department[] = [
   // Five rooms a row. Row 1: four desk rooms and Social Media; row 2: the CEO office, the
-  // meeting room and the coffee room; row 3: Marketing & Design, IT and Web & App Dev.
+  // meeting room and the coffee room; row 3: Marketing & Design, IT, Web & App Dev and the
+  // Product & Automation workshop (added 2026-12-22), which fills the row.
   { id: "research", name: "R&D", kind: "desk", color: "#f59e0b", props: ["stickyNotes", "bookshelf", "plant"] },
   { id: "blog", name: "Blog & SEO", kind: "desk", color: "#8b5cf6", props: ["drafts", "magnifier", "bookshelf"] },
   { id: "leads", name: "Leads & Traffic", kind: "desk", color: "#10b981", props: ["chartScreen", "dealBoard", "headset"] },
@@ -39,6 +40,8 @@ export const DEPARTMENTS: Department[] = [
   { id: "marketing", name: "Marketing & Design", kind: "desk", color: "#f97316", props: ["whiteboard", "stickyNotes", "plant"], span: 2 },
   { id: "it", name: "IT & Security", kind: "desk", color: "#0ea5e9", props: ["serverRack", "shield", "multiMonitor"] },
   { id: "dev", name: "Web & App Dev", kind: "desk", color: "#6366f1", props: ["multiMonitor", "whiteboard", "plant"] },
+  // The workshop where the business's own products get built: automations and AI products.
+  { id: "product", name: "Product & Automation", kind: "desk", color: "#65a30d", props: ["serverRack", "whiteboard", "stickyNotes"] },
 ];
 
 type AgentSeed = Omit<Agent, "status" | "tasksDoneToday" | "lastActivityAt">;
@@ -158,6 +161,18 @@ export const AGENTS: AgentSeed[] = [
     model: "Claude (demo)",
     tools: ["GitHub", "Lighthouse", "Vercel previews"],
   },
+  {
+    id: "product",
+    departmentId: "product",
+    name: "Otto",
+    role: "Product Builder (automation and AI products, built on request)",
+    avatar: { skin: "#e0ac69", hair: "#3f2a14", hairStyle: "quiff", beard: true },
+    hired: true,
+    live: true, // the "Otto" task in the Claude app: no fixed time, started with "Run now" when a product is wanted
+    connected: false,
+    model: "Claude task (started on request)",
+    tools: ["Claude API", "WhatsApp", "Workflows", "Supabase", "Vercel"],
+  },
 ];
 
 /** Roles that stay unhired even in the busy demo, to show the "Hire this agent" desk. */
@@ -185,6 +200,16 @@ export interface Flow {
 }
 
 export const FLOWS: Flow[] = [
+  {
+    id: "product-build",
+    name: "Product build",
+    steps: [
+      { agentId: "research", verb: "Product research: {topic}", handoff: "document" },
+      { agentId: "product", verb: "Building prototype: {topic}", handoff: "document", needsApproval: true },
+      { agentId: "it", verb: "Security check: {topic}" },
+    ],
+    topics: ["Missed-call text-back", "Review request automation", "Weekly report automation", "Appointment reminders"],
+  },
   {
     id: "content",
     name: "Blog pipeline",
@@ -366,6 +391,7 @@ export const IT_ROUTINE = [
 export const MEETING_GOALS: { goal: string; agentIds: string[] }[] = [
   { goal: "Plan next week's content", agentIds: ["research", "blog", "social", "marketing"] },
   { goal: "Webimot Reputation launch", agentIds: ["social", "marketing", "dev", "blog"] },
+  { goal: "Next product: what to build first", agentIds: ["product", "research", "dev", "marketing"] },
   { goal: "Weekly ideas: what to improve", agentIds: ["marketing", "research", "leads", "dev"] },
   { goal: "Monday review: traffic, SEO and leads", agentIds: ["leads", "blog", "marketing"] },
 ];
