@@ -241,7 +241,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "ai-internal-workflow-automation-guide-2025",
-    title: "5 Internal Workflows Every Business Should Automate with AI in 2025",
+    title: "5 Internal Workflows Every Business Should Automate with AI",
     seoTitle: "5 Internal Workflows to Automate with AI",
     excerpt: "From invoice processing to employee onboarding, AI can take over manual work that slows your team down. Five internal workflows worth automating first.",
     category: "AI Automation",
@@ -249,7 +249,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "9 min read",
     image: {
       src: "/blog/ai-internal-workflow-automation-guide-2025-hero.webp",
-      alt: "Webimot title card: 5 Internal Workflows Every Business Should Automate with AI in 2025",
+      alt: "Webimot title card: 5 Internal Workflows Every Business Should Automate with AI",
       credit: "Graphic: Webimot",
       titleCard: true,
     },
