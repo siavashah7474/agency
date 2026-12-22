@@ -695,6 +695,8 @@ function previewFor(agentId: string, title: string): string {
       return /build|fix/i.test(title)
         ? `Change ready as a pull request with a preview link: “${topic}”. Waiting for your approval.`
         : `Site review: 5 improvements for “${topic}”, with effort and expected impact.`;
+    case "product":
+      return `Working prototype of “${topic}” on test data, with a one-page record of what it does and what it needs. Nothing is live. Waiting for your approval.`;
     default:
       return `Result for “${topic}”.`;
   }

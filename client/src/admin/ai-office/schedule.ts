@@ -30,6 +30,9 @@ export const AGENT_RUNS: AgentRun[] = [
   { agentId: "designer", days: [5], time: "15:00", job: "Next week's designs in Canva" },
 ];
 
+/** Agents with no fixed time: Sia starts their run himself ("Run now" on the task in the Claude app). */
+export const ON_REQUEST: string[] = ["product"];
+
 /** Runs on one day, earliest first. */
 export const runsOn = (day: Date) =>
   AGENT_RUNS.filter((r) => r.days.includes(day.getDay())).sort((a, b) => a.time.localeCompare(b.time));
