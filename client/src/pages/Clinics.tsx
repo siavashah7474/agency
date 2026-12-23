@@ -44,6 +44,14 @@ const LADDER: Record<SystemId, { title: string; detail: string }> = {
   },
 };
 
+// The section on /systems for each system: capture and follow-up share one.
+const SYSTEMS_ANCHOR: Record<SystemId, string> = {
+  capture: "lead-follow-up",
+  convert: "lead-follow-up",
+  operate: "operate",
+  measure: "measure",
+};
+
 const FAQS = [
   {
     question: "Does the AI run on our own number?",
@@ -105,7 +113,7 @@ export default function Clinics() {
           itemListElement: SYSTEMS.map((s) => ({
             "@type": "Offer",
             position: s.step,
-            itemOffered: { "@type": "Service", name: s.name, description: LADDER[s.id].title, url: `https://webimot.com/systems#${s.id}` },
+            itemOffered: { "@type": "Service", name: s.name, description: LADDER[s.id].title, url: `https://webimot.com/systems#${SYSTEMS_ANCHOR[s.id]}` },
           })),
         },
       },
@@ -221,7 +229,7 @@ export default function Clinics() {
                     </div>
                     <p className="mb-3 text-lg font-semibold leading-snug text-slate-900">{t(`clinicsPage.ladder.items.${s.id}.title`, LADDER[s.id].title)}</p>
                     <p className="flex-1 text-sm leading-relaxed text-slate-600">{t(`clinicsPage.ladder.items.${s.id}.detail`, LADDER[s.id].detail)}</p>
-                    <Link href={`/systems#${s.id}`} className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:text-slate-900">
+                    <Link href={`/systems#${SYSTEMS_ANCHOR[s.id]}`} className="mt-4 inline-flex min-h-11 items-center gap-1 self-start text-sm font-medium text-blue-700 hover:text-slate-900 md:min-h-0">
                       {t(`clinicsPage.systems.${s.id}.about`, `About the ${s.name.toLowerCase()}`)} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </li>
@@ -251,7 +259,7 @@ export default function Clinics() {
               </ol>
               <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-slate-600">
                 {t("clinicsPage.start.note", "Most practices start with the capture system on WhatsApp.")}{" "}
-                <Link href="/products/whatsapp-ai" className="font-medium text-blue-700 underline-offset-2 hover:underline">{t("clinicsPage.start.productLink", "See the WhatsApp AI page")}</Link>.
+                <Link href="/products/whatsapp-ai" className="inline-flex min-h-11 items-center font-medium text-blue-700 underline-offset-2 hover:underline md:inline md:min-h-0">{t("clinicsPage.start.productLink", "See the WhatsApp AI page")}</Link>.
               </p>
             </div>
           </section>

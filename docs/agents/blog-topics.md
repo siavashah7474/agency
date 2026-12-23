@@ -4,7 +4,7 @@ The blog agent takes the first topic marked `[ ]`, and marks it `[d]` when its d
 
 Audiences: small businesses, healthcare centers, real estate agencies, local businesses in Amsterdam. Avoid repeating existing posts (WhatsApp automation guide, no-shows, dental patient journey, real estate portal leads, AI receptionist costs, what to automate first).
 
-- [d] AI reputation management for small businesses: the two meanings (Google reviews, what AI assistants say) and where to start (trend: Search Console 22 Sep–21 Dec 2026, AI reputation terms shown 44 times with no clicks, e.g. 'ai reputation management' 13 shows at position 65; supports /products/reputation-ai)
+- [x] AI reputation management for small businesses: the two meanings (Google reviews, what AI assistants say) and where to start (trend: Search Console 22 Sep–21 Dec 2026, AI reputation terms shown 44 times with no clicks, e.g. 'ai reputation management' 13 shows at position 65; supports /products/reputation-ai) (published 2026-12-21)
 - [x] How to set Christmas and New Year hours on your Google Business Profile (Netherlands dates 2026–27), and what to do with calls and messages while closed (trend: page-1 seasonal guides for 'google business profile holiday hours' all US/UK-focused; Echo flagged it 13 Dec) (published 2026-12-14)
 - [x] Missed-call text-back: what it is and how local businesses use it (published 2026-12-13)
 - [x] Google Business Profile for Amsterdam businesses: a 20-minute weekly routine (published 2026-12-20)
