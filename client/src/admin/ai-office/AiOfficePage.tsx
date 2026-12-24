@@ -274,7 +274,7 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
             <WebsiteView />
           ) : view === "calendar" ? (
             <div className="lg:h-full lg:overflow-y-auto">
-              <CalendarView state={state} filter={filter} onSelect={setSelectedId} onAddTask={(day) => openAssign(undefined, day)} />
+              <CalendarView token={mode === "live" ? token : undefined} state={state} filter={filter} onSelect={setSelectedId} onAddTask={(day) => openAssign(undefined, day)} />
             </div>
           ) : view === "analytics" ? (
             <div className="lg:h-full lg:overflow-y-auto">

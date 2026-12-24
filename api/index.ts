@@ -1428,6 +1428,87 @@ app.get("/api/office/search-queries", async (req, res) => {
   }
 });
 
+// Atlas's email plan, shown on the office calendar: who gets what, and when. The office token
+// can only write it; reading needs the admin login. Made on first use.
+const OUTREACH_DDL = `create table if not exists public.office_outreach (
+    id text primary key, client_id text, send_at timestamptz not null, tz text,
+    kind text not null default 'new', business text not null,
+    country text, email text, language text, subject text, note text, body text,
+    status text not null default 'planned',
+    updated_at timestamptz not null default now())`;
+const OUTREACH_STATUSES = new Set(["planned", "waiting_ok", "scheduled", "sent", "skipped", "cancelled"]);
+
+async function withOutreach<T>(fn: (sql: postgres.Sql) => Promise<T>): Promise<T> {
+  return withDb(async (sql) => {
+    try {
+      return await fn(sql);
+    } catch (err) {
+      if ((err as { code?: string }).code !== "42P01") throw err; // 42P01: the table isn't there yet
+      await sql.unsafe(OUTREACH_DDL);
+      await sql.unsafe("alter table public.office_outreach enable row level security");
+      return fn(sql);
+    }
+  });
+}
+
+app.post("/api/office/outreach", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  const list: unknown = req.body?.items;
+  if (!Array.isArray(list) || !list.length || list.length > 100) return res.status(400).json({ message: "items must be a list of 1 to 100 emails." });
+  const rows = [];
+  for (const item of list) {
+    const id = str(item?.id, 120);
+    const business = str(item?.business, 200);
+    const at = new Date(str(item?.sendAt, 40) ?? "");
+    const status = str(item?.status, 20) ?? "planned";
+    if (!id || !business || Number.isNaN(at.getTime()) || !OUTREACH_STATUSES.has(status)) {
+      return res.status(400).json({ message: "Each email needs id, business, sendAt and a known status." });
+    }
+    rows.push({
+      id, business, status, send_at: at.toISOString(),
+      client_id: str(item.clientId, 40) ?? id.split(":")[0], // the ID column of Atlas's CRM, e.g. TR-001
+      kind: item.kind === "followup" ? "followup" : "new",
+      tz: str(item.tz, 60) ?? null, country: str(item.country, 60) ?? null, email: str(item.email, 200) ?? null,
+      language: str(item.language, 40) ?? null, subject: str(item.subject, 300) ?? null,
+      note: str(item.note, 300) ?? null, body: str(item.body, 4000) ?? null,
+    });
+  }
+  try {
+    await withOutreach(async (sql) => {
+      for (const r of rows) {
+        // A later update may carry only the new status or time: keep what is already there.
+        await sql`insert into public.office_outreach ${sql(r)}
+          on conflict (id) do update set send_at = excluded.send_at, status = excluded.status, kind = excluded.kind,
+            business = excluded.business, updated_at = now(),
+            tz = coalesce(excluded.tz, office_outreach.tz), country = coalesce(excluded.country, office_outreach.country),
+            email = coalesce(excluded.email, office_outreach.email), language = coalesce(excluded.language, office_outreach.language),
+            subject = coalesce(excluded.subject, office_outreach.subject), note = coalesce(excluded.note, office_outreach.note),
+            body = coalesce(excluded.body, office_outreach.body)`;
+      }
+    });
+    res.json({ saved: rows.length });
+  } catch (err) {
+    console.error("office outreach save error:", (err as Error).message);
+    res.status(500).json({ message: "Couldn't save the email plan." });
+  }
+});
+
+app.get("/api/admin/outreach", async (req, res) => {
+  if (!(await requireAdmin(req, res))) return;
+  if (!dbUrl) return res.status(503).json({ message: "No database connection." });
+  try {
+    const emails = await withOutreach(
+      (sql) => sql`select id, client_id, send_at, tz, kind, business, country, email, language, subject, note, body, status
+          from public.office_outreach
+          where send_at > now() - interval '45 days' order by send_at, business limit 1500`,
+    );
+    res.json({ emails });
+  } catch (err) {
+    console.error("admin outreach error:", (err as Error).message);
+    res.status(500).json({ message: "Couldn't load the email plan." });
+  }
+});
+
 // Admin: everything the office shows.
 app.get("/api/admin/office", async (req, res) => {
   if (!(await requireAdmin(req, res))) return;

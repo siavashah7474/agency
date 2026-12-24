@@ -26,7 +26,8 @@ export const AGENT_RUNS: AgentRun[] = [
   { agentId: "dev", days: [3], time: "11:00", job: "Site improvements", needsYou: "Reply release" },
   { agentId: "marketing", days: [1], time: "14:00", job: "Trends, weekly review and 3 ideas", needsYou: "Reply go" },
   { agentId: "marketing", days: [4], time: "14:00", job: "Trend scan for Jack and Quill" },
-  { agentId: "leads", days: [5], time: "10:00", job: "This week's client list and traffic" },
+  { agentId: "leads", days: WEEKDAYS, time: "09:00", job: "20 new client emails", needsYou: "Reply send" },
+  { agentId: "leads", days: [4], time: "10:00", job: "Follow-ups to the best 20", needsYou: "Reply send" },
   { agentId: "designer", days: [5], time: "15:00", job: "Next week's designs in Canva" },
 ];
 

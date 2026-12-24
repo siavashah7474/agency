@@ -1,6 +1,7 @@
 import { Check, ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { OfficeState, Task } from "@shared/ai-office";
+import { emailsOn, OutreachBadge, OutreachList, useOutreach } from "./OutreachPlan";
 import { AGENT_RUNS, dayKey, runsOn, runsPerWeek } from "./schedule";
 
 // Calendar: a week of the agents' scheduled runs, with the tasks you gave them on their dates.
@@ -29,15 +30,19 @@ export default function CalendarView({
   filter,
   onSelect,
   onAddTask,
+  token,
 }: {
   state: OfficeState;
   filter: string;
   onSelect: (agentId: string) => void;
   onAddTask: (day?: string) => void;
+  token?: string;
 }) {
   const [weekStart, setWeekStart] = useState(() => startOfDay(new Date()));
   const now = new Date();
   const todayKey = dayKey(now);
+  const { emails, error: emailError } = useOutreach(token);
+  const [pickedDay, setPickedDay] = useState<string>();
 
   const days = useMemo(
     () =>
@@ -61,6 +66,10 @@ export default function CalendarView({
   const tasks = Object.values(state.tasks).filter((t) => t.agentIds.some(shown));
   const tasksOn = (key: string) => tasks.filter((t) => t.deadline?.slice(0, 10) === key);
   const undated = tasks.filter((t) => !t.deadline && t.status !== "done" && t.status !== "failed");
+
+  // The list under the header: the day you picked, else the first day in view that has emails.
+  const listDay = pickedDay && days.some((d) => dayKey(d) === pickedDay) ? pickedDay : days.map(dayKey).find((k) => emailsOn(emails, k).length);
+  const listDate = days.find((d) => dayKey(d) === listDay);
 
   const weekRuns = days.reduce((n, d) => n + runsOn(d).filter((r) => shown(r.agentId)).length, 0);
   const weekAsks = days.reduce((n, d) => n + runsOn(d).filter((r) => shown(r.agentId) && r.needsYou).length, 0);
@@ -122,6 +131,11 @@ export default function CalendarView({
         </button>
       </div>
 
+      {emailError && <p className="mb-3 text-[13px] text-red-700 dark:text-red-300">Couldn't load the email plan: {emailError}</p>}
+      {listDay && listDate && (
+        <OutreachList title={`Emails on ${DAY_NAMES[listDate.getDay()]} ${listDate.getDate()} ${MONTH.format(listDate)}`} emails={emailsOn(emails, listDay)} />
+      )}
+
       <ol className="grid gap-3 lg:grid-cols-7">
         {days.map((d) => {
           const key = dayKey(d);
@@ -143,6 +157,8 @@ export default function CalendarView({
                   </button>
                 )}
               </div>
+
+              <OutreachBadge emails={emailsOn(emails, key)} open={listDay === key} onOpen={() => setPickedDay(key)} />
 
               {due.length > 0 && (
                 <div className="mb-2 space-y-1.5">
