@@ -11,6 +11,13 @@ day(){ curl -sS --fail-with-body "$S/day${1:+?date=$1}"; echo; }                
 # report '{"type":"task_started","message":"...","task":{"title":"...","status":"in_progress"}}'   (gives the taskId)
 report(){ printf '%s' "$1" | python3 -c 'import json,sys;d=json.load(sys.stdin);d["agent"]=sys.argv[1];d["message"]=d["message"][:480];print(json.dumps(d))' "$ME" | _post report; }
 
+# finish <taskId> "<message>" ["Label|https://link"]   closes your task;  fail <taskId> "<what went wrong>"
+_end(){ python3 -c 'import json,sys;t,s,i,m,o=sys.argv[1:6];d={"type":t,"message":m,"task":{"id":i,"status":s}}
+if "|" in o:l,u=o.split("|",1);d["task"]["outputs"]=[{"label":l,"url":u}]
+print(json.dumps(d))' "$1" "$2" "$3" "$4" "$5" > /tmp/.end.json; report "$(cat /tmp/.end.json)"; }
+finish(){ _end task_done done "$1" "$2" "$3"; }
+fail(){ _end error failed "$1" "$2" ""; }
+
 # Team notes. note_get <note> [head=80|tail=25] | note_add <note> <file> (at the end) | note_top <note> <file> (under the title)
 # note_open <note> <file>, change the file, note_save <note> <file> (409: someone changed it; open it again)
 note_get(){ curl -sS --fail-with-body "$S/notes?path=$1&raw=1${2:+&$2}"; }
