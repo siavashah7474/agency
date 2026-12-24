@@ -20,7 +20,7 @@ const AiOfficePage = lazy(() => import("./ai-office/AiOfficePage"));
 const BlogAnalyticsPage = lazy(() => import("./blog-analytics/BlogAnalyticsPage"));
 const DeskPage = lazy(() => import("./desk/DeskPage"));
 // /admin itself opens the desk.
-const onDesk = () => /^\/admin(\/(today|clients|team|review)(\/.*)?)?\/?$/.test(window.location.pathname);
+const onDesk = () => /^\/admin(\/(today|clients|team|review|drafts)(\/.*)?)?\/?$/.test(window.location.pathname);
 const onBlogAnalytics = () => window.location.pathname.startsWith("/admin/blog-analytics");
 
 // Login settings come from the build (client/.env.local, for development) or, on webimot.com,

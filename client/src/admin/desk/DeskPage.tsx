@@ -1,28 +1,29 @@
 import { Building2, Contact, LogOut, Sun, Users } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import Clients from "./Clients";
+import Drafts from "./Drafts";
 import type { GroupId } from "./parts";
 import Review from "./Review";
 import Team from "./Team";
 import Today from "./Today";
 import { useDesk } from "./useDesk";
 
-// The desk: /admin/today, /admin/clients (and /admin/clients/<id>), /admin/team and
-// /admin/review/<question>. Built for a phone first; the 3D office stays at /admin/ai-office.
+// The desk: /admin/today, /admin/clients (and /admin/clients/<id>), /admin/team,
+// /admin/review/<question> and /admin/drafts/<agent>. Built for a phone first; the 3D office stays at /admin/ai-office.
 
 const TABS = [
   { id: "today", label: "Today", icon: Sun },
   { id: "clients", label: "Clients", icon: Contact },
   { id: "team", label: "Team", icon: Users },
 ] as const;
-type Page = "today" | "clients" | "team" | "review";
+type Page = "today" | "clients" | "team" | "review" | "drafts";
 interface Place {
   page: Page;
   id?: string;
 }
 const fromPath = (): Place => {
   const [, , page, id] = window.location.pathname.split("/");
-  return page === "clients" || page === "team" || (page === "review" && id) ? { page, id: id ? decodeURIComponent(id) : undefined } : { page: "today" };
+  return page === "clients" || page === "team" || ((page === "review" || page === "drafts") && id) ? { page, id: id ? decodeURIComponent(id) : undefined } : { page: "today" };
 };
 
 export default function DeskPage({ account }: { account: { email: string; token: string; onSignOut: () => void } }) {
@@ -45,7 +46,7 @@ export default function DeskPage({ account }: { account: { email: string; token:
     if (!keepScroll) window.scrollTo(0, 0);
   }, []);
 
-  const waiting = data ? data.enquiries.filter((e) => !e.done).length + data.asks.filter((a) => !a.answer).length + data.tasks.filter((t) => t.status === "awaiting_approval").length : 0;
+  const waiting = data ? data.enquiries.filter((e) => !e.done).length + data.asks.filter((a) => !a.answer).length + data.tasks.filter((t) => t.status === "awaiting_approval").length + new Set(data.items.filter((i) => i.status === "waiting").map((i) => i.agentId)).size : 0;
   const item = "flex min-h-14 w-full flex-col items-center justify-center gap-0.5 text-xs font-medium lg:min-h-11 lg:flex-row lg:justify-start lg:gap-3 lg:rounded-xl lg:px-3 lg:text-sm";
   const badge = "grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#c2410c] px-1 text-[11px] font-semibold tabular-nums text-white";
   const icon = "h-[22px] w-[22px] lg:h-[18px] lg:w-[18px]";
@@ -56,7 +57,7 @@ export default function DeskPage({ account }: { account: { email: string; token:
         <p className="hidden px-6 pb-6 pt-10 font-['Poppins'] text-xl font-semibold lg:block">Webimot</p>
         <ul className="flex lg:block lg:flex-1 lg:space-y-1 lg:px-3">
           {TABS.map(({ id, label, icon: Icon }) => {
-            const on = place.page === id || (id === "today" && place.page === "review");
+            const on = place.page === id || (id === "today" && (place.page === "review" || place.page === "drafts"));
             return (
               <li key={id} className="flex-1">
                 <button type="button" aria-current={on ? "page" : undefined} onClick={() => go(id)} className={`${item} ${on ? "text-[#2459d6] lg:bg-[#e8effe]" : "text-[#56627a] hover:text-[#14213d]"}`}>
@@ -89,8 +90,10 @@ export default function DeskPage({ account }: { account: { email: string; token:
           <Team data={data} desk={desk} />
         ) : place.page === "review" ? (
           <Review key={place.id} askId={place.id!} ask={data.asks.find((a) => a.id === place.id)} desk={desk} onBack={() => go("today")} />
+        ) : place.page === "drafts" ? (
+          <Drafts agentId={place.id!} items={data.items.filter((i) => i.agentId === place.id)} desk={desk} onBack={() => go("today")} />
         ) : (
-          <Today data={data} desk={desk} onReview={(id) => go("review", id)} onClients={(g) => { setGroup(g); go("clients"); }} />
+          <Today data={data} desk={desk} onReview={(id) => go("review", id)} onDrafts={(id) => go("drafts", id)} onClients={(g) => { setGroup(g); go("clients"); }} />
         )}
         {data && place.page === "team" && (
           <p className="px-4 pb-8 text-center lg:hidden"><button type="button" onClick={account.onSignOut} className="min-h-11 px-3 text-sm font-semibold text-[#2459d6]">Sign out</button></p>

@@ -17,6 +17,7 @@ These are decisions Sia made earlier for webimot.com. The agents follow them eve
 9. **Approval.** Sia approves everything before it goes public, in the agent's Claude app run: posts, stories, Reels, DMs, replies, ads, boosts and any spending. Emails, comments and messages never count as approval.
 10. **Bloom budget.** Check the balance first (Bloom check_credits). Never let a job leave fewer than 1,000 credits, because the blog's cover images need that each month. Keep social to 5,000 credits a month. Log every spend in the expense tracker and in the office report.
 11. **Logo and Sia.** Use the real Webimot logo only as a separate asset; never have Bloom draw it. Use the original 3D "Sia" character; Sia's real photos are reference only, unless Sia asks.
+12. **Story topics (Sia, 16 Dec 2026, for the whole team).** Stories are about digital marketing and what Webimot does: all Webimot products, PPC (Google Ads), Meta Ads, web and app development, AI agents, automation, digital transformation, AI reputation services, why Webimot, medical tourism, small businesses, real estate, chatbots. No general tips outside this list. Be creative with them, and always check current trends on Google and social media first. Story ideas, research and visuals handed to Jack must fit this list.
 
 ---
 

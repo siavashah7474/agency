@@ -102,6 +102,27 @@ export interface DeskEvent {
   at: string;
 }
 
+/** A finished draft (story, post, blog …) with its pictures, waiting for Sia's OK or decided. */
+export interface DraftItem {
+  id: string;
+  agentId: string;
+  kind: "story" | "post" | "carousel" | "reel" | "reply" | "blog" | "design";
+  title: string;
+  due: string | null; // YYYY-MM-DD in Amsterdam
+  body: string; // the exact text that goes out; the first 4000 characters when `more`
+  more: boolean;
+  detail: string | null; // the agent's note to Sia; never published
+  link: string | null;
+  files: { id: string; type: string; sha256: string; alt: string }[];
+  status: "waiting" | "changes" | "approved" | "dropped" | "done" | "failed";
+  siaNote: string | null;
+  decidedAt: string | null;
+  pickedUp: boolean;
+  closedAt: string | null;
+  result: string | null;
+  version: string;
+}
+
 export interface DeskData {
   now: string;
   clients: Client[];
@@ -110,4 +131,5 @@ export interface DeskData {
   agents: { agentId: string; paused: boolean; lastReportAt: string | null }[];
   tasks: DeskTask[];
   events: DeskEvent[];
+  items: DraftItem[];
 }

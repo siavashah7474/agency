@@ -1,0 +1,59 @@
+<!doctype html><meta charset="utf-8">
+<!-- Webimot 3D stories: CSS boxes with depth, light and a camera angle. A scene file fills it in; render.mjs makes the picture. -->
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#fff;background:#0B1020;position:relative}
+.bg{position:absolute;inset:0}
+.floor{position:absolute;left:-800px;right:-800px;top:1180px;height:900px;background-image:linear-gradient(rgba(167,139,250,.22) 2px,transparent 2px),linear-gradient(90deg,rgba(167,139,250,.22) 2px,transparent 2px);background-size:110px 110px;transform:perspective(700px) rotateX(64deg);transform-origin:top;-webkit-mask:linear-gradient(transparent,#000 25%,transparent 80%)}
+.pill{position:absolute;top:262px;left:80px;padding:16px 28px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:28px;font-weight:700;letter-spacing:.12em;color:#E2E8F0}
+.logo{position:absolute;top:258px;right:80px;width:196px;height:70px;border-radius:18px;background:#fff url(logo.png) no-repeat;background-size:270px 270px;background-position:-37px -98px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h1{position:absolute;left:80px;right:60px;top:372px;font:700 80px/1.06 'Space Grotesk';letter-spacing:-.035em;text-shadow:0 8px 30px rgba(0,0,0,.45)}
+h1 u{text-decoration:none;color:var(--a)}
+.stage{position:absolute;left:540px;top:1040px;width:0;height:0;perspective:2200px}
+.world{position:absolute;transform-style:preserve-3d}
+.b,.g{position:absolute;transform-style:preserve-3d;width:0;height:0}
+.f{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-weight:800;line-height:1.2;backface-visibility:hidden;padding:6px}
+.cta{position:absolute;left:80px;right:80px;top:1530px;padding:30px 36px;border-radius:32px;background:#fff;color:#0B1020;font-size:36px;font-weight:700;line-height:1.3;box-shadow:0 14px 0 rgba(255,255,255,.28),0 34px 60px rgba(0,0,0,.45)}
+.cta span{display:block;color:#5457E5}
+.note{position:absolute;left:0;right:0;top:1722px;text-align:center;font-size:22px;letter-spacing:.16em;font-weight:700;opacity:.6}
+.float{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,var(--a) 35%,#2a2560 100%);box-shadow:0 30px 50px rgba(0,0,0,.45)}
+/* the other two sizes: feed post or slide 1080x1350, blog cover 1600x900 */
+.post{height:1350px}.post .pill{top:96px}.post .logo{top:92px}.post h1{top:200px}.post .stage{left:628px;top:840px;zoom:.86}.post .cta{top:1160px}.post .note{top:1316px;font-size:18px}.post .floor{top:860px;height:560px}
+.cover{width:1600px;height:900px}.cover .pill{top:90px;left:90px}.cover .logo{top:86px;right:90px}.cover h1{top:330px;left:90px;right:820px;font-size:72px}.cover .stage{left:1590px;top:610px;zoom:.72}.cover .cta,.cover .note{display:none}.cover .floor{top:560px;height:420px}
+</style>
+<body><div class="bg" id="bg"></div><div class="floor"></div><div id="fl"></div><div class="pill" id="pill"></div><div class="logo"></div><h1 id="h"></h1><div class="stage"><div class="world" id="w"></div></div><div class="note" id="note"></div><div class="cta" id="cta"></div>
+<script>
+const I='#6366F1',P='#8B5CF6',L='#A78BFA',Y='#FBBF24',W='#F7F8FC',N='#1B2347',G='#22C55E',R='#EF4444',K='#0B1020'
+const shade=(c,k)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(c.substr(i,2),16)*k))).toString(16).padStart(2,'0')).join('')
+let w
+function face(p,wd,ht,tf,bg,o={}){const e=document.createElement('div');e.className='f';e.style.cssText=`width:${wd}px;height:${ht}px;left:${-wd/2}px;top:${-ht/2}px;transform:${tf};background:${bg};color:${o.col||'#fff'};font-size:${o.fs||36}px;border-radius:${o.r??10}px`;e.innerHTML=o.t||'';p.appendChild(e);return e}
+function group(x,y,z,rot='',p=w){const g=document.createElement('div');g.className='g';g.style.transform=`translate3d(${x}px,${y}px,${z}px) ${rot}`;p.appendChild(g);return g}
+// box: centre x,y,z, size, colour, front label
+function box(x,y,z,W_,H,D,c,o={},p=w){const b=group(x,y,z,o.rot||'',p), lit=(a,k)=>`linear-gradient(${a}deg,${shade(c,k*1.12)},${shade(c,k*.9)})`
+ face(b,W_,H,`translateZ(${D/2}px)`,lit(160,1),o)
+ face(b,W_,H,`rotateY(180deg) translateZ(${D/2}px)`,shade(c,.5),{r:o.r})
+ face(b,D,H,`rotateY(90deg) translateZ(${W_/2}px)`,lit(180,.68),{r:4})
+ face(b,D,H,`rotateY(-90deg) translateZ(${W_/2}px)`,lit(180,.68),{r:4})
+ face(b,W_,D,`rotateX(90deg) translateZ(${H/2}px)`,lit(180,1.22),{r:4})
+ face(b,W_,D,`rotateX(-90deg) translateZ(${H/2}px)`,shade(c,.45),{r:4})
+ return b}
+const flat=(x,y,z,wd,ht,bg,o={},p=w)=>face(group(x,y,z,o.rot||'',p),wd,ht,'none',bg,o)
+const FLOATS={story:[[60,720,64],[960,660,44],[985,1340,80],[70,1360,40]],post:[[60,480,56],[965,450,40],[980,960,64],[70,980,36]],cover:[[760,170,44],[1490,250,56],[1480,740,64],[830,760,36]]}
+// Called by render.mjs once the scene file has set window.SCENE. t runs from 0 to 1 through a video.
+function show(size){const s=window.SCENE;document.body.className=size;w=document.getElementById('w')
+ document.documentElement.style.setProperty('--a',s.a)
+ bg.style.background=`radial-gradient(900px 900px at 50% 54%,${shade(s.bg,1.9)},${s.bg} 55%,#070a18)`
+ pill.innerHTML=s.pill;h.innerHTML=s.h;cta.innerHTML=s.cta||'';cta.style.display=s.cta&&size!=='cover'?'':'none';note.textContent=s.note||''
+ s.draw();fl.innerHTML=FLOATS[size].map(([x,y,d])=>`<div class="float" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px"></div>`).join('');at(0)}
+function at(t){const s=window.SCENE,k=Math.sin(t*Math.PI*2);w.style.transform=(s.viewAt?s.viewAt(t):s.view)+` rotateY(${k*7}deg) translateY(${k*-10}px)`
+ ;[...fl.children].forEach((e,i)=>e.style.transform=`translateY(${Math.sin(t*Math.PI*2+i)*-22+Math.sin(i)*22}px)`);s.move&&s.move(t)}
+/** Text that runs off the picture or under something else: render.mjs refuses to go on when there is any. */
+function problems(){const out=[],R=e=>e.getBoundingClientRect(),W=innerWidth,H=innerHeight,H1=R(h),C=R(cta)
+ if(H1.right>W-20||h.scrollWidth>h.clientWidth+2)out.push('headline too wide')
+ if(H1.height>(document.body.className==='cover'?420:270))out.push('headline too long (at most 3 lines)')
+ if(C.height&&C.bottom>H-20)out.push('call to action runs off the picture')
+ if(C.width&&cta.scrollHeight>165)out.push('call to action too long (2 short lines)')
+ document.querySelectorAll('.f').forEach(e=>{if(e.textContent.trim()&&(e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+2))out.push('text does not fit on: '+e.textContent.trim().slice(0,40))})
+ return out}
+</script>

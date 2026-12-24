@@ -1,5 +1,6 @@
-import type { Ask, DeskData, DeskTask, Enquiry } from "@shared/desk";
+import type { Ask, DeskData, DeskTask, DraftItem, Enquiry } from "@shared/desk";
 import { AGENT_RUNS, runsOn } from "../ai-office/schedule";
+import { countOf } from "./Drafts";
 import { btn, clock, dayLabel, Face, type GroupId, nameOf, Problem, shortDate } from "./parts";
 import { type Desk, useAction } from "./useDesk";
 
@@ -8,13 +9,16 @@ import { type Desk, useAction } from "./useDesk";
 const DONE_TYPES = new Set(["task_done", "post_published", "post_scheduled", "post_drafted", "security_check", "reply_sent", "recovered", "error"]);
 const localDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
-export default function Today({ data, desk, onClients, onReview }: { data: DeskData; desk: Desk; onClients: (g: GroupId) => void; onReview: (askId: string) => void }) {
+export default function Today({ data, desk, onClients, onReview, onDrafts }: { data: DeskData; desk: Desk; onClients: (g: GroupId) => void; onReview: (askId: string) => void; onDrafts: (agentId: string) => void }) {
   const now = new Date();
   const enquiries = data.enquiries.filter((e) => !e.done);
   const openAsks = data.asks.filter((a) => !a.answer);
   const answered = data.asks.filter((a) => a.answer);
   const waiting = data.tasks.filter((t) => t.status === "awaiting_approval");
-  const count = enquiries.length + openAsks.length + waiting.length;
+  // One card per agent with drafts: first the ones to look at, then the ones already decided.
+  const drafts = Array.from(new Set(data.items.map((i) => i.agentId)), (agentId) => ({ agentId, items: data.items.filter((i) => i.agentId === agentId) }));
+  const open = drafts.filter((d) => d.items.some((i) => i.status === "waiting"));
+  const count = enquiries.length + openAsks.length + waiting.length + open.length;
 
   const finished = data.events.filter((e) => DONE_TYPES.has(e.type));
   const latest = finished[0]?.at;
@@ -34,12 +38,14 @@ export default function Today({ data, desk, onClients, onReview }: { data: DeskD
         {doneToday ? `The team finished ${day.length} ${day.length === 1 ? "job" : "jobs"} today.` : "No finished jobs reported yet today."}
       </p>
 
-      {(count > 0 || answered.length > 0) && (
+      {(count > 0 || answered.length > 0 || drafts.length > 0) && (
         <ul className="mt-5 grid gap-3 lg:grid-cols-3">
           {enquiries.map((e) => <EnquiryCard key={e.key} enquiry={e} desk={desk} />)}
           {openAsks.map((a) => <AskCard key={a.id} ask={a} desk={desk} onReview={onReview} />)}
+          {open.map((d) => <DraftCard key={d.agentId} {...d} onOpen={() => onDrafts(d.agentId)} />)}
           {waiting.map((t) => <TaskCard key={t.id} task={t} desk={desk} />)}
           {answered.map((a) => <AskCard key={a.id} ask={a} desk={desk} onReview={onReview} />)}
+          {drafts.filter((d) => !open.includes(d)).map((d) => <DraftCard key={d.agentId} {...d} onOpen={() => onDrafts(d.agentId)} />)}
         </ul>
       )}
 
@@ -90,6 +96,35 @@ export default function Today({ data, desk, onClients, onReview }: { data: DeskD
 }
 
 const card = (open: boolean) => `flex flex-col rounded-2xl bg-white p-4 ${open ? "shadow-[inset_0_0_0_1.5px_#f2a56b]" : ""}`;
+
+function DraftCard({ agentId, items, onOpen }: { agentId: string; items: DraftItem[]; onOpen: () => void }) {
+  const waiting = items.filter((i) => i.status === "waiting");
+  const approved = items.filter((i) => i.status === "approved");
+  const failed = items.filter((i) => i.status === "failed");
+  const pictures = (waiting.length ? waiting : items).flatMap((i) => i.files.filter((f) => f.type.startsWith("image/")).slice(0, 1)).slice(0, 4);
+  const name = nameOf(agentId);
+  return (
+    <li className={card(waiting.length > 0)}>
+      <div className="flex gap-3">
+        <Face id={agentId} alert={waiting.length > 0 || failed.length > 0} />
+        <div className="min-w-0">
+          <p className="text-[13px] text-[#56627a]">{name}</p>
+          <h2 className="break-words text-base font-semibold leading-snug">
+            {waiting.length === 1 ? waiting[0].title : waiting.length ? `${countOf(waiting)} to look at` : approved.length ? `${countOf(approved)} approved` : failed.length ? `${countOf(failed)} not published` : "Drafts decided"}
+          </h2>
+        </div>
+      </div>
+      {pictures.length > 0 && (
+        <div className="mt-3 flex gap-1.5" aria-hidden>
+          {pictures.map((f) => <img key={f.id} src={`/api/files/${f.id}`} alt="" loading="lazy" className="h-24 w-[54px] rounded-md object-cover" />)}
+        </div>
+      )}
+      <div className="mt-auto pt-3">
+        <button type="button" onClick={onOpen} className={`${waiting.length ? btn.main : btn.quiet} w-full`}>{waiting.length === 1 ? "Look at it" : waiting.length ? "Look at them" : "See them"}</button>
+      </div>
+    </li>
+  );
+}
 
 function AskCard({ ask: a, desk, onReview }: { ask: Ask; desk: Desk; onReview: (id: string) => void }) {
   const { busy, error, run } = useAction();

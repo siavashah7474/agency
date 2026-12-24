@@ -69,7 +69,7 @@ export default function Team({ data, desk }: { data: DeskData; desk: Desk }) {
     <div className="mx-auto max-w-5xl px-4 pb-10 pt-6 sm:px-6 lg:pt-10">
       <h1 className="font-['Poppins'] text-[26px] font-semibold leading-tight tracking-[-0.01em] sm:text-3xl">Team</h1>
       <p className="mt-1 max-w-xl text-[15px] leading-relaxed text-[#56627a]">
-        {quiet === 0 ? "Everyone reported after their last planned run." : `${quiet} of ${cards.length} agents haven't reported since their last planned run.`} The agents run on your laptop, so they only work while it's on.
+        {quiet === 0 ? "Everyone reported after their last planned run." : `${quiet} of ${cards.length} agents haven't reported since their last planned run.`} Agents marked “Needs your laptop” only work while it's on; the others always do.
       </p>
       <ul className="mt-5 grid items-start gap-3 md:grid-cols-2">
         {cards.map((c) => <AgentCard key={c.id} {...c} data={data} desk={desk} />)}
@@ -123,7 +123,7 @@ function AgentCard({ id, runs, row, missed, data, desk }: { id: string; runs: Ag
               </ul>
             </div>
           )}
-          <p className="mt-2.5 text-[13px] text-[#56627a]">{schedule(runs)}</p>
+          <p className="mt-2.5 text-[13px] text-[#56627a]">{schedule(runs)}{runs.every((r) => r.cloud) && runs.length > 0 ? "" : ". Needs your laptop"}</p>
         </div>
       </div>
       {asking && (

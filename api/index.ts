@@ -2,7 +2,7 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import express from "express";
 import nodemailer from "nodemailer";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { createHash, createSign, timingSafeEqual } from "node:crypto";
+import { createHash, createSign, randomBytes, timingSafeEqual } from "node:crypto";
 import postgres from "postgres";
 import Anthropic from "@anthropic-ai/sdk";
 
@@ -159,6 +159,9 @@ app.use((req, res, next) => {
 
 // Team notes are whole text files, so they may be bigger than everything else.
 app.use("/api/office/notes", express.json({ limit: "1mb" }));
+// So are drafts for Sia's OK (a blog post, for example), and pictures come in as the file itself.
+app.use("/api/office/item", express.json({ limit: "200kb" }));
+app.use("/api/office/file", express.raw({ type: () => true, limit: "4mb" }));
 app.use(express.json({ limit: "20kb" }));
 app.use(express.urlencoded({ extended: false }));
 
@@ -1552,6 +1555,20 @@ const DESK_DDL = [
     picked_up_at timestamptz, done_at timestamptz, done_note text)`,
   `create table if not exists public.desk_enquiries_done (
     key text primary key, at timestamptz not null default now())`,
+  `create table if not exists public.desk_files (
+    id text primary key, agent_id text not null, type text not null, parts int not null,
+    size bigint, sha256 text, created_at timestamptz not null default now())`,
+  `create table if not exists public.desk_file_parts (
+    file_id text not null references public.desk_files (id) on delete cascade, n int not null,
+    bytes bytea not null, size int not null, primary key (file_id, n))`,
+  `create table if not exists public.desk_items (
+    id uuid primary key default gen_random_uuid(),
+    agent_id text not null, kind text not null, title text not null, due date,
+    body text not null default '', detail text, link text, files jsonb not null default '[]'::jsonb,
+    status text not null default 'waiting', sia_note text,
+    decided_at timestamptz, decided_by text, approved jsonb,
+    claimed_at timestamptz, closed_at timestamptz, result text,
+    created_at timestamptz not null default now(), updated_at timestamptz not null default now())`,
 ];
 
 async function withDesk<T>(fn: (sql: postgres.Sql) => Promise<T>): Promise<T> {
@@ -1735,13 +1752,298 @@ app.post("/api/office/ask-done", async (req, res) => {
 const EMAILS_VERSION = `(select md5(string_agg(concat_ws('|', o.id, o.email, o.subject, o.body), '||' order by o.id))
     from public.office_outreach o where o.id = any(a.email_ids))`;
 
+// ── Drafts for Sia's OK: stories, posts, replies, blog posts ─────────────────
+// An agent sends the finished draft with its pictures. Sia approves, asks for a change or drops it
+// behind the admin login. An OK belongs to the exact version Sia saw: the server keeps that copy and
+// hands it out once, on its own day, so nothing can be changed after the OK or go out twice.
+
+const ITEM_KINDS = new Set(["story", "post", "carousel", "reel", "reply", "blog", "design"]);
+const FILE_TYPES: Record<string, string> = { png: "image/png", jpg: "image/jpeg", webp: "image/webp", mp4: "video/mp4" };
+const FILE_ID_RE = /^[0-9a-f]{32}\.(png|jpg|webp|mp4)$/;
+const SITE = "https://webimot.com";
+const ITEM_PARTS = `i.kind, i.title, i.due::text, i.body, i.link, i.files::text`;
+// jsonb_build_array keeps the parts apart, so two different drafts never share a version.
+const ITEM_VERSION = `md5(jsonb_build_array(${ITEM_PARTS})::text)`;
+const ITEM_SELECT = `i.id, i.agent_id as "agentId", i.kind, i.title, i.due::text as due, i.detail, i.link, i.files, i.status, i.sia_note as "siaNote",
+    i.decided_at as "decidedAt", i.claimed_at is not null as "pickedUp", i.closed_at as "closedAt", i.result, ${ITEM_VERSION} as version`;
+
+const AMSTERDAM_DAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit" });
+const amsterdamDay = () => AMSTERDAM_DAY.format(new Date()); // "2026-12-28"
+
+/** What kind of picture or video the bytes really are, whatever the sender calls them. */
+function fileKind(b: Buffer): string | undefined {
+  if (b.length < 100) return undefined;
+  if (b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "png";
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "jpg";
+  if (b.toString("latin1", 0, 4) === "RIFF" && b.toString("latin1", 8, 12) === "WEBP") return "webp";
+  if (b.toString("latin1", 4, 8) === "ftyp") return "mp4";
+  return undefined;
+}
+
+// Agents: store a picture or video for a draft. Up to 4 MB in one go: ?agent=. Bigger (a Reel): in
+// pieces of the same size, the first with ?agent=&parts=3, the others with ?agent=&id=<id>&part=2 (and 3).
+// The answer has the id for the item; `complete` says whether every piece is in.
+const FILE_PARTS_MAX = 12;
+app.post("/api/office/file", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  const agent = str(req.query.agent, 40);
+  if (!agent || !AGENT_ID_RE.test(agent)) return res.status(400).json({ message: "Add ?agent=<id>." });
+  const bytes = Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0);
+  const whole = (v: unknown, fallback: number) => (v === undefined ? fallback : /^\d{1,3}$/.test(String(v)) ? Number(v) : NaN);
+  const given = str(req.query.id, 40);
+  const part = whole(req.query.part, 1);
+  const parts = whole(req.query.parts, 1);
+  if (given ? !FILE_ID_RE.test(given) || !(part >= 2) : part !== 1 || !(parts >= 1 && parts <= FILE_PARTS_MAX)) {
+    return res.status(400).json({ message: `Send the first piece with parts (at most ${FILE_PARTS_MAX}), the others with id and part (2, 3 …).` });
+  }
+  const ext = given ? given.split(".")[1] : fileKind(bytes);
+  if (!ext || !bytes.length) return res.status(400).json({ message: "Send the file itself: a PNG, JPG, WebP or MP4." });
+  const id = given ?? `${randomBytes(16).toString("hex")}.${ext}`;
+  try {
+    const out = await withDesk((db) => db.begin(async (tx) => {
+      const sql = tx as unknown as postgres.Sql;
+      if (given) {
+        const [file] = await sql`select parts, sha256 from public.desk_files where id = ${id} and agent_id = ${agent} for update`;
+        if (!file || part > file.parts) throw fail(404, "There is no upload with that id and piece.");
+        if (file.sha256) throw fail(409, "This file is already complete.");
+      } else {
+        await sql`insert into public.desk_files (id, agent_id, type, parts) values (${id}, ${agent}, ${FILE_TYPES[ext]}, ${parts})`;
+        // Files of drafts that closed long ago, or that never became a draft, are not kept.
+        await sql`delete from public.desk_files f where f.created_at < now() - interval '60 days'
+            and not exists (select 1 from public.desk_items i where i.closed_at is null and i.files @> jsonb_build_array(jsonb_build_object('id', f.id)))`;
+      }
+      await sql`insert into public.desk_file_parts (file_id, n, bytes, size) values (${id}, ${part}, ${bytes}, ${bytes.length})
+          on conflict (file_id, n) do update set bytes = excluded.bytes, size = excluded.size`;
+      // The fingerprint is made by the database over all pieces, once they are all in.
+      const [done] = await sql`update public.desk_files f set size = p.size, sha256 = p.sha
+          from (select count(*) as n, sum(size) as size, encode(sha256(string_agg(bytes, ''::bytea order by n)), 'hex') as sha from public.desk_file_parts where file_id = ${id}) p
+          where f.id = ${id} and p.n = f.parts returning f.size, f.sha256`;
+      return done ? { complete: true, sha256: done.sha256, bytes: Number(done.size) } : { complete: false };
+    }));
+    res.json({ id, url: `${SITE}/api/files/${id}`, ...out });
+  } catch (err) {
+    deskError(res, err, "file save");
+  }
+});
+
+// Anyone with the link: Instagram fetches a post's picture or video here. The name is 32 random
+// characters. An iPhone plays a video only when it can ask for a stretch of it (Range).
+app.get("/api/files/:id", async (req, res) => {
+  res.setHeader("X-Robots-Tag", "noindex");
+  if (!FILE_ID_RE.test(req.params.id) || !dbUrl) return res.status(404).json({ message: "Not found." });
+  try {
+    await withDesk(async (sql) => {
+      const [file] = await sql`select type, size from public.desk_files where id = ${req.params.id} and sha256 is not null`;
+      if (!file) return void res.status(404).json({ message: "Not found." });
+      const size = Number(file.size);
+      let from = 0;
+      let to = size - 1;
+      const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? "");
+      const ranged = !!range && !!(range[1] || range[2]);
+      if (ranged) {
+        if (range![1]) {
+          from = Number(range![1]);
+          if (range![2]) to = Math.min(to, Number(range![2]));
+        } else from = Math.max(0, size - Number(range![2]));
+        if (from > to) {
+          res.setHeader("Content-Range", `bytes */${size}`);
+          return void res.status(416).end();
+        }
+        res.setHeader("Content-Range", `bytes ${from}-${to}/${size}`);
+      }
+      res.status(ranged ? 206 : 200);
+      res.setHeader("Content-Type", file.type);
+      res.setHeader("Content-Length", to - from + 1);
+      res.setHeader("Accept-Ranges", "bytes");
+      res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      res.setHeader("X-Content-Type-Options", "nosniff");
+      if (req.method === "HEAD") return void res.end();
+      const rows = await sql`select n, size from public.desk_file_parts where file_id = ${req.params.id} order by n`;
+      let start = 0;
+      for (const p of rows) {
+        const a = Math.max(from - start, 0);
+        const b = Math.min(to - start, p.size - 1);
+        start += p.size;
+        if (a > b || res.destroyed) continue;
+        // One piece at a time, so a 30 MB video never sits in memory as a whole.
+        const [{ chunk }] = await sql`select substring(bytes from ${a + 1}::int for ${b - a + 1}::int) as chunk from public.desk_file_parts where file_id = ${req.params.id} and n = ${p.n}`;
+        if (!res.write(chunk)) await new Promise<void>((ok) => { res.once("drain", ok); res.once("close", ok); });
+      }
+      res.end();
+    });
+  } catch (err) {
+    if (res.headersSent) return void res.destroy();
+    deskError(res, err, "file read");
+  }
+});
+
+// Agents: send a draft, or a new version of one Sia hasn't approved. { agent, id?, kind, title, due?, body, detail?, link?, files: [{ id, alt }] }
+app.post("/api/office/item", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  const b = req.body ?? {};
+  const agent = str(b.agent, 40);
+  const id = str(b.id, 40);
+  const kind = str(b.kind, 20);
+  const title = str(b.title, 200);
+  const due = str(b.due, 10) ?? null;
+  const body = typeof b.body === "string" ? b.body.trim() : "";
+  const link = str(b.link, 500) ?? null;
+  const files: { id: string; alt: string }[] = Array.isArray(b.files) ? b.files.map((f: any) => ({ id: String(f?.id ?? ""), alt: str(f?.alt, 500) ?? "" })) : [];
+  if (!agent || !AGENT_ID_RE.test(agent) || !kind || !ITEM_KINDS.has(kind) || !title) return res.status(400).json({ message: `agent, title and kind (${Array.from(ITEM_KINDS).join(", ")}) are required.` });
+  if (id && !UUID_RE.test(id)) return res.status(400).json({ message: "id must be the id the office returned." });
+  if (due && (!DAY_RE.test(due) || Number.isNaN(Date.parse(due)))) return res.status(400).json({ message: "due must look like 2026-12-28." });
+  if (kind === "story" && (!due || files.length !== 1)) return res.status(400).json({ message: "A story needs its day (due) and exactly one picture or video." });
+  if (body.length > 60_000) return res.status(400).json({ message: "The text is too long." });
+  if (link && !/^https:\/\//.test(link)) return res.status(400).json({ message: "link must start with https://." });
+  if (files.length > 10 || files.some((f) => !FILE_ID_RE.test(f.id))) return res.status(400).json({ message: "files: at most 10, each with the id that /api/office/file returned." });
+  if (!body && !files.length && !link) return res.status(400).json({ message: "There is nothing to look at in this draft." });
+  try {
+    const out = await withDesk((db) => db.begin(async (tx) => {
+      const sql = tx as unknown as postgres.Sql;
+      const found = files.length ? await sql`select id, type, sha256 from public.desk_files where sha256 is not null and id in ${sql(files.map((f) => f.id))}` : [];
+      const full = files.map((f) => {
+        const row = found.find((x) => x.id === f.id);
+        if (!row) throw fail(400, `There is no complete file ${f.id}. Send it to /api/office/file first.`);
+        return { id: f.id, type: row.type, sha256: row.sha256, alt: f.alt };
+      });
+      const cols = { kind, title, due, body, detail: str(b.detail, 2000) ?? null, link };
+      let itemId = id;
+      if (id) {
+        const [row] = await sql`select status from public.desk_items where id = ${id} and agent_id = ${agent} for update`;
+        if (!row) throw fail(404, "There is no draft with that id.");
+        if (row.status !== "waiting" && row.status !== "changes") throw fail(409, `This draft is already ${row.status}. Send a new one instead.`);
+        await sql`update public.desk_items set ${sql(cols as any)}, files = ${sql.json(full)}, status = 'waiting', decided_at = null, decided_by = null, updated_at = now() where id = ${id}`;
+      } else {
+        await sql`select pg_advisory_xact_lock(hashtext(${"item:" + agent}))`;
+        const [twice] = await sql`select id from public.desk_items where agent_id = ${agent} and kind = ${kind} and title = ${title} and due is not distinct from ${due}::date and closed_at is null`;
+        if (twice) throw fail(409, `You already sent this draft (id ${twice.id}). Send its id to replace it.`);
+        [{ id: itemId }] = await sql`insert into public.desk_items ${sql({ agent_id: agent, ...cols, files: sql.json(full) } as any)} returning id`;
+        await logEvent(sql, agent, "task_progress", `Ready for your OK: ${title}`.slice(0, 500));
+      }
+      return { id: itemId, status: "waiting" };
+    }));
+    res.json(out);
+  } catch (err) {
+    deskError(res, err, "item save");
+  }
+});
+
+// Agents: their open drafts with Sia's decision and note, and the ones Sia turned down in the last two weeks.
+app.get("/api/office/items", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  const agent = str(req.query.agent, 40);
+  if (!agent || !AGENT_ID_RE.test(agent)) return res.status(400).json({ message: "Add ?agent=<id>." });
+  try {
+    const items = await withDesk(async (sql) => {
+      // A story only makes sense on its own day: close the ones whose day has passed.
+      const missed = await sql`update public.desk_items set closed_at = now(), updated_at = now(), status = case status when 'approved' then 'failed' else 'dropped' end,
+            result = case status when 'approved' then 'Not posted on its day.' else 'Its day passed without an OK.' end
+          where agent_id = ${agent} and kind = 'story' and due < ${amsterdamDay()}::date and closed_at is null and claimed_at is null returning title, status`;
+      for (const m of missed) if (m.status === "failed") await logEvent(sql, agent, "error", `Not posted on its day: ${m.title}`.slice(0, 500));
+      return sql.unsafe(`select i.id, i.kind, i.title, i.due::text as due, i.status, i.sia_note as "siaNote", i.link, i.files,
+          i.decided_at as "decidedAt", i.claimed_at as "claimedAt", i.closed_at as "closedAt", i.result, left(i.body, 300) as "bodyStart"
+        from public.desk_items i where i.agent_id = $1 and (i.closed_at is null or i.closed_at > now() - interval '14 days')
+        order by i.due nulls last, i.created_at limit 200`, [agent]);
+    });
+    res.json({ today: amsterdamDay(), items });
+  } catch (err) {
+    deskError(res, err, "items");
+  }
+});
+
+// Agents: take one approved draft to publish it now. Works once; the answer is the exact copy Sia approved.
+app.post("/api/office/item-claim", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  const agent = str(req.body?.agent, 40);
+  const id = str(req.body?.id, 40);
+  if (!agent || !id || !UUID_RE.test(id)) return res.status(400).json({ message: "agent and id are required." });
+  try {
+    res.json(await withDesk((db) => db.begin(async (tx) => {
+      const sql = tx as unknown as postgres.Sql;
+      const [row] = await sql`select kind, due::text as due, status, approved, claimed_at from public.desk_items where id = ${id} and agent_id = ${agent} for update`;
+      if (!row) throw fail(404, "There is no draft with that id.");
+      if (row.status !== "approved") throw fail(409, "Sia hasn't approved this draft.");
+      if (row.claimed_at) throw fail(409, "This draft was already taken to publish. Check whether it is live; never publish it again.");
+      const [paused] = await sql`select 1 from public.office_agents where agent_id = ${agent} and paused`;
+      if (paused) throw fail(409, "You are paused in the office, so nothing may go out.");
+      const today = amsterdamDay();
+      if (row.due && row.due > today) throw fail(409, `This draft is for ${row.due}, not for today.`);
+      if (row.kind === "story" && row.due !== today) throw fail(409, `This story was for ${row.due}. A missed story needs a new OK from Sia.`);
+      await sql`update public.desk_items set claimed_at = now(), updated_at = now() where id = ${id}`;
+      return { id, ...row.approved };
+    })));
+  } catch (err) {
+    deskError(res, err, "item claim");
+  }
+});
+
+// Agents: a taken draft is live (result = its link), or it failed (failed: true, note).
+app.post("/api/office/item-done", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  const agent = str(req.body?.agent, 40);
+  const id = str(req.body?.id, 40);
+  const failed = req.body?.failed === true;
+  const result = str(req.body?.result, 500);
+  if (!agent || !id || !UUID_RE.test(id)) return res.status(400).json({ message: "agent and id are required." });
+  if (!result) return res.status(400).json({ message: failed ? "Say in result what went wrong." : "result is required: the live link, or what the tool confirmed." });
+  try {
+    await withDesk((db) => db.begin(async (tx) => {
+      const sql = tx as unknown as postgres.Sql;
+      const [row] = await sql`update public.desk_items set status = ${failed ? "failed" : "done"}, result = ${result}, closed_at = now(), updated_at = now()
+          where id = ${id} and agent_id = ${agent} and status = 'approved' and claimed_at is not null and closed_at is null returning title`;
+      if (!row) throw fail(409, "Take the approved draft first (item-claim), then report it once.");
+      await logEvent(sql, agent, failed ? "error" : "post_published", `${failed ? "Not published" : "Published"}: ${row.title}${failed ? `. ${result}` : ""}`.slice(0, 500));
+    }));
+    res.json({ ok: true });
+  } catch (err) {
+    deskError(res, err, "item done");
+  }
+});
+
+// Agents: what the whole team reported on one Amsterdam day, and what waits for Sia. For Ava's evening report.
+app.get("/api/office/day", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  const day = str(req.query.date, 10) ?? amsterdamDay();
+  if (!DAY_RE.test(day) || Number.isNaN(Date.parse(day))) return res.status(400).json({ message: "date must look like 2026-12-28." });
+  try {
+    res.json(await withDesk(async (sql) => {
+      const [events, waiting, agents] = await Promise.all([
+        sql`select agent_id as agent, type, message, to_char(at at time zone 'Europe/Amsterdam', 'HH24:MI') as time from public.office_events
+            where (at at time zone 'Europe/Amsterdam')::date = ${day}::date order by at limit 500`,
+        sql`select agent_id as agent, title, 'question' as what from public.desk_asks where answer is null and done_at is null
+            union all select agent_id, title, kind from public.desk_items where status = 'waiting'
+            union all select agent_ids[1], title, 'request' from public.office_tasks where status = 'awaiting_approval'`,
+        sql`select agent_id as agent, paused, last_report_at as "lastReportAt" from public.office_agents order by agent_id`,
+      ]);
+      return { day, events, waiting, agents };
+    }));
+  } catch (err) {
+    deskError(res, err, "day");
+  }
+});
+
+// Admin: the whole text of one draft.
+app.get("/api/admin/desk/item", async (req, res) => {
+  if (!(await requireAdmin(req, res))) return;
+  if (!dbUrl) return res.status(503).json({ message: "No database connection." });
+  const id = str(req.query.id, 40);
+  if (!id || !UUID_RE.test(id)) return res.status(400).json({ message: "Unknown draft." });
+  try {
+    const [row] = await withDesk((sql) => sql.unsafe(`select i.body, ${ITEM_VERSION} as version from public.desk_items i where i.id = $1`, [id]));
+    if (!row) return res.status(404).json({ message: "That draft is gone." });
+    res.json(row);
+  } catch (err) {
+    deskError(res, err, "item");
+  }
+});
+
 // Admin: everything Today, Clients and Team show.
 app.get("/api/admin/desk", async (req, res) => {
   if (!(await requireAdmin(req, res))) return;
   if (!dbUrl) return res.status(503).json({ message: "No database connection." });
   try {
     res.json(await withDesk(async (sql) => {
-      const [clients, asks, enquiries, agents, tasks, events] = await Promise.all([
+      const [clients, asks, enquiries, agents, tasks, events, items] = await Promise.all([
         sql.unsafe(`select ${CLIENT_SELECT} from public.crm_clients`),
         sql.unsafe(`select a.id, a.agent_id as "agentId", a.title, a.detail, a.options, cardinality(a.email_ids) as emails, a.created_at as "createdAt",
               a.answer, a.answered_at as "answeredAt", a.picked_up_at is not null as "pickedUp", jsonb_array_length(a.approved_emails) as "approvedCount",
@@ -1765,8 +2067,11 @@ app.get("/api/admin/desk", async (req, res) => {
               (select distinct on (agent_id) * from public.office_events
                 where type in ('task_done', 'post_published', 'post_scheduled', 'post_drafted', 'security_check', 'reply_sent') order by agent_id, at desc)) e
             order by at desc`,
+        sql.unsafe(`select ${ITEM_SELECT}, left(i.body, 4000) as body, length(i.body) > 4000 as more from public.desk_items i
+            where i.closed_at is null or i.closed_at > now() - interval '18 hours' or (i.status = 'failed' and i.closed_at > now() - interval '3 days')
+            order by i.due nulls last, i.created_at limit 200`),
       ]);
-      return { now: new Date().toISOString(), clients, asks, enquiries, agents, tasks, events };
+      return { now: new Date().toISOString(), clients, asks, enquiries, agents, tasks, events, items };
     }));
   } catch (err) {
     deskError(res, err, "load");
@@ -1843,6 +2148,39 @@ app.post("/api/admin/desk/:action", async (req, res) => {
               where id = ${askId} and answer is not null and picked_up_at is null and done_at is null returning email_ids`;
           if (!ask) throw fail(409, "Too late to undo: the agent already picked up your answer.");
           if (ask.email_ids.length) await sql`update public.office_outreach set status = 'waiting_ok', updated_at = now() where id in ${sql(ask.email_ids)} and status in ('scheduled', 'skipped')`;
+          return { ok: true };
+        }
+        case "items": { // { decision: approve | change | drop, items: [{ id, version }], note? }
+          const list: { id: string; version: string }[] = Array.isArray(b.items) ? b.items.map((x: any) => ({ id: String(x?.id ?? ""), version: String(x?.version ?? "") })) : [];
+          const note = str(b.note, 1000) ?? null;
+          if (!list.length || list.length > 100 || new Set(list.map((x) => x.id)).size !== list.length || list.some((x) => !UUID_RE.test(x.id))) throw fail(400, "Choose at least one draft.");
+          if (!["approve", "change", "drop"].includes(b.decision)) throw fail(400, "Unknown decision.");
+          if (b.decision === "change" && !note) throw fail(400, "Write what should change.");
+          const rows = await sql.unsafe(`select i.*, i.due::text as due, ${ITEM_VERSION} as version from public.desk_items i where i.id = any($1::uuid[]) order by i.id for update`, [list.map((x) => x.id)]);
+          if (rows.length !== list.length || rows.some((r) => r.status !== "waiting")) throw fail(409, "Some of these drafts were already decided. Look at the list again.");
+          if (rows.some((r) => r.version !== list.find((x) => x.id === r.id)!.version)) throw fail(409, "A draft changed since you opened it. Look at it again before you decide.");
+          for (const r of rows) {
+            if (b.decision === "approve") {
+              const copy = { kind: r.kind, title: r.title, due: r.due, body: r.body, link: r.link, files: r.files.map((f: any) => ({ ...f, url: `${SITE}/api/files/${f.id}` })) };
+              await sql`update public.desk_items set status = 'approved', approved = ${sql.json(copy)}, sia_note = ${note}, decided_at = now(), decided_by = ${who}, updated_at = now() where id = ${r.id}`;
+            } else {
+              const drop = b.decision === "drop";
+              await sql`update public.desk_items set status = ${drop ? "dropped" : "changes"}, sia_note = ${note}, decided_at = now(), decided_by = ${who}, updated_at = now(), closed_at = ${drop ? new Date() : null} where id = ${r.id}`;
+            }
+          }
+          for (const agent of Array.from(new Set(rows.map((r) => r.agent_id as string)))) {
+            const mine = rows.filter((r) => r.agent_id === agent);
+            const what = mine.length === 1 ? mine[0].title : `${mine.length} drafts`;
+            await logEvent(sql, agent, b.decision === "approve" ? "approved" : "task_progress", (b.decision === "approve" ? `You approved: ${what}` : b.decision === "drop" ? `You turned down: ${what}` : `You asked for a change: ${what}`).slice(0, 500));
+          }
+          return { ok: true };
+        }
+        case "item-undo": {
+          const id = str(b.id, 40);
+          if (!id || !UUID_RE.test(id)) throw fail(400, "Unknown draft.");
+          const [row] = await sql`update public.desk_items set status = 'waiting', approved = null, sia_note = null, decided_at = null, decided_by = null, closed_at = null, updated_at = now()
+              where id = ${id} and status in ('approved', 'changes', 'dropped') and claimed_at is null returning id`;
+          if (!row) throw fail(409, "Too late to undo: it is already being published, or the agent sent a new version.");
           return { ok: true };
         }
         case "client": {
