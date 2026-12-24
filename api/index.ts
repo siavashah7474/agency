@@ -157,6 +157,8 @@ app.use((req, res, next) => {
   next();
 });
 
+// Team notes are whole text files, so they may be bigger than everything else.
+app.use("/api/office/notes", express.json({ limit: "1mb" }));
 app.use(express.json({ limit: "20kb" }));
 app.use(express.urlencoded({ extended: false }));
 
@@ -1222,7 +1224,7 @@ app.get("/api/blog-stats", async (req, res) => {
 // ── AI Office ────────────────────────────────────────────────────────────────
 // Agents report what they do with POST /api/office/report and pick up your instructions with
 // GET /api/office/inbox, using the OFFICE_REPORT_TOKEN you set in Vercel. That token can write office
-// activity, read office instructions and sync the CRM (see "The desk"): never the website's own
+// activity, read office instructions, sync the CRM (see "The desk") and keep the team notes: never the website's own
 // enquiries, and it can't approve anything.
 // The admin page reads and commands through /api/admin/office*, behind the admin login.
 
@@ -1885,6 +1887,115 @@ app.post("/api/admin/desk/:action", async (req, res) => {
     res.json(out);
   } catch (err) {
     deskError(res, err, req.params.action);
+  }
+});
+
+// ── Team notes: the shared notes folder, online ──────────────────────────────
+// The agents' notes (research log, trends, reminders …) as text files by path, so agents in the
+// cloud and on Sia's Mac work from the same ones. The Mac folder is a copy (scripts/office-notes.mjs).
+// Every change keeps the version before it. Only the office token gets in; the browser never does.
+
+const NOTES_DDL = [
+  `create table if not exists public.office_notes (
+    path text primary key, content text not null, updated_by text,
+    updated_at timestamptz not null default now())`,
+  `create table if not exists public.office_notes_old (
+    id bigint generated always as identity primary key,
+    path text not null, content text not null, updated_by text, updated_at timestamptz,
+    replaced_at timestamptz not null default now())`,
+];
+const NOTE_PATH_RE = /^(?!.*\.\.)[A-Za-z0-9][A-Za-z0-9_-]*(\/[A-Za-z0-9][A-Za-z0-9._-]*)*\.md$/;
+// Kept off the site: Sia's approvals of stories (Jack posts from that list without asking again), the
+// do-not-contact list and old client lists. Nobody with only the office token may change those.
+const NOTES_MAC_ONLY = /^(do-not-contact|outreach-queue|leads|.*approv.*)\.md$|^leads\/|(^|\/)[^/]*approv[^/]*\.md$/i;
+const noteAllowed = (path: string) => NOTE_PATH_RE.test(path) && !NOTES_MAC_ONLY.test(path);
+const NOTE_MAX = 600_000;
+const NOTE_VERSIONS = 20;
+const noteHash = (text: string) => createHash("sha256").update(text, "utf8").digest("hex").slice(0, 16);
+
+async function withNotes<T>(fn: (sql: postgres.Sql) => Promise<T>): Promise<T> {
+  return withDb(async (sql) => {
+    try {
+      return await fn(sql);
+    } catch (err) {
+      if ((err as { code?: string }).code !== "42P01") throw err;
+      for (const ddl of NOTES_DDL) {
+        await sql.unsafe(ddl);
+        await sql.unsafe(`alter table ${/exists (public\.\w+)/.exec(ddl)![1]} enable row level security`);
+      }
+      return fn(sql);
+    }
+  });
+}
+
+// Agents: without ?path= the list of notes; with it one note (?raw=1 gives plain text, ?head=80 or ?tail=80 only those lines).
+app.get("/api/office/notes", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  const path = str(req.query.path, 200);
+  if (path && !noteAllowed(path)) return res.status(400).json({ message: "path must be a note like research-log.md or social/trends.md." });
+  const lines = (v: unknown) => (/^\d{1,5}$/.test(String(v ?? "")) ? Number(v) : 0);
+  try {
+    if (!path) {
+      const rows = await withNotes((sql) => sql`select path, content, updated_by, updated_at from public.office_notes order by path`);
+      return res.json({ notes: rows.map((r) => ({ path: r.path, hash: noteHash(r.content), size: Buffer.byteLength(r.content), updatedBy: r.updated_by, updatedAt: r.updated_at })) });
+    }
+    const [row] = await withNotes((sql) => sql`select content, updated_by, updated_at from public.office_notes where path = ${path}`);
+    if (!row) return res.status(404).json({ message: "There is no note with that path." });
+    const head = lines(req.query.head);
+    const tail = lines(req.query.tail);
+    const all = row.content as string;
+    const content = head ? all.split("\n").slice(0, head).join("\n") : tail ? all.replace(/\n+$/, "").split("\n").slice(-tail).join("\n") : all;
+    res.setHeader("X-Note-Hash", noteHash(all));
+    if (req.query.raw === "1") return res.type("text/plain").send(content);
+    res.json({ path, hash: noteHash(all), content, updatedBy: row.updated_by, updatedAt: row.updated_at });
+  } catch (err) {
+    deskError(res, err, "note read");
+  }
+});
+
+// Agents: change one note. { agent, path } and one of:
+//   append: text for the end;  prepend: text for the top, under the note's "# " title;
+//   content + base: the whole new text, where base is the hash it was read with ("" for a new note).
+app.post("/api/office/notes", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  const b = req.body ?? {};
+  const agent = str(b.agent, 40);
+  const path = str(b.path, 200);
+  if (!agent || !AGENT_ID_RE.test(agent) || !path || !noteAllowed(path)) return res.status(400).json({ message: "agent and path are required; path is a note like social/trends.md." });
+  const given = (["append", "prepend", "content"] as const).filter((k) => typeof b[k] === "string");
+  if (given.length !== 1 || (given[0] !== "content" && !b[given[0]].trim())) return res.status(400).json({ message: "Send exactly one of append, prepend or content, with text in it." });
+  if (given[0] === "content" && typeof b.base !== "string") return res.status(400).json({ message: "Replacing a note needs base: the hash you read it with, or \"\" for a new note." });
+  try {
+    const hash = await withNotes((db) => db.begin(async (tx) => {
+      const sql = tx as unknown as postgres.Sql;
+      await sql`select pg_advisory_xact_lock(hashtext(${"note:" + path}))`; // also covers two agents creating the same note
+      const [row] = await sql`select content, updated_by, updated_at from public.office_notes where path = ${path}`;
+      const old = (row?.content as string | undefined) ?? "";
+      let next: string;
+      if (given[0] === "content") {
+        if ((row ? noteHash(old) : "") !== b.base) throw fail(409, "This note changed since you read it. Read it again, redo your change and send it with the new hash.");
+        next = b.content;
+      } else if (given[0] === "append") {
+        next = `${old.replace(/\n+$/, "")}${old.trim() ? "\n" : ""}${b.append.replace(/\n*$/, "\n")}`;
+      } else {
+        const title = /^# [^\n]*\n+/.exec(old)?.[0] ?? "";
+        next = `${title}${b.prepend.trim()}\n\n${old.slice(title.length)}`;
+      }
+      next = next.replace(/\u0000/g, "");
+      if (Buffer.byteLength(next) > NOTE_MAX) throw fail(413, "That note would get too big. Move old parts to an archive note.");
+      if (row && next === old) return noteHash(old);
+      if (row) {
+        await sql`insert into public.office_notes_old (path, content, updated_by, updated_at) values (${path}, ${old}, ${row.updated_by}, ${row.updated_at})`;
+        await sql`delete from public.office_notes_old where path = ${path} and id not in
+            (select id from public.office_notes_old where path = ${path} order by id desc limit ${NOTE_VERSIONS})`;
+      }
+      await sql`insert into public.office_notes (path, content, updated_by) values (${path}, ${next}, ${agent})
+          on conflict (path) do update set content = excluded.content, updated_by = excluded.updated_by, updated_at = now()`;
+      return noteHash(next);
+    }));
+    res.json({ ok: true, path, hash });
+  } catch (err) {
+    deskError(res, err, "note save");
   }
 });
 
