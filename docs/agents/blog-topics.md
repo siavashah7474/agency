@@ -9,7 +9,7 @@ Audiences: small businesses, healthcare centers, real estate agencies, local bus
 - [x] Missed-call text-back: what it is and how local businesses use it (published 2026-12-13)
 - [x] Google Business Profile for Amsterdam businesses: a 20-minute weekly routine (published 2026-12-20)
 - [x] How to reply to Google reviews: examples for clinics, estate agents and shops (no patient details) (published 2026-12-17)
-- [ ] Website chat or contact form: which one fits a small business, and how to use both
+- [d] Website chat or contact form: which one fits a small business, and how to use both
 - [ ] Speed to lead: why the first reply matters more than the perfect reply
 - [ ] WhatsApp for physiotherapy practices: bookings, reminders and rebooking
 - [ ] Viewing appointments for estate agents: scheduling and reminders on WhatsApp
