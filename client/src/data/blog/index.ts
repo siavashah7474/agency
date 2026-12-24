@@ -28,6 +28,20 @@ export interface BlogImage {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "website-chat-or-contact-form-small-business",
+    title: "Website Chat or Contact Form: Which Fits a Small Business, and How to Use Both",
+    seoTitle: "Website Chat or Contact Form for Small Business",
+    excerpt: "Website chat or contact form? Use a form for detailed requests, chat for quick answers, and a clear handover to a person. Small business guide.",
+    category: "Business Automation",
+    date: "Dec 24, 2026",
+    readTime: "6 min read",
+    image: {
+      src: "/blog/website-chat-or-contact-form-small-business-hero.webp",
+      alt: "Illustration of two cards side by side: a website chat with a chatbot answering a question about opening hours, and a contact form with name, email and message fields",
+      credit: "Illustration: Webimot",
+    },
+  },
+  {
     slug: "ai-reputation-management-small-business-2026",
     title: "AI Reputation Management for Small Businesses: Two Meanings and Where to Start",
     seoTitle: "AI Reputation Management for Small Businesses (2026)",
