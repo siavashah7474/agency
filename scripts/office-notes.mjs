@@ -43,17 +43,26 @@ const MAC_ONLY = new Set(["social/approved-stories.md", "do-not-contact.md", "ou
 const shared = (path) => !MAC_ONLY.has(path) && /^[A-Za-z0-9][A-Za-z0-9_-]*(\/[A-Za-z0-9][A-Za-z0-9._-]*)?\.md$/.test(path) && FOLDERS.includes(path.includes("/") ? path.split("/")[0] : "");
 const hash = (text) => createHash("sha256").update(text, "utf8").digest("hex").slice(0, 16);
 
-async function call(path, body) {
-  const res = await fetch(base + path, {
-    method: body ? "POST" : "GET",
-    headers: { Authorization: `Bearer ${token}`, ...(body ? { "Content-Type": "application/json" } : {}) },
-    body: body ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout(30_000),
-  });
+async function call(path, body, retry = true) {
+  let res;
+  try {
+    res = await send(path, body);
+  } catch (err) {
+    if (!retry) throw Object.assign(new Error("no connection to the website"), { offline: true });
+    await new Promise((r) => setTimeout(r, 3000));
+    return call(path, body, false);
+  }
   const text = await res.text();
   if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} ${text.slice(0, 300)}`), { status: res.status });
   return JSON.parse(text);
 }
+const send = (path, body) =>
+  fetch(base + path, {
+    method: body ? "POST" : "GET",
+    headers: { Authorization: `Bearer ${token}`, ...(body ? { "Content-Type": "application/json" } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(20_000),
+  });
 
 /** Writes through a temporary file, and only if the note is still what we read before. */
 function save(path, text, expected) {
@@ -145,6 +154,7 @@ async function sync(dry) {
           if (fresh) online.set(path, fresh);
           continue;
         }
+        if (err.offline) throw new Error(`no connection to the website; ${result.sent.length + result.received.length + result.merged.length} notes were synced before it dropped. Run sync again later: nothing is lost.`);
         result.problems.push(`${path}: ${err.message}`);
         break;
       }
