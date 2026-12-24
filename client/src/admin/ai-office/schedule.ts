@@ -1,6 +1,7 @@
 // When each real agent runs. These match the scheduled tasks in the Claude app on Sia's Mac
 // (Scheduled in the sidebar). If you change a task's time there, change it here too.
-// Days use JavaScript's numbering: 0 = Sunday, 1 = Monday … 6 = Saturday. Times are Amsterdam time.
+// Days use JavaScript's numbering: 0 = Sunday, 1 = Monday … 6 = Saturday. Times are the Mac's own
+// local time, so they move along when the Mac changes time zone.
 
 export interface AgentRun {
   agentId: string;
@@ -17,7 +18,8 @@ const WEEKDAYS = [1, 2, 3, 4, 5];
 export const AGENT_RUNS: AgentRun[] = [
   { agentId: "it", days: EVERY_DAY, time: "07:00", job: "Site and security check" },
   { agentId: "it", days: EVERY_DAY, time: "19:00", job: "Evening site check" },
-  { agentId: "assistant", days: WEEKDAYS, time: "08:00", job: "Morning brief and client emails", needsYou: "Reply send" },
+  { agentId: "assistant", days: EVERY_DAY, time: "08:00", job: "Morning brief" },
+  { agentId: "assistant", days: EVERY_DAY, time: "20:00", job: "Daily team report" },
   { agentId: "research", days: [1, 2, 3, 4], time: "08:30", job: "AI tools and market research" },
   { agentId: "research", days: [5], time: "08:30", job: "Weekly R&D report: new tools and products" },
   { agentId: "blog", days: [1, 4], time: "09:00", job: "Blog post on a trending topic", needsYou: "Reply publish" },

@@ -143,7 +143,7 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
           </span>
           <div>
             <h1 className="text-base font-semibold leading-tight text-slate-900 dark:text-white">AI Office</h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Webimot admin</p>
+            <a href="/admin/today" className="text-xs font-medium text-[#2459d6] underline-offset-2 hover:underline dark:text-blue-300">Back to Today</a>
           </div>
           {token ? (
             <button

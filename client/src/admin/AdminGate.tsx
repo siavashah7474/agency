@@ -18,6 +18,9 @@ import { Suspense, lazy, useEffect, useState, type FormEvent } from "react";
 
 const AiOfficePage = lazy(() => import("./ai-office/AiOfficePage"));
 const BlogAnalyticsPage = lazy(() => import("./blog-analytics/BlogAnalyticsPage"));
+const DeskPage = lazy(() => import("./desk/DeskPage"));
+// /admin itself opens the desk.
+const onDesk = () => /^\/admin(\/(today|clients|team|review)(\/.*)?)?\/?$/.test(window.location.pathname);
 const onBlogAnalytics = () => window.location.pathname.startsWith("/admin/blog-analytics");
 
 // Login settings come from the build (client/.env.local, for development) or, on webimot.com,
@@ -66,7 +69,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           </span>
           <div>
             <p className="text-base font-semibold leading-tight">Webimot admin</p>
-            <p className="text-xs text-slate-500">AI Office</p>
+            <p className="text-xs text-slate-500">Your team and clients</p>
           </div>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">{children}</div>
@@ -265,8 +268,8 @@ export default function AdminGate() {
   const account = { email: session.user.email ?? "", token: session.access_token, onSignOut };
   return (
     <>
-      <Suspense fallback={<Loading label={onBlog ? "Opening blog analytics…" : "Opening the office…"} />}>
-        {onBlog ? <BlogAnalyticsPage account={account} /> : <AiOfficePage account={account} />}
+      <Suspense fallback={<Loading label={onDesk() ? "Opening…" : onBlog ? "Opening blog analytics…" : "Opening the office…"} />}>
+        {onDesk() ? <DeskPage account={account} /> : onBlog ? <BlogAnalyticsPage account={account} /> : <AiOfficePage account={account} />}
       </Suspense>
       <DbBanner state={verified.db} token={verified.token} onDone={(db) => setVerified((v) => (v ? { ...v, db } : v))} />
     </>

@@ -1221,8 +1221,9 @@ app.get("/api/blog-stats", async (req, res) => {
 
 // ── AI Office ────────────────────────────────────────────────────────────────
 // Agents report what they do with POST /api/office/report and pick up your instructions with
-// GET /api/office/inbox, using the OFFICE_REPORT_TOKEN you set in Vercel. That token can only
-// write office activity and read office instructions: never leads or anything else.
+// GET /api/office/inbox, using the OFFICE_REPORT_TOKEN you set in Vercel. That token can write office
+// activity, read office instructions and sync the CRM (see "The desk"): never the website's own
+// enquiries, and it can't approve anything.
 // The admin page reads and commands through /api/admin/office*, behind the admin login.
 
 const AGENT_ID_RE = /^[a-z0-9-]{1,40}$/;
@@ -1506,6 +1507,368 @@ app.get("/api/admin/outreach", async (req, res) => {
   } catch (err) {
     console.error("admin outreach error:", (err as Error).message);
     res.status(500).json({ message: "Couldn't load the email plan." });
+  }
+});
+
+// ── The desk: clients (CRM), questions for Sia, website enquiries ─────────────
+// Sia's day-to-day pages (/admin/today, /admin/clients, /admin/team) read and write here.
+// Agents use the office token to sync the CRM, ask a question and pick up the answer. An answer
+// can only be given behind the admin login, so an agent can never approve its own work.
+
+const DESK_DDL = [
+  `create table if not exists public.crm_clients (
+    id text primary key, business text not null,
+    segment text, sector text, country text, city text, language text, website text,
+    email text, email_source text, company_check text, fit int not null default 0,
+    seen text, pitch text, status text not null default 'New',
+    first_contact text, last_contact text, follow_ups int not null default 0,
+    next_step text, next_follow_up text, subject text, notes text, batch text,
+    sia_note text, sia_edits jsonb not null default '{}'::jsonb,
+    created_at timestamptz not null default now(), updated_at timestamptz not null default now())`,
+  `create table if not exists public.desk_asks (
+    id uuid primary key default gen_random_uuid(),
+    agent_id text not null, title text not null, detail text,
+    options jsonb not null, email_ids text[] not null default '{}',
+    created_at timestamptz not null default now(),
+    answer text, answered_at timestamptz, answered_by text, approved_emails jsonb,
+    picked_up_at timestamptz, done_at timestamptz, done_note text)`,
+  `create table if not exists public.desk_enquiries_done (
+    key text primary key, at timestamptz not null default now())`,
+];
+
+async function withDesk<T>(fn: (sql: postgres.Sql) => Promise<T>): Promise<T> {
+  return withDb(async (sql) => {
+    try {
+      return await fn(sql);
+    } catch (err) {
+      if ((err as { code?: string }).code !== "42P01") throw err; // 42P01: a table isn't there yet
+      for (const ddl of [...Object.values(DB_TABLES), OUTREACH_DDL, ...DESK_DDL]) {
+        await sql.unsafe(ddl);
+        const table = /exists (public\.\w+)/.exec(ddl)![1];
+        await sql.unsafe(`alter table ${table} enable row level security`);
+      }
+      return fn(sql);
+    }
+  });
+}
+
+const fail = (status: number, message: string) => Object.assign(new Error(message), { status });
+function deskError(res: express.Response, err: any, what: string) {
+  if (err?.status) return res.status(err.status).json({ message: err.message });
+  console.error(`desk ${what} error:`, err?.message ?? err);
+  res.status(500).json({ message: "Something went wrong on the server. Try again." });
+}
+
+const CLIENT_STATUSES = new Set([
+  "New", "Drafted", "Sent", "Followed up", "Replied – interested", "Replied – not now",
+  "Closed – no reply", "Closed – said no", "Bounced",
+]);
+const NO_CONTACT = ["Closed – said no", "Bounced"];
+// Name in the API → column. The order is the order of Atlas's spreadsheet.
+const CLIENT_FIELDS: Record<string, string> = {
+  business: "business", segment: "segment", sector: "sector", country: "country", city: "city", language: "language",
+  website: "website", email: "email", emailSource: "email_source", companyCheck: "company_check", fit: "fit",
+  seen: "seen", pitch: "pitch", status: "status", firstContact: "first_contact", lastContact: "last_contact",
+  followUps: "follow_ups", nextStep: "next_step", nextFollowUp: "next_follow_up", subject: "subject",
+  notes: "notes", batch: "batch", siaNote: "sia_note",
+};
+const CLIENT_SELECT = `id, ${Object.entries(CLIENT_FIELDS).map(([k, c]) => `${c} as "${k}"`).join(", ")}, updated_at as "updatedAt"`;
+const CLIENT_ID_RE = /^[A-Za-z0-9][A-Za-z0-9-]{1,39}$/;
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Checks the given fields and turns them into columns. Too-long text is refused, never cut: the CRM is the master copy. */
+function clientColumns(item: any, allowed: string[], label: string): Record<string, string | number | null> {
+  const out: Record<string, string | number | null> = {};
+  for (const key of allowed) {
+    if (!(key in (item ?? {}))) continue;
+    const raw = item[key];
+    const text = raw === null || raw === undefined ? "" : sanitizeInput(String(raw));
+    if (key === "fit" || key === "followUps") {
+      const n = text === "" ? 0 : Number(text);
+      if (!Number.isInteger(n) || n < 0 || n > 20) throw fail(400, `${label}: ${key} must be a whole number.`);
+      out[CLIENT_FIELDS[key]] = n;
+      continue;
+    }
+    if (text.length > (key === "notes" || key === "seen" || key === "siaNote" ? 8000 : 1000)) throw fail(400, `${label}: ${key} is too long.`);
+    if (key === "status" && !CLIENT_STATUSES.has(text)) throw fail(400, `${label}: unknown status "${text}".`);
+    if (key === "business" && !text) throw fail(400, `${label}: the name is missing.`);
+    if (["firstContact", "lastContact", "nextFollowUp"].includes(key) && text && !DAY_RE.test(text)) throw fail(400, `${label}: ${key} must look like 2026-12-24.`);
+    if (key === "email" && text && !EMAIL_RE.test(text)) throw fail(400, `${label}: that email address isn't valid.`);
+    out[CLIENT_FIELDS[key]] = text || null;
+  }
+  return out;
+}
+
+// Agents: the whole CRM, and the server's clock for the next sync.
+app.get("/api/office/crm", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  try {
+    res.json(await withDesk(async (sql) => {
+      const [{ at }] = await sql`select now() as at`;
+      return { at, clients: await sql.unsafe(`select ${CLIENT_SELECT} from public.crm_clients order by created_at, id`) };
+    }));
+  } catch (err) {
+    deskError(res, err, "crm read");
+  }
+});
+
+// Agents: save changed fields. A field Sia changed after `since` (the agent's last sync) keeps Sia's value.
+app.post("/api/office/crm", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  const items: unknown = req.body?.items;
+  const since = new Date(str(req.body?.since, 40) ?? 0);
+  if (!Array.isArray(items) || !items.length || items.length > 200 || Number.isNaN(+since)) return res.status(400).json({ message: "Send items (1 to 200 clients) and since." });
+  const allowed = Object.keys(CLIENT_FIELDS).filter((k) => k !== "siaNote");
+  try {
+    const kept: { id: string; fields: string[] }[] = [];
+    await withDesk((db) => db.begin(async (tx) => {
+      kept.length = 0;
+      const sql = tx as unknown as postgres.Sql;
+      for (const item of items) {
+        const id = str(item?.id, 40);
+        if (!id || !CLIENT_ID_RE.test(id)) throw fail(400, "Every client needs an ID like TR-001.");
+        const cols = clientColumns(item, allowed, id);
+        const [row] = await sql`select sia_edits from public.crm_clients where id = ${id} for update`;
+        if (!row) {
+          if (!cols.business) throw fail(400, `${id}: a new client needs a name.`);
+          await sql`insert into public.crm_clients ${sql({ id, ...cols } as any)}`;
+          continue;
+        }
+        const mine = Object.entries((row.sia_edits ?? {}) as Record<string, string>).filter(([c, at]) => c in cols && new Date(at) > since).map(([c]) => c);
+        for (const c of mine) delete cols[c];
+        if (mine.length) kept.push({ id, fields: mine });
+        if (Object.keys(cols).length) await sql`update public.crm_clients set ${sql(cols as any)}, updated_at = now() where id = ${id}`;
+      }
+    }));
+    res.json({ saved: items.length, kept });
+  } catch (err) {
+    deskError(res, err, "crm save");
+  }
+});
+
+// Agents: ask Sia something. With emailIds (from the email plan) it asks for an OK to send exactly those emails.
+app.post("/api/office/ask", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  const b = req.body ?? {};
+  const agent = str(b.agent, 40);
+  const title = str(b.title, 200);
+  const emailIds: string[] = Array.isArray(b.emailIds) ? Array.from(new Set(b.emailIds.filter((x: unknown): x is string => typeof x === "string"))) : [];
+  const options: string[] = emailIds.length ? ["Approve", "Don't send"] : Array.isArray(b.options) ? b.options.flatMap((o: unknown) => str(o, 24) ?? []).slice(0, 3) : ["Yes", "No"];
+  if (!agent || !AGENT_ID_RE.test(agent) || !title) return res.status(400).json({ message: "agent and title are required." });
+  if (options.length < 2 || new Set(options).size !== options.length) return res.status(400).json({ message: "Give 2 or 3 different options." });
+  if (emailIds.length > 100) return res.status(400).json({ message: "At most 100 emails in one question." });
+  try {
+    const id = await withDesk((db) => db.begin(async (tx) => {
+      const sql = tx as unknown as postgres.Sql;
+      if (emailIds.length) {
+        const found = await sql`select id from public.office_outreach where id in ${sql(emailIds)} and email is not null and subject is not null and body is not null
+            and status in ('planned', 'waiting_ok') for update`;
+        if (found.length !== emailIds.length) throw fail(400, `${emailIds.length - found.length} of these emails aren't in the email plan with an address, subject and text, or were already decided.`);
+        const [twice] = await sql`select 1 from public.desk_asks where done_at is null and answer is null and email_ids && ${emailIds}`;
+        if (twice) throw fail(409, "Some of these emails are already in an open question.");
+        await sql`update public.office_outreach set status = 'waiting_ok' where id in ${sql(emailIds)}`;
+      }
+      const [row] = await sql`insert into public.desk_asks (agent_id, title, detail, options, email_ids)
+          values (${agent}, ${title}, ${str(b.detail, 1000) ?? null}, ${sql.json(options)}, ${emailIds}) returning id`;
+      await logEvent(sql, agent, "needs_approval", title);
+      return row.id as string;
+    }));
+    res.json({ id });
+  } catch (err) {
+    deskError(res, err, "ask");
+  }
+});
+
+// Agents: Sia's answers that still need work. For emails, approvedEmails is the exact text Sia approved: send that, nothing else.
+app.get("/api/office/answers", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  const agent = str(req.query.agent, 40);
+  if (!agent || !AGENT_ID_RE.test(agent)) return res.status(400).json({ message: "Add ?agent=<id>." });
+  try {
+    res.json(await withDesk(async (sql) => {
+      const answers = await sql`update public.desk_asks set picked_up_at = coalesce(picked_up_at, now())
+          where agent_id = ${agent} and answer is not null and done_at is null
+          returning id, title, answer, answered_at as "answeredAt", approved_emails as "approvedEmails"`;
+      const open = await sql`select id, title, created_at as "createdAt" from public.desk_asks where agent_id = ${agent} and answer is null and done_at is null`;
+      return { answers, open };
+    }));
+  } catch (err) {
+    deskError(res, err, "answers");
+  }
+});
+
+// Agents: the answer has been carried out, or the question no longer matters.
+app.post("/api/office/ask-done", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  const agent = str(req.body?.agent, 40);
+  const id = str(req.body?.id, 40);
+  if (!agent || !id || !UUID_RE.test(id)) return res.status(400).json({ message: "agent and id are required." });
+  try {
+    const rows = await withDesk((sql) => sql`update public.desk_asks set done_at = now(), done_note = ${str(req.body?.note, 300) ?? null}
+        where id = ${id} and agent_id = ${agent} and done_at is null returning id`);
+    if (!rows.length) return res.status(404).json({ message: "No open question with that id." });
+    res.json({ ok: true });
+  } catch (err) {
+    deskError(res, err, "ask done");
+  }
+});
+
+// Changes when any email in the question changes, so an OK always belongs to the text Sia could read.
+const EMAILS_VERSION = `(select md5(string_agg(concat_ws('|', o.id, o.email, o.subject, o.body), '||' order by o.id))
+    from public.office_outreach o where o.id = any(a.email_ids))`;
+
+// Admin: everything Today, Clients and Team show.
+app.get("/api/admin/desk", async (req, res) => {
+  if (!(await requireAdmin(req, res))) return;
+  if (!dbUrl) return res.status(503).json({ message: "No database connection." });
+  try {
+    res.json(await withDesk(async (sql) => {
+      const [clients, asks, enquiries, agents, tasks, events] = await Promise.all([
+        sql.unsafe(`select ${CLIENT_SELECT} from public.crm_clients`),
+        sql.unsafe(`select a.id, a.agent_id as "agentId", a.title, a.detail, a.options, cardinality(a.email_ids) as emails, a.created_at as "createdAt",
+              a.answer, a.answered_at as "answeredAt", a.picked_up_at is not null as "pickedUp", jsonb_array_length(a.approved_emails) as "approvedCount",
+              case when a.answer is null and cardinality(a.email_ids) > 0 then ${EMAILS_VERSION} end as version
+            from public.desk_asks a
+            where (a.done_at is null and a.answer is null) or (a.answer is not null and a.answered_at > now() - interval '18 hours')
+            order by a.created_at`),
+        sql`select e.*, d.at is not null as done from (
+              select 'booking-' || id as key, name, email, phone, service as topic, message, created_at as at from public.bookings
+              union all
+              select 'contact-' || id, name, email, phone, null, message, created_at from public.contacts) e
+            left join public.desk_enquiries_done d on d.key = e.key
+            where e.at > now() - interval '180 days' order by e.at desc limit 200`,
+        sql`select agent_id as "agentId", paused, last_report_at as "lastReportAt" from public.office_agents`,
+        sql`select id, title, agent_ids as "agentIds", status, outputs, approval_note as "approvalNote", created_at as "createdAt", updated_at as "updatedAt"
+            from public.office_tasks where status in ('queued', 'in_progress', 'awaiting_approval') or updated_at > now() - interval '3 days'
+            order by created_at desc limit 300`,
+        sql`select id, agent_id as "agentId", type, task_id as "taskId", message, at from (
+              (select * from public.office_events where at > now() - interval '3 days' order by at desc limit 400)
+              union
+              (select distinct on (agent_id) * from public.office_events
+                where type in ('task_done', 'post_published', 'post_scheduled', 'post_drafted', 'security_check', 'reply_sent') order by agent_id, at desc)) e
+            order by at desc`,
+      ]);
+      return { now: new Date().toISOString(), clients, asks, enquiries, agents, tasks, events };
+    }));
+  } catch (err) {
+    deskError(res, err, "load");
+  }
+});
+
+// Admin: full email texts, for one question or one client.
+app.get("/api/admin/desk/emails", async (req, res) => {
+  if (!(await requireAdmin(req, res))) return;
+  if (!dbUrl) return res.status(503).json({ message: "No database connection." });
+  const ask = str(req.query.ask, 40);
+  const client = str(req.query.client, 40);
+  if (!client && !(ask && UUID_RE.test(ask))) return res.status(400).json({ message: "Say which emails." });
+  try {
+    res.json(await withDesk(async (sql) => {
+      const cols = `o.id, o.client_id as "clientId", o.send_at as "sendAt", o.kind, o.business, o.country, o.email, o.language, o.subject, o.note, o.body, o.status`;
+      if (client) return { emails: await sql.unsafe(`select ${cols} from public.office_outreach o where o.client_id = $1 order by o.send_at desc limit 50`, [client]) };
+      // One statement, so the texts and their version always belong together.
+      const [row] = await sql.unsafe(`select ${EMAILS_VERSION} as version,
+            (select coalesce(jsonb_agg(to_jsonb(e) order by e."sendAt", e.business), '[]'::jsonb) from (select ${cols} from public.office_outreach o where o.id = any(a.email_ids)) e) as emails
+          from public.desk_asks a where a.id = $1`, [ask!]);
+      if (!row) throw fail(404, "That question is gone.");
+      return row;
+    }));
+  } catch (err) {
+    deskError(res, err, "emails");
+  }
+});
+
+// Admin: Sia's own actions.
+app.post("/api/admin/desk/:action", async (req, res) => {
+  const who = await requireAdmin(req, res);
+  if (!who) return;
+  if (!dbUrl) return res.status(503).json({ message: "No database connection." });
+  const b = req.body ?? {};
+  const askId = str(b.askId, 40);
+  try {
+    const out = await withDesk((db) => db.begin(async (tx) => {
+      const sql = tx as unknown as postgres.Sql;
+      switch (req.params.action) {
+        case "answer": {
+          if (!askId || !UUID_RE.test(askId)) throw fail(400, "Unknown question.");
+          const [ask] = await sql`select * from public.desk_asks where id = ${askId} for update`;
+          if (!ask || ask.done_at) throw fail(409, "That question is closed.");
+          if (ask.answer) throw fail(409, "That question already has an answer.");
+          const answer = str(b.answer, 24);
+          if (!answer || !(ask.options as string[]).includes(answer)) throw fail(400, "Choose one of the answers.");
+          const all = ask.email_ids as string[];
+          let approved: unknown[] | null = null;
+          if (all.length && answer === "Approve") {
+            const pick = Array.isArray(b.emailIds) ? all.filter((id) => b.emailIds.includes(id)) : all;
+            if (!pick.length) throw fail(400, "Choose at least one email.");
+            const emails = await sql`select id, client_id as "clientId", send_at as "sendAt", tz, kind, business, email, language, subject, body, status
+                from public.office_outreach where id in ${sql(all)} for update`;
+            const [{ version }] = await sql.unsafe(`select ${EMAILS_VERSION} as version from public.desk_asks a where a.id = $1`, [askId]);
+            if (version !== b.version) throw fail(409, "These emails changed since you opened them. Read them again before you approve.");
+            const chosen = emails.filter((e) => pick.includes(e.id));
+            if (chosen.length !== pick.length || chosen.some((e) => e.status !== "waiting_ok")) throw fail(409, "Some of these emails were already handled. Open them again.");
+            const stop = await sql`select business from public.crm_clients where id in ${sql(chosen.map((e) => e.clientId ?? ""))} and status in ${sql(NO_CONTACT)}`;
+            if (stop.length) throw fail(409, `${stop.map((s) => s.business).join(", ")} must not be emailed again. Leave them out.`);
+            approved = chosen.map(({ status: _status, ...e }) => e);
+            await sql`update public.office_outreach set status = case when id in ${sql(pick)} then 'scheduled' else 'skipped' end, updated_at = now() where id in ${sql(all)}`;
+          } else if (all.length) {
+            await sql`update public.office_outreach set status = 'skipped', updated_at = now() where id in ${sql(all)} and status = 'waiting_ok'`;
+          }
+          await sql`update public.desk_asks set answer = ${answer}, answered_at = now(), answered_by = ${who},
+              approved_emails = ${approved ? sql.json(approved as any) : null} where id = ${askId}`;
+          await logEvent(sql, ask.agent_id, "approved", approved ? `You approved ${approved.length} emails: ${ask.title}` : `You answered "${answer}": ${ask.title}`.slice(0, 500));
+          return { ok: true };
+        }
+        case "undo": {
+          if (!askId || !UUID_RE.test(askId)) throw fail(400, "Unknown question.");
+          const [ask] = await sql`update public.desk_asks set answer = null, answered_at = null, answered_by = null, approved_emails = null
+              where id = ${askId} and answer is not null and picked_up_at is null and done_at is null returning email_ids`;
+          if (!ask) throw fail(409, "Too late to undo: the agent already picked up your answer.");
+          if (ask.email_ids.length) await sql`update public.office_outreach set status = 'waiting_ok', updated_at = now() where id in ${sql(ask.email_ids)} and status in ('scheduled', 'skipped')`;
+          return { ok: true };
+        }
+        case "client": {
+          const id = str(b.id, 40);
+          const cols = clientColumns(b.patch, ["status", "nextStep", "nextFollowUp", "siaNote"], "Client");
+          if (!id || !Object.keys(cols).length) throw fail(400, "Nothing to save.");
+          const at = new Date().toISOString();
+          const edits = Object.fromEntries(Object.keys(cols).map((c) => [c, at]));
+          const rows = await sql`update public.crm_clients set ${sql(cols as any)}, sia_edits = sia_edits || ${sql.json(edits)}, updated_at = now() where id = ${id} returning id`;
+          if (!rows.length) throw fail(404, "That client is gone.");
+          return { ok: true };
+        }
+        case "new-client": {
+          const cols = clientColumns(b.client, ["business", "sector", "country", "city", "website", "email", "siaNote"], "Client");
+          if (!cols.business) throw fail(400, "Give the client a name.");
+          await sql`lock table public.crm_clients in share row exclusive mode`;
+          const [{ n }] = await sql`select coalesce(max(substring(id from 5)::int), 0) + 1 as n from public.crm_clients where id ~ '^SIA-[0-9]{1,6}$'`;
+          const id = `SIA-${String(n).padStart(3, "0")}`;
+          await sql`insert into public.crm_clients ${sql({ id, ...cols, segment: "Added by Sia", batch: "Added by Sia" } as any)}`;
+          return { id };
+        }
+        case "enquiry": {
+          const key = str(b.key, 60);
+          if (!key || !/^(booking|contact)-\d+$/.test(key)) throw fail(400, "Unknown enquiry.");
+          if (b.done === false) await sql`delete from public.desk_enquiries_done where key = ${key}`;
+          else await sql`insert into public.desk_enquiries_done (key) values (${key}) on conflict do nothing`;
+          return { ok: true };
+        }
+        case "clear-task": {
+          const id = str(b.taskId, 40);
+          if (!id || !UUID_RE.test(id)) throw fail(400, "Unknown task.");
+          const [row] = await sql`update public.office_tasks set status = 'done', done_at = now(), updated_at = now()
+              where id = ${id} and status = 'awaiting_approval' returning title, agent_ids`;
+          if (!row) throw fail(409, "That request isn't waiting any more.");
+          for (const a of row.agent_ids) await logEvent(sql, a, "task_progress", `You cleared: ${row.title}`.slice(0, 500), id);
+          return { ok: true };
+        }
+        default:
+          throw fail(404, "Unknown action.");
+      }
+    }));
+    res.json(out);
+  } catch (err) {
+    deskError(res, err, req.params.action);
   }
 });
 

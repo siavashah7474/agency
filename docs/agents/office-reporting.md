@@ -4,7 +4,7 @@ The office at webimot.com/admin/ai-office shows only what agents really report. 
 
 ## One-time setup (Sia, about 2 minutes)
 
-The office token lets agents write office activity and read their instructions. It can't read leads or anything else. Claude may not create or handle secrets, so you make it yourself.
+The office token lets agents write office activity, read their instructions and sync the CRM. It can't read the website's own enquiries, and it can't approve anything. Claude may not create or handle secrets, so you make it yourself.
 
 1. In Terminal, create the token and save it on this Mac (it is never shown on screen):
 
@@ -76,3 +76,30 @@ Rules: report facts only (what was done, with links). Never put passwords, token
 - **Pause**: the agent sees `"paused": true` in its inbox and skips its run.
 - **Chat**: the office has a Chat view. Sia's message is normally answered at once by the site (a small Claude model speaking as the agent from the office records), so it is already marked delivered and does not reach the inbox. Work Sia asks for in chat arrives as a normal assigned task (source `chat`). Only when the instant reply is unavailable is the message delivered with the inbox; the agent then answers with a `chat` report.
 - **Demo data** (switch at the top): the old simulation, for showing the office to someone.
+
+## The desk: clients, questions and approvals
+
+Sia works on webimot.com/admin/today, /admin/clients and /admin/team. The CRM lives in the site's database; Atlas's CSV is a copy of it.
+
+```bash
+# both ways, at the start and at the end of a run. "kept" lists fields where Sia's own change won.
+node scripts/office-crm.mjs sync
+
+# ask for an OK to send exactly these emails (put them in the email plan first, with address, subject and full text)
+node scripts/office-outreach.mjs plan.json
+node scripts/office-crm.mjs ask --agent leads --title "20 client emails for Monday" --detail "Dental clinics in Hungary" --emails TR-015:new,TR-016:new
+
+# ask anything else (2 or 3 short answers)
+node scripts/office-crm.mjs ask --agent dev --title "Add an audit button?" --detail "Why, in one sentence" --options "Add it|No"
+
+# Sia's answers, and closing one when it is carried out
+node scripts/office-crm.mjs answers --agent leads
+node scripts/office-crm.mjs done --agent leads --id <question id> --note "20 sent"
+```
+
+Rules:
+
+- An answer from `answers` was given by Sia behind the admin login. It counts as Sia's OK for exactly what the question asked, nothing more. No answer means no.
+- For emails, send only what is in `approvedEmails`, with exactly that address, subject and text. Set each one to `sent` in the email plan, and use `done` only when all of them are handled. Before sending, check the Sent folder so an interrupted run never sends the same email twice.
+- Sia's note on a client (the last CSV column) is an instruction to follow. Never write in that column.
+- A client with the status "Closed – said no" or "Bounced" is never emailed again.

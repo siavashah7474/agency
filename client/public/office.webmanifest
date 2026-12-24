@@ -1,11 +1,11 @@
 {
-  "name": "Webimot AI Office",
-  "short_name": "AI Office",
-  "description": "What your Webimot agents did, and what needs your OK.",
-  "start_url": "/admin/ai-office",
+  "name": "Webimot",
+  "short_name": "Webimot",
+  "description": "Your agents, your clients and what needs your OK.",
+  "start_url": "/admin/today",
   "scope": "/admin",
   "display": "standalone",
-  "background_color": "#f7f3ec",
-  "theme_color": "#f7f3ec",
+  "background_color": "#f1f4fa",
+  "theme_color": "#f1f4fa",
   "icons": [{ "src": "/logo1.png", "sizes": "500x500", "type": "image/png", "purpose": "any" }]
 }

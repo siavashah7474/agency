@@ -52,6 +52,8 @@ export default defineConfig({
     },
   },
   server: {
+    // OFFICE_API=http://localhost:5197 sends /api to a test server on this computer.
+    proxy: process.env.OFFICE_API ? { "/api": process.env.OFFICE_API } : undefined,
     fs: {
       strict: true,
       deny: ["**/.*"],
