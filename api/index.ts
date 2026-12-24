@@ -1260,6 +1260,21 @@ function reportTokenOk(req: express.Request): boolean | "off" {
   return given.length > 0 && timingSafeEqual(a, b);
 }
 
+// Why an agent's token was refused, without the token itself: its length, whether it has the usual
+// form, and a short one-way fingerprint to compare with the right one.
+function logRefusedToken(req: express.Request) {
+  const raw = req.headers.authorization || "";
+  const value = raw.replace(/^Bearer\s+/i, "");
+  console.warn("office token refused:", JSON.stringify({
+    headerSent: raw.length > 0,
+    startsWithBearer: /^Bearer\s/i.test(raw),
+    length: value.length,
+    onlyHex: /^[0-9a-f]+$/.test(value),
+    hasSpaceOrQuote: /[\s"'`]/.test(value),
+    fingerprint: value ? createHash("sha256").update(value).digest("hex").slice(0, 8) : null,
+  }));
+}
+
 function requireAgent(req: express.Request, res: express.Response): boolean {
   res.setHeader("Cache-Control", "no-store");
   const ok = reportTokenOk(req);
@@ -1268,6 +1283,7 @@ function requireAgent(req: express.Request, res: express.Response): boolean {
     return false;
   }
   if (!ok) {
+    logRefusedToken(req);
     res.status(401).json({ message: "Wrong or missing office token." });
     return false;
   }
