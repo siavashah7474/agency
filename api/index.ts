@@ -1867,7 +1867,12 @@ app.get("/api/files/:id", async (req, res) => {
         if (a > b || res.destroyed) continue;
         // One piece at a time, so a 30 MB video never sits in memory as a whole.
         const [{ chunk }] = await sql`select substring(bytes from ${a + 1}::int for ${b - a + 1}::int) as chunk from public.desk_file_parts where file_id = ${req.params.id} and n = ${p.n}`;
-        if (!res.write(chunk)) await new Promise<void>((ok) => { res.once("drain", ok); res.once("close", ok); });
+        if (!res.write(chunk)) {
+          await new Promise<void>((ok) => {
+            const go = () => (res.off("drain", go), res.off("close", go), ok());
+            res.on("drain", go).on("close", go);
+          });
+        }
       }
       res.end();
     });
