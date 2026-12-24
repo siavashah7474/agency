@@ -4,6 +4,9 @@ Instructions for the agents that run as cloud scheduled tasks (claude.ai/code/ro
 
 | Agent | File | Amsterdam time |
 |---|---|---|
+| Byte, website health | byte.md | every day 07:00 and 19:00 |
+| Nova, research | nova.md | weekdays 08:30 |
+| Echo, marketing | echo.md | Monday and Thursday 14:00 |
 | Jack, publishing | jack-posts.md | every day 10:00 and 18:00 |
 | Jack, ideas and drafts | jack-drafts.md | every day 10:30 |
 | Quill, blog drafts | quill.md | Monday and Thursday 09:00 |
@@ -11,3 +14,5 @@ Instructions for the agents that run as cloud scheduled tasks (claude.ai/code/ro
 | Ava, evening report | evening-report.md | every day 20:00 |
 
 `office.sh` has the commands for the office, the team notes and drafts. `story-kit/` makes 3D stories, posts and blog covers for free. This repository is public: no secrets, client data or private details in these files.
+
+What an agent may do with a connector is limited in the task itself with `disallowed_tools` (session_context), which takes a tool away completely; patterns such as `mcp__Vercel__create_*` work. The connector's `permitted_tools` only skips the question and blocks nothing. Only Jack's publishing task keeps the tools that post to Instagram.
