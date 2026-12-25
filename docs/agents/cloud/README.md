@@ -15,6 +15,7 @@ Instructions for the agents that run as cloud scheduled tasks (claude.ai/code/ro
 | Kai, website improvements | kai.md | Wednesday 11:00 |
 | Release job (Kai's changes, Quill's posts) | release.md | every day 12:00 and 17:00 |
 | Atlas, replies and client list | atlas.md | weekdays 09:00 |
+| Atlas, new businesses | atlas-new.md | Monday 09:30 |
 | Ava, evening report | evening-report.md | every day 20:00 |
 
 `office.sh` has the commands for the office, the team notes and drafts. `story-kit/` makes 3D stories, posts and blog covers for free; `page-shots.mjs` takes pictures of our own pages. This repository is public: no secrets, client data or private details in these files.
