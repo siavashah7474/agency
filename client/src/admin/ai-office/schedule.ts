@@ -35,6 +35,7 @@ const PLANNED: AgentRun[] = [
   { agentId: "marketing", days: [1], time: "14:00", job: "Trends, weekly review and 3 ideas", needsYou: "Choose on Today", cloud: true },
   { agentId: "marketing", days: [4], time: "14:00", job: "Trend scan for Jack and Quill", cloud: true },
   { agentId: "leads", days: WEEKDAYS, time: "09:00", job: "Answers to people who wrote to you", needsYou: "Approve on Today", cloud: true },
+  { agentId: "leads", days: [1], time: "09:30", job: "New businesses for the client list", cloud: true },
   { agentId: "designer", days: [5], time: "15:00", job: "Next week's designs", cloud: true },
 ];
 
