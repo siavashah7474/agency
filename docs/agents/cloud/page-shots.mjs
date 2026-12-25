@@ -24,6 +24,8 @@ try {
   for (const [name, width, height] of [["phone", 375, 812], ["desktop", 1440, 900]]) {
     const phone = name === "phone";
     const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: phone ? 2 : 1, isMobile: phone, hasTouch: phone, reducedMotion: "reduce" });
+    // Cookies declined and the "Before you go" pop-up closed, or they would cover the page in every picture.
+    await context.addInitScript(() => { try { localStorage.setItem("cookie-consent", "denied"); sessionStorage.setItem("exitPopupDismissed", "true"); } catch {} });
     const page = await context.newPage();
     const errors = [];
     const failed = [];
