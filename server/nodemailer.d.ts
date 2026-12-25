@@ -3,4 +3,7 @@ declare module "nodemailer" {
   export default nodemailer;
 }
 
-
+declare module "nodemailer/lib/mail-composer/index.js" {
+  const MailComposer: any;
+  export default MailComposer;
+}

@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import express from "express";
 import nodemailer from "nodemailer";
+import MailComposer from "nodemailer/lib/mail-composer/index.js";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { createHash, createSign, randomBytes, timingSafeEqual } from "node:crypto";
 import postgres from "postgres";
@@ -41,6 +42,21 @@ const transporter =
         socketTimeout: 30_000,
       })
     : null;
+
+// Webimot's own address, a mailbox at Hostinger. Without its password everything stays on the Gmail account.
+const OWN_ADDRESS = "info@webimot.com";
+const ownPass = process.env.INFO_MAILBOX_PASSWORD?.replace(/[\r\n]+$/, "");
+const ownSmtpPort = Number(process.env.INFO_SMTP_PORT) || 465;
+const ownTransporter = ownPass
+  ? nodemailer.createTransport({
+      host: process.env.INFO_SMTP_HOST || "smtp.hostinger.com",
+      port: ownSmtpPort,
+      secure: ownSmtpPort === 465,
+      auth: { user: OWN_ADDRESS, pass: ownPass },
+      connectionTimeout: 15_000,
+      socketTimeout: 30_000,
+    })
+  : null;
 
 // Leads are written to Supabase first so a mail outage never loses one.
 // Tables: bookings(name, email, phone, service, message) and contacts(name, email, phone, message).
@@ -90,20 +106,26 @@ const sendLeadEmail = (subject: string, html: string, replyTo: string) =>
   sendMail(LEAD_NOTIFICATION_EMAIL, subject, html, replyTo);
 
 // Short acknowledgement so the visitor has something in their inbox right away.
-const sendVisitorConfirmation = (email: string, name: string, kind: "booking" | "contact") =>
-  sendMail(
-    email,
-    kind === "booking" ? "We received your free AI audit request" : "We received your message",
-    `<p>Hi ${esc(name)},</p>
+async function sendVisitorConfirmation(email: string, name: string, kind: "booking" | "contact"): Promise<boolean> {
+  const subject = kind === "booking" ? "We received your free AI audit request" : "We received your message";
+  const html = `<p>Hi ${esc(name)},</p>
      <p>Thanks for reaching out to ${SITE_NAME}. ${
        kind === "booking"
          ? "We'll reply with available times for a short first call. Your free AI audit follows within 3 days of that call."
          : "We'll get back to you within 24 hours."
      }</p>
      <p>Need us sooner? Message us on WhatsApp: <a href="https://wa.me/31628753175">+31 6 2875 3175</a></p>
-     <p>— The Webimot team<br/><a href="https://webimot.com">webimot.com</a></p>`,
-    REPLY_TO,
-  );
+     <p>— The Webimot team<br/><a href="https://webimot.com">webimot.com</a></p>`;
+  if (ownTransporter) {
+    try {
+      await ownTransporter.sendMail({ from: { name: SITE_NAME, address: OWN_ADDRESS }, to: email, subject, html });
+      return true;
+    } catch (err: any) {
+      console.error(`Confirmation not sent from ${OWN_ADDRESS}, trying Gmail:`, err?.code, err?.responseCode);
+    }
+  }
+  return sendMail(email, subject, html, REPLY_TO);
+}
 
 // Best-effort per-IP limiter. Serverless instances don't share memory, so this only slows a
 // bot that keeps hitting the same warm instance — the honeypot field does the heavy lifting.
@@ -1577,7 +1599,10 @@ const DESK_DDL = [
     created_at timestamptz not null default now())`,
 ];
 // Columns added after a table was already live.
-const DESK_CHANGES = ["alter table public.desk_items add column if not exists mail jsonb"];
+const DESK_CHANGES = [
+  "alter table public.desk_items add column if not exists mail jsonb",
+  "alter table public.desk_mail add column if not exists mailbox text", // empty: webimot.info
+];
 
 async function withDesk<T>(fn: (sql: postgres.Sql) => Promise<T>): Promise<T> {
   return withDb(async (sql) => {
@@ -1896,19 +1921,32 @@ app.get("/api/files/:id", async (req, res) => {
 
 // ── Mail: answers to people who wrote to Webimot ─────────────────────────────
 // Atlas reads three things: the website forms, emails from people on the client list, and bounces.
-// He writes an answer; Sia taps "Approve and send"; the server sends it from webimot.info. The address
-// always comes from the message that is answered, never from an agent, so nobody can be emailed cold.
+// He writes an answer; Sia taps "Approve and send"; the server sends it. The address always comes from the
+// message that is answered, never from an agent, so nobody can be emailed cold. An email is answered from
+// the mailbox it was sent to; a website form from info@webimot.com once the site has that password.
 
-const MAILBOX = "webimot.info@gmail.com";
+interface Mailbox { address: string; name: string; id: string; transporter: any; imap: { host: string; port: number; user: string; pass: string }; state: string; unsure: string }
+const GMAIL_BOX: Mailbox = {
+  address: "webimot.info@gmail.com", name: "webimot.info", id: "mail-", transporter,
+  imap: { host: process.env.IMAP_HOST || "imap.gmail.com", port: Number(process.env.IMAP_PORT) || 993, user: smtpUser ?? "", pass: smtpPass ?? "" },
+  state: !transporter ? "off" : smtpUser!.trim().toLowerCase() === "webimot.info@gmail.com" ? "ok" : "the website uses another Gmail account",
+  unsure: "Gmail didn't confirm it. Look in the Sent folder of webimot.info before you try again.",
+};
+const OWN_BOX: Mailbox = {
+  address: OWN_ADDRESS, name: OWN_ADDRESS, id: "mail-own-", transporter: ownTransporter,
+  imap: { host: process.env.INFO_IMAP_HOST || "imap.hostinger.com", port: Number(process.env.INFO_IMAP_PORT) || 993, user: OWN_ADDRESS, pass: ownPass ?? "" },
+  state: ownTransporter ? "ok" : "off",
+  unsure: "Hostinger didn't confirm it. Look under Emails, Email Logs in Hostinger before you try again.",
+};
+const boxOf = (address?: string | null) => (address === OWN_ADDRESS ? OWN_BOX : GMAIL_BOX);
 const MAIL_DAYS = 21;
 const MAIL_NEW_MAX = 20; // new messages opened in one go
 const REPLIES_A_DAY = 20;
-const mailState = () => (!transporter ? "off" : smtpUser!.trim().toLowerCase() === MAILBOX ? "ok" : "the website uses another Gmail account");
 const FREE_MAIL = /^(gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|icloud|me|mac|aol|proton|protonmail|gmx|web|mail|yandex|ziggo|kpnmail|planet|hetnet|home|xs4all|telfort|casema|upcmail)\./;
 const domainOf = (email: string) => email.toLowerCase().split("@")[1] ?? "";
 
 interface Known { clientId: string | null; name: string }
-interface MailTarget { key: string; to: string; name: string; clientId: string | null; subject: string; messageId: string | null; refs: string | null; original: { at: string; text: string } }
+interface MailTarget { key: string; from?: string; to: string; name: string; clientId: string | null; subject: string; messageId: string | null; refs: string | null; original: { at: string; text: string } }
 
 /** What the person wrote, without the older emails quoted below it. */
 function newestPart(text: string) {
@@ -1918,8 +1956,20 @@ function newestPart(text: string) {
   return (top || text.trim()).slice(0, 6000);
 }
 
+async function openMailbox(box: Mailbox) {
+  const { ImapFlow } = await import("imapflow");
+  const { host, port, user, pass } = box.imap;
+  const client = new ImapFlow({
+    host, port, secure: port === 993, auth: { user, pass },
+    logger: false, connectionTimeout: 15_000, greetingTimeout: 15_000, socketTimeout: 40_000,
+  });
+  client.on("error", () => {}); // the call that is running reports it
+  await client.connect();
+  return client;
+}
+
 /** Copies new messages from known people into desk_mail. Opens the inbox read only: nothing is marked as read. */
-async function fetchMail(sql: postgres.Sql) {
+async function fetchMail(sql: postgres.Sql, mailbox: Mailbox) {
   const people = new Map<string, Known>();
   const companies = new Map<string, Known>();
   for (const e of await sql`select lower(email) as email, name from public.bookings where created_at > now() - interval '180 days' and email is not null
@@ -1928,33 +1978,39 @@ async function fetchMail(sql: postgres.Sql) {
     people.set(c.email, { clientId: c.id, name: c.business });
     if (!FREE_MAIL.test(domainOf(c.email))) companies.set(domainOf(c.email), { clientId: c.id, name: c.business });
   }
-  const have = new Set((await sql`select id from public.desk_mail`).map((r) => r.id));
-  const [{ ImapFlow }, { simpleParser }] = await Promise.all([import("imapflow"), import("mailparser")]);
-  const port = Number(process.env.IMAP_PORT) || 993;
-  const box = new ImapFlow({
-    host: process.env.IMAP_HOST || "imap.gmail.com", port, secure: port === 993, auth: { user: smtpUser!, pass: smtpPass! },
-    logger: false, connectionTimeout: 15_000, greetingTimeout: 15_000, socketTimeout: 40_000,
-  });
-  box.on("error", () => {}); // the call that is running reports it
-  await box.connect();
+  const saved = await sql`select id, message_id from public.desk_mail`;
+  const have = new Set(saved.map((r) => r.id));
+  // A message forwarded from one mailbox to the other keeps its Message-ID: it counts once.
+  const seen = new Set(saved.map((r) => r.message_id).filter(Boolean));
+  const { simpleParser } = await import("mailparser");
+  const box = await openMailbox(mailbox);
   try {
     const opened = await box.mailboxOpen("INBOX", { readOnly: true });
     const uids = (await box.search({ since: new Date(Date.now() - MAIL_DAYS * 86_400_000) }, { uid: true })) || [];
     if (!uids.length) return;
     const found: { uid: number; id: string; from: string; who: Known; bounce: boolean }[] = [];
+    const unclear: { uid: number; id: string }[] = []; // bounces that name the address only in their text
+    const bounced = (uid: number, id: string, to: string | undefined) => {
+      const who = to ? people.get(to.toLowerCase()) : undefined;
+      if (to && who?.clientId) found.push({ uid, id, from: to.toLowerCase(), who, bounce: true });
+    };
     // First only who wrote. A message from anyone else is never opened or kept.
     for await (const m of box.fetch(uids, { uid: true, envelope: true, headers: ["x-failed-recipients"] }, { uid: true })) {
-      const id = `mail-${opened.uidValidity}-${m.uid}`;
+      const id = `${mailbox.id}${opened.uidValidity}-${m.uid}`;
       const from = m.envelope?.from?.[0]?.address?.toLowerCase();
-      if (!from || have.has(id) || from === MAILBOX) continue;
+      if (!from || have.has(id) || seen.has(m.envelope?.messageId) || from === GMAIL_BOX.address || from === OWN_ADDRESS) continue;
       if (/^(mailer-daemon|postmaster)@/.test(from)) {
-        const to = /x-failed-recipients:\s*([^\s,;]+)/i.exec(m.headers?.toString("latin1") ?? "")?.[1]?.toLowerCase();
-        const who = to ? people.get(to) : undefined;
-        if (to && who?.clientId) found.push({ uid: m.uid, id, from: to, who, bounce: true });
+        const to = /x-failed-recipients:\s*([^\s,;]+)/i.exec(m.headers?.toString("latin1") ?? "")?.[1];
+        if (to) bounced(m.uid, id, to);
+        else unclear.push({ uid: m.uid, id });
         continue;
       }
       const who = people.get(from) ?? companies.get(domainOf(from));
       if (who) found.push({ uid: m.uid, id, from, who, bounce: false });
+    }
+    for (const u of unclear.slice(-MAIL_NEW_MAX)) {
+      const m = await box.fetchOne(String(u.uid), { source: { maxLength: 60_000 } }, { uid: true });
+      bounced(u.uid, u.id, /^final-recipient:\s*rfc822;\s*<?([^\s<>;]+)/im.exec(m && m.source ? m.source.toString("latin1") : "")?.[1]);
     }
     for (const f of found.slice(0, MAIL_NEW_MAX)) {
       const m = await box.fetchOne(String(f.uid), { envelope: true, internalDate: true, ...(f.bounce ? {} : { source: { maxLength: 400_000 } }) }, { uid: true });
@@ -1965,7 +2021,7 @@ async function fetchMail(sql: postgres.Sql) {
       await sql`insert into public.desk_mail ${sql({
         id: f.id, kind: f.bounce ? "bounce" : "reply", client_id: f.who.clientId, name: f.who.name, from_email: f.from,
         subject: str((parsed?.subject ?? m.envelope?.subject)?.replace(/\s+/g, " "), 200) ?? "Your message", message_id: str(m.envelope?.messageId, 500) ?? null, refs: str(refs, 4000) ?? null,
-        at: new Date(m.envelope?.date ?? m.internalDate ?? Date.now()), text: parsed ? newestPart(sanitizeInput(parsed.text ?? "")) : null, auto: auto !== "no",
+        at: new Date(m.envelope?.date ?? m.internalDate ?? Date.now()), text: parsed ? newestPart(sanitizeInput(parsed.text ?? "")) : null, auto: auto !== "no", mailbox: mailbox.address,
       } as any)} on conflict (id) do nothing`;
     }
     await sql`delete from public.desk_mail where at < now() - interval '120 days'`;
@@ -1980,17 +2036,23 @@ app.get("/api/office/mail", async (req, res) => {
   if (req.query.agent !== "leads") return res.status(403).json({ message: "Only Atlas reads the mail." });
   try {
     res.json(await withDesk(async (sql) => {
-      let mailbox = mailState();
-      await sql`select 1 from public.desk_mail limit 1`; // makes the table on first use
-      if (mailbox === "ok") {
-        try {
-          await fetchMail(sql);
-        } catch (err: any) {
-          if (["42P01", "42703"].includes(err?.code)) throw err;
-          console.error("office mail read error:", err?.message);
-          mailbox = err?.authenticationFailed ? "Gmail refused the website's sign-in" : "couldn't read the inbox this time";
+      await sql`select mailbox from public.desk_mail limit 1`; // makes the table on first use
+      const problems: string[] = [];
+      // Our own address first, so a message that is also forwarded to Gmail is answered from there.
+      for (const box of ownTransporter ? [OWN_BOX, GMAIL_BOX] : [GMAIL_BOX]) {
+        let state = box.state;
+        if (state === "ok") {
+          try {
+            await fetchMail(sql, box);
+          } catch (err: any) {
+            if (["42P01", "42703"].includes(err?.code)) throw err;
+            console.error("office mail read error:", box.name, err?.message);
+            state = err?.authenticationFailed ? "refused the website's sign-in" : "couldn't read the inbox this time";
+          }
         }
+        if (state !== "ok") problems.push(`${box.name}: ${state}`);
       }
+      const mailbox = problems.join("; ") || "ok";
       const answered = sql`exists (select 1 from public.desk_items i where i.mail->>'key' = m.key and i.status in ('waiting', 'changes', 'approved', 'done', 'dropped'))`;
       const enquiries = await sql`select m.key, m.name, m.topic, m.message, m.at, ${answered} or d.key is not null as answered from (
             select 'booking-' || id as key, name, service as topic, message, created_at as at from public.bookings
@@ -2012,20 +2074,21 @@ app.get("/api/office/mail", async (req, res) => {
 async function replyTarget(sql: postgres.Sql, key: string | undefined, itemId: string | undefined): Promise<MailTarget & { subject: string }> {
   const form = /^(booking|contact)-(\d{1,15})$/.exec(key ?? "");
   const [m] = form
-    ? await sql`select name, email as to, null as "clientId", null as subject, null as "messageId", null as refs, created_at as at, message as text
+    ? await sql`select name, email as to, ${ownTransporter ? OWN_ADDRESS : GMAIL_BOX.address} as mailbox, null as "clientId", null as subject, null as "messageId", null as refs, created_at as at, message as text
         from ${sql(form[1] === "booking" ? "public.bookings" : "public.contacts")} where id = ${form[2]}`
-    : await sql`select name, from_email as to, client_id as "clientId", subject, message_id as "messageId", refs, at, text from public.desk_mail where id = ${key ?? ""} and kind = 'reply' and not auto`;
+    : await sql`select name, from_email as to, mailbox, client_id as "clientId", subject, message_id as "messageId", refs, at, text from public.desk_mail where id = ${key ?? ""} and kind = 'reply' and not auto`;
   if (!m || !EMAIL_RE.test(m.to ?? "")) throw fail(400, "replyTo must be the key of an enquiry or a reply from /api/office/mail.");
   await sql`select pg_advisory_xact_lock(hashtext(${"mail:" + key}))`;
   const [twice] = await sql`select 1 from public.desk_items where mail->>'key' = ${key!} and status in ('waiting', 'changes', 'approved', 'done') and id is distinct from ${itemId ?? null}`;
   if (twice) throw fail(409, "There is already an answer to this message.");
   const subject = m.subject ? (/^re:/i.test(m.subject) ? m.subject : `Re: ${m.subject}`) : "Your message to Webimot";
-  return { key: key!, to: m.to, name: m.name ?? "", clientId: m.clientId, subject, messageId: m.messageId, refs: m.refs, original: { at: new Date(m.at).toISOString(), text: (m.text ?? "").slice(0, 3000) } };
+  return { key: key!, from: boxOf(m.mailbox).address, to: m.to, name: m.name ?? "", clientId: m.clientId, subject, messageId: m.messageId, refs: m.refs, original: { at: new Date(m.at).toISOString(), text: (m.text ?? "").slice(0, 3000) } };
 }
 
 async function checkBeforeSending(sql: postgres.Sql, item: postgres.Row) {
   const mail = item.mail as MailTarget;
-  if (mailState() !== "ok") throw fail(503, "The website can't send from webimot.info right now. Nothing was sent.");
+  const box = boxOf(mail.from);
+  if (box.state !== "ok") throw fail(503, `The website can't send from ${box.name} right now. Nothing was sent.`);
   const [stop] = await sql`select business from public.crm_clients where (id = ${mail.clientId ?? ""} or lower(email) = ${mail.to.toLowerCase()}) and status in ${sql(NO_CONTACT)}`;
   if (stop) throw fail(409, `${stop.business} must not be emailed again. Nothing was sent.`);
   await sql`select pg_advisory_xact_lock(hashtext('mail:day'))`;
@@ -2039,16 +2102,23 @@ const asHtml = (text: string) =>
 /** Sends an email Sia just approved, once. The result is saved either way. */
 async function sendApproved(item: postgres.Row) {
   const mail = item.mail as MailTarget;
+  const box = boxOf(mail.from);
   let problem: string | undefined;
+  let copy: Buffer | undefined;
   try {
-    await transporter!.sendMail({
-      from: { name: "Sia Ahmadi | Webimot", address: MAILBOX }, to: { name: mail.name.replace(/\s+/g, " "), address: mail.to },
+    const message = {
+      from: { name: "Sia Ahmadi | Webimot", address: box.address }, to: { name: mail.name.replace(/\s+/g, " "), address: mail.to },
       subject: item.title, text: item.body, html: asHtml(item.body),
       ...(mail.messageId ? { inReplyTo: mail.messageId, references: `${mail.refs ?? ""} ${mail.messageId}`.trim() } : {}),
-    });
+    };
+    if (box === OWN_BOX) {
+      const raw: Buffer = await new MailComposer(message).compile().build();
+      await box.transporter.sendMail({ envelope: { from: box.address, to: [mail.to] }, raw });
+      copy = raw;
+    } else await box.transporter.sendMail(message);
   } catch (err: any) {
-    console.error("desk email error:", err?.code, err?.responseCode);
-    problem = err?.responseCode >= 500 ? "The address or the email was refused." : "Gmail didn't confirm it. Look in the Sent folder of webimot.info before you try again.";
+    console.error("desk email error:", box.name, err?.code, err?.responseCode);
+    problem = err?.code === "EAUTH" ? `${box.name} refused the website's password.` : err?.responseCode >= 500 ? "The address or the email was refused." : box.unsure;
   }
   await withDesk(async (sql) => {
     await sql`update public.desk_items set status = ${problem ? "failed" : "done"}, result = ${problem ?? "Sent"}, closed_at = now(), updated_at = now() where id = ${item.id}`;
@@ -2056,21 +2126,36 @@ async function sendApproved(item: postgres.Row) {
     await logEvent(sql, item.agent_id, problem ? "error" : "reply_sent", problem ? `An email you approved was not sent. ${problem}` : "Sent an email you approved");
   });
   if (problem) throw fail(502, `Not sent. ${problem}`);
+  if (copy) await keepCopy(copy).catch((err) => console.error("no copy in Sent:", err?.message));
 }
 
-// Checks sending and reading with one fixed email to Sia's own address. Nothing in it can be chosen.
+/** Gmail keeps sent emails by itself; Hostinger doesn't, so the copy goes into its Sent folder here. */
+async function keepCopy(raw: Buffer) {
+  const client = await openMailbox(OWN_BOX);
+  try {
+    const sent = (await client.list()).find((f) => f.specialUse === "\\Sent" || /^(INBOX[./])?Sent$/i.test(f.path));
+    if (!sent) throw new Error("no Sent folder");
+    await client.append(sent.path, raw, ["\\Seen"]);
+  } finally {
+    await client.logout().catch(() => client.close());
+  }
+}
+
+// Checks sending with one fixed email to Sia's own address. Only the mailbox can be chosen: { from? }
 app.post("/api/office/mail-test", async (req, res) => {
   if (!requireAgent(req, res)) return;
   const sia = (process.env.ADMIN_EMAILS ?? "").split(",")[0].trim();
-  const mailbox = mailState();
-  if (mailbox !== "ok" || !sia) return res.status(503).json({ message: `Can't send: ${sia ? mailbox : "no admin address"}.` });
+  const wanted = str(req.body?.from, 80);
+  if (wanted && wanted !== OWN_ADDRESS && wanted !== GMAIL_BOX.address) return res.status(400).json({ message: `from is ${OWN_ADDRESS} or ${GMAIL_BOX.address}.` });
+  const box = boxOf(wanted);
+  if (box.state !== "ok" || !sia) return res.status(503).json({ message: `Can't send: ${sia ? `${box.name} is ${box.state}` : "no admin address"}.` });
   try {
     await withDesk(async (sql) => {
       const done = "Sent a test email to Sia";
       const [{ n }] = await sql`select count(*)::int as n from public.office_events where message = ${done} and at > now() - interval '1 hour'`;
       if (n >= 2) throw fail(429, "Two tests an hour is enough.");
       await logEvent(sql, "leads", "task_progress", done);
-      await transporter!.sendMail({ from: { name: "Sia Ahmadi | Webimot", address: MAILBOX }, to: sia, subject: "Test: the website can send from webimot.info", text: "Hi Sia,\n\nThis is a test. From now on, answers you approve on https://webimot.com/admin/today go out from this address.\n\nWebimot" });
+      await box.transporter.sendMail({ from: { name: "Sia Ahmadi | Webimot", address: box.address }, to: sia, subject: `Test: the website can send from ${box.name}`, text: "Hi Sia,\n\nThis is a test. From now on, answers you approve on https://webimot.com/admin/today go out from this address.\n\nWebimot" });
     });
     res.json({ sent: true });
   } catch (err) {

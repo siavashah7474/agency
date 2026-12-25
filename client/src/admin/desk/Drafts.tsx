@@ -91,7 +91,7 @@ function Draft({ item: i, desk }: { item: DraftItem; desk: Desk }) {
       <div className="p-4">
         <p className="text-[13px] text-[#56627a]">{KIND[i.kind][0].replace(/^./, (c) => c.toUpperCase())}{i.due ? `, ${weekday(i.due)}` : ""}</p>
         <h2 className="break-words text-base font-semibold leading-snug">{i.title}</h2>
-        {i.mail && <p className="mt-1 break-words text-sm text-[#56627a]">To {i.mail.name ? `${i.mail.name}, ` : ""}<span className="break-all">{i.mail.to}</span></p>}
+        {i.mail && <p className="mt-1 break-words text-sm text-[#56627a]">To {i.mail.name ? `${i.mail.name}, ` : ""}<span className="break-all">{i.mail.to}</span>{i.mail.from && <><br />From <span className="break-all">{i.mail.from}</span></>}</p>}
         {i.siaNote && <p className="mt-2 rounded-lg bg-[#e8effe] px-3 py-2 text-sm leading-relaxed">You asked: {i.siaNote}</p>}
         {text && <p className="mt-2 whitespace-pre-wrap break-words text-[15px] leading-relaxed">{text}{cut ? "…" : ""}</p>}
         {cut && (
@@ -133,7 +133,7 @@ function stateOf(i: DraftItem) {
   if (i.status === "failed") return `${email ? "Not sent" : "Not published"}. ${i.result ?? ""}`.trim();
   if (i.status === "dropped") return i.decidedAt ? "You turned it down." : i.result ?? "Not used.";
   if (i.status === "changes") return `You asked: ${i.siaNote}`;
-  if (email) return "Being sent. If this stays here, look in the Sent folder of webimot.info.";
+  if (email) return `Being sent. If this stays here, look in the Sent folder of ${i.mail?.from ?? "webimot.info"}.`;
   return i.pickedUp ? "Being published now." : i.due ? `Approved for ${shortDate(i.due)}.` : "Approved. It goes out at the next run.";
 }
 

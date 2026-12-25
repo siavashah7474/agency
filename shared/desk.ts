@@ -114,8 +114,8 @@ export interface DraftItem {
   detail: string | null; // the agent's note to Sia; never published
   link: string | null;
   files: { id: string; type: string; sha256: string; alt: string }[];
-  /** For an email: who gets it, and the message it answers. */
-  mail: { to: string; name: string; original: { at: string; text: string } } | null;
+  /** For an email: which of our addresses sends it, who gets it, and the message it answers. */
+  mail: { from?: string; to: string; name: string; original: { at: string; text: string } } | null;
   status: "waiting" | "changes" | "approved" | "dropped" | "done" | "failed";
   siaNote: string | null;
   decidedAt: string | null;
