@@ -1,7 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { DraftItem } from "@shared/desk";
-import { btn, field, nameOf, Problem, shortDate } from "./parts";
+import { btn, dayLabel, field, nameOf, Problem, shortDate } from "./parts";
 import { type Desk, useAction } from "./useDesk";
 
 // One agent's finished drafts: the picture and the exact text, with Approve, Ask for a change and
@@ -10,6 +10,7 @@ import { type Desk, useAction } from "./useDesk";
 export const KIND: Record<DraftItem["kind"], [string, string]> = {
   story: ["story", "stories"], post: ["post", "posts"], carousel: ["carousel", "carousels"], reel: ["Reel", "Reels"],
   reply: ["reply", "replies"], blog: ["blog post", "blog posts"], design: ["design", "designs"],
+  release: ["website change", "website changes"], email: ["email", "emails"],
 };
 /** "14 stories", or "6 drafts" when they are different things. */
 export const countOf = (items: DraftItem[]) => {
@@ -23,7 +24,7 @@ export default function Drafts({ items, agentId, desk, onBack }: { items: DraftI
   const name = nameOf(agentId);
   const waiting = items.filter((i) => i.status === "waiting");
   const decided = items.filter((i) => i.status !== "waiting");
-  const ready = waiting.filter((i) => !i.more); // a long text has to be opened first
+  const ready = waiting.filter((i) => !i.more && i.kind !== "email"); // a long text has to be opened first, an email goes out at once
   const { busy, error, run } = useAction();
   const approveAll = () => run("all", () => desk.act("/api/admin/desk/items", { decision: "approve", items: ready.map(({ id, version }) => ({ id, version })) }));
 
@@ -79,7 +80,10 @@ function Draft({ item: i, desk }: { item: DraftItem; desk: Desk }) {
             f.type.startsWith("video/") ? (
               <video key={f.id} src={pictureOf(f.id)} controls playsInline preload="metadata" aria-label={f.alt || i.title} className="max-h-[70dvh] max-w-full shrink-0 snap-center rounded-xl" />
             ) : (
-              <img key={f.id} src={pictureOf(f.id)} alt={f.alt || i.title} loading="lazy" className="max-h-[70dvh] max-w-full shrink-0 snap-center rounded-xl object-contain" />
+              <figure key={f.id} className="max-w-full shrink-0 snap-center">
+                {i.kind === "release" && <figcaption className="px-1 pb-1.5 text-sm font-semibold">{f.alt}</figcaption>}
+                <img src={pictureOf(f.id)} alt={f.alt || i.title} loading="lazy" className="max-h-[70dvh] max-w-full rounded-xl object-contain" />
+              </figure>
             ),
           )}
         </div>
@@ -87,12 +91,19 @@ function Draft({ item: i, desk }: { item: DraftItem; desk: Desk }) {
       <div className="p-4">
         <p className="text-[13px] text-[#56627a]">{KIND[i.kind][0].replace(/^./, (c) => c.toUpperCase())}{i.due ? `, ${weekday(i.due)}` : ""}</p>
         <h2 className="break-words text-base font-semibold leading-snug">{i.title}</h2>
+        {i.mail && <p className="mt-1 break-words text-sm text-[#56627a]">To {i.mail.name ? `${i.mail.name}, ` : ""}<span className="break-all">{i.mail.to}</span></p>}
         {i.siaNote && <p className="mt-2 rounded-lg bg-[#e8effe] px-3 py-2 text-sm leading-relaxed">You asked: {i.siaNote}</p>}
         {text && <p className="mt-2 whitespace-pre-wrap break-words text-[15px] leading-relaxed">{text}{cut ? "…" : ""}</p>}
         {cut && (
           <button type="button" disabled={!!busy} className={`${btn.small} -ml-2`} onClick={() => run("full", async () => setFull(await desk.get(`/api/admin/desk/item?id=${encodeURIComponent(i.id)}`)))}>{busy === "full" ? "Opening…" : "Read all of it"}</button>
         )}
-        {i.link && <a href={i.link} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#2459d6] underline-offset-4 hover:underline">Open the link</a>}
+        {i.mail && i.mail.original.text && (
+          <details className="mt-3 rounded-xl bg-[#f1f4fa] px-3">
+            <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-[#2459d6]">Their message, {dayLabel(i.mail.original.at).replace(/^[TY]/, (c) => c.toLowerCase())}</summary>
+            <p className="whitespace-pre-wrap break-words pb-3 text-sm leading-relaxed text-[#3b4761]">{i.mail.original.text}</p>
+          </details>
+        )}
+        {i.link && i.kind !== "release" && <a href={i.link} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#2459d6] underline-offset-4 hover:underline">Open the link</a>}
         {i.detail && <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-[#56627a]">{i.detail}</p>}
         <Problem>{error}</Problem>
         {asking ? (
@@ -106,7 +117,7 @@ function Draft({ item: i, desk }: { item: DraftItem; desk: Desk }) {
           </div>
         ) : (
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-            <button type="button" disabled={!!busy || cut} onClick={() => decide("approve")} className={`${btn.main} col-span-2 sm:col-span-1`}>{busy === "approve" ? "Saving…" : cut ? "Read it first" : "Approve"}</button>
+            <button type="button" disabled={!!busy || cut} onClick={() => decide("approve")} className={`${btn.main} col-span-2 sm:col-span-1`}>{busy === "approve" ? (i.kind === "email" ? "Sending…" : "Saving…") : cut ? "Read it first" : i.kind === "email" ? "Approve and send" : "Approve"}</button>
             <button type="button" disabled={!!busy} onClick={() => setAsking(true)} className={btn.quiet}>Change</button>
             <button type="button" disabled={!!busy} onClick={() => decide("drop")} className={btn.quiet}>{busy === "drop" ? "Saving…" : "Don't use"}</button>
           </div>
@@ -117,10 +128,12 @@ function Draft({ item: i, desk }: { item: DraftItem; desk: Desk }) {
 }
 
 function stateOf(i: DraftItem) {
-  if (i.status === "done") return "Published.";
-  if (i.status === "failed") return `Not published. ${i.result ?? ""}`.trim();
+  const email = i.kind === "email";
+  if (i.status === "done") return email ? `Sent to ${i.mail?.to}.` : i.kind === "release" ? "Live on webimot.com." : "Published.";
+  if (i.status === "failed") return `${email ? "Not sent" : "Not published"}. ${i.result ?? ""}`.trim();
   if (i.status === "dropped") return i.decidedAt ? "You turned it down." : i.result ?? "Not used.";
   if (i.status === "changes") return `You asked: ${i.siaNote}`;
+  if (email) return "Being sent. If this stays here, look in the Sent folder of webimot.info.";
   return i.pickedUp ? "Being published now." : i.due ? `Approved for ${shortDate(i.due)}.` : "Approved. It goes out at the next run.";
 }
 

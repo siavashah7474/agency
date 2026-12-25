@@ -106,7 +106,7 @@ export interface DeskEvent {
 export interface DraftItem {
   id: string;
   agentId: string;
-  kind: "story" | "post" | "carousel" | "reel" | "reply" | "blog" | "design";
+  kind: "story" | "post" | "carousel" | "reel" | "reply" | "blog" | "design" | "release" | "email";
   title: string;
   due: string | null; // YYYY-MM-DD in Amsterdam
   body: string; // the exact text that goes out; the first 4000 characters when `more`
@@ -114,6 +114,8 @@ export interface DraftItem {
   detail: string | null; // the agent's note to Sia; never published
   link: string | null;
   files: { id: string; type: string; sha256: string; alt: string }[];
+  /** For an email: who gets it, and the message it answers. */
+  mail: { to: string; name: string; original: { at: string; text: string } } | null;
   status: "waiting" | "changes" | "approved" | "dropped" | "done" | "failed";
   siaNote: string | null;
   decidedAt: string | null;

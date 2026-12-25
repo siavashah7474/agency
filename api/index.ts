@@ -33,10 +33,12 @@ const smtpPass = process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASS;
 const transporter =
   smtpUser && smtpPass
     ? nodemailer.createTransport({
-        host: "smtp.gmail.com",
-        port: 587,
+        host: process.env.SMTP_HOST || "smtp.gmail.com",
+        port: Number(process.env.SMTP_PORT) || 587,
         secure: false,
         auth: { user: smtpUser, pass: smtpPass },
+        connectionTimeout: 15_000,
+        socketTimeout: 30_000,
       })
     : null;
 
@@ -1567,21 +1569,29 @@ const DESK_DDL = [
     body text not null default '', detail text, link text, files jsonb not null default '[]'::jsonb,
     status text not null default 'waiting', sia_note text,
     decided_at timestamptz, decided_by text, approved jsonb,
-    claimed_at timestamptz, closed_at timestamptz, result text,
+    claimed_at timestamptz, closed_at timestamptz, result text, mail jsonb,
     created_at timestamptz not null default now(), updated_at timestamptz not null default now())`,
+  `create table if not exists public.desk_mail (
+    id text primary key, kind text not null, client_id text, name text, from_email text not null,
+    subject text, message_id text, refs text, at timestamptz not null, text text, auto boolean not null default false,
+    created_at timestamptz not null default now())`,
 ];
+// Columns added after a table was already live.
+const DESK_CHANGES = ["alter table public.desk_items add column if not exists mail jsonb"];
 
 async function withDesk<T>(fn: (sql: postgres.Sql) => Promise<T>): Promise<T> {
   return withDb(async (sql) => {
     try {
       return await fn(sql);
     } catch (err) {
-      if ((err as { code?: string }).code !== "42P01") throw err; // 42P01: a table isn't there yet
+      // 42P01: a table isn't there yet, 42703: a column isn't.
+      if (!["42P01", "42703"].includes((err as { code?: string }).code ?? "")) throw err;
       for (const ddl of [...Object.values(DB_TABLES), OUTREACH_DDL, ...DESK_DDL]) {
         await sql.unsafe(ddl);
         const table = /exists (public\.\w+)/.exec(ddl)![1];
         await sql.unsafe(`alter table ${table} enable row level security`);
       }
+      for (const change of DESK_CHANGES) await sql.unsafe(change);
       return fn(sql);
     }
   });
@@ -1757,15 +1767,17 @@ const EMAILS_VERSION = `(select md5(string_agg(concat_ws('|', o.id, o.email, o.s
 // behind the admin login. An OK belongs to the exact version Sia saw: the server keeps that copy and
 // hands it out once, on its own day, so nothing can be changed after the OK or go out twice.
 
-const ITEM_KINDS = new Set(["story", "post", "carousel", "reel", "reply", "blog", "design"]);
+const ITEM_KINDS = new Set(["story", "post", "carousel", "reel", "reply", "blog", "design", "release", "email"]);
 const FILE_TYPES: Record<string, string> = { png: "image/png", jpg: "image/jpeg", webp: "image/webp", mp4: "video/mp4" };
 const FILE_ID_RE = /^[0-9a-f]{32}\.(png|jpg|webp|mp4)$/;
 const SITE = "https://webimot.com";
-const ITEM_PARTS = `i.kind, i.title, i.due::text, i.body, i.link, i.files::text`;
+const ITEM_PARTS = `i.kind, i.title, i.due::text, i.body, i.link, i.files::text, i.mail`;
+const COMMIT_RE = /^https:\/\/github\.com\/siavashah7474\/agency\/commit\/[0-9a-f]{40}$/;
 // jsonb_build_array keeps the parts apart, so two different drafts never share a version.
 const ITEM_VERSION = `md5(jsonb_build_array(${ITEM_PARTS})::text)`;
 const ITEM_SELECT = `i.id, i.agent_id as "agentId", i.kind, i.title, i.due::text as due, i.detail, i.link, i.files, i.status, i.sia_note as "siaNote",
-    i.decided_at as "decidedAt", i.claimed_at is not null as "pickedUp", i.closed_at as "closedAt", i.result, ${ITEM_VERSION} as version`;
+    i.decided_at as "decidedAt", i.claimed_at is not null as "pickedUp", i.closed_at as "closedAt", i.result,
+    i.mail - 'refs' - 'messageId' as mail, ${ITEM_VERSION} as version`;
 
 const AMSTERDAM_DAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit" });
 const amsterdamDay = () => AMSTERDAM_DAY.format(new Date()); // "2026-12-28"
@@ -1882,6 +1894,190 @@ app.get("/api/files/:id", async (req, res) => {
   }
 });
 
+// ── Mail: answers to people who wrote to Webimot ─────────────────────────────
+// Atlas reads three things: the website forms, emails from people on the client list, and bounces.
+// He writes an answer; Sia taps "Approve and send"; the server sends it from webimot.info. The address
+// always comes from the message that is answered, never from an agent, so nobody can be emailed cold.
+
+const MAILBOX = "webimot.info@gmail.com";
+const MAIL_DAYS = 21;
+const MAIL_NEW_MAX = 20; // new messages opened in one go
+const REPLIES_A_DAY = 20;
+const mailState = () => (!transporter ? "off" : smtpUser!.trim().toLowerCase() === MAILBOX ? "ok" : "the website uses another Gmail account");
+const FREE_MAIL = /^(gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|icloud|me|mac|aol|proton|protonmail|gmx|web|mail|yandex|ziggo|kpnmail|planet|hetnet|home|xs4all|telfort|casema|upcmail)\./;
+const domainOf = (email: string) => email.toLowerCase().split("@")[1] ?? "";
+
+interface Known { clientId: string | null; name: string }
+interface MailTarget { key: string; to: string; name: string; clientId: string | null; subject: string; messageId: string | null; refs: string | null; original: { at: string; text: string } }
+
+/** What the person wrote, without the older emails quoted below it. */
+function newestPart(text: string) {
+  const lines = text.replace(/\r/g, "").split("\n");
+  const cut = lines.findIndex((l, i) => i > 0 && (/^>/.test(l) || /^-{2,} ?(original|forwarded|oorspronkelijk)/i.test(l) || /^(on|op|am|el|le) .{6,200}(wrote|schreef|schrieb|escribió|a écrit).{0,120}:$/i.test(l) || /(tarihinde|yazdı).{0,120}:$/i.test(l)));
+  const top = (cut > 0 ? lines.slice(0, cut) : lines).join("\n").trim();
+  return (top || text.trim()).slice(0, 6000);
+}
+
+/** Copies new messages from known people into desk_mail. Opens the inbox read only: nothing is marked as read. */
+async function fetchMail(sql: postgres.Sql) {
+  const people = new Map<string, Known>();
+  const companies = new Map<string, Known>();
+  for (const e of await sql`select lower(email) as email, name from public.bookings where created_at > now() - interval '180 days' and email is not null
+      union select lower(email), name from public.contacts where created_at > now() - interval '180 days' and email is not null`) people.set(e.email, { clientId: null, name: e.name });
+  for (const c of await sql`select id, business, lower(email) as email from public.crm_clients where email is not null`) {
+    people.set(c.email, { clientId: c.id, name: c.business });
+    if (!FREE_MAIL.test(domainOf(c.email))) companies.set(domainOf(c.email), { clientId: c.id, name: c.business });
+  }
+  const have = new Set((await sql`select id from public.desk_mail`).map((r) => r.id));
+  const [{ ImapFlow }, { simpleParser }] = await Promise.all([import("imapflow"), import("mailparser")]);
+  const port = Number(process.env.IMAP_PORT) || 993;
+  const box = new ImapFlow({
+    host: process.env.IMAP_HOST || "imap.gmail.com", port, secure: port === 993, auth: { user: smtpUser!, pass: smtpPass! },
+    logger: false, connectionTimeout: 15_000, greetingTimeout: 15_000, socketTimeout: 40_000,
+  });
+  box.on("error", () => {}); // the call that is running reports it
+  await box.connect();
+  try {
+    const opened = await box.mailboxOpen("INBOX", { readOnly: true });
+    const uids = (await box.search({ since: new Date(Date.now() - MAIL_DAYS * 86_400_000) }, { uid: true })) || [];
+    if (!uids.length) return;
+    const found: { uid: number; id: string; from: string; who: Known; bounce: boolean }[] = [];
+    // First only who wrote. A message from anyone else is never opened or kept.
+    for await (const m of box.fetch(uids, { uid: true, envelope: true, headers: ["x-failed-recipients"] }, { uid: true })) {
+      const id = `mail-${opened.uidValidity}-${m.uid}`;
+      const from = m.envelope?.from?.[0]?.address?.toLowerCase();
+      if (!from || have.has(id) || from === MAILBOX) continue;
+      if (/^(mailer-daemon|postmaster)@/.test(from)) {
+        const to = /x-failed-recipients:\s*([^\s,;]+)/i.exec(m.headers?.toString("latin1") ?? "")?.[1]?.toLowerCase();
+        const who = to ? people.get(to) : undefined;
+        if (to && who?.clientId) found.push({ uid: m.uid, id, from: to, who, bounce: true });
+        continue;
+      }
+      const who = people.get(from) ?? companies.get(domainOf(from));
+      if (who) found.push({ uid: m.uid, id, from, who, bounce: false });
+    }
+    for (const f of found.slice(0, MAIL_NEW_MAX)) {
+      const m = await box.fetchOne(String(f.uid), { envelope: true, internalDate: true, ...(f.bounce ? {} : { source: { maxLength: 400_000 } }) }, { uid: true });
+      if (!m) continue;
+      const parsed = f.bounce || !m.source ? undefined : await simpleParser(m.source, { skipImageLinks: true, skipTextToHtml: true });
+      const refs = [parsed?.references ?? []].flat().join(" ");
+      const auto = String(parsed?.headers.get("auto-submitted") ?? "no").toLowerCase();
+      await sql`insert into public.desk_mail ${sql({
+        id: f.id, kind: f.bounce ? "bounce" : "reply", client_id: f.who.clientId, name: f.who.name, from_email: f.from,
+        subject: str((parsed?.subject ?? m.envelope?.subject)?.replace(/\s+/g, " "), 200) ?? "Your message", message_id: str(m.envelope?.messageId, 500) ?? null, refs: str(refs, 4000) ?? null,
+        at: new Date(m.envelope?.date ?? m.internalDate ?? Date.now()), text: parsed ? newestPart(sanitizeInput(parsed.text ?? "")) : null, auto: auto !== "no",
+      } as any)} on conflict (id) do nothing`;
+    }
+    await sql`delete from public.desk_mail where at < now() - interval '120 days'`;
+  } finally {
+    await box.logout().catch(() => box.close());
+  }
+}
+
+// Atlas: who wrote. Addresses and phone numbers stay here; an answer only needs the key.
+app.get("/api/office/mail", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  if (req.query.agent !== "leads") return res.status(403).json({ message: "Only Atlas reads the mail." });
+  try {
+    res.json(await withDesk(async (sql) => {
+      let mailbox = mailState();
+      await sql`select 1 from public.desk_mail limit 1`; // makes the table on first use
+      if (mailbox === "ok") {
+        try {
+          await fetchMail(sql);
+        } catch (err: any) {
+          if (["42P01", "42703"].includes(err?.code)) throw err;
+          console.error("office mail read error:", err?.message);
+          mailbox = err?.authenticationFailed ? "Gmail refused the website's sign-in" : "couldn't read the inbox this time";
+        }
+      }
+      const answered = sql`exists (select 1 from public.desk_items i where i.mail->>'key' = m.key and i.status in ('waiting', 'changes', 'approved', 'done', 'dropped'))`;
+      const enquiries = await sql`select m.key, m.name, m.topic, m.message, m.at, ${answered} or d.key is not null as answered from (
+            select 'booking-' || id as key, name, service as topic, message, created_at as at from public.bookings
+            union all select 'contact-' || id, name, null, message, created_at from public.contacts) m
+          left join public.desk_enquiries_done d on d.key = m.key where m.at > now() - interval '30 days' order by m.at desc limit 50`;
+      const mails = await sql`select m.*, ${answered} as answered from (select id as key, * from public.desk_mail) m where m.at > now() - interval '30 days' order by m.at desc limit 100`;
+      return {
+        mailbox, enquiries,
+        replies: mails.filter((m) => m.kind === "reply").map((m) => ({ key: m.key, clientId: m.client_id, name: m.name, subject: m.subject, at: m.at, text: m.text, automatic: m.auto, answered: m.answered })),
+        bounces: mails.filter((m) => m.kind === "bounce").map((m) => ({ clientId: m.client_id, at: m.at })),
+      };
+    }));
+  } catch (err) {
+    deskError(res, err, "mail");
+  }
+});
+
+/** The message an answer belongs to, and with it the only address the answer can go to. */
+async function replyTarget(sql: postgres.Sql, key: string | undefined, itemId: string | undefined): Promise<MailTarget & { subject: string }> {
+  const form = /^(booking|contact)-(\d{1,15})$/.exec(key ?? "");
+  const [m] = form
+    ? await sql`select name, email as to, null as "clientId", null as subject, null as "messageId", null as refs, created_at as at, message as text
+        from ${sql(form[1] === "booking" ? "public.bookings" : "public.contacts")} where id = ${form[2]}`
+    : await sql`select name, from_email as to, client_id as "clientId", subject, message_id as "messageId", refs, at, text from public.desk_mail where id = ${key ?? ""} and kind = 'reply' and not auto`;
+  if (!m || !EMAIL_RE.test(m.to ?? "")) throw fail(400, "replyTo must be the key of an enquiry or a reply from /api/office/mail.");
+  await sql`select pg_advisory_xact_lock(hashtext(${"mail:" + key}))`;
+  const [twice] = await sql`select 1 from public.desk_items where mail->>'key' = ${key!} and status in ('waiting', 'changes', 'approved', 'done') and id is distinct from ${itemId ?? null}`;
+  if (twice) throw fail(409, "There is already an answer to this message.");
+  const subject = m.subject ? (/^re:/i.test(m.subject) ? m.subject : `Re: ${m.subject}`) : "Your message to Webimot";
+  return { key: key!, to: m.to, name: m.name ?? "", clientId: m.clientId, subject, messageId: m.messageId, refs: m.refs, original: { at: new Date(m.at).toISOString(), text: (m.text ?? "").slice(0, 3000) } };
+}
+
+async function checkBeforeSending(sql: postgres.Sql, item: postgres.Row) {
+  const mail = item.mail as MailTarget;
+  if (mailState() !== "ok") throw fail(503, "The website can't send from webimot.info right now. Nothing was sent.");
+  const [stop] = await sql`select business from public.crm_clients where (id = ${mail.clientId ?? ""} or lower(email) = ${mail.to.toLowerCase()}) and status in ${sql(NO_CONTACT)}`;
+  if (stop) throw fail(409, `${stop.business} must not be emailed again. Nothing was sent.`);
+  await sql`select pg_advisory_xact_lock(hashtext('mail:day'))`;
+  const [{ n }] = await sql`select count(*)::int as n from public.desk_items where kind = 'email' and claimed_at > now() - interval '24 hours'`;
+  if (n >= REPLIES_A_DAY) throw fail(409, `${REPLIES_A_DAY} emails went out in the last 24 hours. Try again tomorrow.`);
+}
+
+const asHtml = (text: string) =>
+  `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5">${esc(text).replace(/https:\/\/[^\s<]*[^\s<.,;:!?)]/g, (u) => `<a href="${u}">${u}</a>`).replace(/\n/g, "<br>")}</div>`;
+
+/** Sends an email Sia just approved, once. The result is saved either way. */
+async function sendApproved(item: postgres.Row) {
+  const mail = item.mail as MailTarget;
+  let problem: string | undefined;
+  try {
+    await transporter!.sendMail({
+      from: { name: "Sia Ahmadi | Webimot", address: MAILBOX }, to: { name: mail.name.replace(/\s+/g, " "), address: mail.to },
+      subject: item.title, text: item.body, html: asHtml(item.body),
+      ...(mail.messageId ? { inReplyTo: mail.messageId, references: `${mail.refs ?? ""} ${mail.messageId}`.trim() } : {}),
+    });
+  } catch (err: any) {
+    console.error("desk email error:", err?.code, err?.responseCode);
+    problem = err?.responseCode >= 500 ? "The address or the email was refused." : "Gmail didn't confirm it. Look in the Sent folder of webimot.info before you try again.";
+  }
+  await withDesk(async (sql) => {
+    await sql`update public.desk_items set status = ${problem ? "failed" : "done"}, result = ${problem ?? "Sent"}, closed_at = now(), updated_at = now() where id = ${item.id}`;
+    if (!problem && !mail.key.startsWith("mail-")) await sql`insert into public.desk_enquiries_done (key) values (${mail.key}) on conflict do nothing`;
+    await logEvent(sql, item.agent_id, problem ? "error" : "reply_sent", problem ? `An email you approved was not sent. ${problem}` : "Sent an email you approved");
+  });
+  if (problem) throw fail(502, `Not sent. ${problem}`);
+}
+
+// Checks sending and reading with one fixed email to Sia's own address. Nothing in it can be chosen.
+app.post("/api/office/mail-test", async (req, res) => {
+  if (!requireAgent(req, res)) return;
+  const sia = (process.env.ADMIN_EMAILS ?? "").split(",")[0].trim();
+  const mailbox = mailState();
+  if (mailbox !== "ok" || !sia) return res.status(503).json({ message: `Can't send: ${sia ? mailbox : "no admin address"}.` });
+  try {
+    await withDesk(async (sql) => {
+      const done = "Sent a test email to Sia";
+      const [{ n }] = await sql`select count(*)::int as n from public.office_events where message = ${done} and at > now() - interval '1 hour'`;
+      if (n >= 2) throw fail(429, "Two tests an hour is enough.");
+      await logEvent(sql, "leads", "task_progress", done);
+      await transporter!.sendMail({ from: { name: "Sia Ahmadi | Webimot", address: MAILBOX }, to: sia, subject: "Test: the website can send from webimot.info", text: "Hi Sia,\n\nThis is a test. From now on, answers you approve on https://webimot.com/admin/today go out from this address.\n\nWebimot" });
+    });
+    res.json({ sent: true });
+  } catch (err) {
+    deskError(res, err, "mail test");
+  }
+});
+
 // Agents: send a draft, or a new version of one Sia hasn't approved. { agent, id?, kind, title, due?, body, detail?, link?, files: [{ id, alt }] }
 app.post("/api/office/item", async (req, res) => {
   if (!requireAgent(req, res)) return;
@@ -1902,16 +2098,19 @@ app.post("/api/office/item", async (req, res) => {
   if (link && !/^https:\/\//.test(link)) return res.status(400).json({ message: "link must start with https://." });
   if (files.length > 10 || files.some((f) => !FILE_ID_RE.test(f.id))) return res.status(400).json({ message: "files: at most 10, each with the id that /api/office/file returned." });
   if (!body && !files.length && !link) return res.status(400).json({ message: "There is nothing to look at in this draft." });
+  if (kind === "release" && (agent !== "dev" || !link || !COMMIT_RE.test(link) || !body)) return res.status(400).json({ message: "A website change comes from dev, with its text and the link to its commit (40 characters)." });
+  if (kind === "email" && (agent !== "leads" || !body || body.length > 4000 || due || link || files.length)) return res.status(400).json({ message: "An email comes from leads and has replyTo, title and body (at most 4000 characters), nothing else." });
   try {
     const out = await withDesk((db) => db.begin(async (tx) => {
       const sql = tx as unknown as postgres.Sql;
+      const mail = kind === "email" ? await replyTarget(sql, str(b.replyTo, 80), id) : null;
       const found = files.length ? await sql`select id, type, sha256 from public.desk_files where sha256 is not null and id in ${sql(files.map((f) => f.id))}` : [];
       const full = files.map((f) => {
         const row = found.find((x) => x.id === f.id);
         if (!row) throw fail(400, `There is no complete file ${f.id}. Send it to /api/office/file first.`);
         return { id: f.id, type: row.type, sha256: row.sha256, alt: f.alt };
       });
-      const cols = { kind, title, due, body, detail: str(b.detail, 2000) ?? null, link };
+      const cols = { kind, title: mail?.subject ?? title.replace(/\s+/g, " "), due, body, detail: str(b.detail, 2000) ?? null, link, mail: mail && sql.json(mail as any) };
       let itemId = id;
       if (id) {
         const [row] = await sql`select status from public.desk_items where id = ${id} and agent_id = ${agent} for update`;
@@ -1967,6 +2166,7 @@ app.post("/api/office/item-claim", async (req, res) => {
       const sql = tx as unknown as postgres.Sql;
       const [row] = await sql`select kind, due::text as due, status, approved, claimed_at from public.desk_items where id = ${id} and agent_id = ${agent} for update`;
       if (!row) throw fail(404, "There is no draft with that id.");
+      if (row.kind === "email") throw fail(409, "The website sends emails itself, right after Sia's OK.");
       if (row.status !== "approved") throw fail(409, "Sia hasn't approved this draft.");
       if (row.claimed_at) throw fail(409, "This draft was already taken to publish. Check whether it is live; never publish it again.");
       const [paused] = await sql`select 1 from public.office_agents where agent_id = ${agent} and paused`;
@@ -1995,7 +2195,7 @@ app.post("/api/office/item-done", async (req, res) => {
     await withDesk((db) => db.begin(async (tx) => {
       const sql = tx as unknown as postgres.Sql;
       const [row] = await sql`update public.desk_items set status = ${failed ? "failed" : "done"}, result = ${result}, closed_at = now(), updated_at = now()
-          where id = ${id} and agent_id = ${agent} and status = 'approved' and claimed_at is not null and closed_at is null returning title`;
+          where id = ${id} and agent_id = ${agent} and kind <> 'email' and status = 'approved' and claimed_at is not null and closed_at is null returning title`;
       if (!row) throw fail(409, "Take the approved draft first (item-claim), then report it once.");
       await logEvent(sql, agent, failed ? "error" : "post_published", `${failed ? "Not published" : "Published"}: ${row.title}${failed ? `. ${result}` : ""}`.slice(0, 500));
     }));
@@ -2164,10 +2364,16 @@ app.post("/api/admin/desk/:action", async (req, res) => {
           const rows = await sql.unsafe(`select i.*, i.due::text as due, ${ITEM_VERSION} as version from public.desk_items i where i.id = any($1::uuid[]) order by i.id for update`, [list.map((x) => x.id)]);
           if (rows.length !== list.length || rows.some((r) => r.status !== "waiting")) throw fail(409, "Some of these drafts were already decided. Look at the list again.");
           if (rows.some((r) => r.version !== list.find((x) => x.id === r.id)!.version)) throw fail(409, "A draft changed since you opened it. Look at it again before you decide.");
+          const emails = b.decision === "approve" ? rows.filter((r) => r.kind === "email") : [];
+          if (emails.length) {
+            if (rows.length > 1) throw fail(400, "Approve emails one by one.");
+            await checkBeforeSending(sql, emails[0]);
+          }
           for (const r of rows) {
             if (b.decision === "approve") {
               const copy = { kind: r.kind, title: r.title, due: r.due, body: r.body, link: r.link, files: r.files.map((f: any) => ({ ...f, url: `${SITE}/api/files/${f.id}` })) };
-              await sql`update public.desk_items set status = 'approved', approved = ${sql.json(copy)}, sia_note = ${note}, decided_at = now(), decided_by = ${who}, updated_at = now() where id = ${r.id}`;
+              await sql`update public.desk_items set status = 'approved', approved = ${sql.json(copy)}, sia_note = ${note}, decided_at = now(), decided_by = ${who},
+                  claimed_at = ${r.kind === "email" ? new Date() : null}, updated_at = now() where id = ${r.id}`;
             } else {
               const drop = b.decision === "drop";
               await sql`update public.desk_items set status = ${drop ? "dropped" : "changes"}, sia_note = ${note}, decided_at = now(), decided_by = ${who}, updated_at = now(), closed_at = ${drop ? new Date() : null} where id = ${r.id}`;
@@ -2178,7 +2384,7 @@ app.post("/api/admin/desk/:action", async (req, res) => {
             const what = mine.length === 1 ? mine[0].title : `${mine.length} drafts`;
             await logEvent(sql, agent, b.decision === "approve" ? "approved" : "task_progress", (b.decision === "approve" ? `You approved: ${what}` : b.decision === "drop" ? `You turned down: ${what}` : `You asked for a change: ${what}`).slice(0, 500));
           }
-          return { ok: true };
+          return { ok: true, send: emails[0] };
         }
         case "item-undo": {
           const id = str(b.id, 40);
@@ -2227,7 +2433,10 @@ app.post("/api/admin/desk/:action", async (req, res) => {
           throw fail(404, "Unknown action.");
       }
     }));
-    res.json(out);
+    // Only after the OK is saved: whatever happens next, this email can't go out a second time.
+    const { send, ...answer } = out as { send?: postgres.Row };
+    if (send) await sendApproved(send);
+    res.json(answer);
   } catch (err) {
     deskError(res, err, req.params.action);
   }

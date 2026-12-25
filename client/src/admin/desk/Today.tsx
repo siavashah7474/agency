@@ -110,7 +110,7 @@ function DraftCard({ agentId, items, onOpen }: { agentId: string; items: DraftIt
         <div className="min-w-0">
           <p className="text-[13px] text-[#56627a]">{name}</p>
           <h2 className="break-words text-base font-semibold leading-snug">
-            {waiting.length === 1 ? waiting[0].title : waiting.length ? `${countOf(waiting)} to look at` : approved.length ? `${countOf(approved)} approved` : failed.length ? `${countOf(failed)} not published` : "Drafts decided"}
+            {waiting.length === 1 ? waiting[0].title : waiting.length ? `${countOf(waiting)} to look at` : approved.length ? `${countOf(approved)} approved` : failed.length ? `${countOf(failed)} not ${failed.every((i) => i.kind === "email") ? "sent" : "published"}` : "Drafts decided"}
           </h2>
         </div>
       </div>
