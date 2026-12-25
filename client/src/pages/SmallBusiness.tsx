@@ -251,7 +251,7 @@ export default function SmallBusiness() {
                     </div>
                     <p className="mb-3 text-lg font-semibold leading-snug text-slate-900">{t(`smallBusinessPage.ladder.items.${s.id}.title`, LADDER[s.id].title)}</p>
                     <p className="flex-1 text-sm leading-relaxed text-slate-600">{t(`smallBusinessPage.ladder.items.${s.id}.detail`, LADDER[s.id].detail)}</p>
-                    <Link href={`/systems#${s.id}`} className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:text-slate-900">
+                    <Link href={`/systems#${s.id}`} className="mt-4 inline-flex min-h-11 items-center gap-1 self-start text-sm font-medium text-blue-700 hover:text-slate-900 md:min-h-0">
                       {t(`smallBusinessPage.systems.${s.id}.about`, `About the ${s.name.toLowerCase()}`)} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </li>
