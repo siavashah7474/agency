@@ -58,3 +58,9 @@ not_published(){ _done "$1" "$2" 1; }
 # ask "<question>" "<detail>" "Option 1|Option 2|Not now"  |  ask_done <id> "<what you did>"
 ask(){ python3 -c 'import json,sys;print(json.dumps({"agent":sys.argv[1],"title":sys.argv[2],"detail":sys.argv[3],"options":sys.argv[4].split("|")}))' "$ME" "$1" "$2" "$3" | _post ask; }
 ask_done(){ python3 -c 'import json,sys;print(json.dumps({"agent":sys.argv[1],"id":sys.argv[2],"note":sys.argv[3]}))' "$ME" "$1" "$2" | _post ask-done; }
+
+# Only Atlas (atlas.md): client data, never in notes, reports or searches.
+mail(){ curl -sS --fail-with-body "$S/mail?agent=$ME"; echo; }                    # website forms, answers from clients, bounces
+clients(){ curl -sS --fail-with-body "$S/crm"; echo; }                            # {at, clients}: the whole client list
+# clients_save <file.json>   a list of {id, <changed fields>}; uses the time of the last `clients > /tmp/crm.json`
+clients_save(){ python3 -c 'import json,sys;print(json.dumps({"since":json.load(open("/tmp/crm.json"))["at"],"items":json.load(open(sys.argv[1],encoding="utf-8"))}))' "$1" | _post crm; }

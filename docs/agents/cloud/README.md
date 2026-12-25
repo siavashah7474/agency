@@ -11,8 +11,12 @@ Instructions for the agents that run as cloud scheduled tasks (claude.ai/code/ro
 | Jack, ideas and drafts | jack-drafts.md | every day 10:30 |
 | Quill, blog drafts | quill.md | Monday and Thursday 09:00 |
 | Iris, designs | iris.md | Friday 15:00 |
+| Milo, page reviews | milo.md | Tuesday 11:00 |
+| Kai, website improvements | kai.md | Wednesday 11:00 |
+| Release job (Kai's changes, Quill's posts) | release.md | every day 12:00 and 17:00 |
+| Atlas, replies and client list | atlas.md | weekdays 09:00 |
 | Ava, evening report | evening-report.md | every day 20:00 |
 
-`office.sh` has the commands for the office, the team notes and drafts. `story-kit/` makes 3D stories, posts and blog covers for free. This repository is public: no secrets, client data or private details in these files.
+`office.sh` has the commands for the office, the team notes and drafts. `story-kit/` makes 3D stories, posts and blog covers for free; `page-shots.mjs` takes pictures of our own pages. This repository is public: no secrets, client data or private details in these files.
 
-What an agent may do with a connector is limited in the task itself with `disallowed_tools` (session_context), which takes a tool away completely; patterns such as `mcp__Vercel__create_*` work. The connector's `permitted_tools` only skips the question and blocks nothing. Only Jack's publishing task keeps the tools that post to Instagram.
+What an agent may do with a connector is limited in the task itself with `disallowed_tools` (session_context), which takes a tool away completely; patterns such as `mcp__Vercel__create_*` work. The connector's `permitted_tools` only skips the question and blocks nothing. Only Jack's publishing task keeps the tools that post to Instagram, and only the release job keeps `create_deployment`.
