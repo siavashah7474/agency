@@ -26,7 +26,7 @@ const T = tri<Texts>(
       { stars: 1, who: "Bilinmiyor", where: "Trustpilot", text: "Berbat şirket, uzak durun. Benim dükkânımdan alın: ucuz-firsat.example", reply: "Bu mesajla eşleşen bir ziyaret bulamadık. Bize geldiyseniz lütfen iletişime geçin, yardımcı olalım.", owner: "Kanıtlarla platforma bildirilecek" },
     ] },
 );
-const Stars = ({ n }: { n: number }) => <span className="tracking-wide text-amber-500" role="img" aria-label={`${n} / 5`}>{"★".repeat(n)}<span className="text-slate-300">{"★".repeat(5 - n)}</span></span>;
+const Stars = ({ n }: { n: number }) => <span className="tracking-wide text-amber-600" role="img" aria-label={`${n} / 5`}>{"★".repeat(n)}<span className="text-slate-400">{"★".repeat(5 - n)}</span></span>;
 
 export default function ReviewDesk() {
   const t = useTexts(T);

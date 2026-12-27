@@ -132,7 +132,7 @@ export const AUDIENCES: AudienceDef[] = [
   },
   {
     id: "small-business",
-    href: "/small-business",
+    href: "/industries/growing-companies",
     name: "Small & local businesses",
     navLabel: "Small Business",
     emoji: "🏢",
@@ -157,7 +157,7 @@ export interface HomeAudienceDef {
 export const HOME_AUDIENCES: HomeAudienceDef[] = [
   {
     id: "small-business",
-    href: "/small-business",
+    href: "/industries/growing-companies",
     name: "Small businesses",
     emoji: "🏢",
     tagline: "Get more done without hiring more staff.",
@@ -175,7 +175,7 @@ export const HOME_AUDIENCES: HomeAudienceDef[] = [
   },
   {
     id: "real-estate",
-    href: "/small-business",
+    href: "/industries/real-estate",
     name: "Real estate",
     emoji: "🏠",
     tagline: "Answer every buyer and seller while they are still looking.",
@@ -184,7 +184,7 @@ export const HOME_AUDIENCES: HomeAudienceDef[] = [
   },
   {
     id: "local-business",
-    href: "/small-business",
+    href: "/industries/growing-companies",
     name: "Local businesses",
     emoji: "📍",
     tagline: "Stop losing jobs to missed calls.",

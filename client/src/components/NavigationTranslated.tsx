@@ -55,7 +55,7 @@ export default function Navigation() {
       title: t("nav.groupWho", "Who we help"),
       items: [
         { href: "/clinics", label: t("nav.clinics", "Clinics"), desc: t("nav.descClinics", "Appointment requests answered day or night"), icon: Stethoscope },
-        { href: "/small-business", label: t("nav.smallBusiness", "Small Business"), desc: t("nav.descSmallBusiness", "Calls and messages answered, follow-up sent"), icon: Store },
+        { href: "/industries/growing-companies", label: t("nav.smallBusiness", "Small Business"), desc: t("nav.descSmallBusiness", "Calls and messages answered, follow-up sent"), icon: Store },
       ],
     },
     {

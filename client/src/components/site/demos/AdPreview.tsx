@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { Search } from "lucide-react";
 import { tri, useTexts } from "@/i18n/tri";
+import { isPrerendering } from "@/lib/prerender";
 
 // What an ad looks like at the moment it matters: a search on Google, or a feed on a phone.
 interface Texts { query: string; sponsored: string; gTitle: string; gText: string; gLinks: string[]; mName: string; mText: string; mBig: string; mCta: string; source: string; crm: string; note: string }
@@ -16,6 +17,8 @@ export default function AdPreview({ kind }: { kind: "google-ads" | "meta-ads" })
   const still = useReducedMotion();
   const [typed, setTyped] = useState(t.query.length);
   useEffect(() => {
+    // The saved page keeps the finished ad, so the first render of a visitor is the same.
+    if (isPrerendering) return;
     if (still || kind !== "google-ads") return setTyped(t.query.length);
     setTyped(0);
     const id = window.setInterval(() => setTyped((n) => (n >= t.query.length ? (window.clearInterval(id), n) : n + 1)), 55);

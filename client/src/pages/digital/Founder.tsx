@@ -131,7 +131,7 @@ export default function Founder() {
             <li key={c.slug}>
               <img src={c.image.src} alt="" width={1440} height={810} loading="lazy" decoding="async" className="aspect-[16/9] w-full rounded-xl object-cover object-top shadow-[0_36px_50px_-34px_rgba(4,16,40,0.7)]" />
               <Link href={`/case-studies/${c.slug}`} className={`mt-6 text-2xl ${textLink}`} data-testid={`link-founder-work-${c.slug}`}>{c.client}</Link>
-              <p className="mt-1 font-medium text-slate-500">{c.relation}</p><p className="mt-2 leading-relaxed text-slate-600">{c.highlights.join(". ")}.</p>
+              <p className="mt-1 font-medium text-slate-600">{c.relation}</p><p className="mt-2 leading-relaxed text-slate-600">{c.highlights.join(". ")}.</p>
             </li>
           ))}
         </ul>

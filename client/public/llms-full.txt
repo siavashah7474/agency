@@ -2,7 +2,7 @@
 
 > Webimot (webimot.com) is a digitalization partner for small and mid-size companies in Europe and the US. It maps how a business works, turns manual and scattered work into clear digital systems, and uses AI and automation where they really help. Based in Amsterdam, the Netherlands, led by founder Sia Ahmadi.
 
-- Message: "We digitalize how your business runs, then automate it with AI."
+- Message: "Building the Intelligent Business. Less manual work. More business growth."
 - For whom: owners and managers of companies with a team that still work with Excel, email, WhatsApp and paper
 - Offer: Free digitalization check: A call and a short written summary of your top 3 improvements. The next step is a paid first project; the full price is given before the client decides.
 - Contact: info@webimot.com, WhatsApp +31 6 2875 3175, https://webimot.com/contact
@@ -33,7 +33,7 @@ Less typing and chasing for your team. Once your work runs in a clear system, a 
 
 - Documents and data entry: Invoices, orders and forms read and put where they belong.
 - Reports: Numbers collected and summarised on a fixed day.
-- Customer messages: WhatsApp AI, an AI assistant on your own WhatsApp Business number. https://webimot.com/products/whatsapp-ai
+- Customer messages: AI Receptionist, an AI assistant on your own WhatsApp Business number. https://webimot.com/products/whatsapp-ai
 - AI agents: Reminders, checklists and follow-ups, done on time.
 
 ### Online growth
@@ -44,7 +44,7 @@ Be found, and see what brings customers. Your website and ads should show what y
 - SEO: Pages that answer what your customers search for.
 - Google Ads: Reach people who are already looking for what you offer.
 - Meta Ads: Reach the right people on Facebook and Instagram.
-- Reviews: Reputation AI brings all your reviews into one inbox, with a reply ready for your approval. It never writes fake reviews or rewards reviews. Demo on request. https://webimot.com/products/reputation-ai
+- Reviews: Reputation AI brings all your reviews into one inbox, with a reply ready for your approval. It never writes fake reviews or rewards reviews. Demo with sample data on request; the live connections are being built. https://webimot.com/products/reputation-ai
 
 ### Digitalization plan
 
@@ -53,6 +53,14 @@ Know where to start before you spend money. Not sure which system you need, or w
 - Process map: Who does what, with which tools, and where it gets stuck.
 - Priorities: What to fix first, and what can wait.
 - Tool advice: What to keep, what to replace, and what you don't need.
+
+## Industries
+
+- [Medical and dental clinics](https://webimot.com/clinics): messages after hours, first visits booked, a morning list for the front desk. Never medical advice.
+- [Aesthetic clinics with patients from abroad](https://webimot.com/industries/aesthetic-clinics): a first answer in the patient's language, one patient file, clear follow-up.
+- [Real estate agencies](https://webimot.com/industries/real-estate): viewing requests in one list, viewings planned, buyers followed up.
+- [Professional services](https://webimot.com/industries/professional-services): a client intake that asks for the missing papers.
+- [Growing companies](https://webimot.com/industries/growing-companies): orders, stock and prices out of loose spreadsheets.
 
 ## How we work
 
@@ -92,17 +100,17 @@ Sia has worked in sales and marketing since 2021 and holds two master's degrees:
 ## Pages
 
 - [Home](https://webimot.com/)
-- [Services](https://webimot.com/systems)
+- [All services](https://webimot.com/systems)
+- [Free digitalization check](https://webimot.com/digitalization-check): five questions for a first guess, then a call and the top 3 improvements in writing
+- [The Webimot AI Office](https://webimot.com/ai-office): a public demonstration with made-up tasks of how Webimot works with its own AI agents
 - [Our work](https://webimot.com/case-studies)
 - [About](https://webimot.com/about)
 - [Sia Ahmadi](https://webimot.com/sia-ahmadi)
-- [WhatsApp AI](https://webimot.com/products/whatsapp-ai)
+- [AI Receptionist](https://webimot.com/products/whatsapp-ai)
 - [Reputation AI](https://webimot.com/products/reputation-ai)
-- [Website development](https://webimot.com/services/website-development)
-- [Google Ads](https://webimot.com/services/google-ads)
-- [Meta Ads](https://webimot.com/services/meta-ads)
-- [Daily admin automation](https://webimot.com/services/ai-ops-autopilot)
+- [Contact](https://webimot.com/contact)
 - [Blog](https://webimot.com/blog)
+- Dutch: https://webimot.com/nl, Turkish: https://webimot.com/tr
 
 ## Articles
 

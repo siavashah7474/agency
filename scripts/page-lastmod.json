@@ -1,190 +1,266 @@
 {
   "/": {
-    "hash": "3fac70deffc0e548",
+    "hash": "7fbe8f839b7ce6ad",
     "lastmod": "2026-12-27"
   },
   "/about": {
-    "hash": "0910b19fa040eb53",
+    "hash": "e890daa1ae6b7f01",
+    "lastmod": "2026-12-27"
+  },
+  "/ai-office": {
+    "hash": "654e181806286812",
     "lastmod": "2026-12-27"
   },
   "/blog": {
-    "hash": "5f08b7523af53eb4",
-    "lastmod": "2026-12-26"
+    "hash": "6a5f49ade0e1acb5",
+    "lastmod": "2026-12-27"
   },
   "/blog/ai-agents-vs-chatbots-2026-business-guide": {
-    "hash": "ee0ab0df0954d82e",
-    "lastmod": "2026-12-26"
+    "hash": "67668818876df3ea",
+    "lastmod": "2026-12-27"
   },
   "/blog/ai-automation-for-small-business-2026-what-to-automate-first": {
-    "hash": "53bb39ce0724612a",
-    "lastmod": "2026-12-26"
+    "hash": "d3419ec9095023dc",
+    "lastmod": "2026-12-27"
   },
   "/blog/ai-data-entry-reporting-automation-business": {
-    "hash": "389ba7ed0bd3a37a",
-    "lastmod": "2026-12-26"
+    "hash": "8cf8d11b96141f0a",
+    "lastmod": "2026-12-27"
   },
   "/blog/ai-document-processing-small-business-2026-invoices-forms-contracts": {
-    "hash": "50bd2cb3732f5aca",
-    "lastmod": "2026-12-26"
+    "hash": "a759381a27e21482",
+    "lastmod": "2026-12-27"
   },
   "/blog/ai-employee-productivity-internal-communication-automation": {
-    "hash": "5bc4502ba8b8bea7",
-    "lastmod": "2026-12-26"
+    "hash": "e78d52ffa9d64c00",
+    "lastmod": "2026-12-27"
   },
   "/blog/ai-for-dental-clinics-2026-patient-journey-automation": {
-    "hash": "def27c8d22efa9a3",
-    "lastmod": "2026-12-26"
+    "hash": "545dc0df907338d5",
+    "lastmod": "2026-12-27"
   },
   "/blog/ai-for-real-estate-agents-2026-lead-response-automation": {
-    "hash": "32aee398f771f6a8",
-    "lastmod": "2026-12-26"
+    "hash": "6d5d9aa573a58967",
+    "lastmod": "2026-12-27"
   },
   "/blog/ai-internal-workflow-automation-guide-2025": {
-    "hash": "c5f5961bfde84011",
-    "lastmod": "2026-12-26"
+    "hash": "24d5266beb454d32",
+    "lastmod": "2026-12-27"
   },
   "/blog/ai-operations-automation-sme-revenue-2026": {
-    "hash": "0f13f4f9fe06d5f2",
-    "lastmod": "2026-12-26"
+    "hash": "5cab3e8b726e44bf",
+    "lastmod": "2026-12-27"
   },
   "/blog/ai-receptionist-for-clinics-2026-cost-guide": {
-    "hash": "65780ece3c347b3a",
-    "lastmod": "2026-12-26"
+    "hash": "a72532e1ee05b4dc",
+    "lastmod": "2026-12-27"
   },
   "/blog/ai-reputation-management-small-business-2026": {
-    "hash": "4ed02ac24869ed6d",
+    "hash": "09a19a1a753bb997",
     "lastmod": "2026-12-27"
   },
   "/blog/business-process-automation-readiness-checklist": {
-    "hash": "9690e922b06612e6",
-    "lastmod": "2026-12-26"
+    "hash": "91094fdf83f5edcd",
+    "lastmod": "2026-12-27"
   },
   "/blog/cost-comparison-ai-vs-human-customer-service": {
-    "hash": "782d44c72b3be6a5",
-    "lastmod": "2026-12-26"
+    "hash": "f529695c814e21fe",
+    "lastmod": "2026-12-27"
   },
   "/blog/google-business-profile-holiday-hours-christmas-netherlands": {
-    "hash": "6b2c821cbd10dbef",
-    "lastmod": "2026-12-26"
+    "hash": "2e4d4e17e5b0f62a",
+    "lastmod": "2026-12-27"
   },
   "/blog/google-business-profile-weekly-routine-amsterdam": {
-    "hash": "5c2eb666e9f8bb81",
+    "hash": "3580a36431d97e78",
     "lastmod": "2026-12-27"
   },
   "/blog/how-to-automate-your-business-2026-complete-guide": {
-    "hash": "17fa0fe5d9014820",
-    "lastmod": "2026-12-26"
+    "hash": "d2359f2b0d91e156",
+    "lastmod": "2026-12-27"
   },
   "/blog/how-to-reply-to-google-reviews-clinics-estate-agents-shops": {
-    "hash": "f5d93ea752ed06a2",
+    "hash": "dc67e1404099a69f",
     "lastmod": "2026-12-27"
   },
   "/blog/meta-ads-vs-google-ads-clinics-local-business-2026": {
-    "hash": "35c0679a476103b0",
-    "lastmod": "2026-12-26"
+    "hash": "f2c5f9d611bf85cd",
+    "lastmod": "2026-12-27"
   },
   "/blog/missed-call-text-back-local-business": {
-    "hash": "ef408449b7939019",
-    "lastmod": "2026-12-26"
+    "hash": "574dcf72e4137942",
+    "lastmod": "2026-12-27"
   },
   "/blog/reduce-patient-no-shows-clinics-ai-whatsapp-2026": {
-    "hash": "7bc83a023aeee79c",
-    "lastmod": "2026-12-26"
+    "hash": "706b594855545d8f",
+    "lastmod": "2026-12-27"
   },
   "/blog/replace-manual-followup-ai-medical-clinic": {
-    "hash": "87b4a29cf7b178f0",
-    "lastmod": "2026-12-26"
+    "hash": "9e562a55f7dccced",
+    "lastmod": "2026-12-27"
   },
   "/blog/seo-for-clinics-complete-guide": {
-    "hash": "20171ce1df389f07",
-    "lastmod": "2026-12-26"
+    "hash": "5b0cecc996a68891",
+    "lastmod": "2026-12-27"
   },
   "/blog/social-media-strategy-healthcare-providers": {
-    "hash": "5274916d1a08477e",
-    "lastmod": "2026-12-26"
+    "hash": "c98c125387286eb8",
+    "lastmod": "2026-12-27"
   },
   "/blog/website-chat-or-contact-form-small-business": {
-    "hash": "03be1ac29d5ef550",
-    "lastmod": "2026-12-26"
+    "hash": "680c69f8e02c7b9f",
+    "lastmod": "2026-12-27"
   },
   "/blog/whatsapp-business-automation-2026-complete-guide": {
-    "hash": "aae1a7131d6ede3f",
-    "lastmod": "2026-12-26"
+    "hash": "baced46ea10ca063",
+    "lastmod": "2026-12-27"
   },
   "/blog/workflow-automation-business-growth-bottleneck-method": {
-    "hash": "3f23a40ec8e91b69",
-    "lastmod": "2026-12-26"
+    "hash": "099a1583ffe2cc56",
+    "lastmod": "2026-12-27"
   },
   "/case-studies": {
-    "hash": "5f89f7fd471bb903",
+    "hash": "162c5dabbd92ee8e",
     "lastmod": "2026-12-27"
   },
   "/case-studies/gloe-zeitz-ai-platform": {
-    "hash": "cc8f66b1389b3e47",
+    "hash": "9963ac7974a80701",
     "lastmod": "2026-12-27"
   },
   "/case-studies/gorkem-atsal-clinic": {
-    "hash": "f3103ec95c2bd06b",
+    "hash": "93552e8bc01cd510",
+    "lastmod": "2026-12-27"
+  },
+  "/clinics": {
+    "hash": "409a6bf35e147b08",
     "lastmod": "2026-12-27"
   },
   "/contact": {
-    "hash": "0bb8e2a0421c0a4a",
-    "lastmod": "2026-12-26"
+    "hash": "4616daecbfa8b1d8",
+    "lastmod": "2026-12-27"
+  },
+  "/digitalization-check": {
+    "hash": "5c994777dd19f25c",
+    "lastmod": "2026-12-27"
+  },
+  "/industries/aesthetic-clinics": {
+    "hash": "31ed141e3d387677",
+    "lastmod": "2026-12-27"
+  },
+  "/industries/growing-companies": {
+    "hash": "1d7dfbeb387702cc",
+    "lastmod": "2026-12-27"
+  },
+  "/industries/professional-services": {
+    "hash": "e94b6009720f0a33",
+    "lastmod": "2026-12-27"
+  },
+  "/industries/real-estate": {
+    "hash": "f64ab4c2e8e5e000",
+    "lastmod": "2026-12-27"
   },
   "/nl": {
-    "hash": "181d5b7a4a92ddf2",
+    "hash": "98ea20313e619a4b",
     "lastmod": "2026-12-27"
   },
   "/nl/about": {
-    "hash": "03d8abd62e984b39",
+    "hash": "3cac433492407a29",
+    "lastmod": "2026-12-27"
+  },
+  "/nl/ai-office": {
+    "hash": "98dbcba53dc3d989",
     "lastmod": "2026-12-27"
   },
   "/nl/case-studies": {
-    "hash": "3a6a4919321f186f",
+    "hash": "af588098ef7d5405",
     "lastmod": "2026-12-27"
   },
   "/nl/case-studies/gloe-zeitz-ai-platform": {
-    "hash": "914e25d09cec1df6",
+    "hash": "1095961d34c9bf73",
     "lastmod": "2026-12-27"
   },
   "/nl/case-studies/gorkem-atsal-clinic": {
-    "hash": "f1c5e6fe9fc681fb",
+    "hash": "7d618cadf80e9ac8",
+    "lastmod": "2026-12-27"
+  },
+  "/nl/clinics": {
+    "hash": "3d1299f427b0d523",
     "lastmod": "2026-12-27"
   },
   "/nl/contact": {
-    "hash": "9ea60b7a5e0d0ead",
-    "lastmod": "2026-12-26"
+    "hash": "6d7dc086cfdc4c7d",
+    "lastmod": "2026-12-27"
+  },
+  "/nl/digitalization-check": {
+    "hash": "ee8ac38e9b1ccda7",
+    "lastmod": "2026-12-27"
+  },
+  "/nl/industries/aesthetic-clinics": {
+    "hash": "2284ee33bd617721",
+    "lastmod": "2026-12-27"
+  },
+  "/nl/industries/growing-companies": {
+    "hash": "5e8c32ccdee42bda",
+    "lastmod": "2026-12-27"
+  },
+  "/nl/industries/professional-services": {
+    "hash": "73e48c475aa8a807",
+    "lastmod": "2026-12-27"
+  },
+  "/nl/industries/real-estate": {
+    "hash": "dc9cb853c0373683",
+    "lastmod": "2026-12-27"
+  },
+  "/nl/privacy-policy": {
+    "hash": "d81f3c9c439665b1",
+    "lastmod": "2026-12-27"
   },
   "/nl/products/reputation-ai": {
-    "hash": "bc811f12026600cd",
+    "hash": "9095649c8b722d2e",
     "lastmod": "2026-12-27"
   },
   "/nl/products/whatsapp-ai": {
-    "hash": "98728ff7753e7692",
+    "hash": "76367d3d015852f2",
     "lastmod": "2026-12-27"
   },
   "/nl/services/ai-ops-autopilot": {
-    "hash": "2bda6a3e70539a12",
-    "lastmod": "2026-12-26"
+    "hash": "0b10f32d18e6ead6",
+    "lastmod": "2026-12-27"
+  },
+  "/nl/services/crm-integrations": {
+    "hash": "295359ed0e6c0e3f",
+    "lastmod": "2026-12-27"
+  },
+  "/nl/services/digital-marketing": {
+    "hash": "6717fede59019b97",
+    "lastmod": "2026-12-27"
+  },
+  "/nl/services/digital-transformation": {
+    "hash": "2c6ee80c44af1e52",
+    "lastmod": "2026-12-27"
   },
   "/nl/services/google-ads": {
-    "hash": "d7bbf7fe187b06af",
-    "lastmod": "2026-12-26"
+    "hash": "fbf889a4346766a9",
+    "lastmod": "2026-12-27"
   },
   "/nl/services/meta-ads": {
-    "hash": "c95dde3dee701739",
-    "lastmod": "2026-12-26"
+    "hash": "dd8bfd37f44064fe",
+    "lastmod": "2026-12-27"
   },
   "/nl/services/website-development": {
-    "hash": "0892c73b97df91f7",
-    "lastmod": "2026-12-26"
+    "hash": "d8c1bf30872bf39c",
+    "lastmod": "2026-12-27"
   },
   "/nl/sia-ahmadi": {
-    "hash": "c1dc3f3e3eb6f420",
+    "hash": "359fac8b38a6701b",
     "lastmod": "2026-12-27"
   },
   "/nl/systems": {
-    "hash": "03bb9527f264f5c8",
+    "hash": "aac1e14722ddcab7",
+    "lastmod": "2026-12-27"
+  },
+  "/nl/terms-of-service": {
+    "hash": "c4e457d0e5ddf3ec",
     "lastmod": "2026-12-27"
   },
   "/privacy-policy": {
@@ -192,39 +268,155 @@
     "lastmod": "2026-12-27"
   },
   "/products/reputation-ai": {
-    "hash": "e4ddd19823756a71",
+    "hash": "3351a970503586ce",
     "lastmod": "2026-12-27"
   },
   "/products/whatsapp-ai": {
-    "hash": "711c7362ea5891e0",
+    "hash": "2611f5e2dcae8ef2",
     "lastmod": "2026-12-27"
   },
   "/services/ai-ops-autopilot": {
-    "hash": "253e3fab27c89d2f",
-    "lastmod": "2026-12-26"
+    "hash": "8c18c595c34dc420",
+    "lastmod": "2026-12-27"
+  },
+  "/services/crm-integrations": {
+    "hash": "b9cc85f5dd794e56",
+    "lastmod": "2026-12-27"
+  },
+  "/services/digital-marketing": {
+    "hash": "0332095441f3292e",
+    "lastmod": "2026-12-27"
+  },
+  "/services/digital-transformation": {
+    "hash": "d7e43f49ba4992fe",
+    "lastmod": "2026-12-27"
   },
   "/services/google-ads": {
-    "hash": "cc4a4e57e5a297f2",
-    "lastmod": "2026-12-26"
+    "hash": "92366cd84d8b8a4e",
+    "lastmod": "2026-12-27"
   },
   "/services/meta-ads": {
-    "hash": "0824a80d1234cba6",
-    "lastmod": "2026-12-26"
+    "hash": "c22ac70055a49718",
+    "lastmod": "2026-12-27"
   },
   "/services/website-development": {
-    "hash": "fad401bb3d89b0eb",
-    "lastmod": "2026-12-26"
+    "hash": "240741414d17a2d3",
+    "lastmod": "2026-12-27"
   },
   "/sia-ahmadi": {
-    "hash": "aabab280aa2deb92",
+    "hash": "829874e7cba8ce41",
     "lastmod": "2026-12-27"
   },
   "/systems": {
-    "hash": "424fe6b6c6dc7e6f",
+    "hash": "c99aa5b59cfe1e99",
     "lastmod": "2026-12-27"
   },
   "/terms-of-service": {
     "hash": "86c03a7e611afb03",
+    "lastmod": "2026-12-27"
+  },
+  "/tr": {
+    "hash": "861921587e4b6550",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/about": {
+    "hash": "b64167a175f78dad",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/ai-office": {
+    "hash": "3810a072ee569343",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/case-studies": {
+    "hash": "ce8893ed59481b35",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/case-studies/gloe-zeitz-ai-platform": {
+    "hash": "bbde1551cf90b025",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/case-studies/gorkem-atsal-clinic": {
+    "hash": "5921a2b8446ec39e",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/clinics": {
+    "hash": "46e9e73bf3a1dc02",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/contact": {
+    "hash": "6055df42b4aa54b2",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/digitalization-check": {
+    "hash": "4583643e26720755",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/industries/aesthetic-clinics": {
+    "hash": "b7ede3c224c20cc3",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/industries/growing-companies": {
+    "hash": "3ba50ab156322eea",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/industries/professional-services": {
+    "hash": "e8711a4562563e56",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/industries/real-estate": {
+    "hash": "6ca2b98fc197990c",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/privacy-policy": {
+    "hash": "6b25df3a316c352a",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/products/reputation-ai": {
+    "hash": "d78e354c204248eb",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/products/whatsapp-ai": {
+    "hash": "7ec48c29a9bb6413",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/services/ai-ops-autopilot": {
+    "hash": "038bc25df71701a7",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/services/crm-integrations": {
+    "hash": "e73aecbb50e05bc7",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/services/digital-marketing": {
+    "hash": "758b01e3b1ebe978",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/services/digital-transformation": {
+    "hash": "76e5c15475112e7a",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/services/google-ads": {
+    "hash": "18e809f6a1a989e1",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/services/meta-ads": {
+    "hash": "f4950529ea4ac689",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/services/website-development": {
+    "hash": "538cfd3eca0f0f54",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/sia-ahmadi": {
+    "hash": "384c61d53279b809",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/systems": {
+    "hash": "5ce12a34a288659d",
+    "lastmod": "2026-12-27"
+  },
+  "/tr/terms-of-service": {
+    "hash": "ff5649f8d1365885",
     "lastmod": "2026-12-27"
   }
 }

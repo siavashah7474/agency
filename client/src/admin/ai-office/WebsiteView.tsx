@@ -15,7 +15,7 @@ const DEVICES: { id: Device; label: string; width?: number; Icon: typeof Monitor
 const QUICK: { path: string; label: string }[] = [
   { path: "/", label: "Home" },
   { path: "/systems", label: "Systems" },
-  { path: "/small-business", label: "Small business" },
+  { path: "/industries/growing-companies", label: "Growing companies" },
   { path: "/clinics", label: "Clinics" },
   { path: "/blog", label: "Blog" },
   { path: "/about", label: "About" },

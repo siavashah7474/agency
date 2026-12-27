@@ -2,22 +2,30 @@
 
 > Webimot (webimot.com) is a digitalization partner for small and mid-size companies in Europe and the US. It maps how a business works, turns manual and scattered work into clear digital systems, and uses AI and automation where they really help. Based in Amsterdam, the Netherlands, led by founder Sia Ahmadi.
 
-- Message: "We digitalize how your business runs, then automate it with AI."
+- Message: "Building the Intelligent Business. Less manual work. More business growth."
 - For whom: owners and managers of companies with a team that still work with Excel, email, WhatsApp and paper
 - Offer: Free digitalization check: A call and a short written summary of your top 3 improvements. The next step is a paid first project; the full price is given before the client decides.
 - Contact: info@webimot.com, WhatsApp +31 6 2875 3175, https://webimot.com/contact
 
 ## Services
 
-- [Digital systems](https://webimot.com/systems#digital-systems): CRM, databases, dashboards and internal tools. One place for your customers, orders and numbers.
-- [AI and automation](https://webimot.com/systems#ai-automation): Documents, data entry, reports, customer messages and AI agents. Less typing and chasing for your team.
-- [Online growth](https://webimot.com/systems#online-growth): Websites, SEO, Google Ads, Meta Ads and reviews. Be found, and see what brings customers.
-- [Digitalization plan](https://webimot.com/systems#digitalization-plan): Mapping your processes and deciding what to fix first. Know where to start before you spend money.
+- [Digital systems](https://webimot.com/services/crm-integrations): CRM, databases, dashboards and internal tools, connected to the tools a company already uses.
+- [AI and automation](https://webimot.com/services/ai-ops-autopilot): Documents, data entry, reminders and reports. A person approves.
+- [Online growth](https://webimot.com/services/digital-marketing): [Websites](https://webimot.com/services/website-development), SEO, [Google Ads](https://webimot.com/services/google-ads), [Meta Ads](https://webimot.com/services/meta-ads) and reviews, followed up to the sale.
+- [Digitalization plan](https://webimot.com/services/digital-transformation): Mapping your processes and deciding what to fix first. Know where to start before you spend money.
 
 ## Products
 
-- [WhatsApp AI](https://webimot.com/products/whatsapp-ai): part of AI and automation. An AI assistant on the company's own WhatsApp Business number.
-- [Reputation AI](https://webimot.com/products/reputation-ai): part of online growth. All reviews in one inbox, with drafted replies that a person approves. Demo on request.
+- [AI Receptionist](https://webimot.com/products/whatsapp-ai): part of AI and automation. An AI assistant on the company's own WhatsApp Business number. Now being tested at a private clinic.
+- [Reputation AI](https://webimot.com/products/reputation-ai): part of online growth. All reviews in one inbox, with drafted replies that a person approves. Demo with sample data on request; the live connections are being built.
+
+## Industries
+
+- [Medical and dental clinics](https://webimot.com/clinics): messages after hours, first visits booked, a morning list for the front desk. Never medical advice.
+- [Aesthetic clinics with patients from abroad](https://webimot.com/industries/aesthetic-clinics): a first answer in the patient's language, one patient file, clear follow-up.
+- [Real estate agencies](https://webimot.com/industries/real-estate): viewing requests in one list, viewings planned, buyers followed up.
+- [Professional services](https://webimot.com/industries/professional-services): a client intake that asks for the missing papers.
+- [Growing companies](https://webimot.com/industries/growing-companies): orders, stock and prices out of loose spreadsheets.
 
 ## How we work
 
@@ -34,15 +42,15 @@
 ## Pages
 
 - [Home](https://webimot.com/)
-- [Services](https://webimot.com/systems)
+- [All services](https://webimot.com/systems)
+- [Free digitalization check](https://webimot.com/digitalization-check): five questions for a first guess, then a call and the top 3 improvements in writing
+- [The Webimot AI Office](https://webimot.com/ai-office): a public demonstration with made-up tasks of how Webimot works with its own AI agents
 - [Our work](https://webimot.com/case-studies)
 - [About](https://webimot.com/about)
 - [Sia Ahmadi](https://webimot.com/sia-ahmadi)
-- [WhatsApp AI](https://webimot.com/products/whatsapp-ai)
+- [AI Receptionist](https://webimot.com/products/whatsapp-ai)
 - [Reputation AI](https://webimot.com/products/reputation-ai)
-- [Website development](https://webimot.com/services/website-development)
-- [Google Ads](https://webimot.com/services/google-ads)
-- [Meta Ads](https://webimot.com/services/meta-ads)
-- [Daily admin automation](https://webimot.com/services/ai-ops-autopilot)
+- [Contact](https://webimot.com/contact)
 - [Blog](https://webimot.com/blog)
+- Dutch: https://webimot.com/nl, Turkish: https://webimot.com/tr
 - [More detail for language models](https://webimot.com/llms-full.txt)

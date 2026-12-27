@@ -43,7 +43,7 @@ export default function ReceptionistDemo() {
         <div className="self-center">
           <h2 id="demo-heading" className={h2}>{DEMO.title}</h2>
           <p className="mt-4 max-w-md text-lg leading-relaxed text-slate-600">{DEMO.text}</p>
-          <p className="mt-6 max-w-sm text-sm leading-relaxed text-slate-500">{DEMO.note}</p>
+          <p className="mt-6 max-w-sm text-sm leading-relaxed text-slate-600">{DEMO.note}</p>
         </div>
 
         <div className="mx-auto w-full max-w-[360px] [perspective:1500px]">

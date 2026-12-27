@@ -129,5 +129,5 @@ Pick two numbers before you start: hours per week on the task and the business o
 - Go live with one automation in 14 days, measure against a baseline, then add the next.
 - Leave negotiations, complaints, hiring, liability decisions and broken processes to people.
 
-If you would like the list above turned into a prioritised plan for your own business, Webimot's free digitalization check does that: a call, then your top 3 improvements in writing. [Get a free digitalization check](/contact) or see how we work with [small businesses](/small-business).
+If you would like the list above turned into a prioritised plan for your own business, Webimot's free digitalization check does that: a call, then your top 3 improvements in writing. [Get a free digitalization check](/contact) or see how we work with [small businesses](/industries/growing-companies).
 `;

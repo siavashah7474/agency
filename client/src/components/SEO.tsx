@@ -44,7 +44,7 @@ export default function SEO({
   description,
   keywords,
   canonicalUrl,
-  ogImage = "https://webimot.com/og-digitalization.png",
+  ogImage = "https://webimot.com/og-webimot-2027.png",
   ogType = "website",
   articlePublishedTime,
   articleAuthor,

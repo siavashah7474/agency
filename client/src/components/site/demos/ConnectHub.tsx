@@ -51,7 +51,7 @@ export default function ConnectHub() {
             {IDS.map((id) => {
               const Icon = ICON[id];
               const active = on.includes(id);
-              return <li key={id} className={`flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-[15px] leading-snug transition-colors duration-300 ${active ? "bg-[#eff4fb]" : "bg-slate-50 text-slate-400"}`}><Icon className={`h-4 w-4 shrink-0 ${active ? "text-[#1d5fe0]" : "text-slate-300"}`} aria-hidden="true" />{active ? t.tools[id][1] : t.empty}</li>;
+              return <li key={id} className={`flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-[15px] leading-snug transition-colors duration-300 ${active ? "bg-[#eff4fb]" : "bg-slate-50 text-slate-500"}`}><Icon className={`h-4 w-4 shrink-0 ${active ? "text-[#1d5fe0]" : "text-slate-300"}`} aria-hidden="true" />{active ? t.tools[id][1] : t.empty}</li>;
             })}
           </ul>
         </div>

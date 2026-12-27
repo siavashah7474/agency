@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { useLiveRender } from "@/lib/prerender";
 import { tri, useTexts } from "@/i18n/tri";
 import { Choice } from "../kit";
 import { lightFocus } from "@/components/home2027/style";
@@ -39,10 +40,13 @@ export default function DocumentDesk() {
   const t = useTexts(T);
   const still = useReducedMotion();
   const [which, setWhich] = useState(0);
-  const [read, setRead] = useState(0);
+  const live = useLiveRender();
+  const [count, setRead] = useState(0);
   const [saved, setSaved] = useState(false);
   const doc = t.docs[which];
   const all = doc.fields.length;
+  // The saved page and the first render show the finished card; the reading starts after that.
+  const read = live ? count : all;
 
   useEffect(() => {
     setSaved(false);
@@ -64,7 +68,7 @@ export default function DocumentDesk() {
       </div>
       <div className="mt-7 grid items-center gap-6 sm:grid-cols-[1fr_1.15fr]">
         <div className="[perspective:1100px]">
-          <motion.div key={which} initial={still ? false : { rotateY: 40, opacity: 0 }} animate={{ rotateY: 14, opacity: 1 }} transition={{ duration: 0.5 }} className="relative mx-auto max-w-[270px] rounded-[4px] bg-white px-5 py-6 text-[15px] leading-snug text-slate-700 shadow-[-24px_34px_50px_-24px_rgba(0,8,30,0.8)]">
+          <motion.div key={which} initial={still || !live ? false : { rotateY: 40, opacity: 0 }} animate={{ rotateY: 14, opacity: 1 }} transition={{ duration: 0.5 }} className="relative mx-auto max-w-[270px] rounded-[4px] bg-white px-5 py-6 text-[15px] leading-snug text-slate-700 shadow-[-24px_34px_50px_-24px_rgba(0,8,30,0.8)]">
             {doc.lines.map((l, i) => {
               const at = doc.marks.indexOf(i);
               const hit = at >= 0 && at < read;
@@ -81,8 +85,8 @@ export default function DocumentDesk() {
               </div>
             ))}
           </dl>
-          {read >= all && !saved && (
-            <div className="mt-4">
+          {!saved && (
+            <div className={`mt-4 ${read < all ? "invisible" : ""}`}>
               <p className="text-[15px] text-slate-700">{doc.ask}</p>
               <button type="button" onClick={() => setSaved(true)} data-testid="button-doc-approve" className={`mt-3 min-h-11 w-full rounded-full bg-[#1d5fe0] px-5 font-semibold text-white hover:bg-[#174fc0] ${lightFocus}`}>{t.approve}</button>
             </div>
