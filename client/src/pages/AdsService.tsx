@@ -96,7 +96,7 @@ export default function AdsService() {
       <ol className="grid gap-3 lg:grid-cols-5 lg:items-end">
         {funnel.map((f, i) => (
           <li key={f.step} className="rounded-2xl bg-white/[0.09] px-5 py-5 lg:h-[var(--h)] lg:rounded-b-none" style={{ "--h": `${280 - i * 22}px`, backgroundColor: i === 4 ? "#1d5fe0" : undefined } as React.CSSProperties}>
-            <h3 className="text-xl font-semibold leading-snug"><span className="me-2 text-white/85">{i + 1}</span>{f.title}</h3><p className="mt-2 leading-snug text-[#dbe7f7]">{f.desc}</p>
+            <h3 className="text-xl font-semibold leading-snug"><span className={`me-2 ${i === 4 ? "text-white" : "text-white/85"}`}>{i + 1}</span>{f.title}</h3><p className={`mt-2 leading-snug ${i === 4 ? "text-white" : "text-[#dbe7f7]"}`}>{f.desc}</p>
           </li>
         ))}
       </ol>

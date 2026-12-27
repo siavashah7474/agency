@@ -88,7 +88,7 @@ export function PageHero({ title, lead, crumbs, tone = "dark", layout = "split",
   const dark = isDark(tone);
   const text = (
     <div className="min-w-0">
-      <h1 className={`font-semibold tracking-[-0.035em] [overflow-wrap:break-word] ${dark ? "text-white" : "text-[#0b1b34]"} ${layout === "split" ? "text-[2.3rem] leading-[1.06] sm:text-5xl sm:leading-[1.05] lg:text-[3.6rem]" : "max-w-5xl text-[2.4rem] leading-[1.05] sm:text-6xl sm:leading-[1.03] lg:text-[4.4rem]"}`}>{title}</h1>
+      <h1 className={`font-semibold tracking-[-0.035em] [overflow-wrap:break-word] ${dark ? "text-white" : "text-[#0b1b34]"} ${layout === "split" ? "text-[2.3rem] leading-[1.06] sm:text-5xl sm:leading-[1.05] " + (typeof title === "string" && title.length > 55 ? "lg:text-[3.25rem]" : "lg:text-[3.6rem]") : "max-w-5xl text-[2.4rem] leading-[1.05] sm:text-6xl sm:leading-[1.03] lg:text-[4.4rem]"}`}>{title}</h1>
       <div className={`mt-5 text-lg leading-relaxed md:mt-6 md:text-xl md:leading-relaxed ${dark ? "text-[#c3d3ea]" : "text-slate-600"} ${layout === "split" ? "max-w-xl" : "max-w-3xl"}`}>{lead}</div>
       {actions && <div className="mt-7 md:mt-8">{actions}</div>}
       {note && <p className={`mt-5 max-w-xl text-sm leading-relaxed ${dark ? "text-[#a9c0df]" : "text-slate-500"}`}>{note}</p>}

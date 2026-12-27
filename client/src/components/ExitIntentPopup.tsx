@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
-import { X, Gift, ArrowRight } from "lucide-react";
+import { X } from "lucide-react";
+import { onLight } from "@/components/home2027/style";
 import { useBookingModal } from "@/hooks/use-booking-modal";
 import { useTranslation } from "react-i18next";
 import { useDir } from "@/i18n/useDir";
@@ -73,29 +74,25 @@ export default function ExitIntentPopup() {
   return (
     <div dir={dir} className="fixed inset-0 z-[100] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="exit-popup-title">
       <div 
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-[#071a38]/70 backdrop-blur-sm"
         onClick={handleClose}
       />
-      <div className="relative bg-background rounded-2xl shadow-2xl max-w-md w-full p-8 animate-in zoom-in-95 duration-300">
+      <div className="relative w-full max-w-md rounded-[1.75rem] bg-white p-7 text-[#0b1b34] shadow-[0_50px_70px_-40px_rgba(0,8,30,0.9)] sm:p-9 animate-in zoom-in-95 duration-300">
         <button
           onClick={handleClose}
-          className="absolute top-4 end-4 text-muted-foreground hover:text-foreground transition-colors"
+          className="absolute end-3 top-3 grid h-11 w-11 place-items-center rounded-full text-slate-500 transition-colors hover:bg-[#e9f0f9] hover:text-[#0b1b34]"
           data-testid="button-close-exit-popup"
           aria-label={t("shell.exitPopup.closeAria", "Close popup")}
         >
           <X className="h-5 w-5" />
         </button>
 
-        <div className="text-center">
-          <div className="h-16 w-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center mx-auto mb-6">
-            <Gift className="h-8 w-8 text-white" />
-          </div>
-          
-          <h2 id="exit-popup-title" className="text-2xl font-bold mb-3">
+        <div>
+          <h2 id="exit-popup-title" className="mb-3 pe-10 text-[1.75rem] font-semibold leading-[1.12] tracking-[-0.03em]">
             {t("exitPopup.title")}
           </h2>
 
-          <p className="text-muted-foreground mb-6">
+          <p className="mb-6 text-lg leading-relaxed text-slate-600">
             {t("shell.exitPopup.descBefore", "Get a ")}<strong>{t("shell.exitPopup.descStrong", "free digitalization check")}</strong>{t("shell.exitPopup.descAfter", ": a call with our founder and a short written summary of your top 3 improvements.")}
           </p>
 
@@ -103,27 +100,26 @@ export default function ExitIntentPopup() {
             <Button
               data-testid="button-exit-popup-cta"
               size="lg"
-              className="w-full whitespace-normal py-2.5 text-center"
+              className={`w-full ${onLight}`}
               onClick={() => {
                 handleClose();
                 openModal();
               }}
             >
               {t("exitPopup.cta")}
-              <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" />
             </Button>
 
             <button
               onClick={handleClose}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="min-h-11 w-full rounded font-medium text-slate-600 transition-colors hover:text-[#0b1b34]"
               data-testid="button-exit-popup-dismiss"
             >
               {t("exitPopup.dismiss")}
             </button>
           </div>
 
-          <div className="mt-6 pt-6 border-t">
-            <p className="text-xs text-muted-foreground">
+          <div className="mt-3">
+            <p className="text-center text-sm text-slate-500">
               {t("exitPopup.trust")}
             </p>
           </div>
