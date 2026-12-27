@@ -201,22 +201,22 @@
     },
     {
       "source": "/blog/why-clinics-must-automate-lead-handling",
-      "destination": "/blog/why-clinics-lose-international-leads",
+      "destination": "/blog/replace-manual-followup-ai-medical-clinic",
       "permanent": true
     },
     {
       "source": "/blog/how-whatsapp-ai-agents-increase-conversions",
-      "destination": "/blog/whatsapp-automation-medical-tourism",
+      "destination": "/blog/whatsapp-business-automation-2026-complete-guide",
       "permanent": true
     },
     {
       "source": "/blog/medical-tourism-ai-patient-acquisition-2026-report",
-      "destination": "/blog/ai-automation-medical-tourism-clinics",
+      "destination": "/industries/aesthetic-clinics",
       "permanent": true
     },
     {
       "source": "/blog/rhinoplasty-hair-transplant-turkey-ai-lead-conversion",
-      "destination": "/blog/ai-assistant-plastic-surgery-turkey-guide",
+      "destination": "/industries/aesthetic-clinics",
       "permanent": true
     },
     {
@@ -293,6 +293,231 @@
       "source": "/case-studies/apex-ai-trading-bots",
       "destination": "/case-studies",
       "permanent": true
+    },
+    {
+      "source": "/services/reputation-management",
+      "destination": "/products/reputation-ai",
+      "permanent": true
+    },
+    {
+      "source": "/services/funnel-automation",
+      "destination": "/services/crm-integrations",
+      "permanent": true
+    },
+    {
+      "source": "/services/shopify-ecommerce-automation",
+      "destination": "/services/ai-ops-autopilot",
+      "permanent": true
+    },
+    {
+      "source": "/services/content-creation",
+      "destination": "/services/digital-marketing",
+      "permanent": true
+    },
+    {
+      "source": "/services/branding",
+      "destination": "/systems",
+      "permanent": true
+    },
+    {
+      "source": "/nl/services/reputation-management",
+      "destination": "/nl/products/reputation-ai",
+      "permanent": true
+    },
+    {
+      "source": "/nl/services/funnel-automation",
+      "destination": "/nl/services/crm-integrations",
+      "permanent": true
+    },
+    {
+      "source": "/nl/services/shopify-ecommerce-automation",
+      "destination": "/nl/services/ai-ops-autopilot",
+      "permanent": true
+    },
+    {
+      "source": "/nl/services/content-creation",
+      "destination": "/nl/services/digital-marketing",
+      "permanent": true
+    },
+    {
+      "source": "/nl/services/branding",
+      "destination": "/nl/systems",
+      "permanent": true
+    },
+    {
+      "source": "/tr/services/reputation-management",
+      "destination": "/tr/products/reputation-ai",
+      "permanent": true
+    },
+    {
+      "source": "/tr/services/funnel-automation",
+      "destination": "/tr/services/crm-integrations",
+      "permanent": true
+    },
+    {
+      "source": "/tr/services/shopify-ecommerce-automation",
+      "destination": "/tr/services/ai-ops-autopilot",
+      "permanent": true
+    },
+    {
+      "source": "/tr/services/content-creation",
+      "destination": "/tr/services/digital-marketing",
+      "permanent": true
+    },
+    {
+      "source": "/tr/services/branding",
+      "destination": "/tr/systems",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/prime-hair",
+      "destination": "/case-studies",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/msb-aesthetic",
+      "destination": "/case-studies",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/estetizm",
+      "destination": "/case-studies",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/clinish-dental-clinic",
+      "destination": "/case-studies",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/webimot-whatsapp-ai",
+      "destination": "/products/whatsapp-ai",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-assistant-medical-tourism-patient-journey",
+      "destination": "/industries/aesthetic-clinics",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-assistant-plastic-surgery-turkey-guide",
+      "destination": "/industries/aesthetic-clinics",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-automation-medical-tourism-clinics",
+      "destination": "/industries/aesthetic-clinics",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-medical-tourism-destinations-turkey-thailand-dubai",
+      "destination": "/industries/aesthetic-clinics",
+      "permanent": true
+    },
+    {
+      "source": "/blog/thailand-medical-tourism-clinics-guide-2026",
+      "destination": "/industries/aesthetic-clinics",
+      "permanent": true
+    },
+    {
+      "source": "/blog/turkey-medical-tourism-guide-2026",
+      "destination": "/industries/aesthetic-clinics",
+      "permanent": true
+    },
+    {
+      "source": "/blog/multi-language-marketing-medical-tourism",
+      "destination": "/industries/aesthetic-clinics",
+      "permanent": true
+    },
+    {
+      "source": "/blog/vision-ai-photo-evaluation-medical-tourism",
+      "destination": "/industries/aesthetic-clinics",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-digital-marketing-strategies-medical-tourism",
+      "destination": "/services/digital-marketing",
+      "permanent": true
+    },
+    {
+      "source": "/blog/building-trust-online-medical-tourism",
+      "destination": "/blog/how-to-reply-to-google-reviews-clinics-estate-agents-shops",
+      "permanent": true
+    },
+    {
+      "source": "/blog/generative-engine-optimization-medical-tourism-clinics-2026",
+      "destination": "/blog/seo-for-clinics-complete-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/google-ads-medical-tourism-2025",
+      "destination": "/blog/meta-ads-vs-google-ads-clinics-local-business-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/medical-tourism-ai-receptionist-germany-uk-gulf",
+      "destination": "/blog/ai-receptionist-for-clinics-2026-cost-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/medical-tourism-patient-journey-automation-7-stages",
+      "destination": "/blog/ai-for-dental-clinics-2026-patient-journey-automation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/qualify-international-patients-automatically",
+      "destination": "/blog/replace-manual-followup-ai-medical-clinic",
+      "permanent": true
+    },
+    {
+      "source": "/blog/why-clinics-lose-international-leads",
+      "destination": "/blog/replace-manual-followup-ai-medical-clinic",
+      "permanent": true
+    },
+    {
+      "source": "/blog/whatsapp-automation-medical-tourism",
+      "destination": "/blog/whatsapp-business-automation-2026-complete-guide",
+      "permanent": true
+    },
+    {
+      "source": "/es",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/es/about",
+      "destination": "/about",
+      "permanent": false
+    },
+    {
+      "source": "/es/sia-ahmadi",
+      "destination": "/sia-ahmadi",
+      "permanent": false
+    },
+    {
+      "source": "/es/products/whatsapp-ai",
+      "destination": "/products/whatsapp-ai",
+      "permanent": false
+    },
+    {
+      "source": "/ar",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ar/about",
+      "destination": "/about",
+      "permanent": false
+    },
+    {
+      "source": "/ar/sia-ahmadi",
+      "destination": "/sia-ahmadi",
+      "permanent": false
+    },
+    {
+      "source": "/ar/products/whatsapp-ai",
+      "destination": "/products/whatsapp-ai",
+      "permanent": false
     }
   ],
   "trailingSlash": false,
