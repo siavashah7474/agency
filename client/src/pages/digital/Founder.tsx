@@ -1,16 +1,12 @@
 import { Link } from "wouter";
-import { ArrowRight, GraduationCap, Languages, Linkedin, MapPin, MessageSquare } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
-import SEO from "@/components/SEO";
-import Breadcrumbs from "@/components/Breadcrumbs";
-import SectionEyebrow, { SectionHeader } from "@/components/SectionEyebrow";
+import { CtaBand, Facts, Page, PageHero, Section } from "@/components/site/kit";
+import EarlierWork from "@/components/site/EarlierWork";
 import { Button } from "@/components/ui/button";
-import { FounderOrbitLayer } from "@/components/three/PageScenes";
-import { CheckButton, EarlierExperience, FinalCta } from "@/components/digital/sections";
+import { darkFocus, onDark, textLink } from "@/components/home2027/style";
 import { LINKEDIN, WHATSAPP_LINK } from "@/data/digitalData";
-import { useDigital, useL, useSiteLang } from "@/i18n/useDigital";
 import { personSchema } from "@/data/founderSchema";
+import { useBookingModal } from "@/hooks/use-booking-modal";
+import { useDigital, useL, useSiteLang } from "@/i18n/useDigital";
 
 const CANONICAL = "https://webimot.com/sia-ahmadi";
 
@@ -75,127 +71,73 @@ const TR: typeof NL = {
   ],
 };
 
+/** A portrait page: the person first, then the video, then where the experience comes from. */
 export default function Founder() {
   const { MAIN_CASES } = useDigital();
+  const { openModal } = useBookingModal();
   const L = useL();
   const own = { en: undefined, nl: NL, tr: TR }[useSiteLang()];
   const experience = own?.experience ?? EXPERIENCE;
   const education = own?.education ?? EDUCATION;
   const languages = own?.languages ?? LANGUAGES;
   const strengths = own?.strengths ?? STRENGTHS;
+  const quiet = `inline-flex min-h-12 items-center rounded-full border border-white/40 px-5 font-medium hover:bg-white/10 ${darkFocus}`;
   return (
-    <>
-      <SEO
-        title="Sia Ahmadi | Founder of Webimot"
-        description="Sia Ahmadi, founder of Webimot in Amsterdam, helps small and mid-size companies turn manual, scattered work into clear digital systems."
-        keywords="Sia Ahmadi, Webimot founder, digitalization consultant Amsterdam, business process digitalization"
-        canonicalUrl={CANONICAL}
-        schema={{ "@context": "https://schema.org", "@type": "ProfilePage", url: CANONICAL, name: "Sia Ahmadi", mainEntity: personSchema }}
-      />
-      <div className="flex min-h-screen flex-col bg-background text-foreground">
-        <Navigation />
-        <main id="main-content" className="flex-1">
-          <section className="relative overflow-hidden bg-gradient-to-b from-sky-50 via-white to-white py-12 md:py-20">
-            <div className="pointer-events-none absolute end-0 top-0 h-[500px] w-[500px] rounded-full bg-secondary/10 blur-3xl" />
-            <div className="pointer-events-none absolute inset-0 neural-grid-adaptive" />
-            <div className="container relative z-10 mx-auto px-6">
-              <Breadcrumbs items={[{ label: L("About", "Over ons", "Hakkımızda"), href: "/about" }, { label: "Sia Ahmadi" }]} />
-              <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_300px] lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
-                <div className="min-w-0">
-                  <SectionEyebrow className="mb-4">{L("Founder of Webimot", "Oprichter van Webimot", "Webimot'un kurucusu")}</SectionEyebrow>
-                  <h1 className="text-4xl font-bold leading-[1.1] text-slate-900 md:text-5xl lg:text-6xl">Sia Ahmadi</h1>
-                  <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">{L("I help companies that have outgrown Excel, email and paper. I look at how the work really happens, choose the problem that costs the most, and build a clear system for it. Where AI saves real time, I add it.", "Ik help bedrijven die Excel, e-mail en papier zijn ontgroeid. Ik kijk hoe het werk echt gaat, kies het probleem dat het meeste kost en bouw daar een duidelijk systeem voor. Waar AI echt tijd bespaart, voeg ik het toe.", "Excel, e-posta ve kâğıdın artık yetmediği şirketlere yardım ediyorum. İşin gerçekte nasıl yürüdüğüne bakıyor, en pahalı sorunu seçiyor ve onun için düzenli bir sistem kuruyorum. Yapay zekânın gerçekten zaman kazandırdığı yerde onu da ekliyorum.")}</p>
-                  <p className="mt-4 flex items-start gap-2 text-sm text-slate-600"><MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-slate-500" aria-hidden="true" />{L("Based in Amsterdam, working remotely with companies in Europe and the US.", "Gevestigd in Amsterdam, werkt op afstand met bedrijven in Europa en de VS.", "Amsterdam merkezli; Avrupa ve ABD'deki şirketlerle uzaktan çalışıyor.")}</p>
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                    <CheckButton testId="button-founder-book" />
-                    <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex" data-testid="link-founder-whatsapp">
-                      <Button size="lg" variant="outline" className="w-full rounded-full border-slate-300 bg-white/70 px-7 text-slate-900 hover:bg-white sm:w-auto" tabIndex={-1}><MessageSquare className="me-2 h-4 w-4" aria-hidden="true" />WhatsApp</Button>
-                    </a>
-                    <a href={LINKEDIN} target="_blank" rel="noopener noreferrer me" className="inline-flex" data-testid="link-founder-linkedin">
-                      <Button size="lg" variant="outline" className="w-full rounded-full border-slate-300 bg-white/70 px-7 text-slate-900 hover:bg-white sm:w-auto" tabIndex={-1}><Linkedin className="me-2 h-4 w-4" aria-hidden="true" />LinkedIn</Button>
-                    </a>
-                  </div>
-                </div>
-                <div className="relative order-first mx-auto w-full max-w-[260px] md:order-none md:max-w-none">
-                  <FounderOrbitLayer />
-                  <img src="/sia-ahmadi-720.webp" srcSet="/sia-ahmadi-480.webp 480w, /sia-ahmadi-720.webp 720w" sizes="(min-width: 768px) 380px, 260px" alt={L("Sia Ahmadi, founder of Webimot", "Sia Ahmadi, oprichter van Webimot", "Sia Ahmadi, Webimot'un kurucusu")} width={1200} height={1600} decoding="async" className="relative h-auto w-full rounded-2xl border border-slate-200 object-cover shadow-lg" />
-                </div>
-              </div>
-            </div>
-          </section>
+    <Page seo={{ path: "/sia-ahmadi", title: "Sia Ahmadi | Founder of Webimot", description: "Sia Ahmadi, founder of Webimot in Amsterdam, helps small and mid-size companies turn manual, scattered work into clear digital systems.", keywords: "Sia Ahmadi, Webimot founder, digitalization consultant Amsterdam, business process digitalization", schema: { "@context": "https://schema.org", "@type": "ProfilePage", url: CANONICAL, name: "Sia Ahmadi", mainEntity: personSchema } }}>
+      <PageHero title="Sia Ahmadi" lead={L("I help companies that have outgrown Excel, email and paper. I look at how the work really happens, choose the problem that costs the most, and build a clear system for it. Where AI saves real time, I add it.", "Ik help bedrijven die Excel, e-mail en papier zijn ontgroeid. Ik kijk hoe het werk echt gaat, kies het probleem dat het meeste kost en bouw daar een duidelijk systeem voor. Waar AI echt tijd bespaart, voeg ik het toe.", "Excel, e-posta ve kâğıdın artık yetmediği şirketlere yardım ediyorum. İşin gerçekte nasıl yürüdüğüne bakıyor, en pahalı sorunu seçiyor ve onun için düzenli bir sistem kuruyorum. Yapay zekânın gerçekten zaman kazandırdığı yerde onu da ekliyorum.")} note={L("Based in Amsterdam, working remotely with companies in Europe and the US.", "Gevestigd in Amsterdam, werkt op afstand met bedrijven in Europa en de VS.", "Amsterdam merkezli; Avrupa ve ABD'deki şirketlerle uzaktan çalışıyor.")}
+        crumbs={[{ label: L("About", "Over ons", "Hakkımızda"), href: "/about" }, { label: "Sia Ahmadi" }]}
+        actions={
+          <div className="flex flex-wrap gap-3" data-primary-cta>
+            <Button size="lg" onClick={() => openModal()} className={`w-full sm:w-auto ${onDark}`} data-testid="button-founder-book">{L("Plan a call with Sia", "Plan een gesprek met Sia", "Sia ile görüşme planlayın")}</Button>
+            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className={quiet} data-testid="link-founder-whatsapp">WhatsApp</a>
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer me" className={quiet} data-testid="link-founder-linkedin">LinkedIn</a>
+          </div>
+        }>
+        <div className="relative mx-auto max-w-[24rem] lg:me-4 lg:ms-auto">
+          <div className="absolute -inset-x-5 bottom-0 top-1/3 rounded-[2.25rem] bg-[#1d5fe0]" aria-hidden="true" />
+          <div className="absolute -end-5 top-6 h-28 w-28 rounded-full bg-[#4fe3f7]" aria-hidden="true" />
+          <img src="/sia-ahmadi-720.webp" srcSet="/sia-ahmadi-480.webp 480w, /sia-ahmadi-720.webp 720w" sizes="(min-width: 1024px) 384px, 80vw" alt={L("Sia Ahmadi, founder of Webimot", "Sia Ahmadi, oprichter van Webimot", "Sia Ahmadi, Webimot'un kurucusu")} width={1200} height={1600} decoding="async" className="relative aspect-[3/4] w-full rounded-[1.75rem] object-cover" />
+        </div>
+      </PageHero>
 
-          <section className="bg-white py-16 md:py-24" aria-labelledby="strengths-title">
-            <div className="container mx-auto max-w-6xl px-6">
-              <SectionHeader id="strengths-title" title={L("Business and technology in one person", "Bedrijf en techniek in één persoon", "İş ve teknoloji tek kişide")} className="mb-12" />
-              <ul className="grid gap-5 md:grid-cols-3">
-                {strengths.map((s) => (
-                  <li key={s.title} className="surface-card p-6 md:p-7"><h3 className="text-lg font-bold text-slate-900">{s.title}</h3><p className="mt-2 leading-relaxed text-slate-600">{s.text}</p></li>
-                ))}
-              </ul>
-            </div>
-          </section>
+      <Section title={L("Business and technology in one person", "Bedrijf en techniek in één persoon", "İş ve teknoloji tek kişide")}><Facts columns={3} items={strengths.map((s) => ({ head: s.title, text: s.text }))} /></Section>
 
-          <section className="relative overflow-hidden bg-slate-950 py-16 md:py-24" aria-labelledby="video-title">
-            <div className="pointer-events-none absolute inset-0 neural-grid-dark" />
-            <div className="container relative z-10 mx-auto max-w-4xl px-6">
-              <SectionHeader id="video-title" tone="dark" title={L("Meet Sia", "Maak kennis met Sia", "Sia ile tanışın")} lead={L("From Iran and Turkey to Amsterdam, in two minutes.", "Van Iran en Turkije naar Amsterdam, in twee minuten. De video is in het Engels.", "İran ve Türkiye'den Amsterdam'a, iki dakikada. Video İngilizcedir.")} className="mb-8" />
-              <video className="block aspect-video w-full rounded-2xl border border-white/10 bg-slate-950" src="/videos/meet-sia.mp4" poster="/videos/meet-sia-poster-960.webp" controls playsInline preload="none" aria-label={L("Meet Sia: the story behind Webimot", "Maak kennis met Sia: het verhaal achter Webimot", "Sia ile tanışın: Webimot'un arkasındaki hikâye")} />
-            </div>
-          </section>
+      <Section tone="blue">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
+          <div><h2 className="text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[2.9rem]">{L("Meet Sia", "Maak kennis met Sia", "Sia ile tanışın")}</h2><p className="mt-4 text-lg leading-relaxed text-[#c3d3ea]">{L("From Iran and Turkey to Amsterdam, in two minutes.", "Van Iran en Turkije naar Amsterdam, in twee minuten. De video is in het Engels.", "İran ve Türkiye'den Amsterdam'a, iki dakikada. Video İngilizcedir.")}</p></div>
+          <video className="block aspect-video w-full rounded-2xl bg-[#04102a] shadow-[0_44px_70px_-40px_rgba(0,8,30,0.9)]" src="/videos/meet-sia.mp4" poster="/videos/meet-sia-poster-960.webp" controls playsInline preload="none" aria-label={L("Meet Sia: the story behind Webimot", "Maak kennis met Sia: het verhaal achter Webimot", "Sia ile tanışın: Webimot'un arkasındaki hikâye")} />
+        </div>
+      </Section>
 
-          <section className="bg-white py-16 md:py-24" aria-labelledby="experience-title">
-            <div className="container mx-auto max-w-3xl px-6">
-              <SectionHeader id="experience-title" title={L("Experience", "Ervaring", "Deneyim")} className="mb-12" />
-              <ol className="relative space-y-8 border-s border-slate-200 ps-6 md:ps-8">
-                {experience.map((e) => (
-                  <li key={e.org} className="relative">
-                    <span className="absolute -start-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-primary ring-1 ring-slate-200 md:-start-[39px]" aria-hidden="true" />
-                    {e.period && <p className="mb-1 text-sm font-medium text-slate-500">{e.period}</p>}
-                    <h3 className="text-lg font-bold text-slate-900">{e.role}</h3>
-                    <p className="font-medium text-primary">{e.org}</p>
-                    <p className="mt-2 leading-relaxed text-slate-600">{e.text}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </section>
+      <Section title={L("Experience", "Ervaring", "Deneyim")}>
+        <ol className="divide-y divide-[#c9d8ec] border-y border-[#c9d8ec]">
+          {experience.map((e) => (
+            <li key={e.org} className="grid gap-x-10 gap-y-1 py-7 md:grid-cols-[13rem_minmax(0,1.1fr)_minmax(0,1.3fr)]">
+              <p className="font-medium tabular-nums text-slate-500">{e.period}</p>
+              <div><h3 className="text-xl font-semibold leading-snug text-[#0b1b34]">{e.role}</h3><p className="font-medium text-[#174fc0]">{e.org}</p></div>
+              <p className="leading-relaxed text-slate-600">{e.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-14 grid gap-12 md:grid-cols-2 md:gap-20">
+          <div><h3 className="text-2xl font-semibold tracking-[-0.02em] text-[#0b1b34]">{L("Education", "Opleiding", "Eğitim")}</h3><ul className="mt-5 space-y-4">{education.map((e) => <li key={e.degree}><p className="font-semibold text-[#0c2d5a]">{e.degree}</p><p className="text-slate-600">{e.school}</p></li>)}</ul></div>
+          <div><h3 className="text-2xl font-semibold tracking-[-0.02em] text-[#0b1b34]">{L("Languages", "Talen", "Diller")}</h3><p className="mt-5 text-lg leading-relaxed text-slate-600">{languages.join(", ")}</p></div>
+        </div>
+      </Section>
 
-          <section className="bg-slate-50 py-16 md:py-24" aria-label={L("Education and languages", "Opleiding en talen", "Eğitim ve diller")}>
-            <div className="container mx-auto grid max-w-5xl gap-5 px-6 md:grid-cols-2">
-              <div className="surface-card p-6 md:p-7">
-                <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900"><GraduationCap className="h-5 w-5 text-primary" aria-hidden="true" />{L("Education", "Opleiding", "Eğitim")}</h2>
-                <ul className="space-y-4">{education.map((e) => <li key={e.degree}><p className="font-semibold text-slate-900">{e.degree}</p><p className="text-sm text-slate-600">{e.school}</p></li>)}</ul>
-              </div>
-              <div className="surface-card p-6 md:p-7">
-                <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900"><Languages className="h-5 w-5 text-primary" aria-hidden="true" />{L("Languages", "Talen", "Diller")}</h2>
-                <ul className="flex flex-wrap gap-2">{languages.map((l) => <li key={l} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm font-medium text-slate-700">{l}</li>)}</ul>
-              </div>
-            </div>
-          </section>
-
-          <section className="bg-white pt-16 md:pt-24" aria-labelledby="work-title">
-            <div className="container mx-auto max-w-5xl px-6 pb-16 md:pb-24">
-              <SectionHeader id="work-title" title={L("Main projects", "Belangrijkste projecten", "Başlıca projeler")} className="mb-10" />
-              <ul className="grid gap-5 md:grid-cols-2">
-                {MAIN_CASES.map((c) => (
-                  <li key={c.slug}>
-                    <Link href={`/case-studies/${c.slug}`} className="surface-card-interactive group flex h-full flex-col p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" data-testid={`link-founder-work-${c.slug}`}>
-                      <span className="text-sm font-medium text-blue-700">{c.relation}</span>
-                      <span className="mt-1 text-lg font-bold text-slate-900 group-hover:text-primary">{c.client}</span>
-                      <span className="mt-2 flex-1 leading-relaxed text-slate-600">{c.highlights.join(". ")}.</span>
-                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">{L("See what changed", "Bekijk wat er veranderde", "Neler değişti, görün")} <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-
-          <EarlierExperience />
-          <FinalCta title={L("Tell Sia what costs your team the most time.", "Vertel Sia wat uw team de meeste tijd kost.", "Ekibinizin en çok zamanını neyin aldığını Sia'ya anlatın.")} />
-        </main>
-        <Footer />
-      </div>
-    </>
+      <Section tone="mist" title={L("Main projects", "Belangrijkste projecten", "Başlıca projeler")}>
+        <ul className="grid gap-12 md:grid-cols-2 md:gap-10">
+          {MAIN_CASES.map((c) => (
+            <li key={c.slug}>
+              <img src={c.image.src} alt="" width={1440} height={810} loading="lazy" decoding="async" className="aspect-[16/9] w-full rounded-xl object-cover object-top shadow-[0_36px_50px_-34px_rgba(4,16,40,0.7)]" />
+              <Link href={`/case-studies/${c.slug}`} className={`mt-6 text-2xl ${textLink}`} data-testid={`link-founder-work-${c.slug}`}>{c.client}</Link>
+              <p className="mt-1 font-medium text-slate-500">{c.relation}</p><p className="mt-2 leading-relaxed text-slate-600">{c.highlights.join(". ")}.</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <EarlierWork />
+      <CtaBand title={L("Tell Sia what costs your team the most time.", "Vertel Sia wat uw team de meeste tijd kost.", "Ekibinizin en çok zamanını neyin aldığını Sia'ya anlatın.")} text={L("Sia reads every message and answers personally.", "Sia leest elk bericht en antwoordt persoonlijk.", "Sia her mesajı okur ve kişisel olarak yanıtlar.")} action={{ label: L("Write to Sia", "Schrijf Sia", "Sia'ya yazın"), href: "/contact" }} second={{ label: L("Plan a call", "Plan een gesprek", "Görüşme planlayın"), ask: undefined }} />
+    </Page>
   );
 }

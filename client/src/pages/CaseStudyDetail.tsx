@@ -1,48 +1,24 @@
-import { useParams } from "wouter";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
-import SEO from "@/components/SEO";
-import Breadcrumbs from "@/components/Breadcrumbs";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Link } from "wouter";
-import { caseStudies } from "@/data/caseStudiesData";
-import { ArrowRight, CheckCircle, Building } from "lucide-react";
-import { useBookingModal } from "@/hooks/use-booking-modal";
-import { ProjectDetailCardsLayer } from "@/components/three/PageScenes";
+import { Link, useParams } from "wouter";
+import { CtaBand, Page, PageHero, Section } from "@/components/site/kit";
 import CaseStory from "@/components/digital/CaseStory";
-import { useDigital, useL } from "@/i18n/useDigital";
+import { textLink } from "@/components/home2027/style";
+import { caseStudies } from "@/data/caseStudiesData";
 import { localizePath } from "@/i18n/routes";
+import { useDigital, useL } from "@/i18n/useDigital";
+import NotFound from "@/pages/not-found";
 
 export default function CaseStudyDetail() {
   const { slug } = useParams<{ slug: string }>();
-  const { openModal } = useBookingModal();
   const { MAIN_CASES, OFFER } = useDigital();
   const L = useL();
   const main = MAIN_CASES.find((c) => c.slug === slug);
-  const original = caseStudies.find(s => s.slug === slug);
-  // The Dutch texts of the page travel with the project's story (digitalData.nl.ts).
+  const original = caseStudies.find((s) => s.slug === slug);
+  // The Dutch and Turkish texts of the page travel with the project's story (digitalData.nl.ts, .tr.ts).
   const page = main?.page;
   const study = original && page
     ? { ...original, ...page, link: original.link && { ...original.link, label: page.linkLabel ?? original.link.label } }
     : original;
-
-  if (!study) {
-    return (
-      <div className="min-h-screen flex flex-col">
-        <Navigation />
-        <main className="flex-1 flex items-center justify-center">
-          <div className="text-center">
-            <h1 className="text-2xl font-bold mb-4">Project not found</h1>
-            <Link href="/case-studies">
-              <Button>See our work</Button>
-            </Link>
-          </div>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
+  if (!study) return <NotFound />;
 
   // The two main projects also tell their story: problem, what we did, result, what is in progress.
   const canonical = `https://webimot.com/case-studies/${study.slug}`;
@@ -58,196 +34,50 @@ export default function CaseStudyDetail() {
     publisher: { "@type": "Organization", name: "Webimot Agency", url: "https://webimot.com" },
   };
 
+  const other = MAIN_CASES.find((c) => c.slug !== study.slug)!;
+  const picture = main ? { ...main.image, width: 1440, height: 810 } : study.image;
+
   return (
-    <>
-      <SEO
-        title={study.title}
-        description={study.summary}
-        keywords={`${study.client} project, work by Webimot founder Sia Ahmadi, ${study.services.join(", ")}`}
-        canonicalUrl={canonical}
-        schema={schema}
-      />
-      <div className="min-h-screen flex flex-col">
-        <Navigation />
+    <Page seo={{ path: `/case-studies/${study.slug}`, title: study.title, description: study.summary, keywords: `${study.client} project, work by Webimot founder Sia Ahmadi, ${study.services.join(", ")}`, schema }}>
+      <PageHero title={study.title} lead={study.summary} tone={slug === "gloe-zeitz-ai-platform" ? "blue" : "dark"}
+        crumbs={[{ label: L("Our work", "Ons werk", "Çalışmalarımız"), href: "/case-studies" }, { label: study.client }]}
+        note={`${study.client}, ${study.category}. ${main ? main.relation : "Earlier work by our founder"}.`}>
+        {picture && (
+          <figure className="[perspective:1600px]">
+            <img src={picture.src} alt={picture.alt} width={picture.width} height={picture.height} decoding="async" className={`w-full rounded-xl shadow-[0_50px_70px_-34px_rgba(0,8,30,0.95)] lg:[transform:rotateY(-12deg)_rotateX(4deg)] ${main ? "aspect-[3/2] object-cover object-left-top" : "h-auto"}`} />
+            {!main && study.image?.caption && <figcaption className="mt-4 text-sm text-[#a9c0df]">{study.image.caption}</figcaption>}
+          </figure>
+        )}
+      </PageHero>
 
-        <main id="main-content" className="flex-1">
-          <section className="relative py-20 md:py-28 overflow-hidden bg-[#020817]">
-            <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-primary/25 rounded-full blur-3xl animate-float-orb pointer-events-none" />
-            <div className="absolute bottom-1/4 left-1/6 w-[400px] h-[400px] bg-secondary/15 rounded-full blur-3xl animate-float-orb-2 pointer-events-none" />
-            <div className="absolute inset-0 neural-grid pointer-events-none" />
-            <ProjectDetailCardsLayer />
-            <div className="container mx-auto px-6 text-white relative z-10">
-              <Breadcrumbs variant="dark" items={[
-                { label: L("Our work", "Ons werk", "Çalışmalarımız"), href: "/case-studies" },
-                { label: study.client }
-              ]} />
+      <Section title={study.aboutHeading ?? L("About the client", "Over de klant", "Müşteri hakkında")} beside>
+        <p className="text-lg leading-relaxed text-slate-600">{study.about}</p>
+        <h3 className="mt-8 font-semibold text-[#0b1b34]">{L("Services and tools", "Diensten en tools", "Hizmetler ve araçlar")}</h3>
+        <p className="mt-2 leading-relaxed text-slate-600">{study.services.join(", ")}.</p>
+        {study.link && <a href={study.link.href} {...(study.link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`mt-6 text-lg ${textLink}`}>{study.link.label}</a>}
+      </Section>
 
-              <div className="flex flex-wrap items-center gap-4 mb-6">
-                <span className="px-3 py-1 bg-white/20 rounded-full text-sm font-medium backdrop-blur-sm">
-                  {main ? main.relation : "Earlier work by our founder"}
-                </span>
-                <span className="flex items-center gap-1 text-sm text-white/80">
-                  <Building className="h-4 w-4" aria-hidden="true" />
-                  {study.client} · {study.category}
-                </span>
-              </div>
+      {main ? <CaseStory study={main} /> : (
+        <Section tone="mist" title="The work in detail">
+          <dl className="grid gap-x-14 gap-y-9 md:grid-cols-2">{study.workDone.map((item) => <div key={item.title}><dt className="text-xl font-semibold text-[#0c2d5a]">{item.title}</dt><dd className="mt-2 leading-relaxed text-slate-600">{item.description}</dd></div>)}</dl>
+          {study.gallery?.map((shot) => <figure key={shot.src} className="mt-12"><img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" className="h-auto w-full rounded-xl bg-white" /><figcaption className="mt-2 text-sm text-slate-500">{shot.caption}</figcaption></figure>)}
+          <p className="mt-10 text-slate-500">This page lists the work only, without performance figures or quotes.</p>
+        </Section>
+      )}
 
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 max-w-4xl">
-                {study.title}
-              </h1>
+      {study.outlook && (
+        <Section title={study.outlook.title} beside>
+          <div className="space-y-4 text-lg leading-relaxed text-slate-600">{study.outlook.paragraphs.map((x) => <p key={x}>{x}</p>)}</div>
+        </Section>
+      )}
 
-              <p className="max-w-3xl text-lg text-white/80">{study.summary}</p>
-            </div>
-          </section>
-
-          <section className="py-12 md:py-16">
-            <div className="container mx-auto px-6">
-              <div className="grid lg:grid-cols-3 gap-12">
-                <div className="lg:col-span-2 space-y-10">
-                  <div>
-                    <h2 className="text-2xl font-bold mb-4">{study.aboutHeading ?? L("About the client", "Over de klant", "Müşteri hakkında")}</h2>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {study.about}
-                    </p>
-                  </div>
-
-                  {main && <CaseStory study={main} />}
-
-                  {!main && study.image && (
-                    <figure>
-                      <img
-                        src={study.image.src}
-                        alt={study.image.alt}
-                        width={study.image.width}
-                        height={study.image.height}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-auto rounded-xl border shadow-sm"
-                      />
-                      {study.image.caption && (
-                        <figcaption className="mt-2 text-sm text-muted-foreground">{study.image.caption}</figcaption>
-                      )}
-                    </figure>
-                  )}
-
-                  {!main && (
-                    <div>
-                      <h2 className="text-2xl font-bold mb-4">The work in detail</h2>
-                      <ul className="space-y-4">
-                        {study.workDone.map((item) => (
-                          <li key={item.title} className="flex items-start gap-3">
-                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-primary" aria-hidden="true" />
-                            <div>
-                              <h3 className="font-semibold">{item.title}</h3>
-                              <p className="text-muted-foreground leading-relaxed">{item.description}</p>
-                            </div>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {!main && study.gallery?.map((shot) => (
-                    <figure key={shot.src}>
-                      <img
-                        src={shot.src}
-                        alt={shot.alt}
-                        width={shot.width}
-                        height={shot.height}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-auto rounded-xl border bg-white shadow-sm"
-                      />
-                      <figcaption className="mt-2 text-sm text-muted-foreground">{shot.caption}</figcaption>
-                    </figure>
-                  ))}
-
-                  {study.outlook && (
-                    <div>
-                      <h2 className="text-2xl font-bold mb-4">{study.outlook.title}</h2>
-                      <div className="space-y-4">
-                        {study.outlook.paragraphs.map((paragraph, i) => (
-                          <p key={i} className="text-muted-foreground leading-relaxed">{paragraph}</p>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {study.link && (
-                    <p>
-                      <a
-                        href={study.link.href}
-                        {...(study.link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className="font-medium text-primary underline underline-offset-2"
-                      >
-                        {study.link.label}
-                      </a>
-                    </p>
-                  )}
-
-                  {!main && (
-                    <p className="text-sm text-muted-foreground">This page lists the work only, without performance figures or quotes.</p>
-                  )}
-                </div>
-
-                <div className="space-y-6">
-                  <Card>
-                    <CardContent className="pt-6">
-                      <h3 className="font-semibold mb-4">{L("Services and tools", "Diensten en tools", "Hizmetler ve araçlar")}</h3>
-                      <ul className="space-y-2">
-                        {study.services.map((service) => (
-                          <li key={service} className="flex items-center gap-2 text-sm">
-                            <CheckCircle className="h-4 w-4 text-primary flex-shrink-0" aria-hidden="true" />
-                            {service}
-                          </li>
-                        ))}
-                      </ul>
-                    </CardContent>
-                  </Card>
-
-                  <Card className="bg-primary text-primary-foreground">
-                    <CardContent className="pt-6">
-                      <h3 className="font-semibold mb-2">{L("Start with a free digitalization check", "Begin met een gratis digitaliseringscheck", "Ücretsiz bir dijitalleşme analiziyle başlayın")}</h3>
-                      <p className="text-sm opacity-90 mb-4">
-                        {OFFER.short}
-                      </p>
-                      <Button
-                        variant="secondary"
-                        className="h-auto w-full whitespace-normal bg-white py-2.5 text-slate-900 hover:bg-white/90"
-                        data-testid="button-case-study-cta"
-                        onClick={() => openModal()}
-                      >
-                        {OFFER.cta}
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </Button>
-                    </CardContent>
-                  </Card>
-
-                  {caseStudies
-                    .filter((other) => other.slug !== study.slug && MAIN_CASES.some((c) => c.slug === other.slug))
-                    .map((other) => (
-                      <Card key={other.slug}>
-                        <CardContent className="pt-6">
-                          <span className="text-xs font-medium text-primary mb-2 block">{L("Another project", "Een ander project", "Başka bir proje")}</span>
-                          <h3 className="font-semibold mb-3">{other.client}</h3>
-                          <Link href={`/case-studies/${other.slug}`} className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
-                            {L("See this project", "Bekijk dit project", "Bu projeyi görün")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                          </Link>
-                        </CardContent>
-                      </Card>
-                    ))}
-
-                  <Link href="/case-studies" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
-                    {L("Back to our work", "Terug naar ons werk", "Çalışmalarımıza dönün")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </section>
-        </main>
-
-        <Footer />
-      </div>
-    </>
+      <Section tone="mist" className="!py-14 md:!py-16">
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <p className="text-xl font-medium leading-snug text-[#0b1b34] md:text-2xl">{L("Another project", "Een ander project", "Başka bir proje")}: <Link href={`/case-studies/${other.slug}`} className={`${textLink} text-xl md:text-2xl`}>{other.client}</Link></p>
+          <Link href="/case-studies" className={textLink}>{L("Back to our work", "Terug naar ons werk", "Çalışmalarımıza dönün")}</Link>
+        </div>
+      </Section>
+      <CtaBand title={L("Which part of this do you recognise?", "Welk deel hiervan herkent u?", "Bunun hangi kısmı size tanıdık geldi?")} text={OFFER.short} action={{ label: OFFER.cta, testId: "button-case-study-cta" }} />
+    </Page>
   );
 }

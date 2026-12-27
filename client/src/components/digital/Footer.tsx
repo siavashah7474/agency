@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { SiInstagram } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
-import { EMAIL, WHATSAPP_LINK } from "@/data/digitalData";
+import { EMAIL, SERVICE_PAGES, WHATSAPP_LINK } from "@/data/digitalData";
 import { useDigital, useL } from "@/i18n/useDigital";
 
 // Shared link styles: one look for every footer link, with a visible keyboard focus ring
@@ -22,7 +22,7 @@ export default function Footer() {
 
       <div className="container relative z-10 mx-auto px-4 py-14 sm:px-6 md:py-16">
         {/* Brand + three link columns */}
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-6 lg:gap-8">
 
           {/* Brand */}
           <div className="sm:col-span-2 lg:pe-8">
@@ -42,7 +42,7 @@ export default function Footer() {
             <ul className="md:space-y-1.5">
               {SERVICES.map((service) => (
                 <li key={service.id}>
-                  <Link href={`/systems#${service.id}`} data-testid={`link-footer-${service.id}`} className={linkClass}>{service.name}</Link>
+                  <Link href={SERVICE_PAGES[service.id]} data-testid={`link-footer-${service.id}`} className={linkClass}>{service.name}</Link>
                 </li>
               ))}
               {PRODUCTS.map((product) => (
@@ -54,11 +54,26 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Industries */}
+          <div>
+            <h3 className={headingClass}>{L("Industries", "Branches", "Sektörler")}</h3>
+            <ul className="md:space-y-1.5">
+              {([
+                ["/clinics", L("Clinics", "Klinieken", "Klinikler")],
+                ["/industries/aesthetic-clinics", L("Aesthetic clinics", "Esthetische klinieken", "Estetik klinikler")],
+                ["/industries/real-estate", L("Real estate", "Makelaars", "Emlak")],
+                ["/industries/professional-services", L("Professional services", "Zakelijke diensten", "Profesyonel hizmetler")],
+                ["/industries/growing-companies", L("Growing companies", "Groeiende bedrijven", "Büyüyen şirketler")],
+              ] as const).map(([href, name]) => <li key={href}><Link href={href} data-testid={`link-footer-${href.split("/").pop()}`} className={linkClass}>{name}</Link></li>)}
+            </ul>
+          </div>
+
           {/* Company */}
           <div>
             <h3 className={headingClass}>{L("Company", "Bedrijf", "Şirket")}</h3>
             <ul className="md:space-y-1.5">
-              <li><Link href="/clinics" data-testid="link-footer-clinics" className={linkClass}>{L("For clinics", "Voor klinieken", "Klinikler için")}</Link></li>
+              <li><Link href="/digitalization-check" data-testid="link-footer-check" className={linkClass}>{L("Free check", "Gratis check", "Ücretsiz analiz")}</Link></li>
+              <li><Link href="/ai-office" data-testid="link-footer-ai-office" className={linkClass}>{L("AI Office", "AI-kantoor", "Yapay zekâ ofisi")}</Link></li>
               <li><Link href="/case-studies" data-testid="link-footer-case-studies" className={linkClass}>{L("Our work", "Ons werk", "Çalışmalarımız")}</Link></li>
               <li><Link href="/about" data-testid="link-footer-about" className={linkClass}>{L("About", "Over ons", "Hakkımızda")}</Link></li>
               <li><Link href="/sia-ahmadi" data-testid="link-footer-founder" className={linkClass}>{L("Sia Ahmadi, founder", "Sia Ahmadi, oprichter", "Sia Ahmadi, kurucu")}</Link></li>

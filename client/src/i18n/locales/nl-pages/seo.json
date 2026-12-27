@@ -20,10 +20,6 @@
       "title": "AI Receptionist voor klinieken en tandartsen",
       "description": "Een AI-receptionist op het eigen WhatsApp-nummer van uw kliniek. Antwoordt na sluitingstijd, plant eerste bezoeken in en geeft nooit medisch advies."
     },
-    "small-business": {
-      "title": "AI-automatiseringssystemen voor kleine bedrijven",
-      "description": "AI-systemen voor kleine en lokale bedrijven en makelaarskantoren: telefoontjes en berichten dag en nacht beantwoord, automatische opvolging, wekelijks rapport."
-    },
     "services__meta-ads": {
       "title": "Meta Ads-beheer voor bedrijven",
       "description": "Facebook- en Instagram-advertenties in uw eigen account, gekoppeld aan uw CRM. Zo ziet u welke campagnes echte klanten opleveren."
@@ -91,6 +87,42 @@
     "terms-of-service": {
       "title": "Algemene voorwaarden",
       "description": "Voorwaarden voor het gebruik van de website en de digitaliseringsdiensten van Webimot: betaling, intellectueel eigendom en verantwoordelijkheden."
+    },
+    "services__digital-transformation": {
+      "title": "Digitale transformatie voor het mkb",
+      "description": "Van losse bestanden naar één duidelijke manier van werken. We brengen uw processen in kaart, kiezen wat eerst moet en bouwen stap voor stap."
+    },
+    "services__crm-integrations": {
+      "title": "CRM inrichten en systemen koppelen",
+      "description": "Eén CRM dat past bij hoe u verkoopt, gekoppeld aan e-mail, WhatsApp, website, agenda en boekhouding. Elke aanvraag krijgt een volgende stap."
+    },
+    "services__digital-marketing": {
+      "title": "Digitale marketing die u kunt volgen",
+      "description": "Google Ads, Meta Ads, SEO en reviews, gekoppeld aan uw CRM. Zo ziet u wat een nieuwe klant kost en welke advertenties klanten brengen."
+    },
+    "industries__aesthetic-clinics": {
+      "title": "Digitale systemen voor esthetische klinieken",
+      "description": "Voor esthetische, tandheelkundige en haarklinieken met patiënten uit het buitenland: een snel eerste antwoord, één dossier en duidelijke opvolging."
+    },
+    "industries__real-estate": {
+      "title": "Digitale systemen voor makelaars",
+      "description": "Aanvragen van portalen, WhatsApp, website en telefoon in één lijst. Bezichtigingen gepland, kopers opgevolgd en verkopers op de hoogte."
+    },
+    "industries__professional-services": {
+      "title": "Digitale intake voor zakelijke dienstverleners",
+      "description": "Voor accountants, advocaten en adviseurs: een intake die weet wat ontbreekt, één vriendelijke herinnering stuurt en laat zien wat compleet is."
+    },
+    "industries__growing-companies": {
+      "title": "Digitale systemen voor groeiende bedrijven",
+      "description": "Als spreadsheets niet meer passen: orders, voorraad en prijzen in één duidelijk systeem, stap voor stap gebouwd terwijl u doorwerkt."
+    },
+    "ai-office": {
+      "title": "Het AI-kantoor van Webimot",
+      "description": "Loop in 3D door ons AI-kantoor: elf AI-agents bereiden het werk voor, één mens beslist. Een demonstratie met verzonnen taken."
+    },
+    "digitalization-check": {
+      "title": "Gratis digitaliseringscheck voor het mkb",
+      "description": "Beantwoord vijf vragen voor een eerste inschatting en krijg na een gratis gesprek uw 3 belangrijkste verbeteringen op papier."
     }
   }
 }

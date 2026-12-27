@@ -166,22 +166,32 @@
     },
     {
       "source": "/industries/small-business",
-      "destination": "/small-business",
+      "destination": "/industries/growing-companies",
       "permanent": true
     },
     {
-      "source": "/industries/real-estate",
-      "destination": "/small-business",
+      "source": "/small-business",
+      "destination": "/industries/growing-companies",
+      "permanent": true
+    },
+    {
+      "source": "/nl/small-business",
+      "destination": "/nl/industries/growing-companies",
+      "permanent": true
+    },
+    {
+      "source": "/tr/small-business",
+      "destination": "/tr/industries/growing-companies",
       "permanent": true
     },
     {
       "source": "/industries/ecommerce",
-      "destination": "/small-business",
+      "destination": "/industries/growing-companies",
       "permanent": true
     },
     {
       "source": "/industries/finance-legal",
-      "destination": "/small-business",
+      "destination": "/industries/professional-services",
       "permanent": true
     },
     {

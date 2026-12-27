@@ -9,7 +9,8 @@ const BookingModal = lazy(importBookingModal);
 
 interface BookingModalContextType {
   isOpen: boolean;
-  openModal: (service?: string) => void;
+  /** `note` fills in the message, for example with the answers from the free check. */
+  openModal: (service?: string, note?: string) => void;
   closeModal: () => void;
 }
 
@@ -20,6 +21,7 @@ const BookingModalContext = createContext<BookingModalContextType | undefined>(
 export function BookingModalProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [defaultService, setDefaultService] = useState<string | undefined>();
+  const [defaultNote, setDefaultNote] = useState<string | undefined>();
   const [everOpened, setEverOpened] = useState(false);
 
   useEffect(() => {
@@ -27,9 +29,10 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
     return () => clearTimeout(timer);
   }, []);
 
-  const openModal = (service?: string) => {
+  const openModal = (service?: string, note?: string) => {
     trackEvent("form_open", "booking", service ?? "general");
     setDefaultService(service);
+    setDefaultNote(note);
     setEverOpened(true);
     setIsOpen(true);
   };
@@ -37,6 +40,7 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
   const closeModal = () => {
     setIsOpen(false);
     setDefaultService(undefined);
+    setDefaultNote(undefined);
   };
 
   return (
@@ -44,7 +48,7 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
       {children}
       {everOpened && (
         <Suspense fallback={null}>
-          <BookingModal open={isOpen} onOpenChange={setIsOpen} defaultService={defaultService} />
+          <BookingModal open={isOpen} onOpenChange={setIsOpen} defaultService={defaultService} defaultNote={defaultNote} />
         </Suspense>
       )}
     </BookingModalContext.Provider>

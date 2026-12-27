@@ -96,12 +96,14 @@ interface BookingModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   defaultService?: string;
+  defaultNote?: string;
 }
 
 export default function BookingModal({
   open,
   onOpenChange,
   defaultService,
+  defaultNote,
 }: BookingModalProps) {
   const { toast } = useToast();
   const { t } = useTranslation();
@@ -118,7 +120,7 @@ export default function BookingModal({
       phone: "",
       service: defaultService || "",
       callTime: undefined,
-      message: "",
+      message: defaultNote || "",
     },
   });
 
@@ -131,10 +133,10 @@ export default function BookingModal({
         phone: "",
         service: defaultService || "",
         callTime: undefined,
-        message: "",
+        message: defaultNote || "",
       });
     }
-  }, [open, defaultService, form]);
+  }, [open, defaultService, defaultNote, form]);
 
   const onSubmit = async (data: BookingFormValues) => {
     setIsSubmitting(true);

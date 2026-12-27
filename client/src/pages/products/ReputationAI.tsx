@@ -1,51 +1,32 @@
 import { useState, type FormEvent } from "react";
-import { useTranslation } from "react-i18next";
-import {
-  ArrowRight,
-  BarChart3,
-  Bot,
-  Check,
-  CheckCircle2,
-  ChevronDown,
-  Inbox,
-  LifeBuoy,
-  Loader2,
-  Mail,
-  Megaphone,
-  ShieldAlert,
-  X,
-} from "lucide-react";
 import { Link } from "wouter";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
-import SEO from "@/components/SEO";
-import Breadcrumbs from "@/components/Breadcrumbs";
-import { SectionHeader } from "@/components/SectionEyebrow";
+import { useTranslation } from "react-i18next";
+import { CheckCircle2, Loader2 } from "lucide-react";
+import { Actions, DoDont, Facts, Faq, Page, PageHero, Section } from "@/components/site/kit";
+import ReviewDesk from "@/components/site/demos/ReviewDesk";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import CtaWaveLayer from "@/components/three/CtaWaveLayer";
 import { trackEvent } from "@/components/GoogleAnalytics";
-import { useBookingModal } from "@/hooks/use-booking-modal";
-import { useDir } from "@/i18n/useDir";
+import { useL } from "@/i18n/useDigital";
 
-// Webimot Reputation AI on one page. The live demo is no longer linked from here: visitors
-// request it with the form at the bottom (sent through /api/contact, which emails the lead to
-// the Webimot inbox) and Sia sends them the link. No prices: pricing is quoted after the free
-// digitalization check. English is inline as t() defaults; Turkish and Dutch live in
-// locales/<lng>-pages/reputationAi.json.
+// Webimot Reputation AI. The visitor answers a review first, and sees the product after that. The full
+// demo is requested with the form at the bottom (sent through /api/contact, which emails the lead to
+// the Webimot inbox) and Sia sends the link. No prices and no plan names: the live connections are
+// still being built, and the page says so. English is inline as t() defaults; Turkish and Dutch live
+// in locales/<lng>-pages/reputationAi.json.
 
 const CANONICAL = "https://webimot.com/products/reputation-ai";
-
 const BOOKING_SERVICE = "Reputation AI";
 
 const JOBS = [
-  { icon: Inbox, title: "One inbox for every review", text: "Google, Trustpilot, Facebook and industry directories in one queue, translated and sorted by urgency." },
-  { icon: Bot, title: "Replies drafted in your voice", text: "The AI drafts, checks each reply against your rules, and waits for approval on anything sensitive." },
-  { icon: Megaphone, title: "More genuine reviews", text: "Invite every eligible customer by WhatsApp, email or SMS. Same neutral message for everyone." },
-  { icon: LifeBuoy, title: "Complaints handled, not just answered", text: "Turn a bad review into a case with an owner, a due date and a playbook." },
-  { icon: ShieldAlert, title: "Evidence for suspicious reviews", text: "Spot warning signals, gather evidence and prepare a report for the platform's official channel." },
-  { icon: BarChart3, title: "Know what to fix", text: "See which topics drive low ratings, by location, and get a plain-language weekly briefing." },
+  { title: "One inbox for every review", text: "Google, Trustpilot, Facebook and industry directories in one queue, translated and sorted by urgency." },
+  { title: "Replies drafted in your voice", text: "The AI drafts, checks each reply against your rules, and waits for approval on anything sensitive." },
+  { title: "More genuine reviews", text: "Invite every eligible customer by WhatsApp, email or SMS. Same neutral message for everyone." },
+  { title: "Complaints handled, not just answered", text: "Turn a bad review into a case with an owner, a due date and a playbook." },
+  { title: "Evidence for suspicious reviews", text: "Spot warning signals, gather evidence and prepare a report for the platform's official channel." },
+  { title: "Know what to fix", text: "See which topics drive low ratings, by location, and get a plain-language weekly briefing." },
 ];
 
 // Screens of the demo, shown as a preview of what the visitor will get.
@@ -75,13 +56,6 @@ const ALWAYS = [
   "Honour opt-outs on every channel",
 ];
 
-const PLANS = [
-  { name: "Starter", tagline: "One location, Google reviews, AI replies.", includes: ["One business location", "Google review management", "Unified inbox", "AI reply drafts", "Basic review campaigns", "Basic analytics"] },
-  { name: "Professional", tagline: "Every supported platform, defense and recovery.", includes: ["Multiple review platforms", "WhatsApp automation", "Advanced review campaigns", "Reputation defense", "Complaint management", "Expanded AI usage"] },
-  { name: "Business", tagline: "The full AI reputation manager.", includes: ["Advanced AI reputation manager", "Competitor intelligence", "CRM integrations", "Workflow automation", "Advanced reporting", "Early warning system"] },
-  { name: "Enterprise", tagline: "Multi-location control and custom integrations.", includes: ["Multiple locations", "Advanced permissions", "Custom integrations", "Enterprise reporting", "Dedicated support", "Custom usage limits"] },
-];
-
 // Every answer restates what the page itself says or what the demo's own guided tour shows.
 const FAQS = [
   {
@@ -94,7 +68,7 @@ const FAQS = [
   },
   {
     q: "Which review platforms does it cover?",
-    a: "Google, Trustpilot, Facebook and industry directories, in one inbox. The Starter plan covers Google reviews for one location; the other plans add more platforms and locations.",
+    a: "Google, Trustpilot, Facebook and industry directories, in one inbox. We start with Google reviews for one location, and add platforms and locations after that.",
   },
   {
     q: "Can it reply in my customers' languages?",
@@ -118,9 +92,6 @@ type Status = "idle" | "sending" | "sent" | "error";
 
 export default function ReputationAIPage() {
   const { t, i18n } = useTranslation();
-  const dir = useDir();
-  const { openModal } = useBookingModal();
-  const book = () => openModal(BOOKING_SERVICE);
   const k = (key: string) => `reputationAiPage.${key}`;
 
   const [form, setForm] = useState({ name: "", email: "", business: "", phone: "", website: "" });
@@ -184,225 +155,56 @@ export default function ReputationAIPage() {
     ],
   };
 
-  const field = "h-11 rounded-lg border-slate-300 bg-white";
+  const field = "h-12 rounded-xl border-slate-300 bg-white";
+  const L = useL();
 
   return (
-    <>
-      <SEO
-        title="Reputation AI: Review Management | Webimot"
-        description="All your reviews in one inbox. Reputation AI drafts the reply, your team approves it, and complaints get an owner. Part of our online growth service."
-        keywords="AI review management, reputation management software, AI review replies, Google review management, review requests, review management for companies with several locations"
-        canonicalUrl={CANONICAL}
-        schema={schema}
-      />
-      <div className="min-h-screen flex flex-col bg-background text-foreground">
-        <Navigation />
-        <main id="main-content" dir={dir} className="flex-1 overflow-x-clip">
-          {/* Hero */}
-          <section className="relative overflow-hidden bg-gradient-to-b from-sky-50 via-white to-white py-16 md:py-24">
-            <div className="absolute top-0 right-0 h-[500px] w-[500px] rounded-full bg-secondary/10 blur-3xl animate-float-orb pointer-events-none" />
-            <div className="absolute inset-0 neural-grid-adaptive pointer-events-none" />
-            <div className="container relative z-10 mx-auto px-6">
-              <Breadcrumbs items={[{ label: t("reputationAiPage.breadcrumb.systems", "Services"), href: "/systems" }, { label: "Reputation AI" }]} />
-              <div className="mx-auto max-w-3xl text-center">
-                <SectionHeader
-                  as="h1"
-                  eyebrow={t(k("hero.eyebrow"), "Part of online growth")}
-                  title={
-                    <>
-                      {t(k("hero.title"), "Every review seen,")}{" "}
-                      <span className="text-gradient-ai">{t(k("hero.titleHighlight"), "with a reply ready for your approval")}</span>
-                    </>
-                  }
-                  lead={t(
-                    k("hero.lead"),
-                    "Reviews come in on many sites, and nobody has time to follow them all. Reputation AI brings them into one inbox and drafts each reply. Your team approves what is sensitive, and a complaint becomes a case with an owner.",
-                  )}
-                />
-                <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                  <Button size="lg" className="rounded-full bg-slate-900 px-7 text-white hover:bg-slate-800" onClick={toForm} data-testid="button-reputation-request-demo">
-                    <Mail className="me-2 h-4 w-4" aria-hidden="true" /> {t(k("cta.request"), "Request the demo")}
-                  </Button>
-                  <Button size="lg" variant="outline" className="rounded-full border-slate-300 bg-white/70 px-7 text-slate-900 hover:bg-white" onClick={book}>
-                    {t(k("cta.audit"), "Get a free digitalization check")} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-                  </Button>
-                </div>
-                <p className="mt-4 text-sm"><Link href="/systems#online-growth" data-testid="link-reputation-service" className="font-medium text-blue-700 underline-offset-2 hover:underline">{t(k("hero.service"), "See everything in online growth")}</Link></p>
-                <p className="mt-4 text-sm text-slate-500">{t(k("hero.noteRequest"), "Leave your email and we send you the demo link. It uses sample data, runs in your browser and needs no sign-up.")}</p>
-              </div>
-              <div className="mx-auto mt-14 max-w-4xl">
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 shadow-lg">
-                  <video
-                    className="aspect-video w-full"
-                    src="/videos/webimot-reputation.mp4"
-                    poster="/videos/webimot-reputation-poster-960.webp"
-                    controls
-                    playsInline
-                    preload="none"
-                    aria-label={t(k("video.label"), "Webimot Reputation AI product video")}
-                  />
-                </div>
-                <p className="mt-3 text-center text-xs text-slate-500">{t(k("video.caption"), "48 seconds. Product screens show the demo with sample data.")}</p>
-              </div>
-            </div>
-          </section>
+    <Page seo={{ path: "/products/reputation-ai", title: "Reputation AI: Review Management | Webimot", description: "All your reviews in one inbox. Reputation AI drafts the reply, your team approves it, and complaints get an owner. Part of our online growth service.", keywords: "AI review management, reputation management software, AI review replies, Google review management, review requests, review management for companies with several locations", schema }}>
+      <PageHero title={<>{t(k("hero.title"), "Every review seen,")} {t(k("hero.titleHighlight"), "with a reply ready for your approval")}</>}
+        lead={t(k("hero.lead"), "Reviews come in on many sites, and nobody has time to follow them all. Reputation AI brings them into one inbox and drafts each reply. Your team approves what is sensitive, and a complaint becomes a case with an owner.")}
+        crumbs={[{ label: t(k("breadcrumb.systems"), "Services"), href: "/systems" }, { label: "Reputation AI" }]}
+        actions={<Actions dark main={{ label: t(k("cta.request"), "Request the demo"), onClick: toForm, testId: "button-reputation-request-demo" }} second={{ label: L("Talk to us first", "Eerst even praten", "Önce konuşalım"), ask: BOOKING_SERVICE }} />}>
+        <ReviewDesk />
+      </PageHero>
 
-          {/* Six jobs */}
-          <section id="product" className="scroll-mt-24 bg-slate-50 py-16 md:py-24" aria-labelledby="jobs-title">
-            <div className="container mx-auto px-6">
-              <SectionHeader
-                id="jobs-title"
-                eyebrow={t(k("jobs.eyebrow"), "What it does")}
-                title={t(k("jobs.title"), "Six jobs a reputation manager does, done every day")}
-                className="mb-12"
-              />
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {JOBS.map((j, i) => (
-                  <div key={j.title} className="surface-card p-6">
-                    <j.icon className="h-6 w-6 text-blue-700" aria-hidden="true" />
-                    <h3 className="mt-4 text-lg font-semibold text-slate-900">{t(k(`jobs.items.${i}.title`), j.title)}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{t(k(`jobs.items.${i}.text`), j.text)}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+      <Section id="product" title={t(k("jobs.title"), "Six jobs a reputation manager does, done every day")} className="scroll-mt-16"><Facts columns={3} items={JOBS.map((j, i) => ({ head: t(k(`jobs.items.${i}.title`), j.title), text: t(k(`jobs.items.${i}.text`), j.text) }))} /></Section>
 
-          {/* Inside the demo: a preview, no links */}
-          <section id="demo" className="scroll-mt-24 bg-white py-16 md:py-24" aria-labelledby="screens-title">
-            <div className="container mx-auto px-6">
-              <SectionHeader
-                id="screens-title"
-                eyebrow={t(k("screens.eyebrow"), "Inside the demo")}
-                title={t(k("screens.titleInside"), "What you will see in the demo")}
-                lead={t(k("screens.leadInside"), "Eight screens, filled with sample data for a fictional clinic group.")}
-                className="mb-12"
-              />
-              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {SCREENS.map((s, i) => (
-                  <li key={s.title} className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5">
-                    <span className="font-semibold text-slate-900">{t(k(`screens.items.${i}.title`), s.title)}</span>
-                    <span className="mt-2 text-sm leading-relaxed text-slate-600">{t(k(`screens.items.${i}.text`), s.text)}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-10 flex justify-center">
-                <Button size="lg" className="rounded-full bg-slate-900 px-7 text-white hover:bg-slate-800" onClick={toForm}>
-                  <Mail className="me-2 h-4 w-4" aria-hidden="true" /> {t(k("cta.request"), "Request the demo")}
-                </Button>
-              </div>
-            </div>
-          </section>
+      <Section tone="blue">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
+          <video className="aspect-video w-full rounded-2xl bg-[#04102a] shadow-[0_44px_70px_-40px_rgba(0,8,30,0.9)]" src="/videos/webimot-reputation.mp4" poster="/videos/webimot-reputation-poster-960.webp" controls playsInline preload="none" aria-label={t(k("video.label"), "Webimot Reputation AI product video")} />
+          <div>
+            <h2 className="text-[1.9rem] font-semibold leading-[1.12] tracking-[-0.03em] md:text-[2.5rem]">{L("Where it stands today", "Hoe ver het nu is", "Bugün hangi aşamada")}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-[#c3d3ea]">{L("The demo is ready and works with sample data. The live connections to the review sites are being built. For your own business we begin with your Google profile and one location.", "De demo is klaar en werkt met voorbeeldgegevens. De koppelingen met de reviewsites worden nu gebouwd. Voor uw eigen bedrijf beginnen we met uw Google-profiel en één locatie.", "Demo hazır ve örnek verilerle çalışıyor. Yorum sitelerine canlı bağlantılar şu anda geliştiriliyor. Kendi işletmeniz için Google profiliniz ve tek bir şubeyle başlarız.")}</p>
+            <p className="mt-4 text-sm text-[#a9c0df]">{t(k("video.caption"), "48 seconds. Product screens show the demo with sample data.")}</p>
+          </div>
+        </div>
+      </Section>
 
-          {/* Principles */}
-          <section className="bg-slate-50 py-16 md:py-24" aria-labelledby="rules-title">
-            <div className="container mx-auto max-w-5xl px-6">
-              <SectionHeader
-                id="rules-title"
-                eyebrow={t(k("rules.eyebrow"), "Built-in limits")}
-                title={t(k("rules.title"), "Built to keep you inside the platforms' rules")}
-                lead={t(k("rules.lead"), "Shortcuts get review profiles suspended. These limits are built into the product and cannot be switched off.")}
-                className="mb-12"
-              />
-              <div className="grid gap-5 md:grid-cols-2">
-                <div className="surface-card p-6">
-                  <h3 className="font-semibold text-slate-900">{t(k("rules.never"), "It will never")}</h3>
-                  <ul className="mt-4 space-y-3">
-                    {NEVER.map((x, i) => (
-                      <li key={x} className="flex gap-2 text-sm text-slate-700">
-                        <X className="mt-0.5 h-4 w-4 flex-shrink-0 text-red-600" aria-hidden="true" /> {t(k(`rules.neverItems.${i}`), x)}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="surface-card p-6">
-                  <h3 className="font-semibold text-slate-900">{t(k("rules.always"), "It will always")}</h3>
-                  <ul className="mt-4 space-y-3">
-                    {ALWAYS.map((x, i) => (
-                      <li key={x} className="flex gap-2 text-sm text-slate-700">
-                        <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-600" aria-hidden="true" /> {t(k(`rules.alwaysItems.${i}`), x)}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </section>
+      <Section title={t(k("rules.title"), "Built to keep you inside the platforms' rules")} lead={t(k("rules.lead"), "Shortcuts get review profiles suspended. These limits are built into the product and cannot be switched off.")}>
+        <DoDont doTitle={t(k("rules.always"), "It will always")} does={ALWAYS.map((x, i) => t(k(`rules.alwaysItems.${i}`), x))} neverTitle={t(k("rules.never"), "It will never")} never={NEVER.map((x, i) => t(k(`rules.neverItems.${i}`), x))} />
+      </Section>
 
-          {/* Plans, no prices */}
-          <section id="plans" className="scroll-mt-24 bg-white py-16 md:py-24" aria-labelledby="plans-title">
-            <div className="container mx-auto px-6">
-              <SectionHeader
-                id="plans-title"
-                eyebrow={t(k("plans.eyebrow"), "Plans")}
-                title={t(k("plans.title"), "Start with one location, grow into many")}
-                lead={t(k("plans.lead"), "Pricing is quoted after the free digitalization check. You see the full price before you decide.")}
-                className="mb-12"
-              />
-              <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-                {PLANS.map((p, i) => (
-                  <div key={p.name} className={`surface-card p-6 ${p.name === "Business" ? "ring-2 ring-blue-600" : ""}`}>
-                    <h3 className="text-lg font-semibold text-slate-900">{p.name}</h3>
-                    <p className="mt-1 min-h-[40px] text-sm text-slate-600">{t(k(`plans.items.${i}.tagline`), p.tagline)}</p>
-                    <ul className="mt-4 space-y-2">
-                      {p.includes.map((x, j) => (
-                        <li key={x} className="flex gap-2 text-sm text-slate-700">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-blue-700" aria-hidden="true" /> {t(k(`plans.items.${i}.includes.${j}`), x)}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+      <Section id="demo" tone="mist" title={t(k("screens.titleInside"), "What you will see in the demo")} lead={t(k("screens.leadInside"), "Eight screens, filled with sample data for a fictional clinic group.")} className="scroll-mt-16" beside>
+        <ol className="grid gap-x-10 gap-y-6 sm:grid-cols-2">{SCREENS.map((s, i) => <li key={s.title} className="border-t-[3px] border-[#35c9e2] pt-4"><h3 className="font-semibold text-[#0b1b34]">{t(k(`screens.items.${i}.title`), s.title)}</h3><p className="mt-1 leading-snug text-slate-600">{t(k(`screens.items.${i}.text`), s.text)}</p></li>)}</ol>
+      </Section>
 
-          {/* FAQ: native details/summary, so every answer is in the HTML for search and AI crawlers */}
-          <section id="faq" className="scroll-mt-24 bg-slate-50 py-16 md:py-24" aria-labelledby="faq-title">
-            <div className="container mx-auto max-w-3xl px-6">
-              <SectionHeader id="faq-title" eyebrow={t(k("faq.eyebrow"), "Questions")} title={t(k("faq.title"), "Frequently asked questions")} className="mb-10" />
-              <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
-                {faqs.map((f) => (
-                  <details key={f.q} className="group px-5 py-1 [&_summary::-webkit-details-marker]:hidden">
-                    <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-md py-3 text-start text-base font-medium text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                      <h3 className="text-base font-medium">{f.q}</h3>
-                      <ChevronDown className="h-5 w-5 flex-shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true" />
-                    </summary>
-                    <p className="pb-4 text-[15px] leading-relaxed text-slate-600">{f.a}</p>
-                  </details>
-                ))}
-              </div>
-            </div>
-          </section>
+      <Faq tone="white" title={t(k("faq.title"), "Frequently asked questions")} items={faqs.map((f) => ({ question: f.q, answer: f.a }))} />
 
-          {/* Request the demo */}
-          <section id="request-demo" className="relative scroll-mt-20 overflow-hidden bg-[#020817] py-16 md:py-24" aria-labelledby="rep-cta-title">
-            <div className="absolute inset-0 neural-grid pointer-events-none" />
-            <CtaWaveLayer />
-            <div className="absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-3xl pointer-events-none" />
-            <div className="container relative z-10 mx-auto grid max-w-5xl gap-10 px-6 md:grid-cols-[1fr_1.1fr] md:items-center">
-              <div>
-                <h2 id="rep-cta-title" className="mb-4 text-3xl font-bold tracking-tight text-white md:text-4xl">
-                  {t(k("form.title"), "Get the demo in your inbox")}
-                </h2>
-                <p className="mb-6 text-lg text-white/70">
-                  {t(k("form.text"), "Tell us where to send it. You get the link to the full demo with a guided tour, and you can ask for a free digitalization check when you want to see it set up for your own company.")}
-                </p>
-                <Button variant="outline" className="rounded-full border-white/20 bg-white/10 px-6 text-white hover:bg-white/15 hover:text-white focus-visible:ring-offset-[#020817]" onClick={book}>
-                  {t(k("cta.audit"), "Get a free digitalization check")} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-                </Button>
+      <section id="request-demo" className="relative scroll-mt-16 overflow-hidden bg-[#071a38] py-20 md:py-28" aria-labelledby="rep-cta-title">
+        <CtaWaveLayer />
+        <div className="container relative mx-auto grid gap-10 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:items-center lg:gap-24">
+          <div>
+            <h2 id="rep-cta-title" className="text-[2.3rem] font-semibold leading-[1.06] tracking-[-0.035em] text-white sm:text-[3.5rem]">{t(k("form.title"), "Get the demo in your inbox")}</h2>
+            <p className="mt-6 text-lg leading-relaxed text-[#c3d3ea]">{t(k("form.text"), "Tell us where to send it. You get the link to the full demo with a guided tour, and you can ask for a free digitalization check when you want to see it set up for your own company.")}</p>
+          </div>
+          <div className="rounded-[1.75rem] bg-white p-6 sm:p-9">
+            {status === "sent" ? (
+              <div role="status" className="py-8 text-center">
+                <CheckCircle2 className="mx-auto h-11 w-11 text-[#0891a8]" aria-hidden="true" />
+                <h3 className="mt-4 text-2xl font-semibold text-[#0b1b34]">{t(k("form.sentTitle"), "Thank you, your request is in")}</h3>
+                <p className="mt-2 leading-relaxed text-slate-600">{t(k("form.sentText"), "We will email you the demo link. If it has not arrived within a working day, check your spam folder or write to info@webimot.com.")}</p>
               </div>
-
-              <div className="rounded-2xl bg-white p-6 shadow-xl md:p-8">
-                {status === "sent" ? (
-                  <div role="status" className="py-6 text-center">
-                    <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" aria-hidden="true" />
-                    <h3 className="mt-4 text-xl font-semibold text-slate-900">{t(k("form.sentTitle"), "Thank you, your request is in")}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                      {t(k("form.sentText"), "We will email you the demo link. If it has not arrived within a working day, check your spam folder or write to info@webimot.com.")}
-                    </p>
-                  </div>
-                ) : (
+            ) : (
                   <form onSubmit={submit} className="space-y-4">
                     <div>
                       <Label htmlFor="demo-name" className="text-slate-800">{t(k("form.name"), "Your name")}</Label>
@@ -436,7 +238,7 @@ export default function ReputationAIPage() {
                         {error || t(k("form.error"), "The request did not go through. Please try again, or write to info@webimot.com.")}
                       </p>
                     )}
-                    <Button type="submit" size="lg" disabled={status === "sending"} className="w-full rounded-full bg-slate-900 text-white hover:bg-slate-800">
+                    <Button type="submit" size="lg" disabled={status === "sending"} className="min-h-12 w-full rounded-full bg-[#1d5fe0] text-base font-semibold text-white hover:bg-[#174fc0]">
                       {status === "sending" ? (
                         <><Loader2 className="me-2 h-4 w-4 animate-spin" aria-hidden="true" /> {t(k("form.sending"), "Sending…")}</>
                       ) : (
@@ -448,13 +250,10 @@ export default function ReputationAIPage() {
                       <Link href="/privacy-policy" className="underline underline-offset-2 hover:text-slate-700">{t(k("form.privacyLink"), "Privacy policy")}</Link>
                     </p>
                   </form>
-                )}
-              </div>
-            </div>
-          </section>
-        </main>
-        <Footer />
-      </div>
-    </>
+            )}
+          </div>
+        </div>
+      </section>
+    </Page>
   );
 }

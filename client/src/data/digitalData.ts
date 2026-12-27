@@ -124,6 +124,14 @@ export const SERVICES: DigitalService[] = [
 ];
 
 /** The two ready products. Each belongs to one of the four services. */
+/** The page of each service. The overview of all four is /systems. */
+export const SERVICE_PAGES: Record<ServiceId, string> = {
+  "digital-systems": "/services/crm-integrations",
+  "ai-automation": "/services/ai-ops-autopilot",
+  "online-growth": "/services/digital-marketing",
+  "digitalization-plan": "/services/digital-transformation",
+};
+
 export interface Product {
   id: "whatsapp-ai" | "reputation-ai";
   name: string;

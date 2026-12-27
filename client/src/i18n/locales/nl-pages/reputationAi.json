@@ -118,57 +118,6 @@
         "Afmeldingen respecteren op elk kanaal"
       ]
     },
-    "plans": {
-      "eyebrow": "Pakketten",
-      "title": "Begin met één vestiging, groei naar meerdere",
-      "lead": "De prijs krijgt u in een offerte na de gratis digitaliseringscheck. U ziet de volledige prijs voordat u beslist.",
-      "items": [
-        {
-          "tagline": "Eén vestiging, Google-reviews, AI-antwoorden.",
-          "includes": [
-            "Eén vestiging",
-            "Beheer van Google-reviews",
-            "Gezamenlijke inbox",
-            "Conceptantwoorden door AI",
-            "Basis-reviewcampagnes",
-            "Basisanalyses"
-          ]
-        },
-        {
-          "tagline": "Alle ondersteunde platforms, verdediging en herstel.",
-          "includes": [
-            "Meerdere reviewplatforms",
-            "WhatsApp-automatisering",
-            "Uitgebreide reviewcampagnes",
-            "Reputatieverdediging",
-            "Klachtenbeheer",
-            "Meer AI-gebruik"
-          ]
-        },
-        {
-          "tagline": "De volledige AI-reputatiemanager.",
-          "includes": [
-            "Uitgebreide AI-reputatiemanager",
-            "Concurrentie-inzichten",
-            "CRM-koppelingen",
-            "Workflowautomatisering",
-            "Uitgebreide rapportage",
-            "Vroegtijdig waarschuwingssysteem"
-          ]
-        },
-        {
-          "tagline": "Beheer van meerdere vestigingen en maatwerkkoppelingen.",
-          "includes": [
-            "Meerdere vestigingen",
-            "Uitgebreide rechten",
-            "Maatwerkkoppelingen",
-            "Rapportage voor grote organisaties",
-            "Persoonlijke ondersteuning",
-            "Gebruikslimieten op maat"
-          ]
-        }
-      ]
-    },
     "closing": {
       "title": "Zie een volle week reputatiewerk in tien minuten",
       "text": "Open de demo en volg de rondleiding, of vraag een gratis AI-audit aan en wij richten het in voor uw eigen bedrijf."
@@ -187,7 +136,7 @@
         },
         {
           "q": "Welke reviewplatforms ondersteunt het?",
-          "a": "Google, Trustpilot, Facebook en branchegidsen, in één inbox. Het Starter-plan dekt Google-reviews voor één locatie; de andere plannen voegen meer platforms en locaties toe."
+          "a": "Google, Trustpilot, Facebook en brancheplatforms, in één inbox. We beginnen met Google-reviews voor één locatie en voegen daarna platforms en locaties toe."
         },
         {
           "q": "Kan het antwoorden in de taal van mijn klanten?",

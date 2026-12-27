@@ -4,7 +4,7 @@ import { Bot, ChevronDown, Database, Map, Menu, MessageSquare, Star, TrendingUp,
 import { useState, useRef, useEffect, type PointerEvent as ReactPointerEvent } from "react";
 import { useBookingModal } from "@/hooks/use-booking-modal";
 import { navigate as browserNavigate } from "wouter/use-browser-location";
-import type { Product, ServiceId } from "@/data/digitalData";
+import { SERVICE_PAGES, type Product, type ServiceId } from "@/data/digitalData";
 import { isTranslated, localizePath, setPreferredLang, type Lang } from "@/i18n/routes";
 import { useDigital, useL } from "@/i18n/useDigital";
 
@@ -61,16 +61,24 @@ export default function Navigation() {
   const servicesRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number | undefined>(undefined);
 
-  const items = SERVICES.map((service) => ({ href: `/systems#${service.id}`, label: service.name, desc: service.menu, icon: ICONS[service.id] }));
-  const products = PRODUCTS.map((product) => ({ href: product.href, label: product.name, desc: product.menu, icon: PRODUCT_ICONS[product.id] }));
+  const items = SERVICES.map((service) => ({ id: service.id as string, href: SERVICE_PAGES[service.id], label: service.name, desc: service.menu, icon: ICONS[service.id] }));
+  const products = PRODUCTS.map((product) => ({ id: product.id as string, href: product.href, label: product.name, desc: product.menu, icon: PRODUCT_ICONS[product.id] }));
+  const industries = [
+    { href: "/clinics", label: L("Clinics", "Klinieken", "Klinikler") },
+    { href: "/industries/aesthetic-clinics", label: L("Aesthetic clinics", "Esthetische klinieken", "Estetik klinikler") },
+    { href: "/industries/real-estate", label: L("Real estate", "Makelaars", "Emlak") },
+    { href: "/industries/professional-services", label: L("Professional services", "Zakelijke diensten", "Profesyonel hizmetler") },
+    { href: "/industries/growing-companies", label: L("Growing companies", "Groeiende bedrijven", "Büyüyen şirketler") },
+  ];
   const links = [
     { href: "/case-studies", label: L("Our work", "Ons werk", "Çalışmalarımız") },
+    { href: "/ai-office", label: L("AI Office", "AI-kantoor", "AI Ofis") },
     { href: "/about", label: L("About", "Over ons", "Hakkımızda") },
     { href: "/blog", label: "Blog" },
     { href: "/contact", label: "Contact" },
   ];
   const onRoute = (href: string) => location === href || location.startsWith(`${href}/`);
-  const servicesActive = onRoute("/systems") || location.startsWith("/services/") || location.startsWith("/products/");
+  const servicesActive = onRoute("/systems") || location.startsWith("/services/") || location.startsWith("/products/") || location.startsWith("/industries/") || location === "/clinics";
   const isActive = (href: string) => onRoute(href) || (href === "/about" && onRoute("/sia-ahmadi"));
 
   // Close the menus whenever the route changes
@@ -196,11 +204,11 @@ export default function Navigation() {
                   >
                     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_50px_-12px_rgba(15,23,42,0.25)]">
                       <ul className="grid grid-cols-2 gap-1 p-3">
-                        {items.map(({ href, label, desc, icon: Icon }) => (
+                        {items.map(({ id, href, label, desc, icon: Icon }) => (
                           <li key={href}>
                             <Link
                               href={href}
-                              data-testid={`link-nav-${href.split("#").pop()}`}
+                              data-testid={`link-nav-${id}`}
                               onClick={() => setServicesOpen(false)}
                               className={`group flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors ${focusRing} hover:bg-slate-50`}
                             >
@@ -218,11 +226,11 @@ export default function Navigation() {
                       <div className="border-t border-slate-200 bg-slate-50/70">
                         <p className="px-6 pb-1 pt-3 text-xs font-semibold text-slate-500">{L("AI products", "AI-producten", "Yapay zekâ ürünleri")}</p>
                       <ul className="grid grid-cols-2 gap-1 px-3 pb-3">
-                        {products.map(({ href, label, desc, icon: Icon }) => (
+                        {products.map(({ id, href, label, desc, icon: Icon }) => (
                           <li key={href}>
                             <Link
                               href={href}
-                              data-testid={`link-nav-${href.split("/").pop()}`}
+                              data-testid={`link-nav-${id}`}
                               onClick={() => setServicesOpen(false)}
                               className={`group flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors ${focusRing} hover:bg-slate-50`}
                             >
@@ -237,6 +245,13 @@ export default function Navigation() {
                           </li>
                         ))}
                       </ul>
+                      </div>
+                      <div className="border-t border-slate-200 px-6 pb-4 pt-3">
+                        <p className="text-xs font-semibold text-slate-500">{L("For your industry", "Voor uw branche", "Sektörünüz için")}</p>
+                        <ul className="mt-1.5 flex flex-wrap gap-x-5">
+                          {industries.map((i) => <li key={i.href}><Link href={i.href} onClick={() => setServicesOpen(false)} data-testid={`link-nav-${i.href.split("/").pop()}`} className={`inline-flex min-h-8 items-center rounded text-sm font-medium text-slate-700 underline-offset-4 hover:text-slate-900 hover:underline ${focusRing}`}>{i.label}</Link></li>)}
+                        </ul>
+                        <Link href="/systems" onClick={() => setServicesOpen(false)} data-testid="link-nav-all-services" className={`mt-2 inline-flex min-h-8 items-center rounded text-sm font-semibold text-primary underline-offset-4 hover:underline ${focusRing}`}>{L("See all services together", "Bekijk alle diensten samen", "Tüm hizmetleri birlikte görün")}</Link>
                       </div>
                     </div>
                   </div>
@@ -301,11 +316,11 @@ export default function Navigation() {
               </button>
               {mobileServicesOpen && (
                 <div id="mobile-services" className="mb-2 ms-3 border-s border-slate-200 ps-3">
-                  {items.map(({ href, label, icon: Icon }) => (
+                  {items.map(({ id, href, label, icon: Icon }) => (
                     <Link
                       key={href}
                       href={href}
-                      data-testid={`link-mobile-${href.split("#").pop()}`}
+                      data-testid={`link-mobile-${id}`}
                       onClick={() => setMobileMenuOpen(false)}
                       className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-[15px] font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 ${focusRing}`}
                     >
@@ -314,17 +329,21 @@ export default function Navigation() {
                     </Link>
                   ))}
                   <p className="px-3 pb-1 pt-3 text-sm font-semibold text-slate-500">{L("AI products", "AI-producten", "Yapay zekâ ürünleri")}</p>
-                  {products.map(({ href, label, icon: Icon }) => (
+                  {products.map(({ id, href, label, icon: Icon }) => (
                     <Link
                       key={href}
                       href={href}
-                      data-testid={`link-mobile-${href.split("/").pop()}`}
+                      data-testid={`link-mobile-${id}`}
                       onClick={() => setMobileMenuOpen(false)}
                       className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-[15px] font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 ${focusRing}`}
                     >
                       <Icon className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                       {label}
                     </Link>
+                  ))}
+                  <p className="px-3 pb-1 pt-3 text-sm font-semibold text-slate-500">{L("For your industry", "Voor uw branche", "Sektörünüz için")}</p>
+                  {[...industries, { href: "/systems", label: L("All services", "Alle diensten", "Tüm hizmetler") }].map((i) => (
+                    <Link key={i.href} href={i.href} data-testid={`link-mobile-${i.href.split("/").pop()}`} onClick={() => setMobileMenuOpen(false)} className={`flex min-h-11 items-center rounded-lg px-3 text-[15px] font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 ${focusRing}`}>{i.label}</Link>
                   ))}
                 </div>
               )}

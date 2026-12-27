@@ -3,12 +3,12 @@ import { Check, X } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import { Faq } from "@/components/site/kit";
 import { Button } from "@/components/ui/button";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import CtaWaveLayer from "@/components/three/CtaWaveLayer";
 import { NightLine } from "@/components/home2027/Offers";
 import ReceptionistDemo from "@/components/home2027/ReceptionistDemo";
-import { darkFocus, h2, lightFocus, onDark, textLink } from "@/components/home2027/style";
+import { darkFocus, h2, onDark, textLink } from "@/components/home2027/style";
 import { CLINICS } from "@/data/clinicsData";
 import { useBookingModal } from "@/hooks/use-booking-modal";
 import { localizePath } from "@/i18n/routes";
@@ -161,19 +161,7 @@ export default function Clinics() {
             </div>
           </section>
 
-          <section className="bg-[#e9f0f9] py-20 md:py-28" aria-labelledby="clinic-faq">
-            <div className="container mx-auto grid gap-8 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-20">
-              <h2 id="clinic-faq" className={h2}>{c.faqTitle}</h2>
-              <Accordion type="single" collapsible className="w-full">
-                {c.faqs.map((f, i) => (
-                  <AccordionItem key={f.question} value={`faq-${i}`} className="border-[#bccfe6]">
-                    <AccordionTrigger className={`rounded py-5 text-start text-lg font-semibold text-[#0b1b34] hover:no-underline ${lightFocus}`}>{f.question}</AccordionTrigger>
-                    <AccordionContent className="max-w-2xl pb-6 text-base leading-relaxed text-slate-600">{f.answer}</AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </div>
-          </section>
+          <Faq title={c.faqTitle} items={c.faqs} />
 
           <section className="relative overflow-hidden bg-[#071a38] py-24 text-white md:py-32" aria-labelledby="clinic-cta">
             <CtaWaveLayer />

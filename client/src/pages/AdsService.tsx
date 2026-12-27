@@ -1,22 +1,14 @@
 import { Link, useRoute } from "wouter";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Check, X, MessageSquare, ShieldCheck, HelpCircle } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
-import SEO from "@/components/SEO";
-import Breadcrumbs from "@/components/Breadcrumbs";
-import { SectionHeader } from "@/components/SectionEyebrow";
-import { AdsFunnel } from "@/components/three/PageScenes";
-import { Button } from "@/components/ui/button";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { useBookingModal } from "@/hooks/use-booking-modal";
-import { useIsNewSite } from "@/i18n/byLang";
-import { isHiddenPath } from "@/data/hiddenPages";
+import { Actions, CaseTeaser, Checks, CtaBand, Faq, Page, PageHero, Section } from "@/components/site/kit";
+import AdPreview from "@/components/site/demos/AdPreview";
 import { ADS_PAGES, isAdsSlug, type AdsSlug } from "@/data/adsData";
-import { caseStudies } from "@/data/caseStudiesData";
+import { MARKETING } from "@/data/servicePages";
+import { useL } from "@/i18n/useDigital";
+import { useTexts } from "@/i18n/tri";
 
-const WHATSAPP_LINK = "https://wa.me/31628753175";
-const BOOKING_SERVICE = "Online growth";
+// Google Ads and Meta Ads. The same facts, two different pages: Google starts with the search and the
+// work, Meta with the feed and the road from the ad to the sale. Texts: data/adsData.ts and ads.json.
 
 // The path from ad to booked appointment: the part that sets these campaigns apart.
 const FUNNEL = [
@@ -65,26 +57,20 @@ export default function AdsService() {
   const heroChecks = ["Free digitalization check", "Run by our founder, not a sales team", "Your own ad account", "Weekly report in plain language"].map((item, i) =>
     t(`adsPage.hero.checks.${i}`, item),
   );
-  const { openModal } = useBookingModal();
-  const isNewSite = useIsNewSite();
   const canonical = `https://webimot.com/services/${slug}`;
-
-  const projects = caseStudies.filter((cs) => (!isNewSite || !isHiddenPath(`/case-studies/${cs.slug}`)) &&
-    cs.services.some((s) => s.toLowerCase().includes(`${page.caseStudyService.toLowerCase()} ads`)),
-  );
 
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Service",
-        name: `${page.platform} Ads management for small and local businesses`,
+        name: `${page.platform} Ads management`,
         description: page.seoDescription,
         url: canonical,
         serviceType: `${page.platform} Ads management`,
         areaServed: "Worldwide",
         audience: { "@type": "Audience", audienceType: "Small and mid-size companies" },
-        provider: { "@type": "Organization", name: "Webimot Agency", url: "https://webimot.com" },
+        provider: { "@id": "https://webimot.com/#organization" },
       },
       {
         "@type": "FAQPage",
@@ -93,224 +79,60 @@ export default function AdsService() {
     ],
   };
 
+  const L = useL();
+  const marketing = useTexts(MARKETING);
+  const google = slug === "google-ads";
+  const book = t("adsPage.cta.book", "Get a free digitalization check");
+
+  const problems = (
+    <Section key="problems" tone="mist" title={t("adsPage.problemsSection.title", "Why {{platform}} ads often don't turn into customers", { platform })} lead={t("adsPage.problemsSection.lead", "The ads are rarely the only problem. Money also leaks between the click and the sale.")}>
+      <ol className="grid gap-x-14 gap-y-8 md:grid-cols-2">
+        {tp.problems.map((p) => <li key={p} className="border-s-[3px] border-[#f59e0b] ps-6 text-lg leading-relaxed text-slate-700">{p}</li>)}
+      </ol>
+    </Section>
+  );
+  const road = (
+    <Section key="road" tone="blue" title={t("adsPage.funnelSection.title", "From the ad to the sale, in one view")} lead={t("adsPage.funnelSection.lead", "A lead is not a customer yet. We connect your ads to your CRM, so you can follow each enquiry and see which ads bring customers.")}>
+      <ol className="grid gap-3 lg:grid-cols-5 lg:items-end">
+        {funnel.map((f, i) => (
+          <li key={f.step} className="rounded-2xl bg-white/[0.09] px-5 py-5 lg:h-[var(--h)] lg:rounded-b-none" style={{ "--h": `${280 - i * 22}px`, backgroundColor: i === 4 ? "#1d5fe0" : undefined } as React.CSSProperties}>
+            <h3 className="text-xl font-semibold leading-snug"><span className="me-2 text-white/55">{i + 1}</span>{f.title}</h3><p className="mt-2 leading-snug text-[#dbe7f7]">{f.desc}</p>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-7 text-[#c3d3ea]">{t("adsPage.funnelSection.optional", "No CRM yet? Ads management also works on its own.")} <Link href="/services/crm-integrations" className="font-semibold text-white underline decoration-[#4fe3f7] decoration-2 underline-offset-4">{t("adsPage.funnelSection.optionalLink", "See digital systems")}</Link></p>
+    </Section>
+  );
+  const included = (
+    <Section key="included" title={t("adsPage.included.title", "{{platform}} Ads management, done for you", { platform })}>
+      <dl className={google ? "grid gap-x-14 gap-y-9 md:grid-cols-2" : "grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3"}>
+        {tp.deliverables.map((d) => <div key={d.title}><dt className="text-xl font-semibold leading-snug text-[#0c2d5a]">{d.title}</dt><dd className="mt-2 leading-relaxed text-slate-600">{d.desc}</dd></div>)}
+      </dl>
+    </Section>
+  );
+  const method = (
+    <Section key="method" tone={google ? "mist" : "white"} title={t("adsPage.methodSection.title", "Research, target, then convert")}>
+      <ol className="grid gap-10 lg:grid-cols-3 lg:gap-14">
+        {tp.method.map((m, i) => <li key={m.label}><h3 className="flex items-center gap-3 text-2xl font-semibold tracking-[-0.02em] text-[#0b1b34]"><span className="grid h-10 w-10 place-items-center rounded-full bg-[#1d5fe0] text-lg text-white" aria-hidden="true">{i + 1}</span>{m.label}</h3><Checks className="mt-5" items={m.points} /></li>)}
+      </ol>
+    </Section>
+  );
+  const policy = (
+    <Section key="policy" tone={google ? "white" : "mist"} className="!py-14 md:!py-20"><div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-20"><h2 className="text-2xl font-semibold leading-snug tracking-[-0.02em] text-[#0b1b34] md:text-3xl">{tp.policy.title}</h2><p className="text-lg leading-relaxed text-slate-600">{tp.policy.desc}</p></div></Section>
+  );
+
   return (
-    <>
-      <SEO title={page.seoTitle} description={page.seoDescription} keywords={page.keywords} canonicalUrl={canonical} schema={schema} />
-      <div className="min-h-screen flex flex-col bg-background text-foreground">
-        <Navigation />
-        <main id="main-content" className="flex-1">
-          {/* Hero */}
-          <section className="relative overflow-hidden bg-gradient-to-b from-sky-50 via-white to-white py-16 md:py-24">
-            <div className="absolute top-0 right-0 h-[500px] w-[500px] rounded-full bg-secondary/10 blur-3xl animate-float-orb pointer-events-none" />
-            <div className="absolute inset-0 neural-grid-adaptive pointer-events-none" />
-            <div className="container relative z-10 mx-auto px-6">
-              <Breadcrumbs items={[{ label: t("adsPage.breadcrumbSystems", "Services"), href: "/systems" }, { label: `${page.platform} Ads` }]} />
-
-              {/* Platform switcher */}
-              <nav aria-label={t("adsPage.switcherLabel", "Paid ads services")} className="mb-8 inline-flex rounded-full border border-slate-200 bg-white p-1">
-                {(Object.values(ADS_PAGES)).map((p) => (
-                  <Link
-                    key={p.slug}
-                    href={`/services/${p.slug}`}
-                    aria-current={p.slug === slug ? "page" : undefined}
-                    className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${p.slug === slug ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900"}`}
-                  >
-                    {p.emoji} {p.platform} Ads
-                  </Link>
-                ))}
-              </nav>
-
-              <div className="grid items-center gap-12 lg:grid-cols-12">
-                <div className="min-w-0 lg:col-span-7">
-                  <SectionHeader as="h1" align="left" eyebrow={tp.eyebrow} title={tp.headline} lead={tp.lead} className="max-w-3xl" />
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                    <Button size="lg" className="rounded-full bg-slate-900 px-7 text-white hover:bg-slate-800" onClick={() => openModal(BOOKING_SERVICE)}>
-                      {t("adsPage.cta.book", "Get a free digitalization check")} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-                    </Button>
-                    <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex">
-                      <Button size="lg" variant="outline" className="w-full rounded-full border-slate-300 bg-white/70 px-7 text-slate-900 hover:bg-white sm:w-auto">
-                        <MessageSquare className="mr-2 h-4 w-4" aria-hidden="true" /> {t("adsPage.cta.whatsapp", "Chat on WhatsApp")}
-                      </Button>
-                    </a>
-                  </div>
-                  <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-600">
-                    {heroChecks.map((item) => (
-                      <li key={item} className="flex items-center gap-1.5">
-                        <Check className="h-4 w-4 text-blue-700" aria-hidden="true" /> {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="min-w-0 lg:col-span-5">
-                  <div className="surface-card p-6">
-                    <p className="mb-4 font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-slate-500">{t("adsPage.caseBox.label", "Ad campaigns run by our founder")}</p>
-                    <ul className="space-y-3">
-                      {projects.map((cs) => (
-                        <li key={cs.slug}>
-                          <Link href={`/case-studies/${cs.slug}`} className="group flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 hover:border-slate-300">
-                            <span className="font-semibold text-slate-900">{cs.client}</span>
-                            <ArrowRight className="h-4 w-4 flex-shrink-0 text-blue-700 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                      {t("adsPage.caseBox.desc", "Our founder, Sia Ahmadi, runs the {{platform}} campaigns for this clinic. He runs yours himself too.", { platform })}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Why ads fail */}
-          <section className="relative overflow-hidden bg-slate-950 py-16 md:py-24" aria-labelledby="problems-title">
-            <div className="absolute inset-0 neural-grid-dark pointer-events-none" />
-            <div className="container relative z-10 mx-auto max-w-3xl px-6">
-              <SectionHeader
-                id="problems-title"
-                tone="dark"
-                eyebrow={t("adsPage.problemsSection.eyebrow", "Where ad budget goes")}
-                title={t("adsPage.problemsSection.title", "Why {{platform}} ads often don't turn into customers", { platform })}
-                lead={t("adsPage.problemsSection.lead", "The ads are rarely the only problem. Money also leaks between the click and the sale.")}
-                className="mb-10"
-              />
-              <ul className="space-y-3">
-                {tp.problems.map((p) => (
-                  <li key={p} className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
-                    <X className="mt-0.5 h-5 w-5 flex-shrink-0 text-red-400" aria-hidden="true" />
-                    <p className="leading-relaxed text-white/75">{p}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-
-          {/* From ad to booked appointment */}
-          <section className="bg-white py-16 md:py-24" aria-labelledby="funnel-title">
-            <div className="container mx-auto max-w-6xl px-6">
-              <SectionHeader
-                id="funnel-title"
-                eyebrow={t("adsPage.funnelSection.eyebrow", "The difference")}
-                title={t("adsPage.funnelSection.title", "From the ad to the sale, in one view")}
-                lead={t("adsPage.funnelSection.lead", "A lead is not a customer yet. We connect your ads to your CRM, so you can follow each enquiry and see which ads bring customers.")}
-                className="mb-8"
-              />
-              <AdsFunnel className="mx-auto mb-10 aspect-[4/3] max-w-[360px]" />
-              <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                {funnel.map((f) => (
-                  <li key={f.step} className="surface-card flex flex-col p-5">
-                    <span className="mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 font-mono text-sm font-bold text-white">{f.step}</span>
-                    <h3 className="mb-1 font-bold text-slate-900">{f.title}</h3>
-                    <p className="text-sm leading-relaxed text-slate-600">{f.desc}</p>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-8 text-center text-sm text-slate-600">
-                {t("adsPage.funnelSection.optional", "No CRM yet? Ads management also works on its own.")}{" "}
-                <Link href="/systems#digital-systems" className="font-medium text-blue-700 underline-offset-2 hover:underline">{t("adsPage.funnelSection.optionalLink", "See digital systems")}</Link>
-              </p>
-            </div>
-          </section>
-
-          {/* What's included */}
-          <section className="bg-slate-50 py-16 md:py-24" aria-labelledby="included-title">
-            <div className="container mx-auto max-w-5xl px-6">
-              <SectionHeader id="included-title" eyebrow={t("adsPage.included.eyebrow", "What's included")} title={t("adsPage.included.title", "{{platform}} Ads management, done for you", { platform })} className="mb-10" />
-              <ul className="grid gap-4 md:grid-cols-2">
-                {tp.deliverables.map((d) => (
-                  <li key={d.title} className="surface-card flex items-start gap-3 p-5">
-                    <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-blue-700" aria-hidden="true" />
-                    <div>
-                      <h3 className="font-semibold text-slate-900">{d.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-slate-600">{d.desc}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-
-          {/* Method */}
-          <section className="bg-white py-16 md:py-24" aria-labelledby="method-title">
-            <div className="container mx-auto max-w-5xl px-6">
-              <SectionHeader id="method-title" eyebrow={t("adsPage.methodSection.eyebrow", "How we work")} title={t("adsPage.methodSection.title", "Research, target, then convert")} className="mb-10" />
-              <ol className="grid gap-6 md:grid-cols-3">
-                {tp.method.map((m, i) => (
-                  <li key={m.label} className="surface-card p-6">
-                    <p className="mb-1 font-mono text-xs font-bold text-blue-700">{t("adsPage.methodSection.step", "STEP 0{{n}}", { n: i + 1 })}</p>
-                    <h3 className="mb-4 text-lg font-bold text-slate-900">{m.label}</h3>
-                    <ul className="space-y-2.5">
-                      {m.points.map((p) => (
-                        <li key={p} className="flex items-start gap-2 text-sm text-slate-600">
-                          <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-blue-700" aria-hidden="true" /> {p}
-                        </li>
-                      ))}
-                    </ul>
-                  </li>
-                ))}
-              </ol>
-              <div className="mt-8 flex items-start gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-6">
-                <ShieldCheck className="mt-0.5 h-6 w-6 flex-shrink-0 text-blue-700" aria-hidden="true" />
-                <div>
-                  <h3 className="font-semibold text-slate-900">{tp.policy.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{tp.policy.desc}</p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* FAQ */}
-          <section className="bg-muted/30 py-16 md:py-24" aria-labelledby="faq-title">
-            <div className="container mx-auto max-w-3xl px-6">
-              <div className="mb-10 text-center">
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-primary">
-                  <HelpCircle className="h-4 w-4" aria-hidden="true" />
-                  <span className="text-sm font-medium">{t("adsPage.faqSection.badge", "FAQ")}</span>
-                </div>
-                <h2 id="faq-title" className="text-3xl font-bold md:text-4xl">{t("adsPage.faqSection.title", "Questions about {{platform}} Ads", { platform })}</h2>
-              </div>
-              <Accordion type="single" collapsible className="w-full">
-                {tp.faqs.map((faq, i) => (
-                  <AccordionItem key={faq.question} value={`faq-${i}`}>
-                    <AccordionTrigger className="text-left text-base font-medium hover:no-underline">{faq.question}</AccordionTrigger>
-                    <AccordionContent className="leading-relaxed text-muted-foreground">{faq.answer}</AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-              <p className="mt-8 text-center text-sm text-slate-600">
-                {t("adsPage.faqSection.otherQ", "Also running {{platform}}?", { platform: other.platform })}{" "}
-                <Link href={`/services/${other.slug}`} className="font-medium text-blue-700 underline-offset-2 hover:underline">
-                  {t("adsPage.faqSection.otherLink", "See {{platform}} Ads management", { platform: other.platform })}
-                </Link>
-              </p>
-            </div>
-          </section>
-
-          {/* CTA */}
-          <section className="relative overflow-hidden bg-[#020817] py-16 md:py-24">
-            <div className="absolute inset-0 neural-grid pointer-events-none" />
-            <div className="absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-3xl pointer-events-none" />
-            <div className="container relative z-10 mx-auto max-w-3xl px-6 text-center">
-              <h2 className="mb-4 text-3xl font-bold tracking-tight text-white md:text-4xl">{t("adsPage.finalCta.title", "Start your {{platform}} ads with a free digitalization check", { platform })}</h2>
-              <p className="mx-auto mb-8 max-w-2xl text-lg text-white/70">
-                {t("adsPage.finalCta.lead", "A call and a short written summary of your top 3 improvements. Tell us you want ads, and we look at your campaigns and tracking too.")}
-              </p>
-              <div className="flex flex-col justify-center gap-3 sm:flex-row">
-                <Button size="lg" className="rounded-full bg-white px-7 text-slate-900 hover:bg-white/90 focus-visible:ring-offset-[#020817]" onClick={() => openModal(BOOKING_SERVICE)}>
-                  {t("adsPage.cta.book", "Get a free digitalization check")} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-                </Button>
-                <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center">
-                  <Button size="lg" variant="outline" className="w-full rounded-full border-white/30 bg-transparent px-7 text-white hover:bg-white/10 sm:w-auto">
-                    <MessageSquare className="mr-2 h-4 w-4" aria-hidden="true" /> {t("adsPage.cta.whatsapp", "Chat on WhatsApp")}
-                  </Button>
-                </a>
-              </div>
-            </div>
-          </section>
-        </main>
-        <Footer />
-      </div>
-    </>
+    <Page seo={{ title: page.seoTitle, description: page.seoDescription, keywords: page.keywords, path: `/services/${slug}`, schema }}>
+      <PageHero title={tp.headline} lead={tp.lead} note={heroChecks.slice(1).join(". ") + "."}
+        crumbs={[{ label: t("adsPage.breadcrumbSystems", "Services"), href: "/systems" }, { label: marketing.crumb, href: "/services/digital-marketing" }, { label: `${platform} Ads` }]}
+        actions={<Actions dark main={{ label: L(`Have my ${platform} Ads checked`, `Laat mijn ${platform} Ads nakijken`, `${platform} reklamlarımı inceleyin`), ask: "Online growth", testId: `button-${slug}` }} second={{ label: t("adsPage.faqSection.otherLink", "See {{platform}} Ads management", { platform: other.platform }), href: `/services/${other.slug}` }} />}>
+        <AdPreview key={slug} kind={slug} />
+      </PageHero>
+      {google ? [problems, included, road, method] : [road, problems, included, method]}
+      <CaseTeaser slug="gorkem-atsal-clinic" title={marketing.proof.title} text={t("adsPage.caseBox.desc", "Our founder, Sia Ahmadi, runs the {{platform}} campaigns for this clinic. He runs yours himself too.", { platform })} link={marketing.proof.link} />
+      {policy}
+      <Faq tone={google ? "mist" : "white"} title={t("adsPage.faqSection.title", "Questions about {{platform}} Ads", { platform })} items={tp.faqs} />
+      <CtaBand title={t("adsPage.finalCta.title", "Start your {{platform}} ads with a free digitalization check", { platform })} text={t("adsPage.finalCta.lead", "A call and a short written summary of your top 3 improvements. Tell us you want ads, and we look at your campaigns and tracking too.")} action={{ label: book, ask: "Online growth" }} second={{ label: L("What does a customer cost me?", "Wat kost een klant mij?", "Bir müşteri bana kaça mal oluyor?"), href: "/services/digital-marketing" }} />
+    </Page>
   );
 }

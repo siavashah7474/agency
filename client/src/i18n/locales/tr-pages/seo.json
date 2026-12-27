@@ -12,10 +12,6 @@
       "title": "Klinikler ve diş hekimleri için AI Resepsiyonist",
       "description": "Kliniğinizin kendi WhatsApp numarasında bir AI resepsiyonist. Kapanıştan sonra yanıt verir, ilk ziyaretleri planlar, asla tıbbi tavsiye vermez."
     },
-    "small-business": {
-      "title": "Küçük İşletmeler için Yapay Zekâ Sistemleri",
-      "description": "Küçük ve yerel işletmeler ve emlak ofisleri için yapay zekâ sistemleri: aramalar ve mesajlar gece gündüz yanıtlanır, otomatik takip, haftalık rapor."
-    },
     "services__meta-ads": {
       "title": "İşletmeler için Meta Ads yönetimi",
       "description": "Kendi reklam hesabınızda, CRM'inize bağlı Facebook ve Instagram reklamları. Hangi kampanyaların gerçek müşteri getirdiğini görün."
@@ -91,6 +87,42 @@
     "terms-of-service": {
       "title": "Kullanım Koşulları",
       "description": "Webimot'un web sitesi ve dijitalleşme hizmetleri için koşullar: ödeme, fikri mülkiyet ve müşterinin sorumlulukları."
+    },
+    "services__digital-transformation": {
+      "title": "KOBİ'ler için dijital dönüşüm",
+      "description": "Dağınık dosyalardan tek ve net bir çalışma şekline. Süreçlerinizi haritalar, neyin önce geleceğini seçer ve adım adım kurarız."
+    },
+    "services__crm-integrations": {
+      "title": "CRM kurulumu ve sistem entegrasyonu",
+      "description": "Satış şeklinize uyan, e-posta, WhatsApp, web sitesi, takvim ve muhasebeye bağlı tek bir CRM. Her talebin bir sonraki adımı olur."
+    },
+    "services__digital-marketing": {
+      "title": "Takip edebileceğiniz dijital pazarlama",
+      "description": "CRM'inize bağlı Google Ads, Meta Ads, SEO ve yorumlar. Yeni bir müşterinin maliyetini ve hangi reklamın müşteri getirdiğini görün."
+    },
+    "industries__aesthetic-clinics": {
+      "title": "Estetik klinikler için dijital sistemler",
+      "description": "Yurt dışından hasta alan estetik, diş ve saç klinikleri için: hastanın dilinde ilk yanıt, tek hasta dosyası ve net takip."
+    },
+    "industries__real-estate": {
+      "title": "Emlak ofisleri için dijital sistemler",
+      "description": "Portal, WhatsApp, web sitesi ve telefondan gelen talepler tek listede. Gösterimler planlanır, alıcılar takip edilir, satıcılar bilgilenir."
+    },
+    "industries__professional-services": {
+      "title": "Profesyonel hizmetler için dijital müşteri kabulü",
+      "description": "Muhasebeciler, hukuk büroları ve danışmanlar için: neyin eksik olduğunu bilen, tek nazik hatırlatma gönderen bir müşteri kabul süreci."
+    },
+    "industries__growing-companies": {
+      "title": "Büyüyen şirketler için dijital sistemler",
+      "description": "Tablolar artık yetmediğinde: sipariş, stok ve fiyatlar tek ve net bir sistemde. Siz çalışmaya devam ederken adım adım kurulur."
+    },
+    "ai-office": {
+      "title": "Webimot'un yapay zekâ ofisi",
+      "description": "Yapay zekâ ofisimizi 3D gezin: on bir yapay zekâ ajanı işi hazırlar, kararı bir insan verir. Hayalî görevlerle bir gösterim."
+    },
+    "digitalization-check": {
+      "title": "KOBİ'ler için ücretsiz dijitalleşme analizi",
+      "description": "Beş soruyu yanıtlayıp ilk tahmini alın, ücretsiz bir görüşmeden sonra en önemli 3 iyileştirmenizi yazılı olarak öğrenin."
     }
   }
 }

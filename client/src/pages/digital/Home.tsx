@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import Navigation from "@/components/Navigation";
+import { Faq } from "@/components/site/kit";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import CtaWaveLayer from "@/components/three/CtaWaveLayer";
 import { useBookingModal } from "@/hooks/use-booking-modal";
 import WorkflowHero from "@/components/home2027/WorkflowHero";
@@ -121,7 +121,7 @@ function Industries() {
 }
 
 // Industries with a page of their own.
-const INDUSTRY_PAGES: Record<string, string> = { clinics: "/clinics", aesthetic: "/clinics" };
+const INDUSTRY_PAGES: Record<string, string> = { clinics: "/clinics", aesthetic: "/industries/aesthetic-clinics", professional: "/industries/professional-services", realestate: "/industries/real-estate", sme: "/industries/growing-companies" };
 
 function IndustryText({ item, dark = false, className = "" }: { item: HomeTexts["INDUSTRIES"]["items"][number]; dark?: boolean; className?: string }) {
   const L = useL();
@@ -130,7 +130,7 @@ function IndustryText({ item, dark = false, className = "" }: { item: HomeTexts[
     <div className={className}>
       <p className={dark ? "text-2xl font-medium leading-snug" : "text-lg leading-snug text-slate-700"}>{item.problem}</p>
       <p className={`mt-4 leading-relaxed ${dark ? "text-lg text-[#c3d3ea]" : "text-slate-600"}`}>{item.help}</p>
-      {page && <Link href={page} className={dark ? `mt-6 inline-flex min-h-11 items-center rounded font-semibold underline decoration-[#4fe3f7] decoration-2 underline-offset-[6px] hover:decoration-white ${darkFocus}` : `mt-3 ${textLink}`}>{L("See what we do for clinics", "Bekijk wat we voor klinieken doen", "Klinikler için ne yapıyoruz, görün")}</Link>}
+      {page && <Link href={page} className={dark ? `mt-6 inline-flex min-h-11 items-center rounded font-semibold underline decoration-[#4fe3f7] decoration-2 underline-offset-[6px] hover:decoration-white ${darkFocus}` : `mt-3 ${textLink}`}>{L("See how this works", "Bekijk hoe dit werkt", "Nasıl çalıştığını görün")}<span className="sr-only">: {item.name}</span></Link>}
     </div>
   );
 }
@@ -226,19 +226,7 @@ export default function Home() {
           <Method />
           <Founder />
           <Pricing />
-          <section className="bg-[#e9f0f9] py-20 md:py-28" aria-labelledby="faq-heading">
-            <div className="container mx-auto grid gap-8 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-20">
-              <h2 id="faq-heading" className={h2}>{L("Good questions", "Goede vragen", "Yerinde sorular")}</h2>
-              <Accordion type="single" collapsible className="w-full">
-                {HOME_FAQS.map((f, i) => (
-                  <AccordionItem key={f.question} value={`faq-${i}`} className="border-[#bccfe6]">
-                    <AccordionTrigger className="py-5 text-start text-lg font-semibold text-[#0b1b34] hover:no-underline">{f.question}</AccordionTrigger>
-                    <AccordionContent className="max-w-2xl pb-6 text-base leading-relaxed text-slate-600">{f.answer}</AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </div>
-          </section>
+          <Faq title={L("Good questions", "Goede vragen", "Yerinde sorular")} items={HOME_FAQS} />
 
           <section className="relative overflow-hidden bg-[#071a38] py-24 text-white md:py-36" aria-labelledby="cta-heading">
             <CtaWaveLayer />

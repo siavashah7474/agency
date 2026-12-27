@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useState, type ReactNode } from "react";
 import { useReducedMotion } from "framer-motion";
+import { Link } from "wouter";
 import { pickThreeMode } from "@/components/three/gate";
 import { useL } from "@/i18n/useDigital";
 import { useHome } from "@/i18n/useHome";
@@ -21,7 +22,8 @@ class Fallback extends Component<{ children: ReactNode; onError: () => void }, {
   }
 }
 
-export default function OfficeShowcase() {
+/** The picture that becomes the real 3D office, with the story of one piece of work under it. */
+export function OfficeStage() {
   const reduced = useReducedMotion();
   const { OFFICE } = useHome();
   const L = useL();
@@ -37,14 +39,8 @@ export default function OfficeShowcase() {
   };
 
   return (
-    <section id="ai-office" className="overflow-hidden bg-[#071a38] py-20 text-white md:py-28" aria-labelledby="office-heading">
-      <div className="container mx-auto px-6">
-        <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-20">
-          <h2 id="office-heading" className="text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[3rem] md:leading-[1.08] lg:text-[3.6rem]">{OFFICE.title}</h2>
-          <p className="max-w-lg text-lg leading-relaxed text-[#c3d3ea]">{OFFICE.text}</p>
-        </div>
-
-        <div className="relative mt-10 overflow-hidden rounded-[1.75rem] bg-[#cfe0f5] md:mt-14">
+    <div id="ai-office" className="scroll-mt-20">
+        <div className="relative overflow-hidden rounded-[1.75rem] bg-[#cfe0f5]">
           <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[2/1]">
             <img src={`${picture}.webp`} srcSet={`${picture}-900.webp 900w, ${picture}.webp 1800w`} sizes="(min-width: 1280px) 1232px, 100vw" width={1800} height={900} loading="lazy" decoding="async" alt={L("The Webimot AI Office in 3D: rooms for research, writing, design, security and more, each with an AI agent at a desk.", "Het AI-kantoor van Webimot in 3D: kamers voor onderzoek, teksten, ontwerp, veiligheid en meer, elk met een AI-agent aan een bureau.", "Webimot yapay zekâ ofisi 3D olarak: araştırma, yazı, tasarım, güvenlik ve diğer odalar, her birinde masasında bir yapay zekâ ajanı.")} className="absolute inset-0 h-full w-full object-cover" />
             {open && (
@@ -74,6 +70,24 @@ export default function OfficeShowcase() {
           ))}
         </ol>
         <p className="mt-6 text-sm text-[#a9c0df]">{OFFICE.note}</p>
+    </div>
+  );
+}
+
+export default function OfficeShowcase() {
+  const { OFFICE } = useHome();
+  const L = useL();
+  return (
+    <section className="overflow-hidden bg-[#071a38] py-20 text-white md:py-28" aria-labelledby="office-heading">
+      <div className="container mx-auto px-6">
+        <div className="mb-10 grid gap-6 md:mb-14 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-20">
+          <h2 id="office-heading" className="text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[3rem] md:leading-[1.08] lg:text-[3.6rem]">{OFFICE.title}</h2>
+          <div>
+            <p className="max-w-lg text-lg leading-relaxed text-[#c3d3ea]">{OFFICE.text}</p>
+            <Link href="/ai-office" className={`mt-4 inline-flex min-h-11 items-center rounded font-semibold underline decoration-[#4fe3f7] decoration-2 underline-offset-[6px] hover:decoration-white ${darkFocus}`}>{L("How our AI Office works", "Hoe ons AI-kantoor werkt", "Yapay zekâ ofisimiz nasıl çalışıyor")}</Link>
+          </div>
+        </div>
+        <OfficeStage />
       </div>
     </section>
   );

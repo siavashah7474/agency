@@ -1,32 +1,26 @@
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import { Link } from "wouter";
+import { useTranslation } from "react-i18next";
+import { Loader2, Mail, MessageSquare, Phone } from "lucide-react";
+import { Page, PageHero, Section } from "@/components/site/kit";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import SEO from "@/components/SEO";
-import { Mail, MapPin, Phone, MessageSquare } from "lucide-react";
-import { useState } from "react";
-import { useToast } from "@/hooks/use-toast";
-import { Link } from "wouter";
-import { useBookingModal } from "@/hooks/use-booking-modal";
-import { useTranslation } from "react-i18next";
-import { Loader2 } from "lucide-react";
+import { darkFocus, onLight, textLink } from "@/components/home2027/style";
 import { trackEvent } from "@/components/GoogleAnalytics";
-import { ContactPlaneLayer } from "@/components/three/PageScenes";
+import { useToast } from "@/hooks/use-toast";
+import { useL } from "@/i18n/useDigital";
 
+const WAYS = [
+  { icon: MessageSquare, key: "whatsapp", href: "https://wa.me/31628753175", value: "+31 6 2875 3175", testId: "button-whatsapp" },
+  { icon: Mail, key: "email", href: "mailto:info@webimot.com", value: "info@webimot.com", testId: "link-email" },
+  { icon: Phone, key: "phone", href: "tel:+31628753175", value: "+31 6 2875 3175", testId: "link-phone" },
+] as const;
+
+/** The form is on the first screen; everything else stands around it. Posts to /api/contact. */
 export default function Contact() {
-  const whatsappLink = "https://wa.me/31628753175";
   const { toast } = useToast();
   const { t } = useTranslation();
-  const { openModal } = useBookingModal();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -81,258 +75,64 @@ export default function Contact() {
     }
   };
 
+  const L = useL();
+  const field = "mt-1.5 rounded-xl border-slate-300 bg-white text-base";
+  const set = (key: keyof typeof formData) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setFormData({ ...formData, [key]: e.target.value });
+
   return (
-    <>
-      <SEO
-        title="Contact Webimot | Free Digitalization Check"
-        description="Contact Webimot in Amsterdam by email, WhatsApp, phone or form. Ask for a free digitalization check: a call and your top 3 improvements in writing."
-        keywords="contact Webimot, digitalization partner Amsterdam, free digitalization check, CRM, automation, business digitalization"
-        canonicalUrl="https://webimot.com/contact"
-      />
-      <div className="min-h-screen flex flex-col">
-        <Navigation />
-
-        <main id="main-content" className="flex-1">
-          <section className="relative py-20 md:py-32 overflow-hidden bg-[#020817]">
-            <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-primary/25 rounded-full blur-3xl animate-float-orb pointer-events-none" />
-            <div className="absolute bottom-1/4 left-1/6 w-[400px] h-[400px] bg-secondary/15 rounded-full blur-3xl animate-float-orb-2 pointer-events-none" />
-            <div className="absolute inset-0 neural-grid pointer-events-none" />
-            <ContactPlaneLayer />
-            <div className="container mx-auto px-6 text-center text-white relative z-10">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-                {t("contactPage.hero.title", "Get in touch")}
-              </h1>
-              <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto">
-                {t("contactPage.hero.subtitle", "Tell us what costs your team the most time. Our founder, Sia Ahmadi, reads every message and replies himself.")}
-              </p>
+    <Page seo={{ path: "/contact", title: "Contact Webimot | Free Digitalization Check", description: "Contact Webimot in Amsterdam by email, WhatsApp, phone or form. Ask for a free digitalization check: a call and your top 3 improvements in writing.", keywords: "contact Webimot, digitalization partner Amsterdam, free digitalization check, CRM, automation, business digitalization" }}>
+      <PageHero title={t("contactPage.hero.title", "Get in touch")} lead={t("contactPage.hero.subtitle", "Tell us what costs your team the most time. Our founder, Sia Ahmadi, reads every message and replies himself.")}
+        actions={
+          <ul className="space-y-1">
+            {WAYS.map((w) => (
+              <li key={w.key}>
+                <a href={w.href} data-testid={w.testId} {...(w.key === "whatsapp" ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`group inline-flex min-h-14 items-center gap-4 rounded-xl pe-4 ${darkFocus}`}>
+                  <w.icon className="h-6 w-6 shrink-0 text-[#4fe3f7]" aria-hidden="true" />
+                  <span><span className="block text-sm text-[#a9c0df]">{w.key === "whatsapp" ? "WhatsApp" : w.key === "email" ? t("contactPage.email.title", "Email") : t("contactPage.phone.title", "Phone")}</span>{" "}<span className="block text-lg font-semibold group-hover:underline">{w.value}</span></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        }>
+        <div className="rounded-[1.75rem] bg-white p-6 text-[#0b1b34] shadow-[0_50px_70px_-40px_rgba(0,8,30,0.9)] sm:p-9" data-primary-cta>
+          <h2 className="text-2xl font-semibold tracking-[-0.02em]">{t("contactPage.form.title", "Send us a message")}</h2>
+          <p className="mt-1.5 text-slate-600">{t("contactPage.form.description", "Fill out the form and we'll get back to you within 24 hours")}</p>
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" value={formData.website} onChange={set("website")} />
+            <div><Label htmlFor="name">{t("contactPage.form.name", "Name *")}</Label><Input id="name" data-testid="input-name" autoComplete="name" className={`h-12 ${field}`} value={formData.name} onChange={set("name")} required /></div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div><Label htmlFor="email">{t("contactPage.form.email", "Email *")}</Label><Input id="email" type="email" data-testid="input-email" autoComplete="email" className={`h-12 ${field}`} value={formData.email} onChange={set("email")} required /></div>
+              <div><Label htmlFor="phone">{t("contactPage.form.phone", "Phone")}</Label><Input id="phone" type="tel" data-testid="input-phone" autoComplete="tel" className={`h-12 ${field}`} value={formData.phone} onChange={set("phone")} /></div>
             </div>
-          </section>
+            <div><Label htmlFor="message">{t("contactPage.form.message", "Message *")}</Label><Textarea id="message" data-testid="input-message" rows={5} className={field} value={formData.message} onChange={set("message")} required /></div>
+            <button type="submit" data-testid="button-submit-contact" disabled={isSubmitting} className={`inline-flex w-full items-center justify-center ${onLight} text-base disabled:opacity-60`}>
+              {isSubmitting ? <><Loader2 className="me-2 h-4 w-4 animate-spin" aria-hidden="true" />{t("contactPage.form.sending", "Sending...")}</> : t("contactPage.form.submit", "Send message")}
+            </button>
+            <p className="text-sm leading-relaxed text-slate-500">{L("Please don't send passwords or patient data.", "Stuur alstublieft geen wachtwoorden of patiëntgegevens.", "Lütfen şifre ya da hasta verisi göndermeyin.")}{" "}<Link href="/privacy-policy" className="underline underline-offset-2 hover:text-slate-700">{L("Privacy policy", "Privacybeleid", "Gizlilik politikası")}</Link></p>
+          </form>
+        </div>
+      </PageHero>
 
-          <section className="py-16 md:py-24">
-            <div className="container mx-auto px-6">
-              <div className="grid lg:grid-cols-3 gap-8 mb-12">
-                <Card>
-                  <CardContent className="pt-6 text-center">
-                    <div className="h-14 w-14 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                      <MessageSquare className="h-7 w-7 text-primary" />
-                    </div>
-                    <h3 className="font-semibold text-lg mb-2">WhatsApp</h3>
-                    <p className="text-muted-foreground mb-4">
-                      {t("contactPage.whatsapp.text", "Message us directly on WhatsApp")}
-                    </p>
-                    <a
-                      href={whatsappLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block"
-                    >
-                      <Button data-testid="button-whatsapp" variant="outline">
-                        {t("contactPage.whatsapp.button", "Chat on WhatsApp")}
-                      </Button>
-                    </a>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardContent className="pt-6 text-center">
-                    <div className="h-14 w-14 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                      <Mail className="h-7 w-7 text-primary" />
-                    </div>
-                    <h3 className="font-semibold text-lg mb-2">{t("contactPage.email.title", "Email")}</h3>
-                    <p className="text-muted-foreground mb-4">
-                      {t("contactPage.email.text", "Send us a detailed enquiry")}
-                    </p>
-                    <a
-                      href="mailto:info@webimot.com"
-                      className="text-primary hover:underline"
-                    >
-                      info@webimot.com
-                    </a>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardContent className="pt-6 text-center">
-                    <div className="h-14 w-14 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                      <Phone className="h-7 w-7 text-primary" />
-                    </div>
-                    <h3 className="font-semibold text-lg mb-2">{t("contactPage.phone.title", "Phone")}</h3>
-                    <p className="text-muted-foreground mb-4">
-                      {t("contactPage.phone.text", "Call us during business hours")}
-                    </p>
-                    <a
-                      href="tel:+31628753175"
-                      className="text-primary hover:underline"
-                    >
-                      +31 6 2875 3175
-                    </a>
-                  </CardContent>
-                </Card>
-              </div>
-
-              <div className="grid lg:grid-cols-2 gap-12">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>{t("contactPage.form.title", "Send us a message")}</CardTitle>
-                    <CardDescription>
-                      {t("contactPage.form.description", "Fill out the form and we'll get back to you within 24 hours")}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <form onSubmit={handleSubmit} className="space-y-4">
-                      <input
-                        type="text"
-                        name="website"
-                        tabIndex={-1}
-                        autoComplete="off"
-                        aria-hidden="true"
-                        className="absolute -left-[9999px] h-0 w-0 opacity-0"
-                        value={formData.website}
-                        onChange={(e) =>
-                          setFormData({ ...formData, website: e.target.value })
-                        }
-                      />
-                      <div>
-                        <Label htmlFor="name">{t("contactPage.form.name", "Name *")}</Label>
-                        <Input
-                          id="name"
-                          data-testid="input-name"
-                          value={formData.name}
-                          onChange={(e) =>
-                            setFormData({ ...formData, name: e.target.value })
-                          }
-                          required
-                        />
-                      </div>
-                      <div>
-                        <Label htmlFor="email">{t("contactPage.form.email", "Email *")}</Label>
-                        <Input
-                          id="email"
-                          type="email"
-                          data-testid="input-email"
-                          value={formData.email}
-                          onChange={(e) =>
-                            setFormData({ ...formData, email: e.target.value })
-                          }
-                          required
-                        />
-                      </div>
-                      <div>
-                        <Label htmlFor="phone">{t("contactPage.form.phone", "Phone")}</Label>
-                        <Input
-                          id="phone"
-                          type="tel"
-                          data-testid="input-phone"
-                          value={formData.phone}
-                          onChange={(e) =>
-                            setFormData({ ...formData, phone: e.target.value })
-                          }
-                        />
-                      </div>
-                      <div>
-                        <Label htmlFor="message">{t("contactPage.form.message", "Message *")}</Label>
-                        <Textarea
-                          id="message"
-                          data-testid="input-message"
-                          rows={5}
-                          value={formData.message}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              message: e.target.value,
-                            })
-                          }
-                          required
-                        />
-                      </div>
-                      <Button
-                        data-testid="button-submit-contact"
-                        type="submit"
-                        className="w-full"
-                        disabled={isSubmitting}
-                      >
-                        {isSubmitting ? (
-                          <>
-                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                            {t("contactPage.form.sending", "Sending...")}
-                          </>
-                        ) : (
-                          t("contactPage.form.submit", "Send message")
-                        )}
-                      </Button>
-                    </form>
-                  </CardContent>
-                </Card>
-
-                <div className="space-y-8">
-
-                  <Card>
-                    <CardHeader>
-                      <div className="flex items-start gap-3">
-                        <MapPin className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-                        <div>
-                          <CardTitle className="text-lg mb-2">
-                            {t("contactPage.location.title", "Where we work")}
-                          </CardTitle>
-                          <p className="text-muted-foreground text-sm">
-                            {t("contactPage.location.line1", "Based in Amsterdam, Netherlands")}
-                            <br />
-                            {t("contactPage.location.line2", "We work with clients remotely.")}
-                          </p>
-                          <p className="text-muted-foreground text-sm mt-3">
-                            {t("contactPage.location.founder", "Webimot is run by its founder, Sia Ahmadi.")}{" "}
-                            <Link href="/sia-ahmadi" className="font-medium text-primary underline underline-offset-2">
-                              {t("contactPage.location.founderLink", "Read the founder's bio")}
-                            </Link>
-                          </p>
-                        </div>
-                      </div>
-                    </CardHeader>
-                  </Card>
-
-                  <Card className="bg-primary text-primary-foreground">
-                    <CardContent className="pt-6">
-                      <h3 className="font-semibold text-lg mb-2">
-                        {t("contactPage.hours.title", "Business hours")}
-                      </h3>
-                      <div className="space-y-1 text-sm">
-                        <p>{t("contactPage.hours.weekdays", "Monday - Friday: 9:00 AM - 6:00 PM (CET)")}</p>
-                        <p>{t("contactPage.hours.saturday", "Saturday: 10:00 AM - 2:00 PM (CET)")}</p>
-                        <p>{t("contactPage.hours.sunday", "Sunday: Closed")}</p>
-                      </div>
-                      <p className="text-sm mt-4 opacity-90">
-                        {t("contactPage.hours.note", "Outside these hours, just send a message.")}
-                      </p>
-                    </CardContent>
-                  </Card>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="relative py-16 md:py-24 bg-[#020817] overflow-hidden">
-            <div className="absolute inset-0 neural-grid pointer-events-none" />
-            <div className="container mx-auto px-6 text-center text-white relative z-10">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                {t("contactPage.cta.title", "Start with a free digitalization check")}
-              </h2>
-              <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-                {t("contactPage.cta.text", "A call and a short written summary of your top 3 improvements.")}
-              </p>
-              <Button
-                data-testid="button-contact-audit"
-                size="lg"
-                className="bg-white text-primary hover:bg-white/90"
-                onClick={() => openModal()}
-              >
-                {t("contactPage.cta.button", "Get a free digitalization check")}
-              </Button>
-            </div>
-          </section>
-        </main>
-
-        <Footer />
-      </div>
-    </>
+      <Section>
+        <div className="grid gap-12 md:grid-cols-3 md:gap-14">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[#0b1b34]">{L("Not sure what to ask?", "Weet u niet wat u moet vragen?", "Ne soracağınızdan emin değil misiniz?")}</h2>
+            <p className="mt-3 leading-relaxed text-slate-600">{L("Answer five short questions and see where we would start.", "Beantwoord vijf korte vragen en zie waar wij zouden beginnen.", "Beş kısa soruyu yanıtlayın, nereden başlayacağımızı görün.")}</p>
+            <Link href="/digitalization-check" className={`mt-4 ${textLink}`} data-testid="button-contact-audit">{t("contactPage.cta.button", "Get a free digitalization check")}</Link>
+          </div>
+          <div>
+            <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[#0b1b34]">{t("contactPage.hours.title", "Business hours")}</h2>
+            <ul className="mt-3 space-y-1 leading-relaxed text-slate-600"><li>{t("contactPage.hours.weekdays", "Monday - Friday: 9:00 AM - 6:00 PM (CET)")}</li><li>{t("contactPage.hours.saturday", "Saturday: 10:00 AM - 2:00 PM (CET)")}</li><li>{t("contactPage.hours.sunday", "Sunday: Closed")}</li></ul>
+            <p className="mt-3 leading-relaxed text-slate-600">{t("contactPage.hours.note", "Outside these hours, just send a message.")}</p>
+          </div>
+          <div>
+            <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[#0b1b34]">{t("contactPage.location.title", "Where we work")}</h2>
+            <p className="mt-3 leading-relaxed text-slate-600">{t("contactPage.location.line1", "Based in Amsterdam, Netherlands")}. {t("contactPage.location.line2", "We work with clients remotely.")}</p>
+            <p className="mt-3 leading-relaxed text-slate-600">{t("contactPage.location.founder", "Webimot is run by its founder, Sia Ahmadi.")}</p>
+            <Link href="/sia-ahmadi" className={`mt-2 ${textLink}`}>{t("contactPage.location.founderLink", "Read the founder's bio")}</Link>
+          </div>
+        </div>
+      </Section>
+    </Page>
   );
 }

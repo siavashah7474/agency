@@ -1,4 +1,4 @@
-import { Switch, Route, useLocation } from "wouter";
+import { Redirect, Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -34,8 +34,20 @@ const Home = byLang(lazyWithPreload(() => import("@/pages/digital/Home")), lazyW
 const Systems = byLang(lazyWithPreload(() => import("@/pages/digital/Services")), lazyWithPreload(() => import("@/pages/Systems")));
 const importClinics = () => import("@/pages/digital/Clinics");
 const Clinics = lazyWithPreload(importClinics);
-const importSmallBusiness = () => import("@/pages/SmallBusiness");
-const SmallBusiness = lazyWithPreload(importSmallBusiness);
+// The main services have pages of their own; ServiceDetail serves the older, unlisted ones.
+const DigitalTransformation = lazyWithPreload(() => import("@/pages/services/DigitalTransformation"));
+const AiAutomation = lazyWithPreload(() => import("@/pages/services/AiAutomation"));
+const CrmIntegrations = lazyWithPreload(() => import("@/pages/services/CrmIntegrations"));
+const Websites = lazyWithPreload(() => import("@/pages/services/Websites"));
+const DigitalMarketing = lazyWithPreload(() => import("@/pages/services/DigitalMarketing"));
+const industry = (name: "AestheticClinics" | "RealEstate" | "ProfessionalServices" | "GrowingCompanies") =>
+  lazyWithPreload(() => import("@/pages/industries").then((m) => ({ default: m[name] })));
+const AestheticClinics = industry("AestheticClinics");
+const RealEstate = industry("RealEstate");
+const ProfessionalServices = industry("ProfessionalServices");
+const GrowingCompanies = industry("GrowingCompanies");
+const AiOffice = lazyWithPreload(() => import("@/pages/AiOffice"));
+const FreeCheck = lazyWithPreload(() => import("@/pages/FreeCheck"));
 const importServiceDetail = () => import("@/pages/ServiceDetail");
 const ServiceDetail = lazyWithPreload(importServiceDetail);
 const importAdsService = () => import("@/pages/AdsService");
@@ -58,8 +70,7 @@ const importTermsOfService = () => import("@/pages/TermsOfService");
 const TermsOfService = lazyWithPreload(importTermsOfService);
 const importNotFound = () => import("@/pages/not-found");
 const NotFound = lazyWithPreload(importNotFound);
-const importWhatsAppAIPage = () => import("@/pages/products/WhatsAppAI");
-const WhatsAppAIPage = lazyWithPreload(importWhatsAppAIPage);
+const WhatsAppAIPage = byLang(lazyWithPreload(() => import("@/pages/products/WhatsAppAI")), lazyWithPreload(() => import("@/pages/products/WhatsAppAIOld")));
 const importReputationAIPage = () => import("@/pages/products/ReputationAI");
 const ReputationAIPage = lazyWithPreload(importReputationAIPage);
 const AriaChat = lazy(() => import("@/components/whatsapp-ai/AriaChat"));
@@ -67,20 +78,30 @@ const AriaChat = lazy(() => import("@/components/whatsapp-ai/AriaChat"));
 // One chat on every page: Aria, a guided lead chat. Clinic pages get the clinic questions.
 function SiteChat() {
   const [location] = useLocation();
-  const clinic = location === "/products/whatsapp-ai" || location === "/clinics";
+  const clinic = ["/products/whatsapp-ai", "/clinics", "/industries/aesthetic-clinics"].includes(location);
   return <AriaChat key={clinic ? "clinic" : "general"} variant={clinic ? "clinic" : "general"} />;
 }
 const importExitIntentPopup = () => import("@/components/ExitIntentPopup");
 const ExitIntentPopup = lazyWithPreload(importExitIntentPopup);
 
-// Home, Systems (= Services), About and Founder exist twice: new English pages, and the previous ones
-// that the hidden Turkish, Dutch, Spanish and Arabic versions still use.
+// Home, Systems (= Services), About, Founder and the WhatsApp AI page exist twice: the current pages
+// (English, Dutch, Turkish), and the previous ones that the hidden Spanish and Arabic versions use.
 // Route → page chunk, used to load the first page before React takes over pre-rendered HTML.
 const routeImporters: [string, PreloadableComponent][] = [
   ["/", Home],
   ["/systems", Systems],
   ["/clinics", Clinics],
-  ["/small-business", SmallBusiness],
+  ["/industries/aesthetic-clinics", AestheticClinics],
+  ["/industries/real-estate", RealEstate],
+  ["/industries/professional-services", ProfessionalServices],
+  ["/industries/growing-companies", GrowingCompanies],
+  ["/ai-office", AiOffice],
+  ["/digitalization-check", FreeCheck],
+  ["/services/digital-transformation", DigitalTransformation],
+  ["/services/ai-ops-autopilot", AiAutomation],
+  ["/services/crm-integrations", CrmIntegrations],
+  ["/services/website-development", Websites],
+  ["/services/digital-marketing", DigitalMarketing],
   ["/services/meta-ads", AdsService],
   ["/services/google-ads", AdsService],
   ["/services/:slug", ServiceDetail],
@@ -135,7 +156,18 @@ function Router() {
         <Route path="/" component={Home} />
         <Route path="/systems" component={Systems} />
         <Route path="/clinics" component={Clinics} />
-        <Route path="/small-business" component={SmallBusiness} />
+        <Route path="/industries/aesthetic-clinics" component={AestheticClinics} />
+        <Route path="/industries/real-estate" component={RealEstate} />
+        <Route path="/industries/professional-services" component={ProfessionalServices} />
+        <Route path="/industries/growing-companies" component={GrowingCompanies} />
+        <Route path="/ai-office" component={AiOffice} />
+        <Route path="/digitalization-check" component={FreeCheck} />
+        <Route path="/small-business"><Redirect to="/industries/growing-companies" replace /></Route>
+        <Route path="/services/digital-transformation" component={DigitalTransformation} />
+        <Route path="/services/ai-ops-autopilot" component={AiAutomation} />
+        <Route path="/services/crm-integrations" component={CrmIntegrations} />
+        <Route path="/services/website-development" component={Websites} />
+        <Route path="/services/digital-marketing" component={DigitalMarketing} />
         <Route path="/services/meta-ads" component={AdsService} />
         <Route path="/services/google-ads" component={AdsService} />
         <Route path="/services/:slug" component={ServiceDetail} />

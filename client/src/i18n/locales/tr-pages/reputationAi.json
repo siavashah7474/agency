@@ -118,57 +118,6 @@
         "Her kanalda abonelikten çıkma isteklerine uymak"
       ]
     },
-    "plans": {
-      "eyebrow": "Paketler",
-      "title": "Tek şubeyle başlayın, çok şubeye doğru büyüyün",
-      "lead": "Fiyat, ücretsiz dijitalleşme analizinden sonra teklif olarak verilir. Karar vermeden önce fiyatın tamamını görürsünüz.",
-      "items": [
-        {
-          "tagline": "Tek şube, Google yorumları, yapay zekâ yanıtları.",
-          "includes": [
-            "Tek işletme şubesi",
-            "Google yorum yönetimi",
-            "Birleşik gelen kutusu",
-            "Yapay zekâ yanıt taslakları",
-            "Temel yorum kampanyaları",
-            "Temel analizler"
-          ]
-        },
-        {
-          "tagline": "Desteklenen tüm platformlar, savunma ve geri kazanım.",
-          "includes": [
-            "Birden fazla yorum platformu",
-            "WhatsApp otomasyonu",
-            "Gelişmiş yorum kampanyaları",
-            "İtibar savunması",
-            "Şikâyet yönetimi",
-            "Genişletilmiş yapay zekâ kullanımı"
-          ]
-        },
-        {
-          "tagline": "Eksiksiz yapay zekâ itibar yöneticisi.",
-          "includes": [
-            "Gelişmiş yapay zekâ itibar yöneticisi",
-            "Rakip analizi",
-            "CRM entegrasyonları",
-            "İş akışı otomasyonu",
-            "Gelişmiş raporlama",
-            "Erken uyarı sistemi"
-          ]
-        },
-        {
-          "tagline": "Çok şubeli yönetim ve özel entegrasyonlar.",
-          "includes": [
-            "Birden fazla şube",
-            "Gelişmiş yetkiler",
-            "Özel entegrasyonlar",
-            "Kurumsal raporlama",
-            "Özel destek",
-            "Özel kullanım limitleri"
-          ]
-        }
-      ]
-    },
     "closing": {
       "title": "Bir haftalık itibar çalışmasını on dakikada görün",
       "text": "Demoyu açıp rehberli turu takip edin ya da ücretsiz AI analizi için randevu alın; sistemi kendi işletmenize göre kuralım."
@@ -187,7 +136,7 @@
         },
         {
           "q": "Hangi yorum platformlarını kapsıyor?",
-          "a": "Google, Trustpilot, Facebook ve sektör rehberleri, tek bir gelen kutusunda. Starter planı tek bir lokasyon için Google yorumlarını kapsar; diğer planlar daha fazla platform ve lokasyon ekler."
+          "a": "Google, Trustpilot, Facebook ve sektör rehberleri tek gelen kutusunda. Tek bir şubenin Google yorumlarıyla başlar, sonra platform ve şube ekleriz."
         },
         {
           "q": "Müşterilerimin dilinde yanıt verebilir mi?",
