@@ -84,5 +84,5 @@ Yes. The profile is a separate listing from your website, so it can be out of da
 - Check hours, phone, address and categories against your website and your door.
 - Post one useful update every week or two. Posts older than six months are archived unless they have a date range.
 
-Request Webimot's [free AI audit](/contact) to see how enquiries from your listing, your phone and your website reach your team. For the systems behind that, see [AI systems for small businesses](/small-business) and [AI for clinics](/clinics).
+Request Webimot's [free digitalization check](/contact) to see how enquiries from your listing, your phone and your website reach your team. To keep up with reviews, see [Reputation AI](/products/reputation-ai). For the systems behind that, see [our services](/systems).
 `;

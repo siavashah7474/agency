@@ -7,9 +7,9 @@ import {
   Check,
   Cpu,
   FileText,
-  Headphones,
+  Globe,
   MessageSquare,
-  PenTool,
+  Package,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -24,14 +24,14 @@ interface Area {
   result: string;
 }
 
-// Illustrative examples of work our AI systems handle — not live customer data.
+// Illustrative examples of work in one connected system, not live customer data.
 const areas: Area[] = [
-  { label: "Sales", icon: MessageSquare, incoming: "Missed call · after closing time", task: "Caller texted back and qualified", result: "Appointment booked" },
-  { label: "Documents", icon: FileText, incoming: "Email · supplier invoice PDF received", task: "Invoice read and logged", result: "Synced to accounting" },
-  { label: "Reporting", icon: BarChart3, incoming: "Monday 07:55 · weekly data pulled", task: "KPI report compiled", result: "Sent to managers · 08:00" },
-  { label: "Support", icon: Headphones, incoming: "Web chat · “Where is my order?”", task: "Order-status question resolved", result: "No human needed" },
-  { label: "Team ops", icon: Users, incoming: "HR · new hire starts Monday", task: "Onboarding started", result: "12 tasks assigned" },
-  { label: "Content", icon: PenTool, incoming: "Calendar · article due this week", task: "SEO article drafted and published", result: "Live on the blog" },
+  { label: "Orders", icon: Package, incoming: "Email · new order from a customer", task: "Order added to the system", result: "No retyping" },
+  { label: "Documents", icon: FileText, incoming: "PDF · invoice from a supplier", task: "Invoice read and entered", result: "Checked by a person" },
+  { label: "Reports", icon: BarChart3, incoming: "Monday 08:00 · numbers collected", task: "Weekly report ready", result: "Sent to the managers" },
+  { label: "Customers", icon: MessageSquare, incoming: "WhatsApp · question after hours", task: "Question answered and saved", result: "Added to the CRM" },
+  { label: "Team", icon: Users, incoming: "Colleague on holiday · handover", task: "Notes and tasks in one place", result: "Work goes on" },
+  { label: "Online", icon: Globe, incoming: "Website · new enquiry", task: "Enquiry linked to its ad", result: "Source is clear" },
 ];
 
 // Each step plays a short story: something arrives at a department, travels to the
@@ -79,14 +79,14 @@ export default function AIOpsHub() {
   const target = position(active);
 
   return (
-    <div className="relative" role="img" aria-label={t("homePage.opsHub.ariaLabel", "Illustration: one AI core connected to sales, documents, reporting, support, team operations and content, with an example feed of automated tasks")}>
+    <div className="relative" role="img" aria-label={t("homePage.opsHub.ariaLabel", "Illustration: one system connected to orders, documents, reports, customers, team and online, with an example feed of finished tasks")}>
       <div className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-secondary/20 via-accent/10 to-transparent blur-2xl" aria-hidden="true" />
 
       <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-2xl shadow-slate-900/10 backdrop-blur dark:border-white/10 dark:bg-slate-900/80 dark:shadow-black/40">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <div className="font-semibold text-slate-900 dark:text-white">{t("homePage.opsHub.title", "Your business, on autopilot")}</div>
-            <div className="text-xs text-slate-600 dark:text-white/50">{t("homePage.opsHub.subtitle", "One AI layer across every department")}</div>
+            <div className="font-semibold text-slate-900 dark:text-white">{t("homePage.opsHub.title", "One clear system")}</div>
+            <div className="text-xs text-slate-600 dark:text-white/50">{t("homePage.opsHub.subtitle", "Every part of your business connected")}</div>
           </div>
           <span className="flex-shrink-0 rounded-full border border-slate-200 px-2.5 py-1 text-[11px] font-medium text-slate-600 dark:border-white/10 dark:text-white/50">
             {t("homePage.opsHub.badge", "Illustration")}
@@ -151,7 +151,7 @@ export default function AIOpsHub() {
               transition={{ type: "spring", stiffness: 260, damping: 18 }}
             >
               <Cpu className={`h-6 w-6 sm:h-7 sm:w-7 ${animate && thinking ? "animate-spin" : ""}`} style={{ animationDuration: "3s" }} />
-              <span className="mt-0.5 text-[11px] font-semibold tracking-wide">{animate && thinking ? t("homePage.opsHub.working", "Working") : t("homePage.opsHub.core", "AI core")}</span>
+              <span className="mt-0.5 text-[11px] font-semibold tracking-wide">{animate && thinking ? t("homePage.opsHub.working", "Working") : t("homePage.opsHub.core", "System")}</span>
             </motion.div>
           </div>
 

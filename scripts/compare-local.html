@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Webimot: before and after</title>
+<style>
+  :root { --ink:#0f172a; --muted:#475569; --line:#cbd5e1; --bg:#e2e8f0; --blue:#1d4ed8; }
+  * { box-sizing:border-box } html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif }
+  body { display:flex; flex-direction:column }
+  header { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; padding:10px 16px; background:#fff; border-bottom:1px solid var(--line) }
+  h1 { font-size:16px; margin:0 6px 0 0 }
+  select,button { font:inherit; color:inherit; min-height:40px; border:1px solid var(--line); border-radius:9px; background:#fff; padding:0 12px; cursor:pointer }
+  select { max-width:260px } .seg { display:flex } .seg button { border-radius:0 } .seg button:first-child { border-radius:9px 0 0 9px } .seg button:last-child { border-radius:0 9px 9px 0; border-left:0 }
+  button[aria-pressed=true] { background:var(--ink); border-color:var(--ink); color:#fff }
+  label { display:inline-flex; align-items:center; gap:7px; min-height:40px } input { width:18px; height:18px; accent-color:var(--blue) }
+  :focus-visible { outline:3px solid #60a5fa; outline-offset:2px }
+  main { flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:12px }
+  section { min-width:0; min-height:0; display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden }
+  .bar { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; padding:8px 12px; border-bottom:1px solid var(--line) } .bar b { font-size:15px } .bar span { color:var(--muted); font-size:13px; overflow-wrap:anywhere } .bar a { margin-left:auto; color:var(--blue); font-size:14px; padding:6px 0 }
+  .after .bar { background:#eff6ff } .open { background:#fef3c7; color:#451a03!important; border:1px dashed #b45309; border-radius:6px; padding:1px 7px }
+  .view { flex:1; min-height:0; position:relative; overflow:hidden; background:#f1f5f9 } iframe { position:absolute; top:0; left:0; border:0; background:#fff; transform-origin:0 0 }
+  .show-before main,.show-after main { grid-template-columns:1fr } .show-before .after,.show-after .before { display:none }
+  @media (max-width:760px) { main { padding:6px } h1 { display:none } header { padding:8px } }
+</style>
+<header>
+  <h1>Webimot: before and after</h1>
+  <select id="page" aria-label="Page"></select>
+  <div class="seg" role="group" aria-label="Show"><button data-show="both">Both</button><button data-show="before">Before</button><button data-show="after">After</button></div>
+  <div class="seg" role="group" aria-label="Screen"><button data-size="desktop">Computer</button><button data-size="phone">Phone</button></div>
+  <label><input type="checkbox" id="sync" checked /> Scroll together</label>
+</header>
+<main>
+  <section class="before"><div class="bar"><b>Before</b><span id="p0"></span><a id="a0" target="_blank" rel="noopener">Open alone</a></div><div class="view"><iframe id="f0" title="Before: the website that is live today"></iframe></div></section>
+  <section class="after"><div class="bar"><b>After</b><span id="p1"></span><span class="open" id="open" hidden></span><a id="a1" target="_blank" rel="noopener">Open alone</a></div><div class="view"><iframe id="f1" title="After: the local test"></iframe></div></section>
+</main>
+<script>
+  const HOST = ["http://localhost:5301", "http://localhost:5302"], $ = (id) => document.getElementById(id);
+  // [name, before, after]
+  const PAGES = [["Home","/"],["Services","/systems"],["Our work","/case-studies"],["Gloe & Zeitz","/case-studies/gloe-zeitz-ai-platform"],["Dr. Görkem Atsal Clinic","/case-studies/gorkem-atsal-clinic"],["About","/about"],["Sia Ahmadi","/sia-ahmadi"],["Contact","/contact"],["Blog","/blog"],["A blog article","/blog/ai-document-processing-small-business-2026-invoices-forms-contracts"],["WhatsApp AI","/products/whatsapp-ai"],["Reputation AI","/products/reputation-ai"],["Websites","/services/website-development"],["Google Ads","/services/google-ads"],["Meta Ads","/services/meta-ads"],["Daily admin automation","/services/ai-ops-autopilot"],["Privacy policy","/privacy-policy"],["Terms","/terms-of-service"]];
+  const frames = [$("f0"), $("f1")]; let size = innerWidth < 760 ? "phone" : "desktop", show = innerWidth < 760 ? "after" : "both", lead = 1, leadUntil = 0;
+  // Dutch pages, added after the English ones. "Our work" and the projects are new in Dutch, so "before" shows the English page.
+  const NL = ["/","/systems","/case-studies","/case-studies/gloe-zeitz-ai-platform","/case-studies/gorkem-atsal-clinic","/about","/sia-ahmadi","/contact","/products/whatsapp-ai","/products/reputation-ai","/services/ai-ops-autopilot","/services/website-development","/services/google-ads","/services/meta-ads"];
+  const english = PAGES.length;
+  for (const p of NL) { const known = PAGES.find((x) => x[1] === p); PAGES.push([(known ? known[0] : p.split("/").pop()) + " (Dutch)", "/nl" + (p === "/" ? "" : p), p.startsWith("/case-studies") ? p : null]); }
+  const option = ([n], i) => `<option value="${i}">${n}</option>`, all = PAGES.map(option);
+  $("page").innerHTML = `<optgroup label="English">${all.slice(0, english).join("")}</optgroup><optgroup label="Dutch">${all.slice(english).join("")}</optgroup>`;
+  function open(i) { const [, after, before] = PAGES[i]; frames.forEach((f, s) => { f.src = HOST[s] + (s === 0 ? before ?? after : after); }); }
+  function fit() {
+    document.body.className = "show-" + show;
+    document.querySelectorAll("[data-show]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.show === show));
+    document.querySelectorAll("[data-size]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.size === size));
+    frames.forEach((f) => { const box = f.parentElement.getBoundingClientRect(); if (!box.width) return;
+      const w = size === "phone" ? 390 : Math.max(1366, box.width), k = Math.min(1, box.width / w);
+      f.style.width = w + "px"; f.style.height = box.height / k + "px"; f.style.transform = `translateX(${Math.max(0, (box.width - w * k) / 2)}px) scale(${k})`; });
+  }
+  $("page").onchange = (e) => open(+e.target.value);
+  document.querySelectorAll("[data-show]").forEach((b) => (b.onclick = () => { show = b.dataset.show; fit(); }));
+  document.querySelectorAll("[data-size]").forEach((b) => (b.onclick = () => { size = b.dataset.size; fit(); }));
+  addEventListener("resize", fit);
+  addEventListener("message", (e) => {
+    const s = HOST.indexOf(e.origin); if (s < 0) return;
+    if (e.data.kind === "path") { $("p" + s).textContent = e.data.path; $("a" + s).href = HOST[s] + e.data.path;
+      if (s === 1) { $("open").hidden = !e.data.open; $("open").textContent = e.data.open + (e.data.open === 1 ? " open point" : " open points"); } }
+    if (e.data.kind === "scroll" && $("sync").checked) { const now = Date.now(); if (s !== lead && now < leadUntil) return; lead = s; leadUntil = now + 250; frames[1 - s].contentWindow.postMessage(e.data, HOST[1 - s]); }
+  });
+  fit(); open(0);
+</script>
+</html>

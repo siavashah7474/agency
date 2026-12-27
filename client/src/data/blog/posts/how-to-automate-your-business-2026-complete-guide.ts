@@ -2,7 +2,7 @@
 export default `
 ## Why Now Is a Good Time to Start Automating
 
-Automation used to be an enterprise project. That has changed: the tools cost less, deployment is quicker, and the integrations have matured. An AI-powered lead pipeline that once needed months of custom development can now be built in a few weeks.
+Automation used to be an enterprise project. That has changed: the tools cost less, deployment is quicker, and the integrations have matured. An automated lead pipeline that once needed months of custom development can now be built in a few weeks.
 
 If you're running a clinic, agency, real estate office, law firm, eCommerce store, or any business that handles inbound leads — this guide shows you exactly what to automate, in what order, and what to expect at each stage.
 
@@ -59,7 +59,7 @@ This exercise takes a few hours and usually reveals several obvious gaps where l
 
 ### Step 2 — Start With Lead Response (Week 1–2)
 
-Lead response automation is the closest to revenue. Deploy it first. (The week ranges in this guide are a rough order for a build across all four pillars, not a promise. If Webimot sets it up, the timeline comes with the quote and depends on what the audit finds.)
+Lead response automation is the closest to revenue. Deploy it first. (The week ranges in this guide are a rough order for a build across all four pillars, not a promise. If Webimot sets it up, the timeline comes with the quote and depends on what the check finds.)
 
 What you're building:
 - An AI agent connected to your primary lead channel (usually WhatsApp or web chat)
@@ -142,9 +142,9 @@ Every AI agent should have clear escalation logic. Emotionally sensitive convers
 
 ## How to Get Started This Week
 
-A good first step is a free AI audit: a review of how calls, messages, follow-up and admin work run in your business today, ending in a written list of the top 5 automation opportunities.
+A good first step is a free digitalization check: a call about how work runs in your company today, and a short written summary of the top 3 improvements.
 
-[Webimot Agency](https://webimot.com) offers this for free. The founder does it himself in 3 days, and the list comes with a plan and a quote. No credit card, no commitment.
+[Webimot Agency](https://webimot.com) offers this for free. The founder does it himself.
 
-[Get your free AI audit here](https://webimot.com/contact).
+[Get a free digitalization check](/contact).
     `;

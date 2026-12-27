@@ -38,7 +38,7 @@ None of these are fatal objections. Most of them resolve with a well-timed, well
 
 ## What AI Follow-Up Looks Like in Practice
 
-AI-powered follow-up sequences in medical tourism work on timing and context. A typical configuration looks like this:
+Automated follow-up sequences in medical tourism work on timing and context. A typical configuration looks like this:
 
 ### Follow-up 1: 24 hours after last message
 
@@ -91,7 +91,7 @@ Setting up AI follow-up sequences is not a complex technical project. For clinic
 
 No technical work is required from the clinic team. The provider configures, deploys, and maintains the system.
 
-Webimot's WhatsApp AI Agent handles first response, pre-qualification, follow-up, and lead handoff: fully managed, replying right away, day or night. [See how Webimot's WhatsApp AI Agent works](/products/whatsapp-ai) or [get your free AI audit](/contact): in 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote, and no commitment.
+Webimot's WhatsApp AI Agent handles first response, pre-qualification, follow-up, and lead handoff: fully managed, replying right away, day or night. [See how Webimot's WhatsApp AI Agent works](/products/whatsapp-ai) or [get a free digitalization check](/contact): a call and a short written summary of your top 3 improvements.
 
 Related reading: [AI Automation in Medical Tourism](/blog/ai-automation-medical-tourism-clinics), [How AI Assistants Guide International Patients](/blog/ai-assistant-medical-tourism-patient-journey) and [Why Hair Transplant Clinics Lose International Leads](/blog/why-clinics-lose-international-leads).
 `;

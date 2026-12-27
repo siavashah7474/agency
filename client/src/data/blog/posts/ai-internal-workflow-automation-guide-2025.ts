@@ -78,7 +78,7 @@ Supermetrics, Coefficient, or custom automation via the API of your existing BI 
 Internal IT support is a significant cost centre in most businesses. Employees submit tickets for password resets, software access requests, hardware issues, and common how-to questions. The majority of these are identical, repetitive, and resolvable without a human.
 
 ### What AI Automation Does
-An AI-powered internal help desk:
+An internal help desk that uses AI:
 - Automatically categorises and prioritises incoming tickets
 - Resolves common requests instantly (password resets, access provisioning, software installation guides)
 - Sends contextual troubleshooting steps for known issues
@@ -128,7 +128,7 @@ Not all automations are equal. Use this rough framework to decide where to start
 | IT Help Desk | High | Medium | Yes |
 | Contract Routing | Medium | Very High | Yes |
 
-**Start with reporting automation** — it is usually the least complex, the results are visible straight away, and it builds confidence for larger projects. With [Webimot](/systems), the timeline for your own build comes with the quote, after the free AI audit.
+**Start with reporting automation** — it is usually the least complex, the results are visible straight away, and it builds confidence for larger projects. With [Webimot](/systems), the timeline for your own build comes with the quote, after the free digitalization check.
 
 ## Estimating the Return
 
@@ -142,5 +142,5 @@ Compare that with the cost of building and running the automation. The payback p
 
 The biggest mistake businesses make is trying to automate everything at once. Start with one workflow, measure the results, then expand.
 
-Want to identify which internal workflows in your specific business are worth automating first? [Get your free AI audit from Webimot](/contact). In 3 days the founder maps your current processes and sends you a written list of the top 5 automation opportunities, with a plan and a quote tailored to your team size, tools, and goals. No credit card, no commitment.
+Want to identify which internal workflows in your specific business are worth automating first? [Get a free digitalization check](/contact). It is a call, followed by a short written summary of your top 3 improvements.
     `;

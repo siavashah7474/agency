@@ -86,5 +86,5 @@ Patient details and any confirmation that someone is a patient, in replies or in
 - For AI assistant answers, keep your core facts identical across sources and check the answers every quarter.
 - A clinic reply never confirms that someone is a patient or describes care.
 
-Webimot's [free AI audit](/contact) looks at how your reviews and replies are handled today and names the first fix to make. For the product, see [Webimot Reputation AI](/products/reputation-ai). For the wider picture, see [AI systems for small businesses](/small-business) and [AI support for clinics](/clinics).
+Webimot's [free digitalization check](/contact) looks at how your reviews and replies are handled today and names the first fix to make. For the product, see [Reputation AI](/products/reputation-ai). For the wider picture, see [our services](/systems).
 `;

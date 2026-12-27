@@ -8,9 +8,9 @@ export default function TermsOfService() {
   return (
     <>
       <SEO
-        title="Terms of Service - Webimot Service Agreement"
-        description="Terms for using Webimot's website and its AI automation and marketing services: payment terms, intellectual property and client responsibilities."
-        keywords="terms of service, service agreement, terms and conditions, AI automation services terms, service contract, client agreement, payment terms, service policies, Webimot"
+        title="Terms of Service | Webimot"
+        description="Terms for using Webimot's website and digitalization services: payment terms, intellectual property and client responsibilities."
+        keywords="terms of service, service agreement, terms and conditions, digitalization services terms, service contract, client agreement, payment terms, service policies, Webimot"
         canonicalUrl="https://webimot.com/terms-of-service"
       />
       <div className="min-h-screen flex flex-col">
@@ -56,16 +56,13 @@ export default function TermsOfService() {
                   2. Services Description
                 </h2>
                 <p className="text-muted-foreground mb-4">
-                  Webimot provides digital marketing, automation, and consulting
-                  services including but not limited to:
+                  Webimot provides digitalization services for companies, including:
                 </p>
                 <ul className="list-disc pl-6 text-muted-foreground space-y-2 mb-4">
-                  <li>WhatsApp automation and AI agent services</li>
-                  <li>SEO and content marketing services</li>
-                  <li>Paid advertising management (Meta, Google)</li>
-                  <li>Website development and design</li>
-                  <li>Marketing analytics and reporting</li>
-                  <li>Consultation and strategy services</li>
+                  <li>Digital systems: CRM, databases, dashboards and internal tools</li>
+                  <li>AI and automation: documents, data entry, reports, customer messages and AI agents</li>
+                  <li>Online growth: websites, SEO, Google Ads and Meta Ads</li>
+                  <li>Digitalization plans: mapping processes and setting priorities</li>
                 </ul>
               </section>
 
@@ -213,7 +210,7 @@ export default function TermsOfService() {
                   For questions about these terms, please contact us at:
                 </p>
                 <p className="text-muted-foreground">
-                  Email: webimot.info@gmail.com
+                  Email: info@webimot.com
                   <br />
                   Based in: Amsterdam, The Netherlands
                 </p>

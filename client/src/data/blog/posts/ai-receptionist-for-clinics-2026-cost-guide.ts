@@ -60,7 +60,7 @@ Generic AI receptionist tools are sold as monthly subscriptions, often with per-
 
 ### 2. Managed retainer (done for you)
 
-A managed service builds the agent around your procedures, prices, languages and calendar, connects it to your WhatsApp Business number and CRM, monitors conversations and keeps improving it every month. You pay a monthly retainer rather than a licence. Webimot delivers its [WhatsApp AI](/products/whatsapp-ai) Capture system as a managed service: the founder builds it around your clinic and it is managed on an ongoing basis. Pricing is quoted after a free AI audit, and the quote covers only the systems the audit shows would save you time.
+A managed service builds the agent around your procedures, prices, languages and calendar, connects it to your WhatsApp Business number and CRM, monitors conversations and keeps improving it every month. You pay a monthly retainer rather than a licence. Webimot delivers its [WhatsApp AI](/products/whatsapp-ai) as a managed service: the founder builds it around your clinic and it is managed on an ongoing basis. Pricing is quoted after a free digitalization check, and you see the full price before you decide.
 
 ### 3. Custom build (one-off project)
 
@@ -97,7 +97,7 @@ Use this in every demo. If a vendor cannot show you an item live, assume it does
 4. **Calendar and CRM write-back** — the booking should appear in Google Calendar or Calendly and the patient record in HubSpot, Pipedrive or your clinic software, without anyone copying data.
 5. **Human hand-off rules you control** — define exactly when a coordinator takes over (deposit, complication, VIP, frustrated tone) and confirm the notification reaches the right person.
 6. **Medical guardrails** — the agent must never diagnose, promise results or quote a final price for a case a doctor has not reviewed. Ask how this is enforced, not just promised.
-7. **Reporting** — weekly numbers on response time, qualification rate, booking rate and drop-off points. If you cannot measure it, you cannot improve it. (This is why we pair the Capture system with a [Reporting system](/systems).)
+7. **Reporting** — weekly numbers on response time, qualification rate, booking rate and drop-off points. If you cannot measure it, you cannot improve it. (This is why we always add clear reporting.)
 
 ## Common mistakes when deploying a clinic AI receptionist
 
@@ -113,11 +113,11 @@ Most failures are not technical; they come from treating the agent as a gadget i
 
 ### How much does an AI receptionist for a clinic cost?
 
-It depends on the model: self-serve software is sold as a monthly subscription (often with per-minute fees for calls), managed services charge a monthly retainer, and custom builds charge a project fee plus maintenance. Webimot quotes after a free AI audit, so the price reflects your actual enquiry volume and integrations and covers only the systems that would save you time.
+It depends on the model: self-serve software is sold as a monthly subscription (often with per-minute fees for calls), managed services charge a monthly retainer, and custom builds charge a project fee plus maintenance. Webimot quotes after a free digitalization check, so the price reflects your actual enquiry volume and integrations and covers only the systems that would save you time.
 
 ### Can an AI receptionist handle phone calls as well as WhatsApp?
 
-Some AI receptionist products include a voice agent that answers calls, takes details and books. Phone handling is usually priced per minute, so check the overage terms. For international clinics the volume is overwhelmingly on WhatsApp and web chat, so most start there. Webimot's Capture system answers on WhatsApp, SMS and website chat, and texts back the callers you could not pick up.
+Some AI receptionist products include a voice agent that answers calls, takes details and books. Phone handling is usually priced per minute, so check the overage terms. For international clinics the volume is overwhelmingly on WhatsApp and web chat, so most start there. Webimot's assistant can answer on WhatsApp, SMS and website chat.
 
 ### Is an AI receptionist suitable for a dental clinic or only for hair transplant clinics?
 
@@ -129,7 +129,7 @@ They should. Disclose it, offer a human at any point and make the hand-off insta
 
 ### How long does it take to go live?
 
-It depends on the scope. With a managed service you answer questions about procedures, prices and FAQs, and the provider builds and tests the agent. One WhatsApp number connected to your calendar is a much smaller job than adding CRM and reporting integrations around it. At Webimot the timeline comes with the quote and depends on what the free AI audit finds.
+It depends on the scope. With a managed service you answer questions about procedures, prices and FAQs, and the provider builds and tests the agent. One WhatsApp number connected to your calendar is a much smaller job than adding CRM and reporting integrations around it. At Webimot the timeline comes with the quote and depends on what we find in the free digitalization check.
 
 ## Key takeaways
 
@@ -139,5 +139,5 @@ It depends on the scope. With a managed service you answer questions about proce
 - In the illustrative example (300 enquiries a month, €2,500 average treatment), each percentage point of booking rate is worth roughly €3,000 a month. Run it with your own numbers.
 - Demand native WhatsApp, language detection, photo handling, calendar/CRM write-back, hand-off rules, medical guardrails and weekly reporting.
 
-If you want to know what this would look like for your own clinic, Webimot offers a free AI audit: within 3 days the founder sends you a written list of the top five automation opportunities for your clinic, with a plan and a quote. No credit card, no commitment. [Get your free AI audit](/contact).
+If you want to know what this would look like for your own clinic, Webimot offers a free digitalization check: a call, then your top 3 improvements in writing. [Get a free digitalization check](/contact).
 `;

@@ -103,5 +103,5 @@ No. Christmas Eve and New Year's Eve are not official public holidays, but many 
 - Keep your hours identical on Google, your website, WhatsApp, voicemail and booking system.
 - Plan an automated reply for calls and messages that arrive while you're closed, with your reopening date and a next step.
 
-Want to know what happens to the enquiries that reach you while you're closed? Webimot's [free AI audit](/contact) looks at how calls, WhatsApp messages and web enquiries are handled now and lists what to automate first. See [AI systems for small businesses](/small-business) and [AI systems for clinics](/clinics).
+Want to know what happens to the enquiries that reach you while you're closed? Webimot's [free digitalization check](/contact) looks at how calls, WhatsApp messages and web enquiries are handled now and lists what to automate first. See [our services](/systems).
 `;

@@ -48,6 +48,9 @@ const TRANSLATED = JSON.parse(await fs.readFile(path.join(ROOT, "client", "src",
 const LANG_CODES = Object.keys(TRANSLATED);
 const localized = (lang, base) => (lang === "en" ? base : `/${lang}${base === "/" ? "" : base}`);
 for (const lang of LANG_CODES) for (const base of TRANSLATED[lang]) SEEDS.push(localized(lang, base));
+// Hidden pages: nothing links to them, but their addresses must keep working.
+const HIDDEN = JSON.parse(await fs.readFile(path.join(ROOT, "client", "src", "data", "hidden-pages.json"), "utf8"));
+SEEDS.push(...Object.keys(HIDDEN.pages), ...HIDDEN.posts.map((slug) => `/blog/${slug}`), "/about", "/sia-ahmadi", "/blog", "/contact");
 // "/tr/clinics" → { lang: "tr", base: "/clinics" }
 function splitLang(route) {
   const [, first, ...rest] = route.split("/");
@@ -248,7 +251,7 @@ async function main() {
   const origin = `http://127.0.0.1:${server.address().port}`;
   const browser = await puppeteer.launch({ executablePath: chrome, headless: true, args: ["--no-sandbox"] });
 
-  const queue = [...SEEDS];
+  const queue = [...new Set(SEEDS)];
   const seen = new Set(queue);
   const rendered = [];
   const hashes = {};

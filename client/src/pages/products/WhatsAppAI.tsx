@@ -53,9 +53,9 @@ const WHATSAPP_LINK = "https://wa.me/31628753175";
 const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/sia-ahmadi/";
 const CAPTURE = systemById("capture");
 // Exact "Service of interest" value in the booking modal (SYSTEMS name).
-const BOOKING_SERVICE = CAPTURE?.name ?? "Capture system";
+const BOOKING_SERVICE = "AI and automation";
 
-const TRUST = ["Free AI audit in 3 days", "Built and run by the founder", "Replies in 40+ languages", "On your own WhatsApp Business number"];
+const TRUST = ["Free digitalization check", "Built and run by the founder", "Replies in 40+ languages", "On your own WhatsApp Business number"];
 
 const PROBLEMS = [
   { icon: Clock, title: "Messages after hours", description: "Enquiries that arrive in the evening or at the weekend wait until someone is back at work." },
@@ -65,7 +65,7 @@ const PROBLEMS = [
 ];
 
 const PROBLEM_PARAGRAPHS = [
-  "For many customers, sending a WhatsApp message is easier than calling. But a small team cannot watch the phone all day and all night, and an unanswered message is an enquiry you may not get back.",
+  "For many customers, sending a WhatsApp message is easier than calling. But a team cannot watch the phone all day and all night, and an unanswered message is an enquiry you may not get back.",
   "Someone who messages at 11pm and hears nothing until the next morning has often contacted another business by then. A helpful first reply, sent right away, keeps the conversation with you.",
 ];
 
@@ -89,36 +89,36 @@ const GUARDRAILS = [
   { icon: ShieldCheck, title: "Answers, intake and booking only", description: "It answers practical questions, collects the details your team needs and books the appointment. It works only from the information and rules you give it." },
   { icon: Stethoscope, title: "In healthcare, never a diagnosis", description: "For dental and medical practices, clinics and wellness centers, the AI handles scheduling, reminders and routine questions. It never diagnoses and never gives medical advice." },
   { icon: UserRound, title: "Anything medical goes to your staff", description: "Medical questions, complaints and anything outside its instructions go straight to a person, with a summary. Your team can take over any conversation." },
-  { icon: Lock, title: "GDPR and EU data handling", description: "GDPR-compliant, encrypted and never shared with third parties. Conversations stay in your own WhatsApp Business account and systems." },
+  { icon: Lock, title: "Clear about data", description: "Messages pass through WhatsApp (Meta) and an AI provider such as OpenAI to create the reply. Before we start, we write down which services handle your data and what your customers must be told." },
 ];
 
 const STEPS = [
-  { title: "Free AI audit", description: "Sia Ahmadi, our founder, reviews how your calls and messages are handled today. In 3 days you get a written list of your top 5 automation opportunities, with a plan and a quote." },
-  { title: "Sia builds it for you", description: "He connects your WhatsApp Business number and sets the AI up around your services, prices and opening hours. The timeline comes with the quote and depends on what the audit finds. No technical skills needed on your side." },
+  { title: "Free digitalization check", description: "In a call, Sia Ahmadi, our founder, looks at how you handle messages today. You get a short written summary of your top 3 improvements." },
+  { title: "Sia builds it for you", description: "He connects your WhatsApp Business number and sets the AI up around your services, prices and opening hours. The timeline comes with the quote. No technical skills needed on your side." },
   { title: "A customer messages you", description: "At any hour, the AI replies right away, answers the common questions and asks the qualifying questions you would ask." },
   { title: "Booked, or handed to your team", description: "The appointment goes into your calendar. Anything that needs a person goes to your team with a summary, and they can step in at any time." },
 ];
 
 const DESIGNED_FOR = [
   "Businesses whose customers already message them on WhatsApp",
-  "Small teams that cannot answer every message during the day, in the evening and at the weekend",
-  "Owners who want it built and run for them, without hiring extra staff",
+  "Teams that cannot answer every message during the day, in the evening and at the weekend",
+  "Managers who want messages, bookings and follow-up in one clear process",
 ];
 const NOT_FOR = [
-  "Businesses whose customers do not use WhatsApp. SMS, missed-call text-back and website chat are other parts of the Capture system.",
+  "Businesses whose customers do not use WhatsApp. We can look at website chat, email or SMS instead.",
   "Businesses that want every reply written by a person",
 ];
 
 const USE_CASES = [
   { industry: "Healthcare centers", useCase: "A dental practice books check-ups and answers routine questions. Anything medical goes to staff." },
-  { industry: "Real estate agencies", useCase: "An estate agent answers property enquiries, asks about budget and timing, and books the viewing." },
-  { industry: "Local businesses", useCase: "A plumber or a salon answers while the team is out on a job or with a customer, and books the visit." },
+  { industry: "Wholesale and trade", useCase: "A supplier answers questions about stock and delivery, and passes orders to the sales team." },
+  { industry: "Service companies", useCase: "A service company collects the job details and books the visit while the team is on the road." },
 ];
 
 const PRICING_POINTS = [
-  "Free AI audit in 3 days, done by Sia Ahmadi, our founder",
-  "A written list of your top 5 automation opportunities, with a plan and a quote",
-  "No credit card, no commitment",
+  "Free digitalization check with Sia Ahmadi, our founder",
+  "A short written summary of your top 3 improvements",
+  "You see the full price before you decide",
 ];
 
 // Scope of each clinic project from the founder's work history (no performance figures).
@@ -134,7 +134,7 @@ const clinicProjects = caseStudies.filter((cs) => cs.category === "Clinic");
 const FOUNDER_FACTS = [
   { label: "Clinic sales and marketing since 2021", description: "BHT Clinic (Tema Hospital), Ariana Health Clinic and Dr. Görkem Atsal Clinic in Istanbul; digital marketing for WaveMed, a US healthcare startup" },
   { label: "AI agents and automation", description: "WhatsApp AI agents, CRMs and workflows built with n8n, the OpenAI API and the WhatsApp Cloud API" },
-  { label: "MSc Information Technology", description: "Azad University; completing an MSc in Consultancy and Entrepreneurship at Rotterdam Business School" },
+  { label: "MSc Information Technology", description: "Azad University; also an MSc in Consultancy and Entrepreneurship from Rotterdam Business School" },
   { label: "Languages", description: "English · Turkish · Persian · Kurdish · basic Dutch" },
 ];
 
@@ -161,9 +161,9 @@ const POSTS = [
 ];
 
 const AUDIT_BENEFITS = [
-  { title: "Free AI audit in 3 days", description: "Your top 5 automation opportunities, in writing" },
-  { title: "You work with the founder", description: "Sia does the audit, the build and the launch himself" },
-  { title: "No credit card, no commitment", description: "You see the plan and the quote before you decide" },
+  { title: "Free digitalization check", description: "Your top 3 improvements, in writing" },
+  { title: "You work with the founder", description: "Sia does the check, the build and the launch himself" },
+  { title: "No surprises", description: "You see the full price before you decide" },
 ];
 
 const FAQS = [
@@ -177,7 +177,7 @@ const FAQS = [
   },
   {
     question: "How quickly can we get started?",
-    answer: "It starts with the free AI audit, which takes 3 days. How long the build takes depends on what the audit finds, so the timeline comes with the quote, before you commit to anything. We do the setup: you answer a few questions about your services, prices, opening hours and FAQs.",
+    answer: "It starts with the free digitalization check. How long the build takes depends on what we find, so the timeline comes with the quote, before you decide. We do the setup: you answer a few questions about your services, prices, opening hours and FAQs.",
   },
   {
     question: "Which languages does it handle?",
@@ -185,7 +185,7 @@ const FAQS = [
   },
   {
     question: "How does qualification work?",
-    answer: "The AI asks the questions you would ask before booking. An estate agent might ask about budget and timing, a plumber about the job and the address, a dental practice whether it is a first visit. Your team gets the answers together with the booking, which saves the back-and-forth.",
+    answer: "The AI asks the questions you would ask before booking. A supplier might ask about quantity and delivery date, a service company about the job and the address, a dental practice whether it is a first visit. Your team gets the answers together with the booking, which saves the back-and-forth.",
   },
   {
     question: "How does booking work?",
@@ -196,16 +196,16 @@ const FAQS = [
     answer: "No. In healthcare the AI handles scheduling, reminders and routine questions. Anything medical goes to your staff, with a summary of the conversation. It never diagnoses.",
   },
   {
-    question: "Is our customer data secure and GDPR-compliant?",
-    answer: "Yes. Conversations are encrypted, handled under EU data protection rules (GDPR) and never shared with third parties or used to train public models. Customer data stays in your WhatsApp Business account and your own systems.",
+    question: "Which services handle our customers' data?",
+    answer: "WhatsApp (Meta) carries the messages, an AI provider such as OpenAI creates the replies, and a workflow tool such as n8n connects the steps. Your CRM or calendar stores the result. You get the exact list for your set-up before we start.",
   },
   {
     question: "How much does it cost?",
-    answer: "Pricing is quoted after the free AI audit. The audit shows which systems would actually save you time, and the quote covers only those, so you see the full cost before you decide. The audit itself is free and there is no obligation to go ahead.",
+    answer: "Pricing is quoted after the free digitalization check, because it depends on your messages, your tools and what you want it to do. You see the full price before you decide.",
   },
   {
     question: "Who does the work?",
-    answer: "Sia Ahmadi, Webimot's founder. He does the audit, the build and the launch himself and stays your contact afterwards, so you deal with one person who knows your business.",
+    answer: "Sia Ahmadi, Webimot's founder. He does the check, the build and the launch himself and stays your contact afterwards, so you deal with one person who knows your business.",
   },
 ];
 
@@ -217,11 +217,11 @@ const schema = {
       name: "WhatsApp AI",
       alternateName: "Webimot WhatsApp AI",
       description:
-        "AI assistant on a business's own WhatsApp Business number, part of Webimot's Capture system. It answers messages day or night in 40+ languages, asks the qualifying questions, books appointments into the calendar and hands over to a person when needed.",
+        "AI assistant on a business's own WhatsApp Business number, an example of Webimot's AI and automation service. It answers messages day or night in 40+ languages, asks the qualifying questions, books appointments into the calendar and hands over to a person when needed.",
       url: CANONICAL,
       applicationCategory: "BusinessApplication",
       operatingSystem: "WhatsApp Business",
-      audience: { "@type": "Audience", audienceType: "Small businesses, healthcare centers, real estate agencies and local businesses" },
+      audience: { "@type": "Audience", audienceType: "Small and mid-size companies" },
       provider: { "@type": "Organization", name: "Webimot Agency", url: "https://webimot.com" },
       featureList: [...SOLUTIONS, ...EXTRAS].map((f) => f.title),
     },
@@ -280,9 +280,9 @@ export default function WhatsAppAIPage() {
   return (
     <>
       <SEO
-        title="WhatsApp AI for Small and Local Businesses | Webimot"
-        description="AI assistant on your WhatsApp Business number: answers day or night in 40+ languages, books appointments, hands over to your team. Start with a free AI audit."
-        keywords="WhatsApp AI agent, WhatsApp AI for small business, WhatsApp chatbot for small business, WhatsApp appointment booking, WhatsApp Business AI assistant, WhatsApp AI for dental practices, WhatsApp AI for real estate agencies, WhatsApp AI for local businesses"
+        title="WhatsApp AI: An Example of Automation | Webimot"
+        description="An AI assistant on your own WhatsApp Business number that answers questions, books appointments and hands over to your team. One example of our automation."
+        keywords="WhatsApp AI agent, WhatsApp Business AI assistant, WhatsApp automation, WhatsApp appointment booking, customer message automation"
         canonicalUrl={CANONICAL}
         schema={schema}
       />
@@ -296,7 +296,7 @@ export default function WhatsAppAIPage() {
             <div className="container relative z-10 mx-auto px-6">
               <Breadcrumbs
                 items={[
-                  { label: t("whatsappAiPage.breadcrumb.systems", "Systems"), href: "/systems" },
+                  { label: t("whatsappAiPage.breadcrumb.systems", "Services"), href: "/systems" },
                   { label: "WhatsApp AI" },
                 ]}
               />
@@ -305,7 +305,7 @@ export default function WhatsAppAIPage() {
                   <SectionHeader
                     as="h1"
                     align="left"
-                    eyebrow={t("whatsappAiPage.hero.eyebrow", "WhatsApp AI · For small and local businesses")}
+                    eyebrow={t("whatsappAiPage.hero.eyebrow", "An example of AI and automation")}
                     title={
                       <>
                         {t("whatsappAiPage.hero.title", "Stop losing customers to")}{" "}
@@ -314,13 +314,13 @@ export default function WhatsAppAIPage() {
                     }
                     lead={t(
                       "whatsappAiPage.hero.lead",
-                      "An AI assistant on your own WhatsApp Business number. It answers right away, day or night and in 40+ languages, asks the qualifying questions you would ask, books the appointment into your calendar and hands over to a person when needed. Our founder builds and runs it for you, starting with a free AI audit.",
+                      "An AI assistant on your own WhatsApp Business number. It answers right away, day or night and in 40+ languages, asks the qualifying questions you would ask, books the appointment into your calendar and hands over to a person when needed. It is one example of how we automate work that now costs your team time.",
                     )}
                     className="max-w-3xl"
                   />
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                     <Button size="lg" className="rounded-full bg-slate-900 px-7 text-white hover:bg-slate-800" onClick={book} data-testid="button-hero-demo">
-                      {t("whatsappAiPage.cta.audit", "Get your free AI audit")} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                      {t("whatsappAiPage.cta.audit", "Get a free digitalization check")} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                     </Button>
                     <Button asChild size="lg" variant="outline" className="rounded-full border-slate-300 bg-white/70 px-7 text-slate-900 hover:bg-white">
                       <a href="#how-it-works">
@@ -336,9 +336,9 @@ export default function WhatsAppAIPage() {
                     ))}
                   </ul>
                   <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
-                    <Link href="/systems#capture" data-testid="link-product-system" className="inline-flex items-center gap-1.5 text-blue-700 hover:text-slate-900">
+                    <Link href="/systems#ai-automation" data-testid="link-product-system" className="inline-flex items-center gap-1.5 text-blue-700 hover:text-slate-900">
                       <span aria-hidden="true">{CAPTURE?.emoji}</span>
-                      {t("whatsappAiPage.hero.partOf", "Part of the Capture system")}
+                      {t("whatsappAiPage.hero.partOf", "Part of AI and automation")}
                       <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
                     </Link>
                     <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-blue-700 hover:text-slate-900">
@@ -370,7 +370,7 @@ export default function WhatsAppAIPage() {
                 id="problem-title"
                 tone="dark"
                 eyebrow={t("whatsappAiPage.problem.eyebrow", "The challenge")}
-                title={t("whatsappAiPage.problem.title", "Why small businesses lose enquiries on WhatsApp")}
+                title={t("whatsappAiPage.problem.title", "Why enquiries get lost on WhatsApp")}
                 lead={t("whatsappAiPage.problem.lead", "Customers message when it suits them: in the evening, at the weekend, while you are with someone else. If nobody answers, they try the next business.")}
                 className="mb-10"
               />
@@ -522,19 +522,21 @@ export default function WhatsAppAIPage() {
                   ))}
                 </ul>
                 <p className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-center">
-                  <Link href="/small-business" className="inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:text-slate-900">
-                    {t("whatsappAiPage.whoIsItFor.other.link", "How we help small businesses")} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                  <Link href="/systems" className="inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:text-slate-900">
+                    {t("whatsappAiPage.whoIsItFor.other.link", "See all services")} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                   </Link>
-                  <Link href="/clinics" className="inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:text-slate-900">
-                    {t("home.audience.links.healthcare", "How we help healthcare centers")} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
-                  </Link>
+                  {lng !== "en" && lng !== "nl" && (
+                    <Link href="/clinics" className="inline-flex items-center gap-1 text-sm font-medium text-blue-700 hover:text-slate-900">
+                      {t("home.audience.links.healthcare", "How we help healthcare centers")} <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                    </Link>
+                  )}
                 </p>
               </div>
             </div>
           </section>
 
           {/* Clinic work by our founder (work history) */}
-          {clinicProjects.length > 0 && (
+          {lng !== "en" && lng !== "nl" && clinicProjects.length > 0 && (
             <section className="bg-slate-50 py-16 md:py-24" aria-labelledby="work-title">
               <div className="container mx-auto max-w-5xl px-6">
                 <SectionHeader
@@ -593,8 +595,8 @@ export default function WhatsAppAIPage() {
               <SectionHeader
                 id="pricing-title"
                 eyebrow={t("whatsappAiPage.pricing.eyebrow", "Pricing")}
-                title={t("whatsappAiPage.pricing.title", "Pricing is quoted after the free AI audit")}
-                lead={t("whatsappAiPage.pricing.lead", "The audit shows which systems would actually save you time, and the quote covers only those. You see the full price before you decide.")}
+                title={t("whatsappAiPage.pricing.title", "Pricing is quoted after the free check")}
+                lead={t("whatsappAiPage.pricing.lead", "It depends on your messages, your tools and what you want it to do. You see the full price before you decide.")}
                 className="mb-8"
               />
               <div className="surface-card p-6 text-center md:p-8">
@@ -606,7 +608,7 @@ export default function WhatsAppAIPage() {
                   ))}
                 </ul>
                 <Button size="lg" className="mt-6 rounded-full bg-slate-900 px-7 text-white hover:bg-slate-800" onClick={book} data-testid="button-pricing-audit">
-                  {t("whatsappAiPage.cta.audit", "Get your free AI audit")} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                  {t("whatsappAiPage.cta.audit", "Get a free digitalization check")} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                 </Button>
               </div>
               <p className="mt-6 text-center text-sm text-slate-600">{t("whatsappAiPage.pricing.setupNote", "We build and configure the entire system for you. No technical knowledge required.")}</p>
@@ -658,7 +660,7 @@ export default function WhatsAppAIPage() {
                   <p className="mb-5 leading-relaxed text-slate-600">
                     {t(
                       "whatsappAiPage.founder.bio",
-                      "I founded Webimot in January 2025 and do the work myself: the audit, the build and the launch. I build the AI agents with n8n, the OpenAI API and the WhatsApp Cloud API. Since 2021 I have worked in sales and marketing for private clinics in Istanbul, and since November 2023 with Dr. Görkem Atsal Clinic as a freelance sales and marketing specialist. The WhatsApp AI is what I wish had existed when I was answering those enquiries myself.",
+                      "I founded Webimot in January 2025 and do the work myself, from the first call to the launch. I build the AI agents with n8n, the OpenAI API and the WhatsApp Cloud API. Since 2021 I have worked in sales and marketing for private clinics in Istanbul, and since November 2023 with Dr. Görkem Atsal Clinic. The WhatsApp AI is what I wish had existed when I was answering those enquiries myself.",
                     )}
                   </p>
                   <dl className="mb-6 space-y-3">
@@ -726,10 +728,10 @@ export default function WhatsAppAIPage() {
                 <Bot className="h-4 w-4" aria-hidden="true" /> {t("whatsappAiPage.demo.eyebrow", "Get started")}
               </p>
               <h2 id="demo-title" className="mb-4 text-3xl font-bold tracking-tight text-white md:text-4xl">
-                {t("whatsappAiPage.demo.title", "Start with a free AI audit")}
+                {t("whatsappAiPage.demo.title", "Start with a free digitalization check")}
               </h2>
               <p className="mx-auto mb-8 max-w-2xl text-lg text-white/70">
-                {t("whatsappAiPage.demo.text", "In 3 days Sia Ahmadi, our founder, reviews how your calls and messages are handled today and sends you a written list of your top 5 automation opportunities, with a plan and a quote. No credit card, no commitment.")}
+                {t("whatsappAiPage.demo.text", "A call and a short written summary of your top 3 improvements.")}
               </p>
               <ul className="mx-auto mb-8 grid max-w-2xl gap-3 text-start sm:grid-cols-3">
                 {auditBenefits.map((b) => (
@@ -743,7 +745,7 @@ export default function WhatsAppAIPage() {
               </ul>
               <div className="flex flex-col justify-center gap-3 sm:flex-row">
                 <Button size="lg" className="rounded-full bg-white px-7 text-slate-900 hover:bg-white/90 focus-visible:ring-offset-[#020817]" onClick={book} data-testid="button-demo-cta">
-                  {t("whatsappAiPage.cta.audit", "Get your free AI audit")} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                  {t("whatsappAiPage.cta.audit", "Get a free digitalization check")} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                 </Button>
                 <Button asChild size="lg" variant="outline" className="rounded-full border-white/20 bg-white/10 px-7 text-white hover:bg-white/15 hover:text-white focus-visible:ring-offset-[#020817]">
                   <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">

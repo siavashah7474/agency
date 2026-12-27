@@ -2,7 +2,7 @@
   "contactPage": {
     "hero": {
       "title": "Neem contact op",
-      "subtitle": "Vragen over de gratis AI-audit of de vier systemen? Stuur een bericht en onze oprichter, Sia Ahmadi, neemt contact met u op."
+      "subtitle": "Vertel ons wat uw team de meeste tijd kost. Onze oprichter, Sia Ahmadi, leest elk bericht en antwoordt zelf."
     },
     "whatsapp": {
       "text": "Stuur ons rechtstreeks een WhatsApp-bericht",
@@ -45,12 +45,12 @@
       "weekdays": "Maandag - vrijdag: 9:00 - 18:00 (CET)",
       "saturday": "Zaterdag: 10:00 - 14:00 (CET)",
       "sunday": "Zondag: Gesloten",
-      "note": "* Onze AI-systemen werken 24/7, ook wanneer wij gesloten zijn."
+      "note": "Buiten deze tijden kunt u gewoon een bericht sturen."
     },
     "cta": {
-      "title": "Begin met een gratis AI-audit",
-      "text": "Binnen 3 dagen ontvangt u van onze oprichter een schriftelijk overzicht van de 5 belangrijkste automatiseringskansen in uw bedrijf, met een plan en een offerte. Geen creditcard, geen verplichtingen.",
-      "button": "Vraag uw gratis AI-audit aan"
+      "title": "Begin met een gratis digitaliseringscheck",
+      "text": "Een gesprek en een korte samenvatting op papier met uw 3 belangrijkste verbeteringen.",
+      "button": "Vraag een gratis digitaliseringscheck aan"
     }
   }
 }

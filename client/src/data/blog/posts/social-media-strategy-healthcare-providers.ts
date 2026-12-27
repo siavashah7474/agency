@@ -171,5 +171,5 @@ Organize your content around these themes:
 
 Social media success doesn't happen overnight. It requires consistent effort, quality content, and strategic planning.
 
-Need help with what happens after someone shows interest? [Webimot](/) manages Meta ads on Facebook and Instagram and connects them to an AI assistant on WhatsApp, so every new lead gets an answer right away and a follow-up if they go quiet. [Get your free AI audit](/contact): in 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote. No credit card, no commitment.
+Need help with what happens after someone shows interest? [Webimot](/) manages Meta ads on Facebook and Instagram and connects them to an AI assistant on WhatsApp, so every new lead gets an answer right away and a follow-up if they go quiet. [Get a free digitalization check](/contact): a call and a short written summary of your top 3 improvements.
     `;

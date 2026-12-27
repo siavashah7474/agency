@@ -14,7 +14,7 @@ interface ServiceData {
 // timeline are quoted after the free AI audit; every service ends with the same cost answer.
 const costFaq = {
   question: "What does it cost?",
-  answer: "Pricing is quoted after the free AI audit. The audit shows which systems and services would actually save you time, and the quote covers only those, so you see the full cost before you decide. The audit itself is free and there is no obligation to go ahead.",
+  answer: "Pricing is quoted after the free digitalization check. The quote covers only what would really help you, and you see the full price before you decide. The check itself is free and there is no obligation to go ahead.",
 };
 
 export const serviceData: Record<string, ServiceData> = {
@@ -54,7 +54,7 @@ export const serviceData: Record<string, ServiceData> = {
     faqs: [
       {
         question: "How long does setup take?",
-        answer: "It depends on what the free AI audit finds. One WhatsApp number connected to your calendar is a smaller job than a build with CRM integrations. You get the timeline together with the quote, before you commit to anything."
+        answer: "It depends on what we find in the free digitalization check. One WhatsApp number connected to your calendar is a smaller job than a build with CRM integrations. You get the timeline together with the quote, before you commit to anything."
       },
       {
         question: "What languages does the AI support?",
@@ -132,10 +132,10 @@ export const serviceData: Record<string, ServiceData> = {
     ]
   },
   "ai-ops-autopilot": {
-    title: "AI Operations Autopilot",
-    tagline: "Plan, coordinate and automate your internal operations",
-    metaDescription: "AI agents for daily admin in small businesses: invoice reminders, HR checklists, meeting prep and recurring tasks handled in the tools you already use.",
-    what: "AI Operations Autopilot is the part of the Operations system that takes over the repetitive admin your team does by hand every day. It sends invoice emails and payment reminders, runs HR onboarding checklists, schedules internal meetings and flags overdue tasks. It works inside the tools you already use, such as email, Google Workspace, Notion, Slack and HR platforms, and your team keeps every decision that needs a person.",
+    title: "AI and Automation for Daily Admin",
+    tagline: "Less typing, chasing and copying for your team",
+    metaDescription: "Automation for daily admin: documents, invoice reminders, checklists and recurring tasks handled in the tools your team already uses.",
+    what: "This service takes over the repetitive admin your team does by hand. It sends invoice emails and payment reminders, runs HR onboarding checklists, schedules internal meetings and flags overdue tasks. It works inside the tools you already use, such as email, Google Workspace, Notion, Slack and HR platforms, and your team keeps every decision that needs a person.",
     why: "Teams lose hours every week to admin that follows a predictable pattern: chasing invoices, sending reminder emails, assigning recurring tasks, updating spreadsheets and escalating overdue items by hand. These tasks need consistency, not judgement. The AI agents handle them automatically, so your team can spend its time on customers.",
     benefits: [
       "Invoice emails and payment reminders sent automatically",
@@ -159,7 +159,7 @@ export const serviceData: Record<string, ServiceData> = {
       "Go-live support and handover training for your team"
     ],
     process: [
-      { title: "Operations audit", description: "We map the recurring tasks your team does by hand: emails, reports, reminders, checklists and escalations. It starts with the free AI audit" },
+      { title: "Operations audit", description: "We map the recurring tasks your team does by hand: emails, reports, reminders, checklists and escalations. It starts with the free digitalization check" },
       { title: "Workflow design", description: "We design an automation for each task: the trigger, the conditions and the action" },
       { title: "AI set-up", description: "We set the AI up to draft, send and track messages and tasks in your tone and with your templates" },
       { title: "Tool integration", description: "We connect your email, Slack, HR platform, project tools and accounting software" },
@@ -181,7 +181,7 @@ export const serviceData: Record<string, ServiceData> = {
       },
       {
         question: "How long does it take to set up?",
-        answer: "It depends on what the free AI audit finds. A single invoice-reminder workflow is a much smaller job than automating finance, HR and operations together. You get the timeline together with the quote, before you commit to anything."
+        answer: "It depends on what we find in the free digitalization check. A single invoice-reminder workflow is a much smaller job than automating finance, HR and operations together. You get the timeline together with the quote, before you commit to anything."
       },
       {
         question: "Can the AI handle different departments, such as finance, HR and operations?",
@@ -312,10 +312,10 @@ export const serviceData: Record<string, ServiceData> = {
   },
   "website-development": {
     title: "Website Development",
-    tagline: "Fast, clear websites that turn visitors into enquiries",
-    metaDescription: "Websites for small and local businesses, healthcare centers and real estate agencies: fast, mobile-ready and built so visitors call, message or book.",
-    what: "We build modern, responsive websites for small and local businesses. Each site loads fast, works on every device, is structured for search engines and makes it easy for a visitor to call, message or book. We build anything from a single landing page to a full multi-page site.",
-    why: "Your website is often the first impression a customer has of your business. A slow, outdated or confusing site sends them elsewhere. We design every page around the next step you want the visitor to take. Website chat and contact forms can be connected to the Capture system, so every enquiry gets a reply right away.",
+    tagline: "A clear website that matches your company today",
+    metaDescription: "Websites for companies that have outgrown their old one: fast, clear, easy to update and connected to your CRM.",
+    what: "We build clear, fast websites for companies with a team. Each site works on every device, is structured for search engines, and makes it easy for a visitor to take the next step. From a single landing page to a full multi-page site.",
+    why: "Your website is often the first impression a customer has of your business. A slow, outdated or confusing site sends them elsewhere. We design every page around the next step you want the visitor to take. Forms can be connected to your CRM, so every enquiry lands in one place and nothing gets lost in an inbox.",
     benefits: [
       "Professional, modern design",
       "Mobile-responsive on all devices",

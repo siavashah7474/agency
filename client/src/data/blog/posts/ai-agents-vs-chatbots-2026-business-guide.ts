@@ -138,5 +138,5 @@ An AI agent works around the clock, converses in many languages, and does not fo
 
 **If your current "AI" only answers questions and your team still does everything else manually, you have a chatbot problem — not an AI solution.**
 
-[Get your free AI audit from Webimot Agency](https://webimot.com/contact) to see where an AI agent would take work off your team. In 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote. No credit card, no commitment.
+[Get a free digitalization check](/contact) to see where an AI agent would take work off your team. It is a call, followed by a short written summary of your top 3 improvements.
     `;

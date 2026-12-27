@@ -57,7 +57,7 @@ What AI automates:
 
 What stays human: the deposit policy, special arrangements, and the weekly review of attendance numbers.
 
-On Webimot's Capture system this is all handled by [WhatsApp AI](/products/whatsapp-ai), the same agent that answered the first enquiry, so the patient has one conversation from "how much are veneers" to "see you at 10:00 on Tuesday".
+At Webimot this is all handled by [WhatsApp AI](/products/whatsapp-ai), the same agent that answered the first enquiry, so the patient has one conversation from "how much are veneers" to "see you at 10:00 on Tuesday".
 
 ## Stage 4: Treatment plan, consent and insurance paperwork
 
@@ -72,7 +72,7 @@ What AI automates:
 
 What stays human: the plan itself, the consent conversation, and the final check before anything is sent to a patient or insurer. The dentist reviews a draft; the dentist does not type one.
 
-In Webimot's four-system ladder this is the [Operations system](/systems#operate): it reads the document, extracts what matters and writes it into your practice software or spreadsheet, with every exception routed to a person.
+This is part of Webimot's [AI and automation](/systems#ai-automation) service: it reads the document, extracts what matters and writes it into your practice software or spreadsheet, with every exception routed to a person.
 
 ## Stage 5: Recall, reviews and reactivation
 
@@ -88,7 +88,7 @@ What AI automates:
 
 What stays human: the clinical decision on recall intervals, and any reply that contains a complaint or a question about treatment.
 
-This is the Follow-up system in our ladder: follow-up sequences for the timed messages and lead reactivation for the dormant list.
+That means two things: follow-up sequences for the timed messages and lead reactivation for the dormant list.
 
 ## AI for dental clinics: what to automate and what to keep human
 
@@ -102,7 +102,7 @@ This is the Follow-up system in our ladder: follow-up sequences for the timed me
 
 ## A realistic timeline for a two-chair dental clinic
 
-The honest answer for a managed deployment: start with the WhatsApp AI that covers the first stage, then add one more stage every few weeks. Treat the weeks below as an example order, not a promise. The timeline for your own clinic depends on what the audit finds and comes with the quote.
+The honest answer for a managed deployment: start with the WhatsApp AI that covers the first stage, then add one more stage every few weeks. Treat the weeks below as an example order, not a promise. The timeline for your own clinic depends on what the check finds and comes with the quote.
 
 **Week 1: Onboarding and setup for Stages 1 and 3.** Collect the treatment list with price ranges, package inclusions, opening hours, the twenty questions patients ask most, your photo rules (what the AI may and may not say) and the hand-off rules. Connect the WhatsApp Business number and Google Calendar. Record your current first-reply time and consultation booking rate so you can prove the change. The agent is built on your knowledge base and connected to your real WhatsApp number, with no technical work from the clinic.
 
@@ -130,7 +130,7 @@ It should not, and a well-configured one is prevented from doing so. The agent c
 
 ### How quickly can a dental clinic go live with AI?
 
-It depends on how many stages you automate. The WhatsApp AI that covers the enquiry and booking stages comes first and needs no technical work from the clinic, followed by a few supervised weeks of testing and tuning. Photo handling, paperwork automation and recall sequences are added once the first stage is stable. At Webimot the timeline comes with the quote and depends on what the free AI audit finds.
+It depends on how many stages you automate. The WhatsApp AI that covers the enquiry and booking stages comes first and needs no technical work from the clinic, followed by a few supervised weeks of testing and tuning. Photo handling, paperwork automation and recall sequences are added once the first stage is stable. At Webimot the timeline comes with the quote and depends on what we find in the free digitalization check.
 
 ### Does this work for a small two-chair clinic or only for large dental groups?
 
@@ -147,5 +147,5 @@ Pick the numbers before you start: first-reply time, enquiries per month, consul
 - Keep clinical assessment, final quotes, consent and complaints human; let AI draft, remind, file and follow up.
 - Start with the first stage and add the others one at a time, measured weekly against a baseline recorded before you start.
 
-If you would like to know which of the five stages would pay back fastest for your own clinic, Webimot's free AI audit maps your current patient journey and, within 3 days, returns a written list of your top 5 automation opportunities, with a plan and a quote. The founder does it himself, and there is no commitment. [Get your free AI audit](/contact).
+If you would like to know which of the five stages would pay back fastest for your own clinic, Webimot's free digitalization check looks at your current patient journey and gives you the top 3 improvements in writing. [Get a free digitalization check](/contact).
 `;

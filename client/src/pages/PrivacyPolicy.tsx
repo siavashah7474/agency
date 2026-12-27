@@ -214,7 +214,7 @@ export default function PrivacyPolicy() {
                   data practices, please contact us at:
                 </p>
                 <p className="text-muted-foreground">
-                  Email: webimot.info@gmail.com
+                  Email: info@webimot.com
                   <br />
                   Based in: Amsterdam, Netherlands
                 </p>

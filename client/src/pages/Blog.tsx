@@ -3,10 +3,13 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import BlogCard from "@/components/BlogCard";
 import SEO from "@/components/SEO";
-import { sortedBlogPosts as blogPosts } from "@/data/blogData";
+import { sortedBlogPosts } from "@/data/blogData";
+import { isHiddenPost } from "@/data/hiddenPages";
 import { Button } from "@/components/ui/button";
 import { FileText } from "lucide-react";
 import { BlogPagesLayer } from "@/components/three/PageScenes";
+
+const blogPosts = sortedBlogPosts.filter((post) => !isHiddenPost(post.slug));
 
 export default function Blog() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -28,9 +31,9 @@ export default function Blog() {
   return (
     <>
       <SEO
-        title="AI Automation Blog — Guides for Growing Businesses"
-        description="Practical guides on AI automation, AI agents and WhatsApp AI for small businesses, healthcare centers, real estate agencies and local businesses."
-        keywords="AI automation blog, small business automation, AI agents for business, WhatsApp AI, clinic automation, dental practice automation, real estate lead response, local business automation, lead follow-up automation, document processing, business process automation, AI receptionist, healthcare marketing blog"
+        title="Blog: Practical Guides to Digitalization"
+        description="Practical guides for companies that want less manual work: automation, documents, reporting, websites and ads, in plain language."
+        keywords="digitalization blog, business automation, document processing, reporting, workflow automation, websites, Google Ads, Meta Ads"
         canonicalUrl="https://webimot.com/blog"
       />
       <div className="min-h-screen flex flex-col">
@@ -45,14 +48,13 @@ export default function Blog() {
             <div className="container mx-auto px-6 text-center text-white relative z-10">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full text-sm font-medium mb-6 backdrop-blur-sm">
                 <FileText className="h-4 w-4" />
-                Insights & Tips
+                Guides
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
                 Blog
               </h1>
               <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto">
-                Practical guides on AI automation for small businesses,
-                healthcare centers, real estate agencies and local businesses
+                Practical guides on automation, documents, reporting, websites and ads.
               </p>
             </div>
           </section>

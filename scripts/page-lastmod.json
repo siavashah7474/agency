@@ -1,466 +1,230 @@
 {
   "/": {
-    "hash": "70a8c782081d3579",
-    "lastmod": "2026-12-10"
+    "hash": "3fac70deffc0e548",
+    "lastmod": "2026-12-27"
   },
   "/about": {
-    "hash": "c255d16b5e2df81c",
-    "lastmod": "2026-12-07"
-  },
-  "/ar": {
-    "hash": "309e394cf24c11c3",
-    "lastmod": "2026-12-10"
-  },
-  "/ar/about": {
-    "hash": "05f3371f1ed776df",
-    "lastmod": "2026-12-07"
-  },
-  "/ar/products/whatsapp-ai": {
-    "hash": "8310bb4aa0916793",
-    "lastmod": "2026-12-07"
-  },
-  "/ar/sia-ahmadi": {
-    "hash": "09022589978f42d2",
-    "lastmod": "2026-12-08"
+    "hash": "0910b19fa040eb53",
+    "lastmod": "2026-12-27"
   },
   "/blog": {
-    "hash": "8adbe43092f6813d",
-    "lastmod": "2026-12-24"
+    "hash": "5f08b7523af53eb4",
+    "lastmod": "2026-12-26"
   },
   "/blog/ai-agents-vs-chatbots-2026-business-guide": {
-    "hash": "42b47bf6f270d7a9",
-    "lastmod": "2026-12-24"
-  },
-  "/blog/ai-assistant-medical-tourism-patient-journey": {
-    "hash": "8d07f0fee87cb1b0",
-    "lastmod": "2026-12-24"
-  },
-  "/blog/ai-assistant-plastic-surgery-turkey-guide": {
-    "hash": "6c8115fa3b7c20f9",
-    "lastmod": "2026-12-24"
+    "hash": "ee0ab0df0954d82e",
+    "lastmod": "2026-12-26"
   },
   "/blog/ai-automation-for-small-business-2026-what-to-automate-first": {
-    "hash": "402186a7cbbb989f",
-    "lastmod": "2026-12-24"
-  },
-  "/blog/ai-automation-medical-tourism-clinics": {
-    "hash": "fb15b3589471e388",
-    "lastmod": "2026-12-24"
+    "hash": "53bb39ce0724612a",
+    "lastmod": "2026-12-26"
   },
   "/blog/ai-data-entry-reporting-automation-business": {
-    "hash": "ba39c8c164b17bf0",
-    "lastmod": "2026-12-24"
+    "hash": "389ba7ed0bd3a37a",
+    "lastmod": "2026-12-26"
   },
   "/blog/ai-document-processing-small-business-2026-invoices-forms-contracts": {
-    "hash": "e08a9c606d8c6a92",
-    "lastmod": "2026-12-24"
+    "hash": "50bd2cb3732f5aca",
+    "lastmod": "2026-12-26"
   },
   "/blog/ai-employee-productivity-internal-communication-automation": {
-    "hash": "54d23f17ddef2fdb",
-    "lastmod": "2026-12-24"
+    "hash": "5bc4502ba8b8bea7",
+    "lastmod": "2026-12-26"
   },
   "/blog/ai-for-dental-clinics-2026-patient-journey-automation": {
-    "hash": "f190e202f0c95478",
-    "lastmod": "2026-12-24"
+    "hash": "def27c8d22efa9a3",
+    "lastmod": "2026-12-26"
   },
   "/blog/ai-for-real-estate-agents-2026-lead-response-automation": {
-    "hash": "40ca688f85ca8da5",
-    "lastmod": "2026-12-24"
+    "hash": "32aee398f771f6a8",
+    "lastmod": "2026-12-26"
   },
   "/blog/ai-internal-workflow-automation-guide-2025": {
-    "hash": "0d6635e2be1ac44f",
-    "lastmod": "2026-12-24"
+    "hash": "c5f5961bfde84011",
+    "lastmod": "2026-12-26"
   },
   "/blog/ai-operations-automation-sme-revenue-2026": {
-    "hash": "bfe29fbd3d9b1a0f",
-    "lastmod": "2026-12-24"
+    "hash": "0f13f4f9fe06d5f2",
+    "lastmod": "2026-12-26"
   },
   "/blog/ai-receptionist-for-clinics-2026-cost-guide": {
-    "hash": "bb64a81ce99b545d",
-    "lastmod": "2026-12-24"
+    "hash": "65780ece3c347b3a",
+    "lastmod": "2026-12-26"
   },
   "/blog/ai-reputation-management-small-business-2026": {
-    "hash": "a20d2a09f4aa7fcf",
-    "lastmod": "2026-12-24"
-  },
-  "/blog/best-digital-marketing-strategies-medical-tourism": {
-    "hash": "5314079a8132a835",
-    "lastmod": "2026-12-24"
-  },
-  "/blog/best-medical-tourism-destinations-turkey-thailand-dubai": {
-    "hash": "0ca7a5d9110ac8bd",
-    "lastmod": "2026-12-24"
-  },
-  "/blog/building-trust-online-medical-tourism": {
-    "hash": "a91f464a73cedc11",
-    "lastmod": "2026-12-24"
+    "hash": "4ed02ac24869ed6d",
+    "lastmod": "2026-12-27"
   },
   "/blog/business-process-automation-readiness-checklist": {
-    "hash": "19827a3247742fef",
-    "lastmod": "2026-12-24"
+    "hash": "9690e922b06612e6",
+    "lastmod": "2026-12-26"
   },
   "/blog/cost-comparison-ai-vs-human-customer-service": {
-    "hash": "578b4f771ba95c06",
-    "lastmod": "2026-12-24"
-  },
-  "/blog/generative-engine-optimization-medical-tourism-clinics-2026": {
-    "hash": "db4e2a94d53bfc04",
-    "lastmod": "2026-12-24"
-  },
-  "/blog/google-ads-medical-tourism-2025": {
-    "hash": "f682633997ca1bcb",
-    "lastmod": "2026-12-24"
+    "hash": "782d44c72b3be6a5",
+    "lastmod": "2026-12-26"
   },
   "/blog/google-business-profile-holiday-hours-christmas-netherlands": {
-    "hash": "bca24ebad36f48ca",
-    "lastmod": "2026-12-24"
+    "hash": "6b2c821cbd10dbef",
+    "lastmod": "2026-12-26"
   },
   "/blog/google-business-profile-weekly-routine-amsterdam": {
-    "hash": "1f7213d4561e1416",
-    "lastmod": "2026-12-24"
+    "hash": "5c2eb666e9f8bb81",
+    "lastmod": "2026-12-27"
   },
   "/blog/how-to-automate-your-business-2026-complete-guide": {
-    "hash": "c836e1c75b9f7477",
-    "lastmod": "2026-12-24"
+    "hash": "17fa0fe5d9014820",
+    "lastmod": "2026-12-26"
   },
   "/blog/how-to-reply-to-google-reviews-clinics-estate-agents-shops": {
-    "hash": "b29380a71b7cdf7f",
-    "lastmod": "2026-12-24"
-  },
-  "/blog/medical-tourism-ai-receptionist-germany-uk-gulf": {
-    "hash": "cb0b498b06135608",
-    "lastmod": "2026-12-24"
-  },
-  "/blog/medical-tourism-patient-journey-automation-7-stages": {
-    "hash": "092f5a98cb6319ec",
-    "lastmod": "2026-12-24"
+    "hash": "f5d93ea752ed06a2",
+    "lastmod": "2026-12-27"
   },
   "/blog/meta-ads-vs-google-ads-clinics-local-business-2026": {
-    "hash": "ac0adfc8d56be829",
-    "lastmod": "2026-12-24"
+    "hash": "35c0679a476103b0",
+    "lastmod": "2026-12-26"
   },
   "/blog/missed-call-text-back-local-business": {
-    "hash": "ea7ba445bd533c3b",
-    "lastmod": "2026-12-24"
-  },
-  "/blog/multi-language-marketing-medical-tourism": {
-    "hash": "0ce1427744f7bf63",
-    "lastmod": "2026-12-24"
-  },
-  "/blog/qualify-international-patients-automatically": {
-    "hash": "f623ea1f8c9cb8ad",
-    "lastmod": "2026-12-24"
+    "hash": "ef408449b7939019",
+    "lastmod": "2026-12-26"
   },
   "/blog/reduce-patient-no-shows-clinics-ai-whatsapp-2026": {
-    "hash": "852c6d781f79c845",
-    "lastmod": "2026-12-24"
+    "hash": "7bc83a023aeee79c",
+    "lastmod": "2026-12-26"
   },
   "/blog/replace-manual-followup-ai-medical-clinic": {
-    "hash": "c733dc10f38c418f",
-    "lastmod": "2026-12-24"
+    "hash": "87b4a29cf7b178f0",
+    "lastmod": "2026-12-26"
   },
   "/blog/seo-for-clinics-complete-guide": {
-    "hash": "4a6953121804a5fb",
-    "lastmod": "2026-12-24"
+    "hash": "20171ce1df389f07",
+    "lastmod": "2026-12-26"
   },
   "/blog/social-media-strategy-healthcare-providers": {
-    "hash": "daf05660086a79bf",
-    "lastmod": "2026-12-24"
-  },
-  "/blog/thailand-medical-tourism-clinics-guide-2026": {
-    "hash": "6aeb664b7b7f1723",
-    "lastmod": "2026-12-24"
-  },
-  "/blog/turkey-medical-tourism-guide-2026": {
-    "hash": "d5da951294258675",
-    "lastmod": "2026-12-24"
-  },
-  "/blog/vision-ai-photo-evaluation-medical-tourism": {
-    "hash": "18c68a4e3cb368b0",
-    "lastmod": "2026-12-24"
+    "hash": "5274916d1a08477e",
+    "lastmod": "2026-12-26"
   },
   "/blog/website-chat-or-contact-form-small-business": {
-    "hash": "dd34b33fe7e1d9a5",
-    "lastmod": "2026-12-24"
-  },
-  "/blog/whatsapp-automation-medical-tourism": {
-    "hash": "b3cc1772e335a33f",
-    "lastmod": "2026-12-24"
+    "hash": "03be1ac29d5ef550",
+    "lastmod": "2026-12-26"
   },
   "/blog/whatsapp-business-automation-2026-complete-guide": {
-    "hash": "c1c81f59ef2a4e5a",
-    "lastmod": "2026-12-24"
-  },
-  "/blog/why-clinics-lose-international-leads": {
-    "hash": "df904f1064c3083c",
-    "lastmod": "2026-12-24"
+    "hash": "aae1a7131d6ede3f",
+    "lastmod": "2026-12-26"
   },
   "/blog/workflow-automation-business-growth-bottleneck-method": {
-    "hash": "1d373c73ee89960d",
-    "lastmod": "2026-12-24"
+    "hash": "3f23a40ec8e91b69",
+    "lastmod": "2026-12-26"
   },
   "/case-studies": {
-    "hash": "d97c0e3b8ba6abae",
-    "lastmod": "2026-12-08"
-  },
-  "/case-studies/clinish-dental-clinic": {
-    "hash": "dcc8b459aa9c7eba",
-    "lastmod": "2026-12-08"
-  },
-  "/case-studies/estetizm": {
-    "hash": "6e696916b426498e",
-    "lastmod": "2026-12-08"
+    "hash": "5f89f7fd471bb903",
+    "lastmod": "2026-12-27"
   },
   "/case-studies/gloe-zeitz-ai-platform": {
-    "hash": "d1002ff59890e879",
-    "lastmod": "2026-12-08"
+    "hash": "cc8f66b1389b3e47",
+    "lastmod": "2026-12-27"
   },
   "/case-studies/gorkem-atsal-clinic": {
-    "hash": "4fa0041465b42d89",
-    "lastmod": "2026-12-08"
-  },
-  "/case-studies/msb-aesthetic": {
-    "hash": "64a69fa50af81339",
-    "lastmod": "2026-12-08"
-  },
-  "/case-studies/prime-hair": {
-    "hash": "f02dc9865e068402",
-    "lastmod": "2026-12-08"
-  },
-  "/case-studies/webimot-whatsapp-ai": {
-    "hash": "93cded20c881b949",
-    "lastmod": "2026-12-08"
-  },
-  "/clinics": {
-    "hash": "9919c5aa26f4516b",
-    "lastmod": "2026-12-07"
+    "hash": "f3103ec95c2bd06b",
+    "lastmod": "2026-12-27"
   },
   "/contact": {
-    "hash": "079510cdd4905644",
-    "lastmod": "2026-12-07"
-  },
-  "/es": {
-    "hash": "2b51049cbc00958a",
-    "lastmod": "2026-12-10"
-  },
-  "/es/about": {
-    "hash": "6ab8358ba0a9f9ab",
-    "lastmod": "2026-12-07"
-  },
-  "/es/products/whatsapp-ai": {
-    "hash": "fdc9608736a4d21b",
-    "lastmod": "2026-12-07"
-  },
-  "/es/sia-ahmadi": {
-    "hash": "13da69c43219edb1",
-    "lastmod": "2026-12-08"
+    "hash": "0bb8e2a0421c0a4a",
+    "lastmod": "2026-12-26"
   },
   "/nl": {
-    "hash": "0a89716913b7495b",
-    "lastmod": "2026-12-10"
+    "hash": "181d5b7a4a92ddf2",
+    "lastmod": "2026-12-27"
   },
   "/nl/about": {
-    "hash": "1102006081d9357e",
-    "lastmod": "2026-12-07"
+    "hash": "03d8abd62e984b39",
+    "lastmod": "2026-12-27"
   },
-  "/nl/clinics": {
-    "hash": "cbad668eafe53efb",
-    "lastmod": "2026-12-10"
+  "/nl/case-studies": {
+    "hash": "3a6a4919321f186f",
+    "lastmod": "2026-12-27"
+  },
+  "/nl/case-studies/gloe-zeitz-ai-platform": {
+    "hash": "914e25d09cec1df6",
+    "lastmod": "2026-12-27"
+  },
+  "/nl/case-studies/gorkem-atsal-clinic": {
+    "hash": "f1c5e6fe9fc681fb",
+    "lastmod": "2026-12-27"
   },
   "/nl/contact": {
-    "hash": "c98688caaa965301",
-    "lastmod": "2026-12-10"
+    "hash": "9ea60b7a5e0d0ead",
+    "lastmod": "2026-12-26"
   },
   "/nl/products/reputation-ai": {
-    "hash": "67ade0a97dddda12",
-    "lastmod": "2026-12-14"
+    "hash": "bc811f12026600cd",
+    "lastmod": "2026-12-27"
   },
   "/nl/products/whatsapp-ai": {
-    "hash": "7d067de66d395f0f",
-    "lastmod": "2026-12-10"
+    "hash": "98728ff7753e7692",
+    "lastmod": "2026-12-27"
   },
   "/nl/services/ai-ops-autopilot": {
-    "hash": "60d55c5dabe24eb7",
-    "lastmod": "2026-12-10"
-  },
-  "/nl/services/branding": {
-    "hash": "df38532c4f46b907",
-    "lastmod": "2026-12-10"
-  },
-  "/nl/services/content-creation": {
-    "hash": "ba8f34e8bd31f2a5",
-    "lastmod": "2026-12-10"
-  },
-  "/nl/services/funnel-automation": {
-    "hash": "5e43e6f1aabec3d9",
-    "lastmod": "2026-12-10"
+    "hash": "2bda6a3e70539a12",
+    "lastmod": "2026-12-26"
   },
   "/nl/services/google-ads": {
-    "hash": "f3c9e86b77352b61",
-    "lastmod": "2026-12-10"
+    "hash": "d7bbf7fe187b06af",
+    "lastmod": "2026-12-26"
   },
   "/nl/services/meta-ads": {
-    "hash": "36c4fdf9106c2302",
-    "lastmod": "2026-12-10"
-  },
-  "/nl/services/reputation-management": {
-    "hash": "931172677a675713",
-    "lastmod": "2026-12-10"
-  },
-  "/nl/services/shopify-ecommerce-automation": {
-    "hash": "dad7a777bdfddb06",
-    "lastmod": "2026-12-10"
+    "hash": "c95dde3dee701739",
+    "lastmod": "2026-12-26"
   },
   "/nl/services/website-development": {
-    "hash": "bfe124f460e01fb3",
-    "lastmod": "2026-12-10"
+    "hash": "0892c73b97df91f7",
+    "lastmod": "2026-12-26"
   },
   "/nl/sia-ahmadi": {
-    "hash": "6ca5d9804d2973d1",
-    "lastmod": "2026-12-10"
-  },
-  "/nl/small-business": {
-    "hash": "3a57508a55a09958",
-    "lastmod": "2026-12-10"
+    "hash": "c1dc3f3e3eb6f420",
+    "lastmod": "2026-12-27"
   },
   "/nl/systems": {
-    "hash": "52cbdaa14a861f59",
-    "lastmod": "2026-12-10"
+    "hash": "03bb9527f264f5c8",
+    "lastmod": "2026-12-27"
   },
   "/privacy-policy": {
-    "hash": "866ebda493a8161d",
-    "lastmod": "2026-12-14"
+    "hash": "b5d653619a49eac8",
+    "lastmod": "2026-12-27"
   },
   "/products/reputation-ai": {
-    "hash": "86be204adf414827",
-    "lastmod": "2026-12-14"
+    "hash": "e4ddd19823756a71",
+    "lastmod": "2026-12-27"
   },
   "/products/whatsapp-ai": {
-    "hash": "cfa600072ba01971",
-    "lastmod": "2026-12-07"
+    "hash": "711c7362ea5891e0",
+    "lastmod": "2026-12-27"
   },
   "/services/ai-ops-autopilot": {
-    "hash": "a70224ed1fd25e13",
-    "lastmod": "2026-12-07"
-  },
-  "/services/branding": {
-    "hash": "6c4f19726e6d04cc",
-    "lastmod": "2026-12-07"
-  },
-  "/services/content-creation": {
-    "hash": "95aa855cda8d0b15",
-    "lastmod": "2026-12-07"
-  },
-  "/services/funnel-automation": {
-    "hash": "660baaa771a0963e",
-    "lastmod": "2026-12-07"
+    "hash": "253e3fab27c89d2f",
+    "lastmod": "2026-12-26"
   },
   "/services/google-ads": {
-    "hash": "d6735812ba0837f4",
-    "lastmod": "2026-12-07"
+    "hash": "cc4a4e57e5a297f2",
+    "lastmod": "2026-12-26"
   },
   "/services/meta-ads": {
-    "hash": "261c8b4a3de244d0",
-    "lastmod": "2026-12-07"
-  },
-  "/services/reputation-management": {
-    "hash": "66c9d6eb420af77f",
-    "lastmod": "2026-12-07"
-  },
-  "/services/shopify-ecommerce-automation": {
-    "hash": "7e4ebb5dc1e241d4",
-    "lastmod": "2026-12-07"
+    "hash": "0824a80d1234cba6",
+    "lastmod": "2026-12-26"
   },
   "/services/website-development": {
-    "hash": "4266144750cea9f4",
-    "lastmod": "2026-12-07"
+    "hash": "fad401bb3d89b0eb",
+    "lastmod": "2026-12-26"
   },
   "/sia-ahmadi": {
-    "hash": "6fa22b50d5eaccdd",
-    "lastmod": "2026-12-08"
-  },
-  "/small-business": {
-    "hash": "2325f1dad9abe80e",
-    "lastmod": "2026-12-07"
+    "hash": "aabab280aa2deb92",
+    "lastmod": "2026-12-27"
   },
   "/systems": {
-    "hash": "a5cdb0d5a27d57f5",
-    "lastmod": "2026-12-10"
+    "hash": "424fe6b6c6dc7e6f",
+    "lastmod": "2026-12-27"
   },
   "/terms-of-service": {
-    "hash": "33c4797a99ff6d25",
-    "lastmod": "2026-12-07"
-  },
-  "/tr": {
-    "hash": "5e266c7d37557d7d",
-    "lastmod": "2026-12-10"
-  },
-  "/tr/about": {
-    "hash": "785aa4d7146bc1a8",
-    "lastmod": "2026-12-10"
-  },
-  "/tr/clinics": {
-    "hash": "acdb8134c4881764",
-    "lastmod": "2026-12-10"
-  },
-  "/tr/contact": {
-    "hash": "7a056e059b5ca37f",
-    "lastmod": "2026-12-07"
-  },
-  "/tr/products/reputation-ai": {
-    "hash": "5e5aee36810710fa",
-    "lastmod": "2026-12-14"
-  },
-  "/tr/products/whatsapp-ai": {
-    "hash": "16c83bd5f2c18c73",
-    "lastmod": "2026-12-10"
-  },
-  "/tr/services/ai-ops-autopilot": {
-    "hash": "979d10b122440898",
-    "lastmod": "2026-12-10"
-  },
-  "/tr/services/branding": {
-    "hash": "8ffe244cc6b895a5",
-    "lastmod": "2026-12-07"
-  },
-  "/tr/services/content-creation": {
-    "hash": "c11350ae8a2984e3",
-    "lastmod": "2026-12-07"
-  },
-  "/tr/services/funnel-automation": {
-    "hash": "47a3a5574142ea3e",
-    "lastmod": "2026-12-10"
-  },
-  "/tr/services/google-ads": {
-    "hash": "a0e0dd26fd57a7f1",
-    "lastmod": "2026-12-07"
-  },
-  "/tr/services/meta-ads": {
-    "hash": "67b27929a965fe7e",
-    "lastmod": "2026-12-07"
-  },
-  "/tr/services/reputation-management": {
-    "hash": "c0f4727f73f08026",
-    "lastmod": "2026-12-07"
-  },
-  "/tr/services/shopify-ecommerce-automation": {
-    "hash": "0805a0064e76b8d9",
-    "lastmod": "2026-12-07"
-  },
-  "/tr/services/website-development": {
-    "hash": "1602fc74c21c68ac",
-    "lastmod": "2026-12-07"
-  },
-  "/tr/sia-ahmadi": {
-    "hash": "be4137606603dda2",
-    "lastmod": "2026-12-10"
-  },
-  "/tr/small-business": {
-    "hash": "22802619846dbfd7",
-    "lastmod": "2026-12-10"
-  },
-  "/tr/systems": {
-    "hash": "cae9671c6a7641bd",
-    "lastmod": "2026-12-10"
+    "hash": "86c03a7e611afb03",
+    "lastmod": "2026-12-27"
   }
 }

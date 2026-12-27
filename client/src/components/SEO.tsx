@@ -1,7 +1,8 @@
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "wouter";
-import { SITE, isTranslated, languagesFor, localizePath, seoKey, type Lang } from "@/i18n/routes";
+import { isHiddenPath } from "@/data/hiddenPages";
+import { SITE, isTranslated, isVisibleLang, languagesFor, localizePath, seoKey, type Lang } from "@/i18n/routes";
 
 const OG_LOCALE: Record<Lang, string> = { en: "en_US", tr: "tr_TR", nl: "nl_NL", es: "es_ES", ar: "ar_AR" };
 const absolute = (path: string) => SITE + (path === "/" ? "/" : path);
@@ -43,12 +44,12 @@ export default function SEO({
   description,
   keywords,
   canonicalUrl,
-  ogImage = "https://webimot.com/og-image.png",
+  ogImage = "https://webimot.com/og-digitalization.png",
   ogType = "website",
   articlePublishedTime,
   articleAuthor,
   schema,
-  noindex = false,
+  noindex: pageNoindex = false,
 }: SEOProps) {
   const { t, i18n } = useTranslation();
   const [location] = useLocation();
@@ -57,6 +58,8 @@ export default function SEO({
   const path = (canonicalUrl ? canonicalUrl.replace(SITE, "").replace(/[?#].*$/, "") : location).replace(/\/+$/, "") || "/";
   const lang = ((i18n.resolvedLanguage || "en").slice(0, 2)) as Lang;
   const translated = lang !== "en" && isTranslated(lang, path);
+  // Hidden pages and languages stay reachable, but search engines are asked not to list them.
+  const noindex = pageNoindex || !isVisibleLang(lang) || isHiddenPath(path);
 
   // A translated page has its own title and description (seoMeta in <lng>-pages/*.json) and
   // its own canonical URL; hreflang links tell search engines which versions exist.

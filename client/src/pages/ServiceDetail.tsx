@@ -230,15 +230,12 @@ export default function ServiceDetail() {
     service.title.toLowerCase(),
     `${service.title.toLowerCase()} service`,
     ...serviceKeywords,
-    "AI automation agency",
-    "AI automation for small business",
-    "local business automation",
-    "healthcare center automation",
-    "real estate agency automation",
-    "business automation",
+    "digitalization partner",
+    "digitalization",
+    "business process automation",
   ].join(", ");
 
-  const audience = "Small businesses, healthcare centers, real estate agencies and local businesses";
+  const audience = "Small and mid-size companies";
 
   return (
     <>
@@ -276,7 +273,7 @@ export default function ServiceDetail() {
               <Breadcrumbs
                 variant="dark"
                 items={[
-                  { label: t("servicesPage.breadcrumbSystems", "Systems"), href: "/systems" },
+                  { label: t("servicesPage.breadcrumbSystems", "Services"), href: "/systems" },
                   { label: view.title.replace(/\u00AD/g, "") },
                 ]}
               />
@@ -289,7 +286,7 @@ export default function ServiceDetail() {
                 {isAIService && (
                   <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full text-sm font-medium mb-4 backdrop-blur-sm">
                     <Sparkles className="h-4 w-4" />
-                    <span>{t("servicesPage.aiBadge", "AI-Powered Solution")}</span>
+                    <span>{t("servicesPage.aiBadge", "AI and automation")}</span>
                   </div>
                 )}
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
@@ -317,7 +314,7 @@ export default function ServiceDetail() {
 
                   <div className="mb-12">
                     <h2 className="text-3xl font-bold mb-4">
-                      {t("servicesPage.whyTitle", "Why It's Important")}
+                      {t("servicesPage.whyTitle", "Why it matters")}
                     </h2>
                     <p className="text-muted-foreground text-lg leading-relaxed">
                       {view.why}
@@ -337,10 +334,10 @@ export default function ServiceDetail() {
                           <Icon className="h-7 w-7 text-white" />
                         </div>
                         <h3 className="font-bold text-lg">
-                          {t("servicesPage.sidebar.title", "Start with a free AI audit")}
+                          {t("servicesPage.sidebar.title", "Start with a free digitalization check")}
                         </h3>
                         <p className="text-sm text-muted-foreground mt-1">
-                          {t("servicesPage.sidebar.desc", "In 3 days, by our founder. No credit card, no commitment.")}
+                          {t("servicesPage.sidebar.desc", "A call with our founder and a short written summary.")}
                         </p>
                       </div>
                       <Button
@@ -349,7 +346,7 @@ export default function ServiceDetail() {
                         size="lg"
                         onClick={() => openModal(bookingService)}
                       >
-                        {t("servicesPage.cta.book", "Get your free AI audit")}
+                        {t("servicesPage.cta.book", "Get a free digitalization check")}
                         <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
                     </CardContent>
@@ -449,7 +446,7 @@ export default function ServiceDetail() {
                 <div className="text-center mb-12">
                   <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-semibold mb-4">
                     <ClipboardCheck className="h-4 w-4" />
-                    {t("servicesPage.custom.badge", "Free AI audit")}
+                    {t("servicesPage.custom.badge", "Free digitalization check")}
                   </div>
                   <h2 className="text-3xl md:text-4xl font-bold mb-4">
                     {t("servicesPage.custom.title", "See the plan before you decide")}
@@ -457,7 +454,7 @@ export default function ServiceDetail() {
                   <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                     {t(
                       "servicesPage.custom.lead",
-                      "Every engagement starts with a free AI audit by our founder, Sia Ahmadi. He does the audit, the build and the launch himself, so you deal with one person who knows your business.",
+                      "We start with a free digitalization check by our founder, Sia Ahmadi. After that you decide if you want a first project.",
                     )}
                   </p>
                 </div>
@@ -467,29 +464,29 @@ export default function ServiceDetail() {
                     <div className="grid md:grid-cols-2 gap-8 items-center">
                       <div className="min-w-0">
                         <h3 className="text-2xl font-bold mb-4">
-                          {t("servicesPage.custom.listTitle", "What you get from the free AI audit")}
+                          {t("servicesPage.custom.listTitle", "What you get from the free check")}
                         </h3>
                         <ul className="space-y-3">
                           <li className="flex items-start gap-3">
                             <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                             <span>
-                              {t("servicesPage.custom.list.0", "A review of how calls, messages, follow-up and admin work run today")}
+                              {t("servicesPage.custom.list.0", "A call about how work really happens in your company")}
                             </span>
                           </li>
                           <li className="flex items-start gap-3">
                             <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                             <span>
-                              {t("servicesPage.custom.list.1", "A written list of your top 5 automation opportunities")}
+                              {t("servicesPage.custom.list.1", "A short written summary of your top 3 improvements")}
                             </span>
                           </li>
                           <li className="flex items-start gap-3">
                             <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                            <span>{t("servicesPage.custom.list.2", "A plan and a quote, so you see the full cost before you decide")}</span>
+                            <span>{t("servicesPage.custom.list.2", "An honest answer on whether you need AI at all")}</span>
                           </li>
                           <li className="flex items-start gap-3">
                             <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                             <span>
-                              {t("servicesPage.custom.list.3", "No credit card, no commitment")}
+                              {t("servicesPage.custom.list.3", "The choice to continue, or not")}
                             </span>
                           </li>
                         </ul>
@@ -498,10 +495,10 @@ export default function ServiceDetail() {
                         <div className="bg-white dark:bg-muted rounded-2xl p-5 sm:p-6 shadow-lg">
                           <Calendar className="h-12 w-12 text-primary mx-auto mb-4" />
                           <h4 className="text-xl font-bold mb-2">
-                            {t("servicesPage.custom.cardTitle", "Free AI audit in 3 days")}
+                            {t("servicesPage.custom.cardTitle", "Free digitalization check")}
                           </h4>
                           <p className="text-sm text-muted-foreground mb-6">
-                            {t("servicesPage.custom.cardDesc", "Pricing is quoted after the audit and covers only what the audit shows would save you time.")}
+                            {t("servicesPage.custom.cardDesc", "After the check you get a price for a first project. You see the full price before you decide.")}
                           </p>
                           <Button
                             data-testid="button-book-strategy-section"
@@ -509,7 +506,7 @@ export default function ServiceDetail() {
                             className="w-full mb-3 whitespace-normal py-2.5 text-center"
                             onClick={() => openModal(bookingService)}
                           >
-                            {t("servicesPage.cta.book", "Get your free AI audit")}
+                            {t("servicesPage.cta.book", "Get a free digitalization check")}
                             <ArrowRight className="ml-2 h-4 w-4" />
                           </Button>
                           <a
@@ -582,10 +579,10 @@ export default function ServiceDetail() {
                 <Icon className="h-8 w-8 text-white" />
               </div>
               <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                {t("servicesPage.finalCta.title", "Start with a free AI audit.")}
+                {t("servicesPage.finalCta.title", "Start with a free digitalization check.")}
               </h2>
               <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-                {t("servicesPage.finalCta.lead", "In 3 days our founder sends you a written list of your top 5 automation opportunities, with a plan and a quote. If {{title}} fits your business, it is part of that plan. No credit card, no commitment.", { title: view.title })}
+                {t("servicesPage.finalCta.lead", "A call and a short written summary of your top 3 improvements.", { title: view.title })}
               </p>
               <Button
                 data-testid="button-footer-cta"
@@ -593,7 +590,7 @@ export default function ServiceDetail() {
                 className="bg-white text-primary hover:bg-white/90"
                 onClick={() => openModal(bookingService)}
               >
-                {t("servicesPage.finalCta.button", "Get your free AI audit")}
+                {t("servicesPage.finalCta.button", "Get a free digitalization check")}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </div>

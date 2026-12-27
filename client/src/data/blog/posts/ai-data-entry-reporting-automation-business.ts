@@ -96,7 +96,7 @@ Cost depends mainly on complexity:
 - Maintenance and optimisation
 
 ### Return on Investment
-To estimate the return, multiply the hours your team spends on manual data tasks each week by your hourly labour cost, then compare that monthly figure with the monthly cost of running the automation plus the one-time build. At Webimot, pricing is quoted after the free AI audit, and the quote covers only the systems the audit shows would save you time.
+To estimate the return, multiply the hours your team spends on manual data tasks each week by your hourly labour cost, then compare that monthly figure with the monthly cost of running the automation plus the one-time build. At Webimot, pricing is quoted after the free digitalization check, and you see the full price before you decide.
 
 ## Common Mistakes When Automating Data Entry
 
@@ -121,5 +121,5 @@ The fastest path to a return is identifying the one data task that consumes the 
 
 Start there. Automate it thoroughly. Measure the time saved. Then use that confidence to expand.
 
-Want help identifying the highest-impact data entry workflows in your business? [Get your free AI audit from Webimot](/contact). In 3 days the founder reviews your current tools and processes and sends you a written list of the top 5 automation opportunities, showing where [Webimot's AI automation](/systems) would save the most time, with a plan and a quote. No credit card, no commitment.
+Want help identifying the highest-impact data entry workflows in your business? [Get a free digitalization check](/contact). It is a call, followed by a short written summary of your top 3 improvements.
     `;

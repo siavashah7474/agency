@@ -84,9 +84,9 @@ export default function Contact() {
   return (
     <>
       <SEO
-        title="Contact Webimot | Get Your Free AI Audit"
-        description="Contact Webimot in Amsterdam by WhatsApp, email, phone or form. Ask for a free AI audit: your top 5 automation opportunities in 3 days, with a plan and a quote."
-        keywords="contact Webimot, AI automation agency Amsterdam, free AI audit, AI automation for small business, WhatsApp AI agent setup, missed-call text-back, business automation"
+        title="Contact Webimot | Free Digitalization Check"
+        description="Contact Webimot in Amsterdam by email, WhatsApp, phone or form. Ask for a free digitalization check: a call and your top 3 improvements in writing."
+        keywords="contact Webimot, digitalization partner Amsterdam, free digitalization check, CRM, automation, business digitalization"
         canonicalUrl="https://webimot.com/contact"
       />
       <div className="min-h-screen flex flex-col">
@@ -100,10 +100,10 @@ export default function Contact() {
             <ContactPlaneLayer />
             <div className="container mx-auto px-6 text-center text-white relative z-10">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-                {t("contactPage.hero.title", "Get in Touch")}
+                {t("contactPage.hero.title", "Get in touch")}
               </h1>
               <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto">
-                {t("contactPage.hero.subtitle", "Questions about the free AI audit or the four systems? Send a message and our founder, Sia Ahmadi, will get back to you.")}
+                {t("contactPage.hero.subtitle", "Tell us what costs your team the most time. Our founder, Sia Ahmadi, reads every message and replies himself.")}
               </p>
             </div>
           </section>
@@ -143,10 +143,10 @@ export default function Contact() {
                       {t("contactPage.email.text", "Send us a detailed enquiry")}
                     </p>
                     <a
-                      href="mailto:webimot.info@gmail.com"
+                      href="mailto:info@webimot.com"
                       className="text-primary hover:underline"
                     >
-                      webimot.info@gmail.com
+                      info@webimot.com
                     </a>
                   </CardContent>
                 </Card>
@@ -173,7 +173,7 @@ export default function Contact() {
               <div className="grid lg:grid-cols-2 gap-12">
                 <Card>
                   <CardHeader>
-                    <CardTitle>{t("contactPage.form.title", "Send Us a Message")}</CardTitle>
+                    <CardTitle>{t("contactPage.form.title", "Send us a message")}</CardTitle>
                     <CardDescription>
                       {t("contactPage.form.description", "Fill out the form and we'll get back to you within 24 hours")}
                     </CardDescription>
@@ -257,7 +257,7 @@ export default function Contact() {
                             {t("contactPage.form.sending", "Sending...")}
                           </>
                         ) : (
-                          t("contactPage.form.submit", "Send Message")
+                          t("contactPage.form.submit", "Send message")
                         )}
                       </Button>
                     </form>
@@ -293,7 +293,7 @@ export default function Contact() {
                   <Card className="bg-primary text-primary-foreground">
                     <CardContent className="pt-6">
                       <h3 className="font-semibold text-lg mb-2">
-                        {t("contactPage.hours.title", "Business Hours")}
+                        {t("contactPage.hours.title", "Business hours")}
                       </h3>
                       <div className="space-y-1 text-sm">
                         <p>{t("contactPage.hours.weekdays", "Monday - Friday: 9:00 AM - 6:00 PM (CET)")}</p>
@@ -301,7 +301,7 @@ export default function Contact() {
                         <p>{t("contactPage.hours.sunday", "Sunday: Closed")}</p>
                       </div>
                       <p className="text-sm mt-4 opacity-90">
-                        {t("contactPage.hours.note", "* Our AI systems work 24/7, even when we are closed.")}
+                        {t("contactPage.hours.note", "Outside these hours, just send a message.")}
                       </p>
                     </CardContent>
                   </Card>
@@ -314,10 +314,10 @@ export default function Contact() {
             <div className="absolute inset-0 neural-grid pointer-events-none" />
             <div className="container mx-auto px-6 text-center text-white relative z-10">
               <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                {t("contactPage.cta.title", "Start with a free AI audit")}
+                {t("contactPage.cta.title", "Start with a free digitalization check")}
               </h2>
               <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-                {t("contactPage.cta.text", "In 3 days you get a written list of the top 5 automation opportunities in your business, with a plan and a quote, from our founder. No credit card, no commitment.")}
+                {t("contactPage.cta.text", "A call and a short written summary of your top 3 improvements.")}
               </p>
               <Button
                 data-testid="button-contact-audit"
@@ -325,7 +325,7 @@ export default function Contact() {
                 className="bg-white text-primary hover:bg-white/90"
                 onClick={() => openModal()}
               >
-                {t("contactPage.cta.button", "Get your free AI audit")}
+                {t("contactPage.cta.button", "Get a free digitalization check")}
               </Button>
             </div>
           </section>

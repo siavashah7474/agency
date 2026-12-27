@@ -79,5 +79,5 @@ Yes, as long as the first message stays general and contains no health details. 
 - Keep the message short, clearly from your business, and about the call. Offer one or two next steps.
 - Send by SMS and offer WhatsApp as an option, and decide in advance who answers the replies.
 
-Webimot sets up missed-call text-back as part of capturing every enquiry for [small businesses](/small-business) and [healthcare centers](/clinics) in Amsterdam. Our [free AI audit](/contact) shows where calls and messages are slipping through today, and see [the four systems](/systems) for how it fits with follow-up and scheduling.
+Webimot sets up missed-call text-back as part of capturing every enquiry for [small businesses](/small-business) and [healthcare centers](/clinics) in Amsterdam. Our [free digitalization check](/contact) shows where calls and messages are slipping through today, and see [our services](/systems) for how it fits with follow-up and scheduling.
 `;

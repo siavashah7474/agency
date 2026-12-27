@@ -266,11 +266,11 @@
     "ctaButton": "Get your free AI audit"
   },
   "exitPopup": {
-    "title": "Before you go: a free AI audit",
+    "title": "Before you go: what costs your team the most time?",
     "desc": "Get a <strong>free AI audit</strong> from our founder: in 3 days, a written list of the top 5 automation opportunities in your business, with a plan and a quote.",
-    "cta": "Get my free AI audit",
-    "dismiss": "No thanks, not now",
-    "trust": "No credit card. No commitment."
+    "cta": "Get a free digitalization check",
+    "dismiss": "No thanks",
+    "trust": "You decide what to do with the result."
   },
   "caseStudies": {
     "title": "Our work",

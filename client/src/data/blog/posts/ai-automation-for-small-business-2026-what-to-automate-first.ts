@@ -26,7 +26,7 @@ The order follows the three questions above. How much time each one saves depend
 
 ### 1. First reply to every new lead
 
-The task: a new enquiry arrives on WhatsApp, by text message, through your website chat or contact form, or from an ad, and someone has to answer it. The automation: an AI agent replies right away, in the customer's language, asks two or three qualifying questions and books a call or sends the right information. Why first: Harvard Business Review's audit of 2,241 companies found those that contacted leads within an hour were nearly seven times as likely to qualify them ([Harvard Business Review](https://hbr.org/2011/03/the-short-life-of-online-sales-leads)) — and most small businesses are nowhere near an hour on evenings and weekends. Tools: WhatsApp Business API, SMS, website chat and forms, connected to Google Calendar or Calendly. This is Webimot's [Capture system](/systems). It saves the hours spent on first replies and reaches the leads that previously went cold.
+The task: a new enquiry arrives on WhatsApp, by text message, through your website chat or contact form, or from an ad, and someone has to answer it. The automation: an AI agent replies right away, in the customer's language, asks two or three qualifying questions and books a call or sends the right information. Why first: Harvard Business Review's audit of 2,241 companies found those that contacted leads within an hour were nearly seven times as likely to qualify them ([Harvard Business Review](https://hbr.org/2011/03/the-short-life-of-online-sales-leads)) — and most small businesses are nowhere near an hour on evenings and weekends. Tools: WhatsApp Business API, SMS, website chat and forms, connected to Google Calendar or Calendly. This is part of Webimot's [AI and automation](/systems#ai-automation) service. It saves the hours spent on first replies and reaches the leads that previously went cold.
 
 ### 2. Follow-up sequences for leads that went quiet
 
@@ -38,7 +38,7 @@ The task: the back-and-forth of finding a slot and the no-shows when people forg
 
 ### 4. Invoices, receipts and supplier documents
 
-The task: reading PDFs and photos of invoices and typing the numbers into accounting software or a spreadsheet. The automation: an AI document agent extracts supplier, amount, date and line items, matches them to orders and pushes them to your accounting tool or Google Sheets, flagging anything unusual for a human. This is the Operations system in our four-system ladder. The time saved grows with document volume.
+The task: reading PDFs and photos of invoices and typing the numbers into accounting software or a spreadsheet. The automation: an AI document agent extracts supplier, amount, date and line items, matches them to orders and pushes them to your accounting tool or Google Sheets, flagging anything unusual for a human. This is part of our [AI and automation](/systems#ai-automation) service. The time saved grows with document volume.
 
 ### 5. Intake forms, contracts and onboarding paperwork
 
@@ -46,7 +46,7 @@ The task: new client forms, signed agreements and KYC documents that need to be 
 
 ### 6. Weekly performance reporting
 
-The task: pulling numbers from ads, CRM, WhatsApp, calendar and accounting into a report nobody has time to build. The automation: an AI report every Monday morning in plain English — what changed, what to fix, what to double down on. This is our Reporting system; see [AI data entry and reporting automation](/blog/ai-data-entry-reporting-automation-business). The point is decisions based on numbers rather than memory.
+The task: pulling numbers from ads, CRM, WhatsApp, calendar and accounting into a report nobody has time to build. The automation: an AI report every Monday morning in plain English — what changed, what to fix, what to double down on. For more, see [AI data entry and reporting automation](/blog/ai-data-entry-reporting-automation-business). The point is decisions based on numbers rather than memory.
 
 ### 7. Review requests and review responses
 
@@ -82,7 +82,7 @@ An AI agent is the layer that connects these and acts on them. If you are unsure
 
 Go live with one automation in the first two weeks; add the second only when the first is measured and stable.
 
-1. **Days 1–3: Map and measure.** List every repetitive task, estimate hours per week, note the tools involved. Record your current lead response time and booking rate so you can prove the change. (This is exactly what our free AI audit produces in 3 days.)
+1. **Days 1–3: Map and measure.** List every repetitive task, estimate hours per week, note the tools involved. Record your current lead response time and booking rate so you can prove the change. (A digitalization check does exactly this.)
 2. **Days 4–7: Write the rules.** For the first automation — usually lead reply — write the qualifying questions, the answers to the ten most common questions, and the hand-off rules. One page.
 3. **Days 8–14: Build and test.** Connect WhatsApp Business, calendar and CRM. Test with your own team sending realistic messages in each language you serve. Fix the knowledge base, not the prompts.
 4. **Days 15–21: Supervised launch.** Go live. Read every transcript daily for the first week. Measure response time and booking rate against the baseline from day 1.
@@ -107,11 +107,11 @@ The first reply to new leads. It is frequent, speed directly changes revenue, an
 
 ### How much does AI automation cost for a small business?
 
-It depends on how many systems you automate and how many tools they connect to. At Webimot, pricing is quoted after a free AI audit. The audit shows which systems would actually save you time, and the quote covers only those, so you see the full cost before you decide.
+It depends on how many systems you automate and how many tools they connect to. At Webimot, pricing is quoted after a free digitalization check. You see the full price before you decide.
 
 ### Do I need a developer or technical staff?
 
-No. A managed approach builds the automations inside your existing tools and maintains them for you. How long the build takes depends on what the audit finds: one channel connected to your calendar is a much smaller job than several systems, and the timeline comes with the quote. What you do need is one person on your side who owns the rules and reads the transcripts in the first weeks.
+No. A managed approach builds the automations inside your existing tools and maintains them for you. How long the build takes depends on what the check finds: one channel connected to your calendar is a much smaller job than several systems, and the timeline comes with the quote. What you do need is one person on your side who owns the rules and reads the transcripts in the first weeks.
 
 ### Will AI automation replace my staff?
 
@@ -129,5 +129,5 @@ Pick two numbers before you start: hours per week on the task and the business o
 - Go live with one automation in 14 days, measure against a baseline, then add the next.
 - Leave negotiations, complaints, hiring, liability decisions and broken processes to people.
 
-If you would like the list above turned into a prioritised plan for your own business, Webimot's free AI audit does exactly that: within 3 days the founder sends you a written list of the top five automation opportunities, with a plan and a quote. No credit card, no commitment. [Get your free AI audit](/contact) or see how we work with [small businesses](/small-business).
+If you would like the list above turned into a prioritised plan for your own business, Webimot's free digitalization check does that: a call, then your top 3 improvements in writing. [Get a free digitalization check](/contact) or see how we work with [small businesses](/small-business).
 `;

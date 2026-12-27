@@ -30,18 +30,13 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { SYSTEMS } from "@/data/systemsData";
+import { SERVICES } from "@/data/digitalData";
+import { useDigital, useL } from "@/i18n/useDigital";
 import { trackEvent } from "@/components/GoogleAnalytics";
 
-// "Service of interest" options: the four systems, the add-ons, and an escape hatch.
-// Value and label are both readable names, so the lead email never shows a URL slug.
-// `key` only picks the translated label shown in the dropdown; value and label stay English.
-const serviceOptions = [
-  ...SYSTEMS.map((s) => ({ key: s.id as string, value: s.name, label: `${s.name} (${s.productLabel})` })),
-  { key: "ads", value: "Meta / Google Ads", label: "Meta / Google Ads" },
-  { key: "seo", value: "SEO add-on", label: "SEO add-on" },
-  { key: "notSure", value: "Not sure — help me choose", label: "Not sure — help me choose" },
-];
+// "What do you need help with" options: the four services, and an escape hatch. The value is always
+// the English name, so the lead email reads the same from every language; the label is translated.
+const NOT_SURE = "Not sure yet";
 
 // Validation messages are written in English in the schema; this maps them to translation keys.
 const VALIDATION_KEYS: Record<string, string> = {
@@ -95,6 +90,12 @@ export default function BookingModal({
 }: BookingModalProps) {
   const { toast } = useToast();
   const { t } = useTranslation();
+  const { SERVICES: translated } = useDigital();
+  const L = useL();
+  const serviceOptions = [
+    ...SERVICES.map((service, i) => ({ value: service.name, label: translated[i].name })),
+    { value: NOT_SURE, label: L("Not sure yet, help me choose", "Weet ik nog niet, help mij kiezen") },
+  ];
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<BookingFormValues>({
@@ -124,12 +125,10 @@ export default function BookingModal({
   const onSubmit = async (data: BookingFormValues) => {
     setIsSubmitting(true);
     try {
-      // Send the readable label (never a slug or the bare value) so the lead email makes sense.
-      const serviceLabel = serviceOptions.find((o) => o.value === data.service)?.label ?? data.service;
       const response = await fetch("/api/booking", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, service: serviceLabel }),
+        body: JSON.stringify(data),
       });
 
       if (!response.ok) {
@@ -171,9 +170,9 @@ export default function BookingModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
-          <DialogTitle>{t("bookingModal.title", "Book Your Free AI Audit")}</DialogTitle>
+          <DialogTitle>{t("bookingModal.title", "Your free digitalization check")}</DialogTitle>
           <DialogDescription>
-            {t("bookingModal.description", "Fill in the form and our founder will reply with available times for a short first call. Your free AI audit follows within 3 days of that call.")}
+            {t("bookingModal.description", "Fill in the form and Sia, our founder, will reply with times for a call. After the call you get a short written summary of your top 3 improvements.")}
           </DialogDescription>
         </DialogHeader>
 
@@ -248,7 +247,7 @@ export default function BookingModal({
               name="service"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t("bookingModal.fields.service", "Service of interest *")}</FormLabel>
+                  <FormLabel>{t("bookingModal.fields.service", "What do you need help with? *")}</FormLabel>
                   <Select
                     onValueChange={field.onChange}
                     value={field.value}
@@ -256,13 +255,13 @@ export default function BookingModal({
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder={t("bookingModal.fields.servicePlaceholder", "Select a service")} />
+                        <SelectValue placeholder={t("bookingModal.fields.servicePlaceholder", "Choose one")} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
                       {serviceOptions.map((service) => (
                         <SelectItem key={service.value} value={service.value}>
-                          {t(`bookingModal.services.${service.key}`, service.label)}
+                          {service.label}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -277,10 +276,10 @@ export default function BookingModal({
               name="message"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t("bookingModal.fields.message", "What's your main challenge?")} <span className="text-muted-foreground font-normal">{t("bookingModal.fields.optional", "(optional)")}</span></FormLabel>
+                  <FormLabel>{t("bookingModal.fields.message", "What costs your team the most time?")} <span className="text-muted-foreground font-normal">{t("bookingModal.fields.optional", "(optional)")}</span></FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder={t("bookingModal.fields.messagePlaceholder", "e.g. We miss calls while we are with customers and nobody has time to follow up...")}
+                      placeholder={t("bookingModal.fields.messagePlaceholder", "e.g. We copy orders from email into Excel, and nobody knows which list is the latest.")}
                       rows={3}
                       {...field}
                       disabled={isSubmitting}
@@ -307,7 +306,7 @@ export default function BookingModal({
                     {t("bookingModal.submitting", "Submitting...")}
                   </>
                 ) : (
-                  t("bookingModal.submit", "Request my free audit")
+                  t("bookingModal.submit", "Request my free check")
                 )}
               </Button>
             </div>

@@ -107,5 +107,5 @@ You can draft with AI, but edit each reply so it responds to that specific revie
 - Clinics must never confirm patient status or discuss care in public.
 - Move sensitive details to a private channel, and keep replies short.
 
-Request your [free AI audit](/contact) and tell us which review sites and messaging channels you use. We'll look at where replies and enquiries get stuck. For clinics, see [AI systems for clinics](/clinics). For shops and other local service businesses, see [AI systems for small businesses](/small-business).
+Request your [free digitalization check](/contact) and tell us which review sites and messaging channels you use. We'll look at where replies and enquiries get stuck. [Reputation AI](/products/reputation-ai) drafts review replies for your approval. For the wider picture, see [our services](/systems).
 `;

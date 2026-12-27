@@ -56,10 +56,10 @@ Every business is different, and you should measure your own. These are the plac
 
 | Workflow step | Why work waits | A typical fix |
 | --- | --- | --- |
-| First reply to an enquiry | Enquiries arrive outside office hours | An AI agent answers and qualifies at once ([Capture system](/systems#capture)) |
-| Follow-up after a quote | Nobody has time to chase | Automatic follow-up that stops on reply ([Follow-up system](/systems#convert)) |
-| Data entry and documents | Done in batches when there is time | Documents read and entered as they arrive ([Operations system](/systems#operate)) |
-| Reporting | Numbers are gathered by hand each month | A weekly report built automatically ([Reporting system](/systems#measure)) |
+| First reply to an enquiry | Enquiries arrive outside office hours | An AI agent answers and qualifies at once ([AI and automation](/systems#ai-automation)) |
+| Follow-up after a quote | Nobody has time to chase | Automatic follow-up that stops on reply ([AI and automation](/systems#ai-automation)) |
+| Data entry and documents | Done in batches when there is time | Documents read and entered as they arrive ([AI and automation](/systems#ai-automation)) |
+| Reporting | Numbers are gathered by hand each month | A weekly report built automatically ([digital systems](/systems#digital-systems)) |
 
 ## A worked example
 
@@ -97,5 +97,5 @@ Not to start. Mapping and measuring need only paper. Some bottlenecks can be rem
 - Map one workflow, measure where work waits, fix that step, then measure again.
 - Remove or simplify a step before automating it, and keep trust-building conversations with people.
 
-Webimot's [free AI audit](/contact) maps your main workflow and identifies its bottleneck in 3 days. See [the four systems](/systems) and [AI systems for small businesses](/small-business).
+Webimot's [free digitalization check](/contact) looks at your main workflow and names its bottleneck. See [our services](/systems).
 `;

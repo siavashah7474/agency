@@ -30,7 +30,7 @@ Advantage+ campaigns now handle audience, placement and much of the creative tes
 2. **Landing pages.** Higher cost per lead, better intent, full control of the message, but healthcare tracking restrictions can blind Meta to what happened on the page.
 3. **Click-to-WhatsApp ads.** The patient taps the ad and lands in a WhatsApp chat with your clinic. Intent sits between forms and landing pages, and the lead is already in the channel international patients prefer. The catch: someone has to answer, at 23:00, in German.
 
-On cost, LocaliQ's Facebook data puts the average lead-campaign cost per lead at roughly $27.66 with clicks typically between $0.70 and $1.92, but Dentists and Dental Services is the most expensive category at $76.71 per lead ([LocaliQ](https://localiq.com/blog/facebook-ads-cost/)). For dental, then, the platforms are close on cost per lead; Meta leads are simply colder and need more work to convert. Our [Meta Ads service](/services/meta-ads) exists to feed the capture system, not to drop form fills into an inbox.
+On cost, LocaliQ's Facebook data puts the average lead-campaign cost per lead at roughly $27.66 with clicks typically between $0.70 and $1.92, but Dentists and Dental Services is the most expensive category at $76.71 per lead ([LocaliQ](https://localiq.com/blog/facebook-ads-cost/)). For dental, then, the platforms are close on cost per lead; Meta leads are simply colder and need more work to convert. Our [Meta Ads service](/services/meta-ads) sends leads into your system, not into an inbox.
 
 ## Google and Meta healthcare advertising restrictions
 
@@ -77,14 +77,14 @@ The uncomfortable part: the ad account can be fine while the funnel behind it le
 
 ## How an AI capture and follow-up system fixes the second half of the funnel
 
-The principle: the ad's job ends when the patient taps; a system, not a person, should own the first reply and the next 30 days. In Webimot's four-system approach it looks like this:
+The principle: the ad's job ends when the patient taps; a system, not a person, should own the first reply and the next 30 days. In practice it looks like this:
 
 - **Capture.** Every lead from a Meta instant form, a Google Ads landing page or a click-to-WhatsApp ad gets an immediate first reply in the patient's language (40+ languages), with qualifying questions and live consultation slots. Form and ad leads get that first reply automatically, and [WhatsApp AI](/products/whatsapp-ai) answers the WhatsApp conversation itself, photos included.
 - **Follow-up.** Leads that go quiet after a quote enter a multi-step sequence across WhatsApp, email and SMS that stops the moment they reply or book. This is the step meant to recover Meta leads that were cold on day one.
 - **Attribution.** Every lead carries its source (platform, campaign, ad) into the CRM, and the booked consultation is written back as the conversion both platforms optimise against.
 - **Reporting.** A Monday report shows cost per booked consultation by platform and campaign, so the budget decision is a number.
 
-How long the setup takes depends on what the audit finds, and the timeline comes with the quote. Build it first and the test below measures the real funnel.
+How long the setup takes depends on what the check finds, and the timeline comes with the quote. Build it first and the test below measures the real funnel.
 
 ## A 30-day Meta vs Google test plan with a budget split
 
@@ -100,7 +100,7 @@ Treat the first month as an experiment with a decision at the end.
 
 Whatever the split, each platform needs enough spend for at least 30 leads in the month; below that the data is noise.
 
-**Week 1: launch and watch replies.** Two to three ad sets per platform. Read every transcript daily and fix knowledge gaps in the capture system, not the ads.
+**Week 1: launch and watch replies.** Two to three ad sets per platform. Read every transcript daily and fix knowledge gaps in the assistant, not the ads.
 
 **Week 2: hygiene.** Add negatives on Google; replace the weakest Meta creative. Do not touch budgets yet.
 
@@ -148,5 +148,5 @@ Enough for each platform to generate at least 30 leads in 30 days, otherwise the
 - Most wasted spend is lost after the click: slow replies, no follow-up, no attribution.
 - Let speed to lead, lead-to-consultation rate and cost per booked consultation, not cost per lead, decide the budget.
 
-If you cannot say today what each platform costs you per booked consultation, that is the first thing to fix. Webimot's free AI audit reviews how your leads are answered and followed up, and in 3 days gives you a written list of the top 5 automation opportunities, with a plan and a quote. The founder does it himself, and there is no commitment. [Get your free AI audit](/contact).
+If you cannot say today what each platform costs you per booked consultation, that is the first thing to fix. Webimot's free digitalization check looks at how your leads are answered and followed up, and gives you the top 3 improvements in writing. [Get a free digitalization check](/contact).
 `;

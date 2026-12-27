@@ -1,25 +1,20 @@
 {
-  "seoMeta": {
-    "products__reputation-ai": {
-      "title": "Reputation AI: AI-reviewbeheer voor lokale bedrijven",
-      "description": "Webimot Reputation AI leest elke review, schrijft een conceptantwoord, opent een dossier als er iets misging en nodigt uw echte klanten uit om een review te geven."
-    }
-  },
   "reputationAiPage": {
     "breadcrumb": {
-      "systems": "Systemen"
+      "systems": "Diensten"
     },
     "hero": {
-      "eyebrow": "Reputation AI · Reviewbeheer",
-      "title": "Een AI-reputatiemanager die",
-      "titleHighlight": "antwoordt, opvolgt en vertelt wat u moet verbeteren",
-      "lead": "Webimot Reputation AI leest elke review, schrijft het conceptantwoord, opent een dossier als er iets misging en nodigt uw echte klanten uit om hun mening te geven. Over alles wat gevoelig ligt, beslist u zelf.",
+      "eyebrow": "Onderdeel van online groei",
+      "title": "Elke review gezien,",
+      "titleHighlight": "met een antwoord klaar voor uw goedkeuring",
+      "lead": "Reviews komen binnen op veel sites, en niemand heeft tijd om ze allemaal te volgen. Reputation AI brengt ze samen in één inbox en schrijft voor elke review een conceptantwoord. Uw team keurt goed wat gevoelig ligt, en een klacht wordt een dossier met een eigenaar.",
       "note": "De demo gebruikt voorbeeldgegevens, draait in uw browser en vraagt geen aanmelding.",
-      "noteRequest": "Laat uw e-mailadres achter en wij sturen u de link naar de demo. De demo gebruikt voorbeeldgegevens, draait in uw browser en vraagt geen aanmelding."
+      "noteRequest": "Laat uw e-mailadres achter en wij sturen u de link naar de demo. De demo gebruikt voorbeeldgegevens, draait in uw browser en vraagt geen aanmelding.",
+      "service": "Bekijk alles in online groei"
     },
     "cta": {
       "demo": "Open de live demo",
-      "audit": "Vraag uw gratis AI-audit aan",
+      "audit": "Vraag een gratis digitaliseringscheck aan",
       "request": "Vraag de demo aan"
     },
     "video": {
@@ -82,8 +77,8 @@
           "text": "Verdachte reviews, waarschuwingssignalen en bewijsdossiers."
         },
         {
-          "title": "AI Autopilot",
-          "text": "Kies hoeveel de AI zelfstandig doet en zie alles wat hij heeft gedaan."
+          "title": "Hoeveel de AI doet",
+          "text": "Kies wat de AI zelfstandig mag doen en zie alles wat hij heeft gedaan."
         },
         {
           "title": "Reports",
@@ -126,7 +121,7 @@
     "plans": {
       "eyebrow": "Pakketten",
       "title": "Begin met één vestiging, groei naar meerdere",
-      "lead": "De prijs krijgt u in een offerte na de gratis AI-audit, zodat u alleen betaalt voor wat u nodig hebt.",
+      "lead": "De prijs krijgt u in een offerte na de gratis digitaliseringscheck. U ziet de volledige prijs voordat u beslist.",
       "items": [
         {
           "tagline": "Eén vestiging, Google-reviews, AI-antwoorden.",
@@ -188,7 +183,7 @@
         },
         {
           "q": "Plaatst het antwoorden zonder mijn goedkeuring?",
-          "a": "Alleen als u dat toestaat. In AI Autopilot kiest u hoeveel de AI zelf doet, en u ziet alles wat hij heeft gedaan. Antwoorden op negatieve reviews en op gevoelige onderwerpen wachten altijd op een mens."
+          "a": "Alleen als u dat toestaat. U kiest hoeveel de AI zelf doet, en u ziet alles wat hij heeft gedaan. Antwoorden op negatieve reviews en op gevoelige onderwerpen wachten altijd op een mens."
         },
         {
           "q": "Welke reviewplatforms ondersteunt het?",
@@ -208,23 +203,23 @@
         },
         {
           "q": "Hoe zie ik de demo en wat kost het?",
-          "a": "Laat uw gegevens achter in het formulier op deze pagina en wij mailen u de link naar de demo. Die gebruikt voorbeeldgegevens, draait in uw browser en vraagt geen aanmelding. De prijs krijgt u na de gratis AI-audit, zodat u alleen betaalt voor wat u nodig hebt."
+          "a": "Laat uw gegevens achter in het formulier op deze pagina en wij mailen u de link naar de demo. Die gebruikt voorbeeldgegevens, draait in uw browser en vraagt geen aanmelding. De prijs krijgt u in een offerte na de gratis digitaliseringscheck. U ziet de volledige prijs voordat u beslist."
         }
       ]
     },
     "form": {
       "title": "Ontvang de demo in uw inbox",
-      "text": "Vertel ons waar we hem naartoe sturen. U krijgt de link naar de volledige demo met rondleiding, en u kunt een gratis AI-audit aanvragen als u hem ingericht wilt zien voor uw eigen bedrijf.",
+      "text": "Vertel ons waar we hem naartoe sturen. U krijgt de link naar de volledige demo met rondleiding. Wilt u hem ingericht zien voor uw eigen bedrijf, vraag dan een gratis digitaliseringscheck aan.",
       "name": "Uw naam",
       "email": "E-mailadres",
-      "business": "Naam van bedrijf of kliniek",
+      "business": "Bedrijfsnaam",
       "phone": "Telefoon of WhatsApp",
       "optional": "(optioneel)",
       "submit": "Stuur mij de demo",
       "sending": "Bezig met versturen…",
       "sentTitle": "Dank u, uw aanvraag is binnen",
-      "sentText": "We mailen u de link naar de demo. Is hij er niet binnen een werkdag, kijk dan in uw spammap of mail naar webimot.info@gmail.com.",
-      "error": "De aanvraag is niet verstuurd. Probeer het opnieuw of mail naar webimot.info@gmail.com.",
+      "sentText": "We mailen u de link naar de demo. Is hij er niet binnen een werkdag, kijk dan in uw spammap of mail naar info@webimot.com.",
+      "error": "De aanvraag is niet verstuurd. Probeer het opnieuw of mail naar info@webimot.com.",
       "privacy": "We gebruiken uw gegevens alleen om u de demo te sturen en daarover contact op te nemen.",
       "privacyLink": "Privacybeleid"
     }

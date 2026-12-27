@@ -36,7 +36,7 @@ Processing invoices by hand costs staff time on every single document, and the t
 
 AI document processing reads invoices from any format (PDF, email, image), extracts the relevant data, and posts it to accounting systems, with unclear cases flagged for a person to check.
 
-**[Webimot's Operations system](/systems#operate)** is designed for this: supplier invoices, patient intake forms, contracts, and expense receipts.
+Webimot's [AI and automation](/systems#ai-automation) service is designed for this: supplier invoices, patient intake forms, contracts, and expense receipts.
 
 ### 3. Internal Reporting and Weekly Operations Summaries
 
@@ -46,7 +46,7 @@ AI reporting automation pulls from the connected systems, compiles the data, wri
 
 **The revenue link:** managers get that time back for decisions, quality improvement, and business development.
 
-**[Webimot's Reporting system](/systems#measure)** is designed to handle automated reporting.
+Webimot sets up automated reporting as part of [digital systems](/systems#digital-systems).
 
 ### 4. SEO Content Generation
 
@@ -65,7 +65,7 @@ Sales and client teams spend a good part of each day on CRM updates, follow-up r
 - Personalised nurture messages sent at set intervals
 - Alerts when a high-value lead has gone silent
 
-**[Webimot's Follow-up system](/systems#convert)** is designed for automated lead nurturing and re-engagement for small businesses, healthcare centers and real estate agencies.
+Webimot's [AI and automation](/systems#ai-automation) service covers automated follow-up and re-engagement.
 
 ## From Cost Saving to Revenue: An Honest View
 
@@ -106,5 +106,5 @@ Start with the first two. They are the closest to revenue. The others can be lay
 
 ---
 
-*Webimot Agency designs and deploys AI automation systems for small businesses, healthcare centers, real estate agencies and local businesses, covering lead qualification, SEO content generation, document processing, and internal operations automation. [Get your free AI audit](https://webimot.com/contact) to identify which automations make the most sense for your specific business: in 3 days the founder sends you a written list of the top 5 opportunities, with a plan and a quote, and no commitment.*
+*Webimot Agency designs and deploys AI automation systems for small businesses, healthcare centers, real estate agencies and local businesses, covering lead qualification, SEO content generation, document processing, and internal operations automation. [Get a free digitalization check](/contact) to find out which automations make the most sense for your company.*
     `;

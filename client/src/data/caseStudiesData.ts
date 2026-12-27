@@ -43,7 +43,7 @@ export const caseStudies: CaseStudy[] = [
     summary: "One-year master's project at Rotterdam Business School with food importer Gloe & Zeitz: an AI platform, built as a prototype and tested by the company.",
     cardSummary: "One-year Rotterdam Business School project: an AI platform for a food importer, tested by the company.",
     aboutHeading: "About the project",
-    about: "Gloe & Zeitz B.V. is a brand owner and importer of preserved foods in Barendrecht, near Rotterdam. The company was the partner in a one-year project of the MSc Consultancy and Entrepreneurship at Rotterdam Business School, built around one question: what opportunities and threats does AI present to its business? Webimot's founder, Sia Ahmadi, worked on the project in a team of six and built the interactive prototype of the platform the team proposed. The finished prototype was tested by the company's own staff. It is a prototype: it runs on simulated data and is not connected to the company's systems.",
+    about: "Gloe & Zeitz B.V. is a brand owner and importer of preserved foods in Barendrecht, near Rotterdam. The company was the partner in a one-year project of the MSc Consultancy and Entrepreneurship at Rotterdam Business School, built around one question: what opportunities and threats does AI present to its business? Webimot's founder, Sia Ahmadi, worked on the project in a team of six and built the interactive prototype of the platform the team proposed. The finished prototype was tested by the company's own staff. It is a prototype: it runs on simulated data, is not connected to the company's systems and was not put into use. Gloe & Zeitz was the partner in this study project, not a client of Webimot.",
     workDone: [
       {
         title: "Research and recommendation",
@@ -119,64 +119,50 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "gorkem-atsal-clinic",
-    title: "Gorkem Atsal Clinic: website, CRM, ads and search",
-    client: "Gorkem Atsal Clinic",
+    title: "Dr. Görkem Atsal Clinic: from spreadsheets to one CRM",
+    client: "Dr. Görkem Atsal Clinic",
     category: "Clinic",
-    summary: "Ongoing engagement by Webimot's founder, Sia Ahmadi, for Gorkem Atsal Clinic: website, CRM, Google Ads, Meta Ads, social media strategy and SEO.",
-    cardSummary: "Ongoing work for a private clinic since 2023: the website, a CRM with automated reminders and reporting, an AI chatbot on WhatsApp, and Google and Meta ads.",
-    about: "Dr. Görkem Atsal Clinic is a facial plastic surgery clinic in Istanbul. Webimot's founder, Sia Ahmadi, has worked with the clinic as a freelance sales and marketing specialist since November 2023. The engagement is ongoing and covers international patient acquisition, from the first ad to the booked consultation. Gorkem Atsal is also a co-founder of Clinish.",
+    summary: "Ongoing work since November 2023 for a clinic in Istanbul: website, ads, CRM, sales process and IT support, and one system instead of many spreadsheets.",
+    about: "Dr. Görkem Atsal Clinic is a facial plastic surgery clinic in Istanbul with patients from many countries. Webimot's founder, Sia Ahmadi, has worked with the clinic since November 2023, and the work is ongoing.",
     workDone: [
       {
         title: "Website",
-        description: "Design, build, redesign and ongoing maintenance of the clinic's website and the landing pages used by its advertising campaigns. The site is built in WordPress with Elementor.",
+        description: "Design, build, redesign and ongoing maintenance of the clinic's website and the landing pages behind its ads.",
       },
       {
-        title: "CRM and automation",
-        description: "Development and ongoing support of the clinic's CRM. n8n workflows handle lead tracking in the CRM, appointment reminders and reporting.",
+        title: "Meta and Google Ads",
+        description: "Set-up and management of the clinic's campaigns: structure, audiences, ad texts, landing pages and budget, adjusted to what brings real enquiries.",
       },
       {
-        title: "AI WhatsApp chatbot",
-        description: "Development of an AI chatbot on WhatsApp that answers patient enquiries and carries out initial pre-screening before handover to the clinic's team.",
-      },
-      {
-        title: "Google Ads and Meta Ads",
-        description: "Management of the clinic's Google Ads and Meta Ads, including a redesign of the campaigns and their landing pages. The scope covers campaign structure, audience targeting, ad copy and creatives, and budget allocation, with ongoing optimisation based on which ads generate enquiries.",
-      },
-      {
-        title: "Social media strategy",
-        description: "Social media strategy for the clinic: content direction, target patient groups and alignment with the advertising campaigns.",
-      },
-      {
-        title: "Search optimisation",
-        description: "Optimisation of the website for Google, Bing and Yandex to strengthen search presence, visibility and awareness. This includes SEO content and performance tracking in Google Analytics 4 and Google Search Console.",
+        title: "CRM setup and support",
+        description: "Set-up and support of the clinic's CRM, so new enquiries and their follow-up are kept in one place.",
       },
       {
         title: "Sales process",
-        description: "Improvement of the clinic's sales process: needs-based patient conversations and structured follow-up after the first enquiry.",
+        description: "A clear path from the first message to the consultation: who answers, what is asked, and when to follow up.",
       },
       {
-        title: "IT security",
-        description: "Improvements to the clinic's IT security.",
+        title: "IT support",
+        description: "Help with the clinic's day-to-day IT.",
+      },
+      {
+        title: "New custom CRM (in development)",
+        description: "Sales, prices and patient information are being brought together in one system with clearer reporting.",
+      },
+      {
+        title: "WhatsApp AI agent (in development)",
+        description: "An assistant that will answer routine questions on WhatsApp and hand over to the clinic's team.",
       },
     ],
-    services: ["Website development (WordPress, Elementor)", "CRM development and support", "n8n workflows", "AI WhatsApp chatbot", "Google Ads", "Meta Ads", "Social media strategy", "SEO for Google, Bing and Yandex", "Google Analytics 4", "Google Search Console", "Sales process", "IT security"],
+    services: ["Website", "Meta Ads", "Google Ads", "CRM setup and support", "Sales process", "IT support"],
     link: { href: "https://gorkematsal.com/", label: "Visit gorkematsal.com" },
     image: {
-      src: "/work/gorkem-atsal-clinic-home.webp",
+      src: "/work/gorkem-atsal-clinic-home-cropped.webp",
       alt: "Redesigned home page of the Dr. Görkem Atsal Clinic website, with a consultation form beside the headline",
       width: 1440,
-      height: 900,
+      height: 772,
       caption: "The clinic's home page after the redesign. Screenshot from December 2026.",
     },
-    gallery: [
-      {
-        src: "/work/gorkem-atsal-clinic-bing.png",
-        alt: "Bing Webmaster Tools chart of clicks and impressions for the clinic website over twelve months",
-        width: 1320,
-        height: 310,
-        caption: "The clinic website's visibility on Bing over the past twelve months, from Bing Webmaster Tools.",
-      },
-    ],
   },
   {
     // The slug is historical and kept so the URL keeps working.

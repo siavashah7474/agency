@@ -42,7 +42,7 @@ A reminder schedule that works for most clinics:
 3. **Day of, 2 to 3 hours before**: a brief "See you at 14:00, here is the map" message.
 4. **For travelling patients**: an extra message on arrival day with transfer and hotel details.
 
-What the AI does: sends each message from a WhatsApp-approved template, in the detected language, and answers the questions that come back ("Can I eat before?", "Is there parking?") right away. This is the part a human front desk cannot do at scale: a reminder that opens a conversation rather than ending one. On Webimot's Capture system this runs through [WhatsApp AI](/products/whatsapp-ai), the same agent that handled the original enquiry, so the patient sees one continuous conversation instead of a reminder from an unknown number.
+What the AI does: sends each message from a WhatsApp-approved template, in the detected language, and answers the questions that come back ("Can I eat before?", "Is there parking?") right away. This is the part a human front desk cannot do at scale: a reminder that opens a conversation rather than ending one. At Webimot this runs through [WhatsApp AI](/products/whatsapp-ai), the same agent that handled the original enquiry, so the patient sees one continuous conversation instead of a reminder from an unknown number.
 
 ### Step 3: A deposit for high-value and first-time slots
 
@@ -62,7 +62,7 @@ Someone still misses. What happens in the next 24 hours decides whether that pat
 
 The data says this group deserves specific attention. A Finnish register study of 2.5 million public dental appointments found that **5% of patients accounted for 21.8% of all no-shows** ([BMC Oral Health](https://pmc.ncbi.nlm.nih.gov/articles/PMC12535098/)). A small group misses repeatedly, so your system should notice the second miss and treat that patient differently, for example by requiring a deposit or offering only short-notice slots.
 
-What the AI does: in Webimot's four-system ladder this is the Follow-up system. [Follow-up sequences](/systems#convert) run the timed messages for recent no-shows and stop the moment the patient rebooks or opts out; lead reactivation works the longer tail, re-engaging patients who missed months ago and never came back.
+What the AI does: [follow-up sequences](/systems#ai-automation) run the timed messages for recent no-shows and stop the moment the patient rebooks or opts out; lead reactivation works the longer tail, re-engaging patients who missed months ago and never came back.
 
 ## Appointment reminder automation: WhatsApp, SMS, email and phone compared
 
@@ -87,7 +87,7 @@ The rule: measure before you change anything, then measure the same way every mo
 1. **Define it.** No-show rate = appointments where the patient neither arrived nor cancelled in advance, divided by total scheduled appointments. Count late cancellations (under 24 hours) separately.
 2. **Segment it.** Split by appointment type (free consultation vs paid treatment), new vs returning patient, booking channel and lead time. A 25% rate on free midnight bookings and a 5% rate on paid treatments need different responses.
 3. **Benchmark honestly.** The published figures above range from about 5% of GP sessions in England ([National Health Executive, citing NHS England](https://www.nationalhealthexecutive.com/News/missed-appointments-costing-the-nhs-216m-a-year/218680)) to 18.8% across ten US clinics ([BMC Health Services Research](https://pmc.ncbi.nlm.nih.gov/articles/PMC4714455/)). Judge progress against your own baseline rather than someone else's average.
-4. **Put it in the Monday report.** A weekly number the owner actually sees changes behaviour; our Reporting system does this as part of the [four-system ladder](/systems).
+4. **Put it in the Monday report.** A weekly number the owner actually sees changes behaviour; we build this as part of [digital systems](/systems#digital-systems).
 
 ## Common mistakes when trying to reduce patient no-shows
 
@@ -124,5 +124,5 @@ Yes, provided it is connected to live availability in Google Calendar or your cl
 - WhatsApp with an AI agent gives two-way, multilingual reminders that answer questions right away and cost no staff time.
 - Measure the no-show rate by segment every week, and treat the chain from enquiry to attendance as one system.
 
-If you want to know which of the five steps would help your clinic most, Webimot's free AI audit looks at how your bookings and reminders run today and, within 3 days, gives you a written list of the top 5 automation opportunities, with a plan and a quote. The founder does it himself, and there is no commitment. [Get your free AI audit](/contact).
+If you want to know which of the five steps would help your clinic most, Webimot's free digitalization check looks at how your bookings and reminders run today and gives you the top 3 improvements in writing. [Get a free digitalization check](/contact).
 `;

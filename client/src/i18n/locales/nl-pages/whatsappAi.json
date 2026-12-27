@@ -1,20 +1,20 @@
 {
   "whatsappAiPage": {
     "breadcrumb": {
-      "systems": "Systemen"
+      "systems": "Diensten"
     },
     "cta": {
-      "audit": "Vraag uw gratis AI-audit aan",
+      "audit": "Vraag een gratis digitaliseringscheck aan",
       "whatsapp": "Chat op WhatsApp"
     },
     "hero": {
-      "partOf": "Onderdeel van het Capture-systeem",
-      "eyebrow": "WhatsApp AI · Voor kleine en lokale bedrijven",
+      "partOf": "Onderdeel van AI en automatisering",
+      "eyebrow": "Een voorbeeld van AI en automatisering",
       "title": "Verlies geen klanten meer door",
       "titleHighlight": "onbeantwoorde WhatsApp-berichten",
-      "lead": "Een AI-assistent op uw eigen WhatsApp Business-nummer. Hij antwoordt meteen, dag en nacht en in 40+ talen, stelt de kwalificatievragen die u zelf zou stellen, zet de afspraak in uw agenda en draagt het gesprek over aan een medewerker wanneer dat nodig is. Onze oprichter bouwt en beheert het voor u, te beginnen met een gratis AI-audit.",
+      "lead": "Een AI-assistent op uw eigen WhatsApp Business-nummer. Hij antwoordt meteen, dag en nacht en in 40+ talen, stelt de kwalificatievragen die u zelf zou stellen, zet de afspraak in uw agenda en draagt het gesprek over aan een medewerker wanneer dat nodig is. Het is één voorbeeld van hoe wij werk automatiseren dat uw team nu tijd kost.",
       "trust": [
-        "Gratis AI-audit in 3 dagen",
+        "Gratis digitaliseringscheck",
         "Gebouwd en beheerd door de oprichter",
         "Antwoorden in 40+ talen",
         "Op uw eigen WhatsApp Business-nummer"
@@ -35,7 +35,7 @@
     },
     "problem": {
       "eyebrow": "De uitdaging",
-      "title": "Waarom kleine bedrijven aanvragen via WhatsApp mislopen",
+      "title": "Waarom aanvragen via WhatsApp verloren gaan",
       "lead": "Klanten sturen een bericht wanneer het hun uitkomt: 's avonds, in het weekend of terwijl u met iemand anders bezig bent. Krijgen ze geen antwoord, dan proberen ze het volgende bedrijf.",
       "items": [
         {
@@ -56,7 +56,7 @@
         }
       ],
       "paragraphs": [
-        "Voor veel klanten is een WhatsApp-bericht sturen makkelijker dan bellen. Maar een klein team kan de telefoon niet dag en nacht in de gaten houden, en een onbeantwoord bericht is een aanvraag die u misschien niet terugkrijgt.",
+        "Voor veel klanten is een WhatsApp-bericht sturen makkelijker dan bellen. Maar een team kan de telefoon niet dag en nacht in de gaten houden, en een onbeantwoord bericht is een aanvraag die u misschien niet terugkrijgt.",
         "Wie om 23:00 een bericht stuurt en pas de volgende ochtend iets hoort, heeft tegen die tijd vaak al een ander bedrijf benaderd. Met een behulpzaam eerste antwoord dat meteen komt, blijft het gesprek bij u."
       ],
       "quote": "Dit is geen falen van uw personeel. Het is een",
@@ -131,8 +131,8 @@
           "description": "Medische vragen, klachten en alles buiten zijn instructies gaan met een samenvatting direct naar een persoon. Uw team kan elk gesprek overnemen."
         },
         {
-          "title": "AVG en EU-gegevensverwerking",
-          "description": "AVG-conform, versleuteld en nooit gedeeld met derden. Gesprekken blijven in uw eigen WhatsApp Business-account en systemen."
+          "title": "Duidelijk over gegevens",
+          "description": "Berichten gaan via WhatsApp (Meta) en een AI-aanbieder zoals OpenAI, die het antwoord maakt. Voordat we beginnen, schrijven we op welke diensten uw gegevens verwerken en wat u uw klanten moet vertellen."
         }
       ]
     },
@@ -141,12 +141,12 @@
       "title": "Een eenvoudig proces in 4 stappen",
       "steps": [
         {
-          "title": "Gratis AI-audit",
-          "description": "Sia Ahmadi, onze oprichter, bekijkt hoe uw telefoontjes en berichten nu worden afgehandeld. Binnen 3 dagen ontvangt u een schriftelijk overzicht van uw 5 belangrijkste automatiseringskansen, met een plan en een offerte."
+          "title": "Gratis digitaliseringscheck",
+          "description": "In een gesprek bekijkt Sia Ahmadi, onze oprichter, hoe u nu met berichten omgaat. U krijgt een korte samenvatting op papier met uw 3 belangrijkste verbeteringen."
         },
         {
           "title": "Sia bouwt het voor u",
-          "description": "Hij koppelt uw WhatsApp Business-nummer en richt de AI in rond uw diensten, prijzen en openingstijden. De planning krijgt u bij de offerte en hangt af van wat de audit oplevert. U hebt geen technische kennis nodig."
+          "description": "Hij koppelt uw WhatsApp Business-nummer en richt de AI in rond uw diensten, prijzen en openingstijden. De planning krijgt u bij de offerte. U heeft geen technische kennis nodig."
         },
         {
           "title": "Een klant stuurt u een bericht",
@@ -165,40 +165,40 @@
       "notForTitle": "Niet voor",
       "designedFor": [
         "Bedrijven waarvan de klanten nu al via WhatsApp berichten sturen",
-        "Kleine teams die niet elk bericht kunnen beantwoorden, overdag, 's avonds en in het weekend",
-        "Eigenaren die het voor zich willen laten bouwen en beheren, zonder extra personeel aan te nemen"
+        "Teams die niet elk bericht kunnen beantwoorden, overdag, 's avonds en in het weekend",
+        "Managers die berichten, afspraken en opvolging in één duidelijk proces willen"
       ],
       "notFor": [
-        "Bedrijven waarvan de klanten geen WhatsApp gebruiken. Sms, een sms na een gemiste oproep en websitechat zijn andere onderdelen van het Capture-systeem.",
+        "Bedrijven waarvan de klanten geen WhatsApp gebruiken. We kunnen dan kijken naar websitechat, e-mail of sms.",
         "Bedrijven die elk antwoord door een mens willen laten schrijven"
       ],
       "other": {
         "title": "Zo gebruiken verschillende bedrijven het",
-        "link": "Hoe wij kleine bedrijven helpen",
+        "link": "Bekijk alle diensten",
         "items": [
           {
             "industry": "Zorgpraktijken",
             "useCase": "Een tandartspraktijk plant controles in en beantwoordt routinevragen. Alles wat medisch is, gaat naar de medewerkers."
           },
           {
-            "industry": "Makelaarskantoren",
-            "useCase": "Een makelaar beantwoordt vragen over een woning, vraagt naar budget en planning en plant de bezichtiging in."
+            "industry": "Groothandel en handel",
+            "useCase": "Een leverancier beantwoordt vragen over voorraad en levering, en geeft orders door aan het salesteam."
           },
           {
-            "industry": "Lokale bedrijven",
-            "useCase": "Een loodgieter of een salon antwoordt terwijl het team op een klus is of met een klant bezig is, en plant de afspraak in."
+            "industry": "Dienstverleners",
+            "useCase": "Een servicebedrijf verzamelt de gegevens van de klus en plant het bezoek in terwijl het team onderweg is."
           }
         ]
       }
     },
     "pricing": {
       "eyebrow": "Prijzen",
-      "title": "De prijs krijgt u in een offerte na de gratis AI-audit",
-      "lead": "De audit laat zien welke systemen u daadwerkelijk tijd zouden besparen, en de offerte omvat alleen die systemen. U ziet de volledige prijs voordat u beslist.",
+      "title": "De prijs krijgt u in een offerte na de gratis check",
+      "lead": "Die hangt af van uw berichten, uw tools en wat de AI moet doen. U ziet de volledige prijs voordat u beslist.",
       "points": [
-        "Gratis AI-audit in 3 dagen, uitgevoerd door Sia Ahmadi, onze oprichter",
-        "Een schriftelijk overzicht van uw 5 belangrijkste automatiseringskansen, met een plan en een offerte",
-        "Geen creditcard, geen verplichtingen"
+        "Gratis digitaliseringscheck met Sia Ahmadi, onze oprichter",
+        "Een korte samenvatting op papier met uw 3 belangrijkste verbeteringen",
+        "U ziet de volledige prijs voordat u beslist"
       ],
       "setupNote": "Wij bouwen en configureren het hele systeem voor u. Geen technische kennis nodig."
     },
@@ -223,7 +223,7 @@
       "imageAlt": "Sia Ahmadi, oprichter van Webimot Agency",
       "eyebrow": "Maak kennis met de oprichter",
       "title": "Gebouwd door iemand die zelf aanvragen heeft beantwoord",
-      "bio": "Ik richtte Webimot op in januari 2025 en doe het werk zelf: de audit, de bouw en de livegang. De AI-agents bouw ik met n8n, de OpenAI API en de WhatsApp Cloud API. Sinds 2021 werk ik in sales en marketing voor privéklinieken in Istanbul, en sinds november 2023 voor Dr. Görkem Atsal Clinic als freelance sales- en marketingspecialist. De WhatsApp AI is wat ik had willen hebben toen ik die aanvragen zelf beantwoordde.",
+      "bio": "Ik richtte Webimot op in januari 2025 en doe het werk zelf, van het eerste gesprek tot de livegang. De AI-agents bouw ik met n8n, de OpenAI API en de WhatsApp Cloud API. Sinds 2021 werk ik in sales en marketing voor privéklinieken in Istanbul, en sinds november 2023 met Dr. Görkem Atsal Clinic. De WhatsApp AI is wat ik had willen hebben toen ik die aanvragen zelf beantwoordde.",
       "facts": [
         {
           "label": "Kliniek-sales en -marketing sinds 2021",
@@ -234,8 +234,8 @@
           "description": "WhatsApp AI-agents, CRM's en workflows gebouwd met n8n, de OpenAI API en de WhatsApp Cloud API"
         },
         {
-          "label": "MSc Informatietechnologie",
-          "description": "Azad Universiteit; rondt een MSc Consultancy en Entrepreneurship af aan Rotterdam Business School"
+          "label": "MSc Information Technology",
+          "description": "Azad University; daarnaast een MSc in Consultancy and Entrepreneurship van Rotterdam Business School"
         },
         {
           "label": "Talen",
@@ -259,7 +259,7 @@
         },
         {
           "question": "Hoe snel kunnen we beginnen?",
-          "answer": "Het begint met de gratis AI-audit, die 3 dagen duurt. Hoe lang de bouw duurt, hangt af van wat de audit oplevert. Daarom ontvangt u de planning samen met de offerte, voordat u zich ergens aan verbindt. Wij doen de inrichting: u beantwoordt alleen een paar vragen over uw diensten, prijzen, openingstijden en veelgestelde vragen."
+          "answer": "Het begint met de gratis digitaliseringscheck. Hoe lang de bouw duurt, hangt af van wat we vinden. Daarom krijgt u de planning bij de offerte, voordat u beslist. Wij doen de inrichting: u beantwoordt een paar vragen over uw diensten, prijzen, openingstijden en veelgestelde vragen."
         },
         {
           "question": "Welke talen spreekt de AI?",
@@ -267,7 +267,7 @@
         },
         {
           "question": "Hoe werkt de kwalificatie?",
-          "answer": "De AI stelt de vragen die u zelf zou stellen voordat u een afspraak maakt. Een makelaar vraagt bijvoorbeeld naar budget en planning, een loodgieter naar de klus en het adres, een tandartspraktijk of het een eerste bezoek is. Uw team krijgt de antwoorden samen met de afspraak, wat veel heen-en-weer berichten scheelt."
+          "answer": "De AI stelt de vragen die u zelf zou stellen voordat u een afspraak maakt. Een leverancier vraagt bijvoorbeeld naar aantal en leverdatum, een servicebedrijf naar de klus en het adres, een tandartspraktijk of het een eerste bezoek is. Uw team krijgt de antwoorden samen met de afspraak, wat veel heen-en-weer berichten scheelt."
         },
         {
           "question": "Hoe werkt het inplannen van afspraken?",
@@ -278,16 +278,16 @@
           "answer": "Nee. In de zorg regelt de AI de afspraken, de herinneringen en de routinevragen. Alles wat medisch is, gaat naar uw medewerkers, met een samenvatting van het gesprek. Hij stelt nooit een diagnose."
         },
         {
-          "question": "Zijn onze klantgegevens veilig en AVG-conform?",
-          "answer": "Ja. Gesprekken worden versleuteld, verwerkt volgens de Europese regels voor gegevensbescherming (AVG) en nooit gedeeld met derden of gebruikt om openbare modellen te trainen. Klantgegevens blijven in uw WhatsApp Business-account en uw eigen systemen."
+          "question": "Welke diensten verwerken de gegevens van onze klanten?",
+          "answer": "WhatsApp (Meta) vervoert de berichten, een AI-aanbieder zoals OpenAI maakt de antwoorden, en een workflowtool zoals n8n verbindt de stappen. Uw CRM of agenda bewaart het resultaat. U krijgt de exacte lijst voor uw situatie voordat we beginnen."
         },
         {
           "question": "Wat kost het?",
-          "answer": "De prijs krijgt u in een offerte na de gratis AI-audit. De audit laat zien welke systemen u daadwerkelijk tijd zouden besparen, en de offerte omvat alleen die systemen. Zo ziet u de volledige kosten voordat u beslist. De audit zelf is gratis en u bent niet verplicht om verder te gaan."
+          "answer": "De prijs krijgt u in een offerte na de gratis digitaliseringscheck, omdat die afhangt van uw berichten, uw tools en wat de AI moet doen. U ziet de volledige prijs voordat u beslist."
         },
         {
           "question": "Wie doet het werk?",
-          "answer": "Sia Ahmadi, de oprichter van Webimot. Hij doet de audit, de bouw en de livegang zelf en blijft daarna uw aanspreekpunt. U heeft dus te maken met één persoon die uw bedrijf kent."
+          "answer": "Sia Ahmadi, de oprichter van Webimot. Hij doet de check, de bouw en de livegang zelf en blijft daarna uw aanspreekpunt. U heeft dus te maken met één persoon die uw bedrijf kent."
         }
       ]
     },
@@ -317,20 +317,20 @@
     },
     "demo": {
       "eyebrow": "Aan de slag",
-      "title": "Begin met een gratis AI-audit",
-      "text": "Binnen 3 dagen bekijkt Sia Ahmadi, onze oprichter, hoe uw telefoontjes en berichten nu worden afgehandeld en stuurt hij u een schriftelijk overzicht van uw 5 belangrijkste automatiseringskansen, met een plan en een offerte. Geen creditcard, geen verplichtingen.",
+      "title": "Begin met een gratis digitaliseringscheck",
+      "text": "Een gesprek en een korte samenvatting op papier met uw 3 belangrijkste verbeteringen.",
       "benefits": [
         {
-          "title": "Gratis AI-audit in 3 dagen",
-          "description": "Uw 5 belangrijkste automatiseringskansen, op papier"
+          "title": "Gratis digitaliseringscheck",
+          "description": "Uw 3 belangrijkste verbeteringen, op papier"
         },
         {
           "title": "U werkt met de oprichter",
-          "description": "Sia doet de audit, de bouw en de livegang zelf"
+          "description": "Sia doet de check, de bouw en de livegang zelf"
         },
         {
-          "title": "Geen creditcard, geen verplichtingen",
-          "description": "U ziet het plan en de offerte voordat u beslist"
+          "title": "Geen verrassingen",
+          "description": "U ziet de volledige prijs voordat u beslist"
         }
       ]
     },

@@ -155,9 +155,9 @@ The fastest way to get your WhatsApp pipeline automated:
 
 **Month 2 onwards:** Run your first reactivation campaign on your existing contact database.
 
-How long this takes depends on how many systems are connected and whether you need custom integrations. With Webimot the timeline comes with the quote and depends on what the free AI audit finds.
+How long this takes depends on how many systems are connected and whether you need custom integrations. With Webimot the timeline comes with the quote and depends on what we find in the free digitalization check.
 
 If you want this built, configured, and managed for your business — without your team having to learn new tools or manage the technical setup — [Webimot Agency](https://webimot.com) handles it end to end.
 
-[Get your free AI audit](https://webimot.com/contact). In 3 days the founder maps your current pipeline and sends you a written list of the top 5 automation opportunities, with a plan and a quote, before you commit to anything.
+[Get a free digitalization check](/contact). It is a call, followed by a short written summary of your top 3 improvements.
     `;

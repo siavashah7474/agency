@@ -44,7 +44,7 @@ The cost of waiting is well documented: the Harvard Business Review audit of 2,2
 
 Think of it as a six-stage pipeline, each stage removing a task that an agent or office coordinator currently does by hand.
 
-1. **Capture every lead in one place.** Portal emails, website forms, Meta and Google lead ads, and WhatsApp and text messages are all pulled into one queue with the listing reference attached. This is what Webimot's [Capture system](/systems) does: no lead sits in an inbox.
+1. **Capture every lead in one place.** Portal emails, website forms, Meta and Google lead ads, and WhatsApp and text messages are all pulled into one queue with the listing reference attached. With good [AI and automation](/systems#ai-automation), no lead sits in an inbox.
 2. **Reply right away, in the buyer's language.** The AI agent opens the conversation on WhatsApp or by text message, confirms availability and answers the obvious questions (service charges, energy label, parking, year built) from the listing data. International buyers in Amsterdam, Lisbon, Alicante or Istanbul write in German, English, Arabic or Russian; the agent follows automatically across 40+ languages.
 3. **Qualify budget, timeline and financing.** Three to five conversational questions: when do you want to move, what is your budget range, cash or mortgage, do you have a property to sell. Answers are written to the CRM, not to a chat log nobody reads.
 4. **Book the viewing.** Live slots from the listing agent's calendar, confirmation, directions, reminders and reschedules, without a phone call.
@@ -89,7 +89,7 @@ Most agencies stop after one unanswered call. A follow-up system keeps going, po
 4. **Day 3** — two similar listings in the same budget range, in case the first was not quite right.
 5. **Day 7** — a soft close: "Shall I keep you updated on new listings in this area, or close your file for now?"
 
-The same logic applies after a viewing (feedback request, second-viewing offer, comparable listings) and after an offer falls through. This is what the [Follow-up system](/systems#convert) does, and its value is that the sequence runs for every lead, not just the ones the agent remembers.
+The same logic applies after a viewing (feedback request, second-viewing offer, comparable listings) and after an offer falls through. This is what automated follow-up does, and its value is that the sequence runs for every lead, not just the ones the agent remembers.
 
 ## Reactivating old buyers: the pipeline you already paid for
 
@@ -119,7 +119,7 @@ An auto-reply confirms receipt and does nothing else. An AI agent holds a conver
 
 ### How long does it take to set up AI for a real estate agency?
 
-It depends on what is connected. The WhatsApp AI on the agency's own number is the smallest job; a full managed setup adds portal capture and calendar integration. The steps are the same either way: collect listings data, FAQs and hand-off rules, connect portals, WhatsApp Business and the calendar, test with the team, then run a supervised launch on one branch. Follow-up and reactivation are usually added afterwards. At Webimot the timeline comes with the quote and depends on what the free AI audit finds.
+It depends on what is connected. The WhatsApp AI on the agency's own number is the smallest job; a full managed setup adds portal capture and calendar integration. The steps are the same either way: collect listings data, FAQs and hand-off rules, connect portals, WhatsApp Business and the calendar, test with the team, then run a supervised launch on one branch. Follow-up and reactivation are usually added afterwards. At Webimot the timeline comes with the quote and depends on what we find in the free digitalization check.
 
 ## Key takeaways
 
@@ -128,5 +128,5 @@ It depends on what is connected. The WhatsApp AI on the agency's own number is t
 - WhatsApp is the channel because buyers read it immediately; the AI runs on the agency's own number in 40+ languages.
 - Roll out in order: capture, follow-up, reactivation, reporting. Agents keep viewings, valuations and negotiation; the AI removes the chasing.
 
-If you would like to know how the 21:40 scenario would play out in your own agency, start with Webimot's free AI audit: within three days the founder sends you a written list of the top 5 automation opportunities for your enquiry flow, with a plan and a quote. No credit card, no commitment. [Get your free AI audit](/contact).
+If you would like to know how the 21:40 scenario would play out in your own agency, start with Webimot's free digitalization check: a call, then your top 3 improvements in writing. [Get a free digitalization check](/contact).
 `;

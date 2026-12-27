@@ -37,8 +37,21 @@
     "/services/reputation-management",
     "/services/shopify-ecommerce-automation",
     "/products/whatsapp-ai",
-    "/products/reputation-ai"
+    "/products/reputation-ai",
+    "/case-studies",
+    "/case-studies/gloe-zeitz-ai-platform",
+    "/case-studies/gorkem-atsal-clinic"
   ],
-  "es": ["/", "/about", "/sia-ahmadi", "/products/whatsapp-ai"],
-  "ar": ["/", "/about", "/sia-ahmadi", "/products/whatsapp-ai"]
+  "es": [
+    "/",
+    "/about",
+    "/sia-ahmadi",
+    "/products/whatsapp-ai"
+  ],
+  "ar": [
+    "/",
+    "/about",
+    "/sia-ahmadi",
+    "/products/whatsapp-ai"
+  ]
 }

@@ -32,10 +32,12 @@ import { useDir } from "@/i18n/useDir";
 // Webimot Reputation AI on one page. The live demo is no longer linked from here: visitors
 // request it with the form at the bottom (sent through /api/contact, which emails the lead to
 // the Webimot inbox) and Sia sends them the link. No prices: pricing is quoted after the free
-// AI audit. English is inline as t() defaults; Turkish and Dutch live in
+// digitalization check. English is inline as t() defaults; Turkish and Dutch live in
 // locales/<lng>-pages/reputationAi.json.
 
 const CANONICAL = "https://webimot.com/products/reputation-ai";
+
+const BOOKING_SERVICE = "Online growth";
 
 const JOBS = [
   { icon: Inbox, title: "One inbox for every review", text: "Google, Trustpilot, Facebook and industry directories in one queue, translated and sorted by urgency." },
@@ -53,7 +55,7 @@ const SCREENS = [
   { title: "Customer Recovery", text: "Cases for unhappy customers, with owners and due dates." },
   { title: "Review Campaigns", text: "Review requests sent the same way to every eligible customer." },
   { title: "Reputation Defense", text: "Suspicious reviews, warning signals and evidence packs." },
-  { title: "AI Autopilot", text: "Choose how much the AI does on its own and see everything it did." },
+  { title: "How much the AI does", text: "Choose what the AI may do on its own and see everything it did." },
   { title: "Reports", text: "Weekly and monthly reports in plain language." },
   { title: "Customer Experience", text: "What customers talk about in their reviews, topic by topic." },
 ];
@@ -88,7 +90,7 @@ const FAQS = [
   },
   {
     q: "Does it publish replies without my approval?",
-    a: "Only if you let it. In AI Autopilot you choose how much the AI does on its own, and you can see everything it did. Replies to negative reviews and anything sensitive always wait for a person.",
+    a: "Only if you let it. You choose how much the AI does on its own, and you can see everything it did. Replies to negative reviews and anything sensitive always wait for a person.",
   },
   {
     q: "Which review platforms does it cover?",
@@ -108,7 +110,7 @@ const FAQS = [
   },
   {
     q: "How do I see the demo and what does it cost?",
-    a: "Leave your details in the form on this page and we will email you the link to the demo. It uses sample data, runs in your browser and needs no sign-up. Pricing is quoted after the free AI audit, so you only pay for what you need.",
+    a: "Leave your details in the form on this page and we will email you the link to the demo. It uses sample data, runs in your browser and needs no sign-up. Pricing is quoted after the free digitalization check. You see the full price before you decide.",
   },
 ];
 
@@ -118,7 +120,7 @@ export default function ReputationAIPage() {
   const { t, i18n } = useTranslation();
   const dir = useDir();
   const { openModal } = useBookingModal();
-  const book = () => openModal();
+  const book = () => openModal(BOOKING_SERVICE);
   const k = (key: string) => `reputationAiPage.${key}`;
 
   const [form, setForm] = useState({ name: "", email: "", business: "", phone: "", website: "" });
@@ -187,9 +189,9 @@ export default function ReputationAIPage() {
   return (
     <>
       <SEO
-        title="Reputation AI: AI Review Management for Local Businesses | Webimot"
-        description="Webimot Reputation AI reads every review, drafts the reply, opens a case when something went wrong and invites your real customers to speak up. Request the demo."
-        keywords="AI review management, reputation management software, AI review replies, Google review management, review requests, reputation AI for small business, review management for clinics"
+        title="Reputation AI: Review Management | Webimot"
+        description="All your reviews in one inbox. Reputation AI drafts the reply, your team approves it, and complaints get an owner. Part of our online growth service."
+        keywords="AI review management, reputation management software, AI review replies, Google review management, review requests, review management for companies with several locations"
         canonicalUrl={CANONICAL}
         schema={schema}
       />
@@ -201,20 +203,20 @@ export default function ReputationAIPage() {
             <div className="absolute top-0 right-0 h-[500px] w-[500px] rounded-full bg-secondary/10 blur-3xl animate-float-orb pointer-events-none" />
             <div className="absolute inset-0 neural-grid-adaptive pointer-events-none" />
             <div className="container relative z-10 mx-auto px-6">
-              <Breadcrumbs items={[{ label: t("reputationAiPage.breadcrumb.systems", "Systems"), href: "/systems" }, { label: "Reputation AI" }]} />
+              <Breadcrumbs items={[{ label: t("reputationAiPage.breadcrumb.systems", "Services"), href: "/systems" }, { label: "Reputation AI" }]} />
               <div className="mx-auto max-w-3xl text-center">
                 <SectionHeader
                   as="h1"
-                  eyebrow={t(k("hero.eyebrow"), "Reputation AI · Review management")}
+                  eyebrow={t(k("hero.eyebrow"), "Part of online growth")}
                   title={
                     <>
-                      {t(k("hero.title"), "An AI reputation manager that")}{" "}
-                      <span className="text-gradient-ai">{t(k("hero.titleHighlight"), "answers, follows up and tells you what to fix")}</span>
+                      {t(k("hero.title"), "Every review seen,")}{" "}
+                      <span className="text-gradient-ai">{t(k("hero.titleHighlight"), "with a reply ready for your approval")}</span>
                     </>
                   }
                   lead={t(
                     k("hero.lead"),
-                    "Webimot Reputation AI reads every review, drafts the reply, opens a case when something went wrong and invites your real customers to speak up. You stay in charge of anything sensitive.",
+                    "Reviews come in on many sites, and nobody has time to follow them all. Reputation AI brings them into one inbox and drafts each reply. Your team approves what is sensitive, and a complaint becomes a case with an owner.",
                   )}
                 />
                 <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
@@ -222,9 +224,10 @@ export default function ReputationAIPage() {
                     <Mail className="me-2 h-4 w-4" aria-hidden="true" /> {t(k("cta.request"), "Request the demo")}
                   </Button>
                   <Button size="lg" variant="outline" className="rounded-full border-slate-300 bg-white/70 px-7 text-slate-900 hover:bg-white" onClick={book}>
-                    {t(k("cta.audit"), "Get your free AI audit")} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                    {t(k("cta.audit"), "Get a free digitalization check")} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                   </Button>
                 </div>
+                <p className="mt-4 text-sm"><Link href="/systems#online-growth" data-testid="link-reputation-service" className="font-medium text-blue-700 underline-offset-2 hover:underline">{t(k("hero.service"), "See everything in online growth")}</Link></p>
                 <p className="mt-4 text-sm text-slate-500">{t(k("hero.noteRequest"), "Leave your email and we send you the demo link. It uses sample data, runs in your browser and needs no sign-up.")}</p>
               </div>
               <div className="mx-auto mt-14 max-w-4xl">
@@ -333,7 +336,7 @@ export default function ReputationAIPage() {
                 id="plans-title"
                 eyebrow={t(k("plans.eyebrow"), "Plans")}
                 title={t(k("plans.title"), "Start with one location, grow into many")}
-                lead={t(k("plans.lead"), "Pricing is quoted after the free AI audit, so you only pay for what you need.")}
+                lead={t(k("plans.lead"), "Pricing is quoted after the free digitalization check. You see the full price before you decide.")}
                 className="mb-12"
               />
               <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -383,10 +386,10 @@ export default function ReputationAIPage() {
                   {t(k("form.title"), "Get the demo in your inbox")}
                 </h2>
                 <p className="mb-6 text-lg text-white/70">
-                  {t(k("form.text"), "Tell us where to send it. You get the link to the full demo with a guided tour, and you can book a free AI audit when you want to see it set up for your own business.")}
+                  {t(k("form.text"), "Tell us where to send it. You get the link to the full demo with a guided tour, and you can ask for a free digitalization check when you want to see it set up for your own company.")}
                 </p>
                 <Button variant="outline" className="rounded-full border-white/20 bg-white/10 px-6 text-white hover:bg-white/15 hover:text-white focus-visible:ring-offset-[#020817]" onClick={book}>
-                  {t(k("cta.audit"), "Get your free AI audit")} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                  {t(k("cta.audit"), "Get a free digitalization check")} <ArrowRight className="ms-2 h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                 </Button>
               </div>
 
@@ -396,7 +399,7 @@ export default function ReputationAIPage() {
                     <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" aria-hidden="true" />
                     <h3 className="mt-4 text-xl font-semibold text-slate-900">{t(k("form.sentTitle"), "Thank you, your request is in")}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                      {t(k("form.sentText"), "We will email you the demo link. If it has not arrived within a working day, check your spam folder or write to webimot.info@gmail.com.")}
+                      {t(k("form.sentText"), "We will email you the demo link. If it has not arrived within a working day, check your spam folder or write to info@webimot.com.")}
                     </p>
                   </div>
                 ) : (
@@ -412,7 +415,7 @@ export default function ReputationAIPage() {
                         value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
                     </div>
                     <div>
-                      <Label htmlFor="demo-business" className="text-slate-800">{t(k("form.business"), "Business or clinic name")}</Label>
+                      <Label htmlFor="demo-business" className="text-slate-800">{t(k("form.business"), "Company name")}</Label>
                       <Input id="demo-business" required maxLength={150} autoComplete="organization" className={`mt-1.5 ${field}`}
                         value={form.business} onChange={(e) => setForm({ ...form, business: e.target.value })} />
                     </div>
@@ -430,7 +433,7 @@ export default function ReputationAIPage() {
                     </div>
                     {status === "error" && (
                       <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
-                        {error || t(k("form.error"), "The request did not go through. Please try again, or write to webimot.info@gmail.com.")}
+                        {error || t(k("form.error"), "The request did not go through. Please try again, or write to info@webimot.com.")}
                       </p>
                     )}
                     <Button type="submit" size="lg" disabled={status === "sending"} className="w-full rounded-full bg-slate-900 text-white hover:bg-slate-800">

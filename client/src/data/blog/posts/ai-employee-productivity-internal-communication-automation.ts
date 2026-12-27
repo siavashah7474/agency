@@ -141,7 +141,7 @@ Repeat the same log a couple of months after go-live. The difference, multiplied
 
 ## [Webimot](/) Implementation Roadmap
 
-The order below is typical. The timeline for your own team depends on what the audit finds and comes with the quote.
+The order below is typical. The timeline for your own team depends on what the check finds and comes with the quote.
 
 ### Phase 1: Communication Foundation
 - Deploy [Webimot AI](/systems) meeting assistant for all internal meetings
@@ -167,7 +167,7 @@ The order below is typical. The timeline for your own team depends on what the a
 
 [Webimot's AI automation](/systems) compounds over time. As your team grows, the time saved scales with headcount, while the cost of the automation grows much more slowly.
 
-This is the structural advantage of [Webimot AI-powered](/systems) internal operations: the infrastructure scales with you and your team stays focused on strategic work.
+This is the structural advantage of [automated](/systems#ai-automation) internal operations: the infrastructure scales with you and your team stays focused on strategic work.
 
 ## Getting Started
 
@@ -175,5 +175,5 @@ The best starting point is a systematic audit of where your team actually spends
 
 Once you know where the friction is, [Webimot's AI solutions](/systems) become obvious.
 
-Want to know where your team's time goes? [Get your free AI audit from Webimot](/contact). In 3 days the founder maps your current workflows and sends you a written list of the top 5 automation opportunities, with a plan and a quote tailored to your tools and team size. No credit card, no commitment.
+Want to know where your team's time goes? [Get a free digitalization check](/contact). It is a call, followed by a short written summary of your top 3 improvements.
     `;

@@ -40,7 +40,7 @@ To cover all hours with human agents, you need:
 - Integration with existing systems
 
 ### Ongoing Costs
-- Running and maintaining the system. Pricing is quoted after the free AI audit, and the quote covers only the systems the audit shows would save you time
+- Running and maintaining the system. Pricing is quoted after the free digitalization check, and you see the full price before you decide
 - All 40+ supported languages included
 - No extra shifts to pay for at night or on weekends
 
@@ -89,5 +89,5 @@ Whether [Webimot AI automation](/systems) pays off for your clinic depends on yo
 - Leads captured during off-hours
 - A more consistent patient experience
 
-Want to work through the comparison for your specific clinic? [Get your free AI audit from Webimot](/contact). In 3 days the founder sends you a written list of your top 5 automation opportunities, with a plan and a quote you can put next to your own numbers. No credit card, no commitment.
+Want to work through the comparison for your specific clinic? [Get a free digitalization check](/contact). It is a call, followed by a short written summary of your top 3 improvements.
     `;

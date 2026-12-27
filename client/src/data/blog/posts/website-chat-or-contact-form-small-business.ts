@@ -77,5 +77,5 @@ Nobody needs to be online at night, but there must be a route to a person. Tell 
 - Ask for only the details you need, and write down how long chat logs are kept.
 - Review the chats and forms that went unanswered every week, and fix the gaps first.
 
-Webimot's [free AI audit](/contact) looks at where your enquiries arrive today, including your website chat and forms, and shows which channel should answer first. To see how this fits your business, read about [AI systems for small businesses](/small-business) and [AI for clinics](/clinics). For the wider picture, start with the [missed-call text-back guide](/blog/missed-call-text-back-local-business) and the [WhatsApp business automation guide](/blog/whatsapp-business-automation-2026-complete-guide).
+Webimot's [free digitalization check](/contact) looks at where your enquiries arrive today, including your website chat and forms, and shows which channel should answer first. To see how this fits your business, read about [our services](/systems). For the wider picture, start with the [missed-call text-back guide](/blog/missed-call-text-back-local-business) and the [WhatsApp business automation guide](/blog/whatsapp-business-automation-2026-complete-guide).
 `;

@@ -1,19 +1,19 @@
 {
   "aria": {
     "dialogLabel": "Chat met Aria",
-    "subtitle": "Webimot-assistent · Vraag uw gratis AI-audit aan",
+    "subtitle": "Webimot-assistent · Vraag uw gratis check aan",
     "close": "Chat sluiten",
     "open": "Chat met Aria",
-    "welcome": "Hallo, ik ben Aria. Beantwoord drie korte vragen over uw aanvragen en vraag uw gratis AI-audit aan. Sia, onze oprichter, voert de audit zelf uit.",
+    "welcome": "Hallo, ik ben Aria. Beantwoord drie korte vragen over uw berichten en vraag uw gratis digitaliseringscheck aan. Sia, onze oprichter, doet de check zelf.",
     "questions": [
       {
         "text": "Wat voor bedrijf heeft u?",
         "options": [
-          "Tandarts- of medische praktijk",
-          "Esthetische kliniek of wellnesscentrum",
-          "Makelaarskantoor",
-          "Installatie- of klusbedrijf",
-          "Salon of studio",
+          "Handel of groothandel",
+          "Dienstverlening",
+          "Zorg",
+          "Productie",
+          "Webshop",
           "Anders"
         ]
       },
@@ -37,58 +37,58 @@
         ]
       }
     ],
-    "askContact": "Dank u. Waar kunnen we u bereiken? Sia laat u weten wat de volgende stappen zijn voor uw gratis AI-audit.",
+    "askContact": "Dank u. Waar kunnen we u bereiken? Sia stuurt u tijden voor uw gratis digitaliseringscheck.",
     "form": {
       "name": "Uw naam *",
       "clinic": "Bedrijfsnaam",
       "email": "E-mail *",
       "phone": "WhatsApp-nummer (met landcode)",
-      "submit": "Vraag mijn gratis AI-audit aan"
+      "submit": "Vraag mijn gratis check aan"
     },
     "error": "Dat is niet gelukt. Probeer het opnieuw of stuur ons een bericht via WhatsApp.",
-    "sent": "Dank u, we hebben uw gegevens. Sia stuurt u een e-mail over uw gratis AI-audit. Sneller antwoord? Ga verder via WhatsApp.",
+    "sent": "Dank u, we hebben uw gegevens. Sia stuurt u een e-mail over uw gratis digitaliseringscheck. Sneller antwoord? Ga verder via WhatsApp.",
     "sentBadge": "Aanvraag verzonden",
     "continueWhatsapp": "Verder via WhatsApp",
     "skipToWhatsapp": "Of stuur ons nu een WhatsApp-bericht",
     "privacy": "We gebruiken uw gegevens alleen om op deze aanvraag te reageren.",
     "general": {
-      "subtitle": "Webimot-assistent · Vraag uw gratis AI-audit aan",
-      "welcome": "Hallo, ik ben Aria. Beantwoord drie korte vragen en vraag uw gratis AI-audit aan. Sia, onze oprichter, voert de audit zelf uit.",
+      "subtitle": "Webimot-assistent · Vraag uw gratis check aan",
+      "welcome": "Hallo, ik ben Aria. Beantwoord drie korte vragen en vraag uw gratis digitaliseringscheck aan. Sia, onze oprichter, doet de check zelf.",
       "questions": [
         {
           "text": "Wat voor bedrijf heeft u?",
           "options": [
-            "Kliniek of zorg",
-            "Vastgoed",
-            "Dienstverlener",
-            "Webshop",
+            "Handel of groothandel",
+            "Dienstverlening",
+            "Zorg",
+            "Productie of bouw",
             "Anders"
           ]
         },
         {
           "text": "Wat wilt u het liefst oplossen?",
           "options": [
-            "Trage reacties op aanvragen",
-            "Geen opvolging van leads",
-            "Te veel handmatig papierwerk",
-            "Te weinig leads",
+            "Gegevens op te veel plekken",
+            "Te veel handwerk",
+            "Geen duidelijke rapporten",
+            "Website of advertenties",
             "Iets anders"
           ]
         },
         {
-          "text": "Hoeveel aanvragen krijgt u ongeveer per maand?",
+          "text": "Hoeveel mensen werken er in uw bedrijf?",
           "options": [
-            "Minder dan 50",
-            "50–200",
-            "Meer dan 200",
-            "Weet ik niet"
+            "1–5",
+            "6–20",
+            "21–100",
+            "Meer dan 100"
           ]
         }
       ],
-      "askContact": "Dank u. Waar kunnen we u bereiken? Sia laat u weten wat de volgende stappen zijn voor uw gratis AI-audit.",
+      "askContact": "Dank u. Waar kunnen we u bereiken? Sia stuurt u tijden voor uw gratis digitaliseringscheck.",
       "form": {
         "clinic": "Bedrijfsnaam",
-        "submit": "Vraag mijn gratis AI-audit aan"
+        "submit": "Vraag mijn gratis check aan"
       }
     }
   }

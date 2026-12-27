@@ -2,7 +2,9 @@ import { useRoute, Link, useLocation } from "wouter";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
-import { sortedBlogPosts as blogPosts, getPostBody, loadPostBody } from "@/data/blogData";
+import { sortedBlogPosts, getPostBody, loadPostBody } from "@/data/blogData";
+import { isHiddenPost, withoutHiddenLinks } from "@/data/hiddenPages";
+import { OFFER } from "@/data/digitalData";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -12,6 +14,9 @@ import { useBookingModal } from "@/hooks/use-booking-modal";
 import AuthorBox from "@/components/AuthorBox";
 import { useEffect, useState, type MouseEvent } from "react";
 import { BlogPostPagesLayer } from "@/components/three/PageScenes";
+
+// Previous/next, related articles and categories only offer posts that are not hidden.
+const blogPosts = sortedBlogPosts.filter((p) => !isHiddenPost(p.slug));
 const WHATSAPP_LINK = "https://wa.me/31628753175";
 
 // Pulls question/answer pairs out of a post's FAQ section. Answers are flattened to plain
@@ -46,10 +51,10 @@ export default function BlogPost() {
   const views = useViewsLabel(slug ?? "");
 
   // blogPosts is sorted newest-first, so "prev" is the newer post and "next" the older one.
-  const post = blogPosts.find(p => p.slug === slug);
+  const post = sortedBlogPosts.find(p => p.slug === slug);
   const currentIndex = blogPosts.findIndex(p => p.slug === slug);
   const prevPost = currentIndex > 0 ? blogPosts[currentIndex - 1] : null;
-  const nextPost = currentIndex < blogPosts.length - 1 ? blogPosts[currentIndex + 1] : null;
+  const nextPost = currentIndex >= 0 && currentIndex < blogPosts.length - 1 ? blogPosts[currentIndex + 1] : null;
 
   // The article body is its own download. It is usually ready before the first render (the
   // app preloads it for the page being opened); otherwise it arrives a moment later.
@@ -130,7 +135,7 @@ export default function BlogPost() {
       <SEO
         title={post.seoTitle ?? post.title}
         description={post.excerpt}
-        keywords={`${post.category.toLowerCase()}, AI automation, business automation, AI agents, Webimot blog`}
+        keywords={`${post.category.toLowerCase()}, digitalization, business automation, Webimot blog`}
         canonicalUrl={`https://webimot.com/blog/${post.slug}`}
         ogType="article"
         ogImage={post.image ? `https://webimot.com${post.image.src}` : undefined}
@@ -276,7 +281,7 @@ export default function BlogPost() {
                       [overflow-wrap:break-word]"
                     onClick={handleContentClick}
                     aria-busy={body === undefined}
-                    dangerouslySetInnerHTML={{ __html: formatContent(body ?? "") }}
+                    dangerouslySetInnerHTML={{ __html: formatContent(withoutHiddenLinks(body ?? "")) }}
                   />
 
                   <AuthorBox />
@@ -307,16 +312,16 @@ export default function BlogPost() {
                   <div className="sticky top-24 space-y-6">
                     <Card className="bg-gradient-to-br from-primary/10 to-secondary/10 border-primary/20">
                       <CardContent className="pt-6">
-                        <h3 className="font-bold text-lg mb-2">Free AI audit</h3>
+                        <h3 className="font-bold text-lg mb-2">{OFFER.name}</h3>
                         <p className="text-sm text-muted-foreground mb-4">
-                          In 3 days our founder sends you a written list of the top 5 automation opportunities in your business, with a plan and a quote. No credit card, no commitment.
+                          {OFFER.short}
                         </p>
                         <Button
                           data-testid="button-blog-cta"
-                          className="w-full mb-3"
+                          className="mb-3 h-auto w-full whitespace-normal py-2.5"
                           onClick={() => openModal()}
                         >
-                          Get your free AI audit
+                          {OFFER.cta}
                           <ArrowRight className="ml-2 h-4 w-4" />
                         </Button>
                         <a
@@ -382,10 +387,10 @@ export default function BlogPost() {
             <div className="absolute inset-0 neural-grid pointer-events-none" />
             <div className="container mx-auto px-6 text-center text-white relative z-10">
               <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                Start with a free AI audit.
+                Find out what to fix first.
               </h2>
               <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-                In 3 days you get a written list of the top automation opportunities in your business, from our founder. No cost, no commitment.
+                {OFFER.short}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button
@@ -394,7 +399,7 @@ export default function BlogPost() {
                   className="bg-white text-primary hover:bg-white/90"
                   onClick={() => openModal()}
                 >
-                  Get your free AI audit
+                  {OFFER.cta}
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
                 <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">

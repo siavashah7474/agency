@@ -58,7 +58,7 @@
   },
   "home": {
     "trustBadge": "AI-automatisering voor kleine en lokale bedrijven",
-    "heroTitle1": "AI-automatiserings\u00adsystemen",
+    "heroTitle1": "AI-automatiserings­systemen",
     "heroTitle2": "die uw dagelijkse werk draaiend houden.",
     "heroSubtitle": "Voor <strong>kleine en lokale bedrijven</strong>, <strong>zorgpraktijken</strong> en <strong>makelaarskantoren</strong>: elk telefoontje en elk bericht beantwoord, elke follow-up verstuurd en het routinematige papierwerk afgehandeld, zonder extra personeel. Onze oprichter bouwt en beheert het voor u, te beginnen met een gratis audit.",
     "heroCta1": "Vraag uw gratis AI-audit aan",
@@ -266,11 +266,11 @@
     "ctaButton": "Vraag uw gratis AI-audit aan"
   },
   "exitPopup": {
-    "title": "Voordat u gaat: een gratis AI-audit",
+    "title": "Voordat u gaat: wat kost uw team de meeste tijd?",
     "desc": "Ontvang een <strong>gratis AI-audit</strong> van onze oprichter: binnen 3 dagen een schriftelijk overzicht van de 5 belangrijkste automatiseringskansen in uw bedrijf, met een plan en een offerte.",
-    "cta": "Vraag mijn gratis AI-audit aan",
-    "dismiss": "Nee bedankt, nu niet",
-    "trust": "Geen creditcard. Geen verplichtingen."
+    "cta": "Vraag een gratis digitaliseringscheck aan",
+    "dismiss": "Nee, bedankt",
+    "trust": "U beslist wat u met het resultaat doet."
   },
   "caseStudies": {
     "title": "Ons werk",

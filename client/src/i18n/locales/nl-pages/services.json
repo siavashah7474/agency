@@ -5,46 +5,46 @@
       "desc": "De dienst die u zoekt, bestaat niet.",
       "button": "Bekijk alle diensten"
     },
-    "breadcrumbSystems": "Systemen",
-    "aiBadge": "AI-gestuurde oplossing",
+    "breadcrumbSystems": "Diensten",
+    "aiBadge": "AI en automatisering",
     "whatIs": "Wat is {{title}}?",
     "whyTitle": "Waarom het belangrijk is",
     "sidebar": {
-      "title": "Begin met een gratis AI-audit",
-      "desc": "Binnen 3 dagen, door onze oprichter. Geen creditcard, geen verplichtingen."
+      "title": "Begin met een gratis digitaliseringscheck",
+      "desc": "Een gesprek met onze oprichter en een korte samenvatting op papier."
     },
     "cta": {
-      "book": "Vraag uw gratis AI-audit aan",
+      "book": "Vraag een gratis digitaliseringscheck aan",
       "whatsapp": "Chat op WhatsApp"
     },
     "benefitsTitle": "Belangrijkste voordelen",
     "includedTitle": "Wat is inbegrepen",
     "processTitle": "Onze werkwijze",
     "custom": {
-      "badge": "Gratis AI-audit",
+      "badge": "Gratis digitaliseringscheck",
       "title": "Bekijk het plan voordat u beslist",
-      "lead": "Elke samenwerking begint met een gratis AI-audit door onze oprichter, Sia Ahmadi. Hij doet de audit, de bouw en de livegang zelf, zodat u te maken heeft met één persoon die uw bedrijf kent.",
-      "listTitle": "Wat u krijgt uit de gratis AI-audit",
+      "lead": "We beginnen met een gratis digitaliseringscheck door onze oprichter, Sia Ahmadi. Daarna beslist u of u een eerste project wilt.",
+      "listTitle": "Wat u krijgt uit de gratis check",
       "list": [
-        "Een analyse van hoe telefoontjes, berichten, opvolging en administratie nu verlopen",
-        "Een schriftelijk overzicht van uw 5 belangrijkste automatiseringskansen",
-        "Een plan en een offerte, zodat u de volledige kosten ziet voordat u beslist",
-        "Geen creditcard, geen verplichtingen"
+        "Een gesprek over hoe het werk in uw bedrijf echt gaat",
+        "Een korte samenvatting op papier met uw 3 belangrijkste verbeteringen",
+        "Een eerlijk antwoord op de vraag of u AI wel nodig heeft",
+        "De keuze om door te gaan, of niet"
       ],
-      "cardTitle": "Gratis AI-audit in 3 dagen",
-      "cardDesc": "De prijs krijgt u in een offerte na de audit en omvat alleen wat u volgens de audit tijd zou besparen."
+      "cardTitle": "Gratis digitaliseringscheck",
+      "cardDesc": "Na de check krijgt u een prijs voor een eerste project. U ziet de volledige prijs voordat u beslist."
     },
     "faqTitle": "Veelgestelde vragen",
     "finalCta": {
-      "title": "Begin met een gratis AI-audit.",
-      "lead": "Binnen 3 dagen stuurt onze oprichter u een schriftelijk overzicht van uw 5 belangrijkste automatiseringskansen, met een plan en een offerte. Als {{title}} bij uw bedrijf past, maakt het deel uit van dat plan. Geen creditcard, geen verplichtingen.",
-      "button": "Vraag uw gratis AI-audit aan"
+      "title": "Begin met een gratis digitaliseringscheck.",
+      "lead": "Een gesprek en een korte samenvatting op papier met uw 3 belangrijkste verbeteringen.",
+      "button": "Vraag een gratis digitaliseringscheck aan"
     },
     "services": {
       "ai-ops-autopilot": {
-        "title": "AI Operations Autopilot",
-        "tagline": "Plan, coördineer en automatiseer uw interne processen",
-        "what": "AI Operations Autopilot is het onderdeel van het Operations-systeem dat de terugkerende administratie overneemt die uw team elke dag met de hand doet. Het verstuurt factuurmails en betalingsherinneringen, werkt checklists voor de onboarding van nieuwe medewerkers af, plant interne vergaderingen in en signaleert taken die over de datum zijn. Het werkt binnen de tools die u al gebruikt, zoals e-mail, Google Workspace, Notion, Slack en HR-platformen, en elke beslissing waarvoor een mens nodig is, blijft bij uw team.",
+        "title": "AI en automatisering voor de dagelijkse administratie",
+        "tagline": "Minder typen, najagen en kopiëren voor uw team",
+        "what": "Deze dienst neemt de terugkerende administratie over die uw team met de hand doet. Factuurmails en betalingsherinneringen worden verstuurd, checklists voor nieuwe medewerkers afgewerkt, interne vergaderingen gepland en taken die over de datum zijn gemeld. Alles werkt binnen de tools die u al gebruikt, zoals e-mail, Google Workspace, Notion, Slack en HR-platformen. Elke beslissing waarvoor een mens nodig is, blijft bij uw team.",
         "why": "Teams verliezen elke week uren aan administratie die een voorspelbaar patroon volgt: achter facturen aan gaan, herinneringsmails sturen, terugkerende taken toewijzen, spreadsheets bijwerken en achterstallige zaken met de hand escaleren. Deze taken vragen om consistentie, niet om een oordeel. De AI-agents handelen ze automatisch af, zodat uw team zijn tijd aan klanten kan besteden.",
         "benefits": [
           "Factuurmails en betalingsherinneringen automatisch verstuurd",
@@ -70,7 +70,7 @@
         "process": [
           {
             "title": "Operations-audit",
-            "description": "We brengen de terugkerende taken in kaart die uw team met de hand doet: e-mails, rapporten, herinneringen, checklists en escalaties. Het begint met de gratis AI-audit"
+            "description": "We brengen de terugkerende taken in kaart die uw team met de hand doet: e-mails, rapporten, herinneringen, checklists en escalaties. Het begint met de gratis digitaliseringscheck"
           },
           {
             "title": "Workflowontwerp",
@@ -108,7 +108,7 @@
           },
           {
             "question": "Hoe lang duurt het om dit in te richten?",
-            "answer": "Dat hangt af van wat de gratis AI-audit oplevert. Eén workflow voor factuurherinneringen is veel minder werk dan finance, HR en operations samen automatiseren. U ontvangt de planning samen met de offerte, voordat u zich ergens aan verbindt."
+            "answer": "Dat hangt af van wat we vinden in de gratis digitaliseringscheck. Eén workflow voor factuurherinneringen is veel minder werk dan finance, HR en operations samen automatiseren. U ontvangt de planning samen met de offerte, voordat u zich ergens aan verbindt."
           },
           {
             "question": "Kan de AI verschillende afdelingen aan, zoals finance, HR en operations?",
@@ -116,15 +116,15 @@
           },
           {
             "question": "Wat kost het?",
-            "answer": "De prijs krijgt u in een offerte na de gratis AI-audit. De audit laat zien welke systemen en diensten u daadwerkelijk tijd zouden besparen, en de offerte omvat alleen die. Zo ziet u de volledige kosten voordat u beslist. De audit zelf is gratis en u bent niet verplicht om verder te gaan."
+            "answer": "De prijs krijgt u in een offerte na de gratis digitaliseringscheck. De offerte omvat alleen wat u echt zou helpen, en u ziet de volledige prijs voordat u beslist. De check zelf is gratis en u bent niet verplicht om verder te gaan."
           }
         ]
       },
       "website-development": {
-        "title": "Website\u00adontwikkeling",
-        "tagline": "Snelle, duidelijke websites die bezoekers omzetten in aanvragen",
-        "what": "We bouwen moderne, responsieve websites voor kleine en lokale bedrijven. Elke site laadt snel, werkt op elk apparaat, is opgebouwd voor zoekmachines en maakt het een bezoeker makkelijk om te bellen, een bericht te sturen of een afspraak te maken. We bouwen alles, van één landingspagina tot een volledige website met meerdere pagina's.",
-        "why": "Uw website is vaak de eerste indruk die een klant van uw bedrijf krijgt. Een trage, verouderde of onduidelijke site stuurt klanten ergens anders heen. We ontwerpen elke pagina rond de volgende stap die u de bezoeker wilt laten zetten. De chat en de contactformulieren op uw website kunnen worden gekoppeld aan het Capture-systeem, zodat elke aanvraag meteen antwoord krijgt.",
+        "title": "Website­ontwikkeling",
+        "tagline": "Een duidelijke website die past bij uw bedrijf van nu",
+        "what": "We bouwen duidelijke, snelle websites voor bedrijven met een team. Elke site werkt op elk apparaat, is opgebouwd voor zoekmachines en maakt de volgende stap voor een bezoeker makkelijk. Van één landingspagina tot een volledige website met meerdere pagina's.",
+        "why": "Uw website is vaak de eerste indruk die een klant van uw bedrijf krijgt. Een trage, verouderde of onduidelijke site stuurt klanten ergens anders heen. We ontwerpen elke pagina rond de volgende stap die u de bezoeker wilt laten zetten. Formulieren kunnen worden gekoppeld aan uw CRM, zodat elke aanvraag op één plek komt en niets zoekraakt in een inbox.",
         "benefits": [
           "Professioneel, modern ontwerp",
           "Mobielvriendelijk en responsief op alle apparaten",
@@ -196,7 +196,7 @@
           },
           {
             "question": "Wat kost het?",
-            "answer": "De prijs krijgt u in een offerte na de gratis AI-audit. De audit laat zien welke systemen en diensten u daadwerkelijk tijd zouden besparen, en de offerte omvat alleen die. Zo ziet u de volledige kosten voordat u beslist. De audit zelf is gratis en u bent niet verplicht om verder te gaan."
+            "answer": "De prijs krijgt u in een offerte na de gratis digitaliseringscheck. De offerte omvat alleen wat u echt zou helpen, en u ziet de volledige prijs voordat u beslist. De check zelf is gratis en u bent niet verplicht om verder te gaan."
           }
         ]
       },
@@ -276,7 +276,7 @@
           },
           {
             "question": "Wat kost het?",
-            "answer": "De prijs krijgt u in een offerte na de gratis AI-audit. De audit laat zien welke systemen en diensten u daadwerkelijk tijd zouden besparen, en de offerte omvat alleen die. Zo ziet u de volledige kosten voordat u beslist. De audit zelf is gratis en u bent niet verplicht om verder te gaan."
+            "answer": "De prijs krijgt u in een offerte na de gratis digitaliseringscheck. De offerte omvat alleen wat u echt zou helpen, en u ziet de volledige prijs voordat u beslist. De check zelf is gratis en u bent niet verplicht om verder te gaan."
           }
         ]
       },
@@ -356,12 +356,12 @@
           },
           {
             "question": "Wat kost het?",
-            "answer": "De prijs krijgt u in een offerte na de gratis AI-audit. De audit laat zien welke systemen en diensten u daadwerkelijk tijd zouden besparen, en de offerte omvat alleen die. Zo ziet u de volledige kosten voordat u beslist. De audit zelf is gratis en u bent niet verplicht om verder te gaan."
+            "answer": "De prijs krijgt u in een offerte na de gratis digitaliseringscheck. De offerte omvat alleen wat u echt zou helpen, en u ziet de volledige prijs voordat u beslist. De check zelf is gratis en u bent niet verplicht om verder te gaan."
           }
         ]
       },
       "funnel-automation": {
-        "title": "Funnel\u00adautomatisering",
+        "title": "Funnel­automatisering",
         "tagline": "Een duidelijk pad van eerste klik tot geboekte klant",
         "what": "Volledige ontwikkeling en automatisering van een salesfunnel. We bouwen de landingspagina's, de e-mailreeksen en de automatiseringsworkflows die een prospect van de eerste klik naar een geboekte afspraak of een aankoop brengen. Koppelingen met CRM, e-mailmarketing en betalingen zijn inbegrepen.",
         "why": "De meeste websitebezoekers vertrekken zonder iets te doen, en veel bedrijven hebben geen opvolging voor de bezoekers die dat wel doen. Een geautomatiseerde funnel zorgt ervoor dat elke lead een antwoord krijgt en wordt opgevolgd via WhatsApp, e-mail en sms tot hij boekt of zich afmeldt, dag en nacht.",
@@ -434,12 +434,12 @@
           },
           {
             "question": "Wat kost het?",
-            "answer": "De prijs krijgt u in een offerte na de gratis AI-audit. De audit laat zien welke systemen en diensten u daadwerkelijk tijd zouden besparen, en de offerte omvat alleen die. Zo ziet u de volledige kosten voordat u beslist. De audit zelf is gratis en u bent niet verplicht om verder te gaan."
+            "answer": "De prijs krijgt u in een offerte na de gratis digitaliseringscheck. De offerte omvat alleen wat u echt zou helpen, en u ziet de volledige prijs voordat u beslist. De check zelf is gratis en u bent niet verplicht om verder te gaan."
           }
         ]
       },
       "reputation-management": {
-        "title": "Reputatie\u00admanagement",
+        "title": "Reputatie­management",
         "tagline": "Elke review gevolgd, beantwoord en opgevolgd",
         "what": "Monitoring en beheer van uw online reputatie. We volgen wat er over uw bedrijf wordt gezegd op reviewsites, social media en het web, reageren op reviews, pakken negatieve feedback op en vragen uw klanten om een review achter te laten. Het sluit aan op het Capture-systeem, waarin wij uw Google Bedrijfsprofiel beheren, zodat de reviews en berichten die via Google binnenkomen een antwoord krijgen.",
         "why": "Mensen lezen online reviews voordat ze een bedrijf kiezen, en een onbeantwoorde negatieve review kan hen afschrikken. Ons reputatiemanagement is erop gericht dat uw online aanwezigheid de kwaliteit van uw dienstverlening weerspiegelt.",
@@ -514,12 +514,12 @@
           },
           {
             "question": "Wat kost het?",
-            "answer": "De prijs krijgt u in een offerte na de gratis AI-audit. De audit laat zien welke systemen en diensten u daadwerkelijk tijd zouden besparen, en de offerte omvat alleen die. Zo ziet u de volledige kosten voordat u beslist. De audit zelf is gratis en u bent niet verplicht om verder te gaan."
+            "answer": "De prijs krijgt u in een offerte na de gratis digitaliseringscheck. De offerte omvat alleen wat u echt zou helpen, en u ziet de volledige prijs voordat u beslist. De check zelf is gratis en u bent niet verplicht om verder te gaan."
           }
         ]
       },
       "shopify-ecommerce-automation": {
-        "title": "Shopify- & e-commerce\u00adautomatisering",
+        "title": "Shopify- & e-commerce­automatisering",
         "tagline": "Productonderzoek, voorraad, prijzen en orderopvolging, geautomatiseerd",
         "what": "We bouwen AI-automatisering voor Shopify en andere webwinkels: productonderzoek, voorraad, prijzen, e-mailflows en fulfilment. Of u nu een nieuwe winkel start of een bestaande runt, het routinewerk gaat automatisch en de beslissingen blijven bij u.",
         "why": "Veel winkeleigenaren besteden het grootste deel van hun tijd aan taken die een machine zou kunnen doen: voorraad aanvullen, productbeschrijvingen schrijven, verlaten winkelwagens opvolgen en prijzen van concurrenten in de gaten houden. Onze automatiseringen nemen die taken over, zodat u tijd terugkrijgt terwijl de winkel dag en nacht doordraait.",
@@ -598,7 +598,7 @@
           },
           {
             "question": "Wat kost het?",
-            "answer": "De prijs krijgt u in een offerte na de gratis AI-audit. De audit laat zien welke systemen en diensten u daadwerkelijk tijd zouden besparen, en de offerte omvat alleen die. Zo ziet u de volledige kosten voordat u beslist. De audit zelf is gratis en u bent niet verplicht om verder te gaan."
+            "answer": "De prijs krijgt u in een offerte na de gratis digitaliseringscheck. De offerte omvat alleen wat u echt zou helpen, en u ziet de volledige prijs voordat u beslist. De check zelf is gratis en u bent niet verplicht om verder te gaan."
           }
         ]
       }

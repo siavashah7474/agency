@@ -11,6 +11,11 @@ export const LANGS = ["en", "tr", "nl", "es", "ar"] as const;
 export type Lang = (typeof LANGS)[number];
 export type PrefixedLang = Exclude<Lang, "en">;
 
+// Languages offered to visitors and search engines. The others still open at their own address
+// (/tr/…), but nothing links to them until their texts match the new site.
+const VISIBLE: readonly Lang[] = ["en", "nl"];
+export const isVisibleLang = (lang: Lang) => VISIBLE.includes(lang);
+
 const TRANSLATED = translated as Record<PrefixedLang, string[]>;
 const PREF_KEY = "i18nextLng";
 
@@ -38,7 +43,7 @@ export function localizePath(path: string, lang: Lang): string {
 
 /** Languages a page exists in (English first), for hreflang links and the sitemap. */
 export function languagesFor(path: string): Lang[] {
-  return LANGS.filter((l) => isTranslated(l, path));
+  return LANGS.filter((l) => isVisibleLang(l) && isTranslated(l, path));
 }
 
 /** Key of a page's translated title/description under "seoMeta": "/" → home, "/a/b" → a__b. */
@@ -51,7 +56,7 @@ export function seoKey(path: string): string {
 export function getPreferredLang(): Lang {
   try {
     const stored = localStorage.getItem(PREF_KEY) ?? "";
-    return (LANGS as readonly string[]).includes(stored) ? (stored as Lang) : "en";
+    return (VISIBLE as readonly string[]).includes(stored) ? (stored as Lang) : "en";
   } catch {
     return "en";
   }

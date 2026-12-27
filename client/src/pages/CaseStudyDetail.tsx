@@ -10,11 +10,22 @@ import { caseStudies } from "@/data/caseStudiesData";
 import { ArrowRight, CheckCircle, Building } from "lucide-react";
 import { useBookingModal } from "@/hooks/use-booking-modal";
 import { ProjectDetailCardsLayer } from "@/components/three/PageScenes";
+import CaseStory from "@/components/digital/CaseStory";
+import { useDigital, useL } from "@/i18n/useDigital";
+import { localizePath } from "@/i18n/routes";
 
 export default function CaseStudyDetail() {
   const { slug } = useParams<{ slug: string }>();
   const { openModal } = useBookingModal();
-  const study = caseStudies.find(s => s.slug === slug);
+  const { MAIN_CASES, OFFER } = useDigital();
+  const L = useL();
+  const main = MAIN_CASES.find((c) => c.slug === slug);
+  const original = caseStudies.find(s => s.slug === slug);
+  // The Dutch texts of the page travel with the project's story (digitalData.nl.ts).
+  const page = main?.page;
+  const study = original && page
+    ? { ...original, ...page, link: original.link && { ...original.link, label: page.linkLabel ?? original.link.label } }
+    : original;
 
   if (!study) {
     return (
@@ -33,14 +44,16 @@ export default function CaseStudyDetail() {
     );
   }
 
+  // The two main projects also tell their story: problem, what we did, result, what is in progress.
   const canonical = `https://webimot.com/case-studies/${study.slug}`;
+  const address = L(canonical, `https://webimot.com${localizePath(`/case-studies/${study.slug}`, "nl")}`);
 
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: study.title,
     description: study.summary,
-    url: canonical,
+    url: address,
     about: { "@type": "Organization", name: study.client },
     publisher: { "@type": "Organization", name: "Webimot Agency", url: "https://webimot.com" },
   };
@@ -65,13 +78,13 @@ export default function CaseStudyDetail() {
             <ProjectDetailCardsLayer />
             <div className="container mx-auto px-6 text-white relative z-10">
               <Breadcrumbs variant="dark" items={[
-                { label: "Our work", href: "/case-studies" },
+                { label: L("Our work", "Ons werk"), href: "/case-studies" },
                 { label: study.client }
               ]} />
 
               <div className="flex flex-wrap items-center gap-4 mb-6">
                 <span className="px-3 py-1 bg-white/20 rounded-full text-sm font-medium backdrop-blur-sm">
-                  Work by our founder
+                  {main ? main.relation : "Earlier work by our founder"}
                 </span>
                 <span className="flex items-center gap-1 text-sm text-white/80">
                   <Building className="h-4 w-4" aria-hidden="true" />
@@ -92,13 +105,15 @@ export default function CaseStudyDetail() {
               <div className="grid lg:grid-cols-3 gap-12">
                 <div className="lg:col-span-2 space-y-10">
                   <div>
-                    <h2 className="text-2xl font-bold mb-4">{study.aboutHeading ?? "About the client"}</h2>
+                    <h2 className="text-2xl font-bold mb-4">{study.aboutHeading ?? L("About the client", "Over de klant")}</h2>
                     <p className="text-muted-foreground leading-relaxed">
                       {study.about}
                     </p>
                   </div>
 
-                  {study.image && (
+                  {main && <CaseStory study={main} />}
+
+                  {!main && study.image && (
                     <figure>
                       <img
                         src={study.image.src}
@@ -115,22 +130,24 @@ export default function CaseStudyDetail() {
                     </figure>
                   )}
 
-                  <div>
-                    <h2 className="text-2xl font-bold mb-4">Scope of work</h2>
-                    <ul className="space-y-4">
-                      {study.workDone.map((item) => (
-                        <li key={item.title} className="flex items-start gap-3">
-                          <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-primary" aria-hidden="true" />
-                          <div>
-                            <h3 className="font-semibold">{item.title}</h3>
-                            <p className="text-muted-foreground leading-relaxed">{item.description}</p>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  {!main && (
+                    <div>
+                      <h2 className="text-2xl font-bold mb-4">The work in detail</h2>
+                      <ul className="space-y-4">
+                        {study.workDone.map((item) => (
+                          <li key={item.title} className="flex items-start gap-3">
+                            <CheckCircle className="mt-1 h-5 w-5 flex-shrink-0 text-primary" aria-hidden="true" />
+                            <div>
+                              <h3 className="font-semibold">{item.title}</h3>
+                              <p className="text-muted-foreground leading-relaxed">{item.description}</p>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
 
-                  {study.gallery?.map((shot) => (
+                  {!main && study.gallery?.map((shot) => (
                     <figure key={shot.src}>
                       <img
                         src={shot.src}
@@ -168,15 +185,15 @@ export default function CaseStudyDetail() {
                     </p>
                   )}
 
-                  <p className="text-sm text-muted-foreground">
-                    This page lists the work only. We do not publish performance figures or quotes for this project.
-                  </p>
+                  {!main && (
+                    <p className="text-sm text-muted-foreground">This page lists the work only, without performance figures or quotes.</p>
+                  )}
                 </div>
 
                 <div className="space-y-6">
                   <Card>
                     <CardContent className="pt-6">
-                      <h3 className="font-semibold mb-4">Services and tools</h3>
+                      <h3 className="font-semibold mb-4">{L("Services and tools", "Diensten en tools")}</h3>
                       <ul className="space-y-2">
                         {study.services.map((service) => (
                           <li key={service} className="flex items-center gap-2 text-sm">
@@ -190,38 +207,38 @@ export default function CaseStudyDetail() {
 
                   <Card className="bg-primary text-primary-foreground">
                     <CardContent className="pt-6">
-                      <h3 className="font-semibold mb-2">Start with a free AI audit</h3>
+                      <h3 className="font-semibold mb-2">{L("Start with a free digitalization check", "Begin met een gratis digitaliseringscheck")}</h3>
                       <p className="text-sm opacity-90 mb-4">
-                        In 3 days you get a written list of the top 5 automation opportunities in your business, with a plan and a quote. No credit card, no commitment.
+                        {OFFER.short}
                       </p>
                       <Button
                         variant="secondary"
-                        className="w-full"
+                        className="h-auto w-full whitespace-normal bg-white py-2.5 text-slate-900 hover:bg-white/90"
                         data-testid="button-case-study-cta"
                         onClick={() => openModal()}
                       >
-                        Get your free AI audit
+                        {OFFER.cta}
                         <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
                     </CardContent>
                   </Card>
 
                   {caseStudies
-                    .filter((other) => other.slug !== study.slug)
+                    .filter((other) => other.slug !== study.slug && MAIN_CASES.some((c) => c.slug === other.slug))
                     .map((other) => (
                       <Card key={other.slug}>
                         <CardContent className="pt-6">
-                          <span className="text-xs font-medium text-primary mb-2 block">Another project</span>
+                          <span className="text-xs font-medium text-primary mb-2 block">{L("Another project", "Een ander project")}</span>
                           <h3 className="font-semibold mb-3">{other.client}</h3>
                           <Link href={`/case-studies/${other.slug}`} className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
-                            Read the project write-up <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            {L("See this project", "Bekijk dit project")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                           </Link>
                         </CardContent>
                       </Card>
                     ))}
 
                   <Link href="/case-studies" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
-                    Back to our work <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    {L("Back to our work", "Terug naar ons werk")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
               </div>

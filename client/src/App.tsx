@@ -11,6 +11,7 @@ import PageViewCounter from "@/components/PageViewCounter";
 import CookieConsent from "@/components/CookieConsent";
 import { endHydration, isPrerendering, useLiveRender } from "@/lib/prerender";
 import LangRouter from "@/i18n/LangRouter";
+import { byLang } from "@/i18n/byLang";
 import { useTranslation } from "react-i18next";
 
 type PreloadableComponent = ComponentType<any> & { preload: () => Promise<unknown> };
@@ -29,10 +30,8 @@ function lazyWithPreload(factory: () => Promise<{ default: ComponentType<any> }>
   return Component;
 }
 
-const importHome = () => import("@/pages/Home");
-const Home = lazyWithPreload(importHome);
-const importSystems = () => import("@/pages/Systems");
-const Systems = lazyWithPreload(importSystems);
+const Home = byLang(lazyWithPreload(() => import("@/pages/digital/Home")), lazyWithPreload(() => import("@/pages/Home")));
+const Systems = byLang(lazyWithPreload(() => import("@/pages/digital/Services")), lazyWithPreload(() => import("@/pages/Systems")));
 const importClinics = () => import("@/pages/Clinics");
 const Clinics = lazyWithPreload(importClinics);
 const importSmallBusiness = () => import("@/pages/SmallBusiness");
@@ -41,10 +40,8 @@ const importServiceDetail = () => import("@/pages/ServiceDetail");
 const ServiceDetail = lazyWithPreload(importServiceDetail);
 const importAdsService = () => import("@/pages/AdsService");
 const AdsService = lazyWithPreload(importAdsService);
-const importAbout = () => import("@/pages/About");
-const About = lazyWithPreload(importAbout);
-const importFounder = () => import("@/pages/Founder");
-const Founder = lazyWithPreload(importFounder);
+const About = byLang(lazyWithPreload(() => import("@/pages/digital/About")), lazyWithPreload(() => import("@/pages/About")));
+const Founder = byLang(lazyWithPreload(() => import("@/pages/digital/Founder")), lazyWithPreload(() => import("@/pages/Founder")));
 const importContact = () => import("@/pages/Contact");
 const Contact = lazyWithPreload(importContact);
 const importBlog = () => import("@/pages/Blog");
@@ -76,6 +73,8 @@ function SiteChat() {
 const importExitIntentPopup = () => import("@/components/ExitIntentPopup");
 const ExitIntentPopup = lazyWithPreload(importExitIntentPopup);
 
+// Home, Systems (= Services), About and Founder exist twice: new English pages, and the previous ones
+// that the hidden Turkish, Dutch, Spanish and Arabic versions still use.
 // Route → page chunk, used to load the first page before React takes over pre-rendered HTML.
 const routeImporters: [string, PreloadableComponent][] = [
   ["/", Home],

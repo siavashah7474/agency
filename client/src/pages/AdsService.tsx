@@ -10,19 +10,21 @@ import { AdsFunnel } from "@/components/three/PageScenes";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useBookingModal } from "@/hooks/use-booking-modal";
+import { useIsNewSite } from "@/i18n/byLang";
+import { isHiddenPath } from "@/data/hiddenPages";
 import { ADS_PAGES, isAdsSlug, type AdsSlug } from "@/data/adsData";
 import { caseStudies } from "@/data/caseStudiesData";
 
 const WHATSAPP_LINK = "https://wa.me/31628753175";
-const BOOKING_SERVICE = "Meta / Google Ads";
+const BOOKING_SERVICE = "Online growth";
 
 // The path from ad to booked appointment: the part that sets these campaigns apart.
 const FUNNEL = [
-  { step: "1", title: "The ad", desc: "Shown to people in your area who are likely to need what you offer." },
+  { step: "1", title: "The ad", desc: "Shown to people who are likely to need what you offer." },
   { step: "2", title: "The enquiry", desc: "A lead form, a phone call, your website or a click that opens WhatsApp." },
-  { step: "3", title: "Answered right away", desc: "The Capture system replies on WhatsApp, SMS or website chat, day or night, and texts back missed calls." },
-  { step: "4", title: "Qualified", desc: "It asks the questions you would ask. Your team can take over any conversation." },
-  { step: "5", title: "Booked", desc: "The appointment or job goes into your calendar and is reported back to the ad platform." },
+  { step: "3", title: "Into your CRM", desc: "The enquiry arrives in your system, together with the ad it came from." },
+  { step: "4", title: "Follow-up", desc: "Your team sees who is next. Reminders make sure nobody is forgotten." },
+  { step: "5", title: "Sale", desc: "The result goes back to the ad platform, so it learns what a real customer looks like." },
 ];
 
 export default function AdsService() {
@@ -60,13 +62,14 @@ export default function AdsService() {
     title: t(`adsPage.funnel.${i}.title`, f.title),
     desc: t(`adsPage.funnel.${i}.desc`, f.desc),
   }));
-  const heroChecks = ["Free AI audit in 3 days", "Run by our founder, not a sales team", "Your own ad account", "Weekly report in plain language"].map((item, i) =>
+  const heroChecks = ["Free digitalization check", "Run by our founder, not a sales team", "Your own ad account", "Weekly report in plain language"].map((item, i) =>
     t(`adsPage.hero.checks.${i}`, item),
   );
   const { openModal } = useBookingModal();
+  const isNewSite = useIsNewSite();
   const canonical = `https://webimot.com/services/${slug}`;
 
-  const projects = caseStudies.filter((cs) =>
+  const projects = caseStudies.filter((cs) => (!isNewSite || !isHiddenPath(`/case-studies/${cs.slug}`)) &&
     cs.services.some((s) => s.toLowerCase().includes(`${page.caseStudyService.toLowerCase()} ads`)),
   );
 
@@ -80,7 +83,7 @@ export default function AdsService() {
         url: canonical,
         serviceType: `${page.platform} Ads management`,
         areaServed: "Worldwide",
-        audience: { "@type": "Audience", audienceType: "Small businesses, healthcare centers, real estate agencies and local businesses" },
+        audience: { "@type": "Audience", audienceType: "Small and mid-size companies" },
         provider: { "@type": "Organization", name: "Webimot Agency", url: "https://webimot.com" },
       },
       {
@@ -101,7 +104,7 @@ export default function AdsService() {
             <div className="absolute top-0 right-0 h-[500px] w-[500px] rounded-full bg-secondary/10 blur-3xl animate-float-orb pointer-events-none" />
             <div className="absolute inset-0 neural-grid-adaptive pointer-events-none" />
             <div className="container relative z-10 mx-auto px-6">
-              <Breadcrumbs items={[{ label: t("adsPage.breadcrumbSystems", "Systems"), href: "/systems" }, { label: `${page.platform} Ads` }]} />
+              <Breadcrumbs items={[{ label: t("adsPage.breadcrumbSystems", "Services"), href: "/systems" }, { label: `${page.platform} Ads` }]} />
 
               {/* Platform switcher */}
               <nav aria-label={t("adsPage.switcherLabel", "Paid ads services")} className="mb-8 inline-flex rounded-full border border-slate-200 bg-white p-1">
@@ -122,7 +125,7 @@ export default function AdsService() {
                   <SectionHeader as="h1" align="left" eyebrow={tp.eyebrow} title={tp.headline} lead={tp.lead} className="max-w-3xl" />
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                     <Button size="lg" className="rounded-full bg-slate-900 px-7 text-white hover:bg-slate-800" onClick={() => openModal(BOOKING_SERVICE)}>
-                      {t("adsPage.cta.book", "Get your free AI audit")} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                      {t("adsPage.cta.book", "Get a free digitalization check")} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                     </Button>
                     <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex">
                       <Button size="lg" variant="outline" className="w-full rounded-full border-slate-300 bg-white/70 px-7 text-slate-900 hover:bg-white sm:w-auto">
@@ -152,7 +155,7 @@ export default function AdsService() {
                       ))}
                     </ul>
                     <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                      {t("adsPage.caseBox.desc", "From the work history of our founder, Sia Ahmadi: {{platform}} campaigns he set up and ran for these private clinics. He runs your campaigns himself too.", { platform })}
+                      {t("adsPage.caseBox.desc", "Our founder, Sia Ahmadi, runs the {{platform}} campaigns for this clinic. He runs yours himself too.", { platform })}
                     </p>
                   </div>
                 </div>
@@ -168,8 +171,8 @@ export default function AdsService() {
                 id="problems-title"
                 tone="dark"
                 eyebrow={t("adsPage.problemsSection.eyebrow", "Where ad budget goes")}
-                title={t("adsPage.problemsSection.title", "Why most {{platform}} ads don't turn into customers", { platform })}
-                lead={t("adsPage.problemsSection.lead", "The ads are rarely the only problem. The budget leaks between the click and the booking.")}
+                title={t("adsPage.problemsSection.title", "Why {{platform}} ads often don't turn into customers", { platform })}
+                lead={t("adsPage.problemsSection.lead", "The ads are rarely the only problem. Money also leaks between the click and the sale.")}
                 className="mb-10"
               />
               <ul className="space-y-3">
@@ -189,8 +192,8 @@ export default function AdsService() {
               <SectionHeader
                 id="funnel-title"
                 eyebrow={t("adsPage.funnelSection.eyebrow", "The difference")}
-                title={t("adsPage.funnelSection.title", "Ads and the reply, run as one system")}
-                lead={t("adsPage.funnelSection.lead", "Most agencies stop at the lead. We connect the campaign to the Capture system, so the person who clicks at midnight gets an answer right away and the ad platform learns from booked appointments and jobs, not from clicks.")}
+                title={t("adsPage.funnelSection.title", "From the ad to the sale, in one view")}
+                lead={t("adsPage.funnelSection.lead", "A lead is not a customer yet. We connect your ads to your CRM, so you can follow each enquiry and see which ads bring customers.")}
                 className="mb-8"
               />
               <AdsFunnel className="mx-auto mb-10 aspect-[4/3] max-w-[360px]" />
@@ -204,8 +207,8 @@ export default function AdsService() {
                 ))}
               </ol>
               <p className="mt-8 text-center text-sm text-slate-600">
-                {t("adsPage.funnelSection.optional", "The Capture system is optional. Ads management also works on its own.")}{" "}
-                <Link href="/systems#capture" className="font-medium text-blue-700 underline-offset-2 hover:underline">{t("adsPage.funnelSection.optionalLink", "See the Capture system")}</Link>
+                {t("adsPage.funnelSection.optional", "No CRM yet? Ads management also works on its own.")}{" "}
+                <Link href="/systems#digital-systems" className="font-medium text-blue-700 underline-offset-2 hover:underline">{t("adsPage.funnelSection.optionalLink", "See digital systems")}</Link>
               </p>
             </div>
           </section>
@@ -289,13 +292,13 @@ export default function AdsService() {
             <div className="absolute inset-0 neural-grid pointer-events-none" />
             <div className="absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-3xl pointer-events-none" />
             <div className="container relative z-10 mx-auto max-w-3xl px-6 text-center">
-              <h2 className="mb-4 text-3xl font-bold tracking-tight text-white md:text-4xl">{t("adsPage.finalCta.title", "Start your {{platform}} ads with a free AI audit", { platform })}</h2>
+              <h2 className="mb-4 text-3xl font-bold tracking-tight text-white md:text-4xl">{t("adsPage.finalCta.title", "Start your {{platform}} ads with a free digitalization check", { platform })}</h2>
               <p className="mx-auto mb-8 max-w-2xl text-lg text-white/70">
-                {t("adsPage.finalCta.lead", "In 3 days our founder, Sia Ahmadi, reviews how your calls, messages and follow-up run today and sends you a written list of your top 5 automation opportunities, with a plan and a quote. Tell us you want ads and the quote covers them too. No credit card, no commitment.")}
+                {t("adsPage.finalCta.lead", "A call and a short written summary of your top 3 improvements. Tell us you want ads, and we look at your campaigns and tracking too.")}
               </p>
               <div className="flex flex-col justify-center gap-3 sm:flex-row">
                 <Button size="lg" className="rounded-full bg-white px-7 text-slate-900 hover:bg-white/90 focus-visible:ring-offset-[#020817]" onClick={() => openModal(BOOKING_SERVICE)}>
-                  {t("adsPage.cta.book", "Get your free AI audit")} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                  {t("adsPage.cta.book", "Get a free digitalization check")} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                 </Button>
                 <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center">
                   <Button size="lg" variant="outline" className="w-full rounded-full border-white/30 bg-transparent px-7 text-white hover:bg-white/10 sm:w-auto">

@@ -1,18 +1,18 @@
 {
   "bookingModal": {
-    "title": "Plan uw gratis AI-audit",
-    "description": "Vul het formulier in en onze oprichter stuurt u de beschikbare tijden voor een kort eerste gesprek. Uw gratis AI-audit volgt binnen 3 dagen na dat gesprek.",
+    "title": "Uw gratis digitaliseringscheck",
+    "description": "Vul het formulier in. Sia, onze oprichter, stuurt u tijden voor een gesprek. Na het gesprek krijgt u een korte samenvatting op papier met uw 3 belangrijkste verbeteringen.",
     "fields": {
       "name": "Naam *",
       "namePlaceholder": "Uw naam",
       "email": "E-mail *",
       "emailPlaceholder": "u@uwbedrijf.nl",
       "phone": "Telefoonnummer *",
-      "service": "Dienst waarin u geïnteresseerd bent *",
-      "servicePlaceholder": "Kies een dienst",
-      "message": "Wat is uw grootste uitdaging?",
+      "service": "Waar heeft u hulp bij nodig? *",
+      "servicePlaceholder": "Maak een keuze",
+      "message": "Wat kost uw team de meeste tijd?",
       "optional": "(optioneel)",
-      "messagePlaceholder": "bijv. We missen telefoontjes terwijl we met klanten bezig zijn en niemand heeft tijd om op te volgen..."
+      "messagePlaceholder": "Bijv. we kopiëren orders uit e-mail naar Excel en niemand weet welke lijst de laatste is."
     },
     "services": {
       "capture": "Capture-systeem (WhatsApp · Sms · Webchat · Google Bedrijfsprofiel)",
@@ -27,7 +27,7 @@
       "nameMin": "De naam moet minimaal 2 tekens bevatten",
       "emailInvalid": "Vul een geldig e-mailadres in",
       "phoneInvalid": "Vul een geldig telefoonnummer in, bijv. +31 6 1234 5678",
-      "serviceRequired": "Kies een dienst"
+      "serviceRequired": "Maak een keuze"
     },
     "toast": {
       "successTitle": "Aanvraag ontvangen!",
@@ -37,6 +37,6 @@
     },
     "cancel": "Annuleren",
     "submitting": "Bezig met verzenden...",
-    "submit": "Gratis audit aanvragen"
+    "submit": "Vraag mijn gratis check aan"
   }
 }

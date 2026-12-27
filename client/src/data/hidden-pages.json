@@ -1,0 +1,35 @@
+{
+  "pages": {
+    "/clinics": "/systems",
+    "/small-business": "/systems",
+    "/services/reputation-management": "/products/reputation-ai",
+    "/services/funnel-automation": "/systems#ai-automation",
+    "/services/shopify-ecommerce-automation": "/systems#online-growth",
+    "/services/branding": "/systems#online-growth",
+    "/services/content-creation": "/systems#online-growth",
+    "/case-studies/prime-hair": "/case-studies",
+    "/case-studies/msb-aesthetic": "/case-studies",
+    "/case-studies/estetizm": "/case-studies",
+    "/case-studies/clinish-dental-clinic": "/case-studies",
+    "/case-studies/webimot-whatsapp-ai": "/products/whatsapp-ai"
+  },
+  "posts": [
+    "ai-assistant-medical-tourism-patient-journey",
+    "ai-assistant-plastic-surgery-turkey-guide",
+    "ai-automation-medical-tourism-clinics",
+    "best-digital-marketing-strategies-medical-tourism",
+    "best-medical-tourism-destinations-turkey-thailand-dubai",
+    "building-trust-online-medical-tourism",
+    "generative-engine-optimization-medical-tourism-clinics-2026",
+    "google-ads-medical-tourism-2025",
+    "medical-tourism-ai-receptionist-germany-uk-gulf",
+    "medical-tourism-patient-journey-automation-7-stages",
+    "multi-language-marketing-medical-tourism",
+    "qualify-international-patients-automatically",
+    "thailand-medical-tourism-clinics-guide-2026",
+    "turkey-medical-tourism-guide-2026",
+    "vision-ai-photo-evaluation-medical-tourism",
+    "whatsapp-automation-medical-tourism",
+    "why-clinics-lose-international-leads"
+  ]
+}

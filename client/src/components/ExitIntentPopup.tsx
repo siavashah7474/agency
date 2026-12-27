@@ -96,7 +96,7 @@ export default function ExitIntentPopup() {
           </h2>
 
           <p className="text-muted-foreground mb-6">
-            {t("shell.exitPopup.descBefore", "Get a ")}<strong>{t("shell.exitPopup.descStrong", "free AI audit")}</strong>{t("shell.exitPopup.descAfter", " from our founder: in 3 days, a written list of the top 5 automation opportunities in your business, with a plan and a quote.")}
+            {t("shell.exitPopup.descBefore", "Get a ")}<strong>{t("shell.exitPopup.descStrong", "free digitalization check")}</strong>{t("shell.exitPopup.descAfter", ": a call with our founder and a short written summary of your top 3 improvements.")}
           </p>
 
           <div className="space-y-3">

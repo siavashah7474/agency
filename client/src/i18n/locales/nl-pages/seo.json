@@ -1,20 +1,20 @@
 {
   "seoMeta": {
     "home": {
-      "title": "AI-automatisering voor kleine en lokale bedrijven",
-      "description": "AI-automatisering voor kleine bedrijven, zorgpraktijken, makelaars en lokale bedrijven: telefoontjes en berichten beantwoord, opvolging verstuurd. Gratis audit."
+      "title": "Digitaliseringspartner voor kleine en middelgrote bedrijven",
+      "description": "Wij brengen in kaart hoe uw bedrijf werkt, maken van Excel, e-mail en papier duidelijke digitale systemen en automatiseren met AI. Begin met een gratis check."
     },
     "about": {
-      "title": "Over Webimot | AI-automatiseringsbureau",
-      "description": "Webimot is een AI-automatiseringsbureau in Amsterdam, geleid door oprichter Sia Ahmadi. Voor kleine bedrijven, zorgpraktijken, makelaars en lokale bedrijven."
+      "title": "Over Webimot | Digitaliseringspartner in Amsterdam",
+      "description": "Webimot helpt kleine en middelgrote bedrijven in Europa en de VS om van versnipperd handwerk duidelijke digitale systemen te maken. Geleid door Sia Ahmadi."
     },
     "products__whatsapp-ai": {
-      "title": "WhatsApp AI voor kleine en lokale bedrijven",
-      "description": "AI-assistent op uw WhatsApp Business-nummer: antwoordt dag en nacht in 40+ talen, plant afspraken in en draagt over aan uw team. Start met een gratis AI-audit."
+      "title": "WhatsApp AI: een voorbeeld van automatisering",
+      "description": "Een AI-assistent op uw eigen WhatsApp Business-nummer die vragen beantwoordt, afspraken inplant en overdraagt aan uw team. Een voorbeeld van automatisering."
     },
     "systems": {
-      "title": "AI-automatiseringssystemen voor dagelijks werk",
-      "description": "Advertenties, web- en appontwikkeling en AI-systemen voor leadopvolging, afspraakplanning en reviewbeheer, voor kleine en lokale bedrijven."
+      "title": "Diensten: digitale systemen, AI en online groei",
+      "description": "Vier diensten voor bedrijven met een team: digitale systemen, AI en automatisering, online groei, en een plan dat laat zien wat u eerst moet aanpakken."
     },
     "clinics": {
       "title": "AI-automatisering voor zorgpraktijken",
@@ -25,20 +25,20 @@
       "description": "AI-systemen voor kleine en lokale bedrijven en makelaarskantoren: telefoontjes en berichten dag en nacht beantwoord, automatische opvolging, wekelijks rapport."
     },
     "services__meta-ads": {
-      "title": "Meta Ads-beheer voor kleine en lokale bedrijven",
-      "description": "Facebook- en Instagram-advertenties voor kleine en lokale bedrijven, in uw eigen advertentieaccount. Elke nieuwe lead meteen beantwoord, gemeten op afspraken."
+      "title": "Meta Ads-beheer voor bedrijven",
+      "description": "Facebook- en Instagram-advertenties in uw eigen account, gekoppeld aan uw CRM. Zo ziet u welke campagnes echte klanten opleveren."
     },
     "services__google-ads": {
-      "title": "Google Ads-beheer voor kleine en lokale bedrijven",
-      "description": "Google-zoekadvertenties voor kleine en lokale bedrijven: bereik mensen die al zoeken naar wat u aanbiedt. Elke lead meteen beantwoord, gevolgd tot de boeking."
+      "title": "Google Ads-beheer voor bedrijven",
+      "description": "Google-zoekadvertenties voor bedrijven die willen weten wat hun budget doet: bereik mensen die al zoeken en volg aanvragen tot aan de verkoop."
     },
     "services__ai-ops-autopilot": {
-      "title": "AI Operations Autopilot voor uw administratie",
-      "description": "AI-agents voor de dagelijkse administratie van kleine bedrijven: factuurherinneringen, HR-checklists, vergaderingen en terugkerende taken in uw eigen tools."
+      "title": "AI en automatisering voor uw administratie",
+      "description": "Automatisering van de dagelijkse administratie: documenten, factuurherinneringen, checklists en terugkerende taken in de tools die uw team al gebruikt."
     },
     "services__website-development": {
-      "title": "Websiteontwikkeling",
-      "description": "Websites voor kleine en lokale bedrijven, zorgpraktijken en makelaarskantoren: snel, mobielvriendelijk en gebouwd zodat bezoekers bellen, schrijven of boeken."
+      "title": "Websites voor bedrijven met een team",
+      "description": "Websites voor bedrijven die hun oude site zijn ontgroeid: snel, duidelijk, makkelijk bij te werken en gekoppeld aan uw CRM."
     },
     "services__content-creation": {
       "title": "Contentcreatie voor social media",
@@ -61,8 +61,28 @@
       "description": "Shopify- en e-commerceautomatisering voor kleine webwinkels: productonderzoek, voorraadregels, prijzen, verlaten winkelwagens en orderroutering door AI."
     },
     "contact": {
-      "title": "Contact met Webimot | Vraag uw gratis AI-audit aan",
-      "description": "Webimot in Amsterdam: WhatsApp, e-mail, telefoon of formulier. Vraag een gratis AI-audit aan: uw top 5 automatiseringskansen in 3 dagen, met plan en offerte."
+      "title": "Contact met Webimot | Gratis digitaliseringscheck",
+      "description": "Neem contact op met Webimot in Amsterdam via e-mail, WhatsApp, telefoon of formulier. Vraag een gratis check aan: een gesprek en uw 3 beste verbeteringen."
+    },
+    "sia-ahmadi": {
+      "title": "Sia Ahmadi | Oprichter van Webimot",
+      "description": "Sia Ahmadi, oprichter van Webimot in Amsterdam, helpt kleine en middelgrote bedrijven om van versnipperd handwerk duidelijke digitale systemen te maken."
+    },
+    "case-studies": {
+      "title": "Ons werk: digitale systemen in de praktijk",
+      "description": "Twee projecten: een prototype van een platform voor voedingsimporteur Gloe & Zeitz, en lopend digitaal werk voor Dr. Görkem Atsal Clinic in Istanbul."
+    },
+    "case-studies__gloe-zeitz-ai-platform": {
+      "title": "Gloe & Zeitz: prototype van een AI-platform",
+      "description": "Masterproject van een jaar met voedingsimporteur Gloe & Zeitz: een AI-platform als prototype, getest door medewerkers van het bedrijf."
+    },
+    "case-studies__gorkem-atsal-clinic": {
+      "title": "Dr. Görkem Atsal Clinic: van spreadsheets naar één CRM",
+      "description": "Lopend werk sinds november 2023 voor een kliniek in Istanbul: website, advertenties, CRM, salesproces en IT-ondersteuning in plaats van veel spreadsheets."
+    },
+    "products__reputation-ai": {
+      "title": "Reputation AI: reviews beheren",
+      "description": "Al uw reviews in één inbox. Reputation AI schrijft een conceptantwoord, uw team keurt het goed en klachten krijgen een eigenaar. Onderdeel van online groei."
     }
   }
 }

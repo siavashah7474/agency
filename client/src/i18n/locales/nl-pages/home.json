@@ -1,50 +1,50 @@
 {
   "homePage": {
     "opsHub": {
-      "ariaLabel": "Illustratie: één AI-kern die verbonden is met sales, documenten, rapportage, support, teamprocessen en content, met een voorbeeldfeed van geautomatiseerde taken",
-      "title": "Uw bedrijf, op de automatische piloot",
-      "subtitle": "Eén AI-laag voor elke afdeling",
+      "ariaLabel": "Illustratie: één systeem dat verbonden is met orders, documenten, rapporten, klanten, team en online, met voorbeelden van afgeronde taken",
+      "title": "Eén duidelijk systeem",
+      "subtitle": "Elk deel van uw bedrijf verbonden",
       "badge": "Illustratie",
       "working": "Bezig",
-      "core": "AI-kern",
+      "core": "Systeem",
       "feedTitle": "Voorbeeldtaken",
       "workingDots": "Bezig…",
       "areas": [
         {
-          "label": "Sales",
-          "incoming": "Gemiste oproep · na sluitingstijd",
-          "task": "Sms naar de beller gestuurd, lead gekwalificeerd",
-          "result": "Afspraak ingepland"
+          "label": "Orders",
+          "incoming": "E-mail · nieuwe order van een klant",
+          "task": "Order in het systeem gezet",
+          "result": "Niets overtypen"
         },
         {
           "label": "Documenten",
-          "incoming": "E-mail · leveranciersfactuur (pdf) ontvangen",
-          "task": "Factuur gelezen en vastgelegd",
-          "result": "Gesynchroniseerd met de boekhouding"
+          "incoming": "Pdf · factuur van een leverancier",
+          "task": "Factuur gelezen en ingevoerd",
+          "result": "Gecontroleerd door een mens"
         },
         {
-          "label": "Rapportage",
-          "incoming": "Maandag 07:55 · weekgegevens opgehaald",
-          "task": "KPI-rapport samengesteld",
-          "result": "Verstuurd naar managers · 08:00"
+          "label": "Rapporten",
+          "incoming": "Maandag 08:00 · cijfers verzameld",
+          "task": "Weekrapport staat klaar",
+          "result": "Verstuurd naar de managers"
         },
         {
-          "label": "Support",
-          "incoming": "Webchat · “Waar is mijn bestelling?”",
-          "task": "Vraag over bestelstatus opgelost",
-          "result": "Geen medewerker nodig"
+          "label": "Klanten",
+          "incoming": "WhatsApp · vraag na sluitingstijd",
+          "task": "Vraag beantwoord en bewaard",
+          "result": "Toegevoegd aan het CRM"
         },
         {
-          "label": "Teamprocessen",
-          "incoming": "HR · nieuwe medewerker start maandag",
-          "task": "Onboarding gestart",
-          "result": "12 taken toegewezen"
+          "label": "Team",
+          "incoming": "Collega op vakantie · overdracht",
+          "task": "Notities en taken op één plek",
+          "result": "Het werk gaat door"
         },
         {
-          "label": "Content",
-          "incoming": "Agenda · artikel gepland voor deze week",
-          "task": "SEO-artikel geschreven en gepubliceerd",
-          "result": "Live op de blog"
+          "label": "Online",
+          "incoming": "Website · nieuwe aanvraag",
+          "task": "Aanvraag gekoppeld aan de advertentie",
+          "result": "Bron is duidelijk"
         }
       ]
     },
