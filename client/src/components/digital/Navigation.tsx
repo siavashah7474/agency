@@ -21,11 +21,11 @@ const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 
-/** English / Dutch. Goes to the same page in the other language, or to its homepage when that page is English only. */
+/** English / Dutch / Turkish. Goes to the same page in the other language, or to its homepage when that page is English only. */
 function LanguageSwitch({ large = false, onChoose }: { large?: boolean; onChoose?: () => void }) {
   const [location] = useLocation();
   const L = useL();
-  const current = L("en", "nl");
+  const current = L("en", "nl", "tr");
   const choose = (code: Lang) => {
     setPreferredLang(code);
     onChoose?.();
@@ -34,8 +34,8 @@ function LanguageSwitch({ large = false, onChoose }: { large?: boolean; onChoose
     window.scrollTo(0, 0);
   };
   return (
-    <div role="group" aria-label={L("Language", "Taal")} className={`inline-flex rounded-full border border-slate-200 bg-white p-0.5 ${large ? "mt-4 self-start" : ""}`}>
-      {([["en", "EN", "English"], ["nl", "NL", "Nederlands"]] as const).map(([code, short, name]) => (
+    <div role="group" aria-label={L("Language", "Taal", "Dil")} className={`inline-flex rounded-full border border-slate-200 bg-white p-0.5 ${large ? "mt-4 self-start" : ""}`}>
+      {([["en", "EN", "English"], ["nl", "NL", "Nederlands"], ["tr", "TR", "Türkçe"]] as const).map(([code, short, name]) => (
         <button
           key={code} type="button" lang={code} aria-pressed={current === code} aria-label={name}
           data-testid={`button-lang-${code}${large ? "-mobile" : ""}`}
@@ -64,8 +64,8 @@ export default function Navigation() {
   const items = SERVICES.map((service) => ({ href: `/systems#${service.id}`, label: service.name, desc: service.menu, icon: ICONS[service.id] }));
   const products = PRODUCTS.map((product) => ({ href: product.href, label: product.name, desc: product.menu, icon: PRODUCT_ICONS[product.id] }));
   const links = [
-    { href: "/case-studies", label: L("Our work", "Ons werk") },
-    { href: "/about", label: L("About", "Over ons") },
+    { href: "/case-studies", label: L("Our work", "Ons werk", "Çalışmalarımız") },
+    { href: "/about", label: L("About", "Over ons", "Hakkımızda") },
     { href: "/blog", label: "Blog" },
     { href: "/contact", label: "Contact" },
   ];
@@ -157,7 +157,7 @@ export default function Navigation() {
   return (
     <>
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md focus:shadow-lg">
-        {L("Skip to main content", "Ga naar de hoofdinhoud")}
+        {L("Skip to main content", "Ga naar de hoofdinhoud", "Ana içeriğe geç")}
       </a>
       <header
        
@@ -167,14 +167,14 @@ export default function Navigation() {
       >
         <div className="container mx-auto px-4 sm:px-6">
           <div className="flex h-16 items-center justify-between gap-4">
-            <Link href="/" className={`flex items-center gap-2 rounded-md ${focusRing}`} aria-label={L("Webimot home", "Webimot homepage")}>
+            <Link href="/" className={`flex items-center gap-2 rounded-md ${focusRing}`} aria-label={L("Webimot home", "Webimot homepage", "Webimot ana sayfa")}>
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-secondary" aria-hidden="true">
                 <span className="text-lg font-bold text-white">W</span>
               </div>
               <span className="text-xl font-bold tracking-tight text-slate-900">Webimot</span>
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-1" aria-label={L("Main", "Hoofdmenu")}>
+            <nav className="hidden lg:flex items-center gap-1" aria-label={L("Main", "Hoofdmenu", "Ana menü")}>
               <div ref={servicesRef} className="relative" onPointerEnter={hoverOpen} onPointerLeave={hoverClose}>
                 <button
                   type="button"
@@ -184,7 +184,7 @@ export default function Navigation() {
                   aria-controls="services-menu"
                   className={topLink(servicesActive)}
                 >
-                  {L("Services", "Diensten")}
+                  {L("Services", "Diensten", "Hizmetler")}
                   <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                 </button>
 
@@ -216,7 +216,7 @@ export default function Navigation() {
                         ))}
                       </ul>
                       <div className="border-t border-slate-200 bg-slate-50/70">
-                        <p className="px-6 pb-1 pt-3 text-xs font-semibold text-slate-500">{L("AI products", "AI-producten")}</p>
+                        <p className="px-6 pb-1 pt-3 text-xs font-semibold text-slate-500">{L("AI products", "AI-producten", "Yapay zekâ ürünleri")}</p>
                       <ul className="grid grid-cols-2 gap-1 px-3 pb-3">
                         {products.map(({ href, label, desc, icon: Icon }) => (
                           <li key={href}>
@@ -270,7 +270,7 @@ export default function Navigation() {
               data-testid="button-mobile-menu"
               className={`lg:hidden -me-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-slate-900 transition-colors hover:bg-slate-100 ${focusRing}`}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label={mobileMenuOpen ? L("Close menu", "Menu sluiten") : L("Open menu", "Menu openen")} aria-expanded={mobileMenuOpen} aria-controls="mobile-menu"
+              aria-label={mobileMenuOpen ? L("Close menu", "Menu sluiten", "Menüyü kapat") : L("Open menu", "Menu openen", "Menüyü aç")} aria-expanded={mobileMenuOpen} aria-controls="mobile-menu"
             >
               {mobileMenuOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
             </button>
@@ -282,7 +282,7 @@ export default function Navigation() {
       {/* Rendered outside <header>: backdrop-filter on the header would otherwise become the containing block for this fixed panel */}
         {mobileMenuOpen && (
           <div id="mobile-menu" className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-slate-200 bg-background">
-            <nav className="container mx-auto flex flex-col px-4 py-4 sm:px-6" aria-label={L("Main", "Hoofdmenu")}>
+            <nav className="container mx-auto flex flex-col px-4 py-4 sm:px-6" aria-label={L("Main", "Hoofdmenu", "Ana menü")}>
               <Link href="/" data-testid="link-mobile-home" aria-current={location === "/" ? "page" : undefined} className={mobileLink(location === "/")} onClick={() => setMobileMenuOpen(false)}>
                 Home
                 {location === "/" && <span className="h-1.5 w-1.5 rounded-full bg-secondary" aria-hidden="true" />}
@@ -296,7 +296,7 @@ export default function Navigation() {
                 aria-controls="mobile-services"
                 className={mobileLink(servicesActive && !mobileServicesOpen)}
               >
-                {L("Services", "Diensten")}
+                {L("Services", "Diensten", "Hizmetler")}
                 <ChevronDown className={`h-5 w-5 text-slate-500 transition-transform duration-200 ${mobileServicesOpen ? "rotate-180" : ""}`} aria-hidden="true" />
               </button>
               {mobileServicesOpen && (
@@ -313,7 +313,7 @@ export default function Navigation() {
                       {label}
                     </Link>
                   ))}
-                  <p className="px-3 pb-1 pt-3 text-sm font-semibold text-slate-500">{L("AI products", "AI-producten")}</p>
+                  <p className="px-3 pb-1 pt-3 text-sm font-semibold text-slate-500">{L("AI products", "AI-producten", "Yapay zekâ ürünleri")}</p>
                   {products.map(({ href, label, icon: Icon }) => (
                     <Link
                       key={href}

@@ -1,3 +1,4 @@
+import { trackEvent } from "@/components/GoogleAnalytics";
 import { createContext, lazy, Suspense, useContext, useEffect, useState, ReactNode } from "react";
 
 // The booking form (form library, validation, select and dialog) is only needed once a
@@ -27,6 +28,7 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const openModal = (service?: string) => {
+    trackEvent("form_open", "booking", service ?? "general");
     setDefaultService(service);
     setEverOpened(true);
     setIsOpen(true);

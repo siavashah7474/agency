@@ -66,16 +66,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { name, email, phone, service, message } = req.body;
 
       // Basic validation
-      if (!name || !email || !phone || !service) {
+      if (!name || !email || !service) {
         return res.status(400).json({
-          message: "All fields are required",
+          message: "Name, email and service are required",
         });
       }
 
       // Sanitize inputs to prevent XSS
       const sanitizedName = sanitizeInput(String(name));
       const sanitizedEmail = sanitizeInput(String(email));
-      const sanitizedPhone = sanitizeInput(String(phone));
+      const sanitizedPhone = phone ? sanitizeInput(String(phone)) : "";
       const sanitizedService = sanitizeInput(String(service));
       const sanitizedMessage = message ? sanitizeInput(String(message)) : "";
 
@@ -89,7 +89,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Phone validation: digits, spaces, +, -, (), min 5 chars
       const phoneRegex = /^[+\d(][\d\s\-().]{4,}$/;
-      if (!phoneRegex.test(sanitizedPhone)) {
+      if (sanitizedPhone && !phoneRegex.test(sanitizedPhone)) {
         return res.status(400).json({
           message: "Invalid phone number",
         });

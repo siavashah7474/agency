@@ -9,14 +9,14 @@
     },
     "hero": {
       "partOf": "Onderdeel van AI en automatisering",
-      "eyebrow": "Een voorbeeld van AI en automatisering",
+      "eyebrow": "AI Receptionist",
       "title": "Verlies geen klanten meer door",
       "titleHighlight": "onbeantwoorde WhatsApp-berichten",
-      "lead": "Een AI-assistent op uw eigen WhatsApp Business-nummer. Hij antwoordt meteen, dag en nacht en in 40+ talen, stelt de kwalificatievragen die u zelf zou stellen, zet de afspraak in uw agenda en draagt het gesprek over aan een medewerker wanneer dat nodig is. Het is één voorbeeld van hoe wij werk automatiseren dat uw team nu tijd kost.",
+      "lead": "Een AI-assistent op uw eigen WhatsApp Business-nummer. Hij antwoordt wanneer uw team dat niet kan, in de taal van de klant, stelt de vragen die u zelf zou stellen, plant de afspraak in en draagt over aan een mens als dat nodig is. Hij wordt nu getest bij een privékliniek, en we richten hem voor elk bedrijf apart in.",
       "trust": [
         "Gratis digitaliseringscheck",
         "Gebouwd en beheerd door de oprichter",
-        "Antwoorden in 40+ talen",
+        "Antwoorden in de taal van de klant",
         "Op uw eigen WhatsApp Business-nummer"
       ],
       "trustLabel": "Belangrijkste feiten",
@@ -82,11 +82,11 @@
         },
         {
           "title": "Plant de afspraak in",
-          "description": "Controles, bezichtigingen en klussen komen direct in uw agenda te staan."
+          "description": "Controles, bezichtigingen en klussen komen in de agenda die wij koppelen."
         },
         {
           "title": "Volgt op als een gesprek stilvalt",
-          "description": "Reageert een klant niet meer, dan neemt hij opnieuw contact op. Hij stopt zodra de klant antwoordt of een afspraak maakt."
+          "description": "Reageert een klant niet meer, dan neemt hij één keer opnieuw contact op. Hij stopt zodra de klant antwoordt of een afspraak maakt."
         },
         {
           "title": "Draagt over aan een medewerker",
@@ -97,11 +97,7 @@
       "extras": [
         {
           "title": "Antwoordt in de taal van de klant",
-          "description": "Hij herkent de taal waarin de klant schrijft en antwoordt in die taal, uit 40+ talen."
-        },
-        {
-          "title": "Begrijpt spraakberichten",
-          "description": "Spraakberichten worden uitgeschreven en net als elk ander bericht beantwoord."
+          "description": "Hij herkent de taal waarin de klant schrijft en antwoordt in die taal."
         },
         {
           "title": "Ingericht rond uw bedrijf",
@@ -132,7 +128,7 @@
         },
         {
           "title": "Duidelijk over gegevens",
-          "description": "Berichten gaan via WhatsApp (Meta) en een AI-aanbieder zoals OpenAI, die het antwoord maakt. Voordat we beginnen, schrijven we op welke diensten uw gegevens verwerken en wat u uw klanten moet vertellen."
+          "description": "Berichten gaan via WhatsApp (Meta) en een AI-aanbieder zoals OpenAI of Anthropic, die het antwoord maakt. Voordat we beginnen, schrijven we op welke diensten uw gegevens verwerken en wat u uw klanten moet vertellen."
         }
       ]
     },
@@ -251,7 +247,7 @@
       "items": [
         {
           "question": "Wat doet de WhatsApp AI precies?",
-          "answer": "Het is een AI-assistent op uw eigen WhatsApp Business-nummer, door Webimot voor u gebouwd en beheerd. Hij beantwoordt elk bericht meteen, dag en nacht, geeft antwoord op veelgestelde vragen, stelt de kwalificatievragen die u zelf zou stellen, zet de afspraak in uw agenda en draagt het gesprek over aan een medewerker wanneer dat nodig is."
+          "answer": "Het is een AI-assistent op uw eigen WhatsApp Business-nummer, door Webimot voor u gebouwd en beheerd. Hij beantwoordt berichten wanneer uw team dat niet kan, ook 's avonds en in het weekend. Hij geeft antwoord op veelgestelde vragen, stelt de vragen die u zelf zou stellen, plant de afspraak in en draagt het gesprek over aan een medewerker wanneer dat nodig is. Hij wordt nu getest bij een privékliniek."
         },
         {
           "question": "Werkt de AI op ons eigen WhatsApp-nummer?",
@@ -263,7 +259,7 @@
         },
         {
           "question": "Welke talen spreekt de AI?",
-          "answer": "40+ talen, automatisch herkend vanaf het eerste bericht. Klanten schrijven in hun eigen taal en krijgen een natuurlijk antwoord in dezelfde taal."
+          "answer": "Hij herkent de taal van het eerste bericht en antwoordt in die taal. Voor de livegang testen we de talen die uw klanten het meest gebruiken."
         },
         {
           "question": "Hoe werkt de kwalificatie?",
@@ -271,7 +267,7 @@
         },
         {
           "question": "Hoe werkt het inplannen van afspraken?",
-          "answer": "De AI is gekoppeld aan uw agenda. Hij biedt de tijden aan die u als vrij heeft gemarkeerd en zet de afspraak daar in. Past een verzoek niet binnen uw regels, dan gaat het naar uw team."
+          "answer": "Wij koppelen de AI aan uw agenda. Hij biedt de tijden aan die u als vrij heeft gemarkeerd en zet de afspraak daar in. Past een verzoek niet binnen uw regels, dan gaat het naar uw team."
         },
         {
           "question": "Wij zijn een zorgpraktijk. Geeft de AI medisch advies?",
@@ -279,7 +275,7 @@
         },
         {
           "question": "Welke diensten verwerken de gegevens van onze klanten?",
-          "answer": "WhatsApp (Meta) vervoert de berichten, een AI-aanbieder zoals OpenAI maakt de antwoorden, en een workflowtool zoals n8n verbindt de stappen. Uw CRM of agenda bewaart het resultaat. U krijgt de exacte lijst voor uw situatie voordat we beginnen."
+          "answer": "WhatsApp (Meta) vervoert de berichten, een AI-aanbieder zoals OpenAI of Anthropic maakt de antwoorden, en een workflowtool zoals n8n verbindt de stappen. Uw CRM of agenda bewaart het resultaat. U krijgt de exacte lijst voor uw situatie voordat we beginnen."
         },
         {
           "question": "Wat kost het?",

@@ -15,7 +15,6 @@ import {
   Lock,
   MessageSquare,
   Play,
-  Mic,
   Repeat,
   ShieldCheck,
   SlidersHorizontal,
@@ -53,9 +52,9 @@ const WHATSAPP_LINK = "https://wa.me/31628753175";
 const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/sia-ahmadi/";
 const CAPTURE = systemById("capture");
 // Exact "Service of interest" value in the booking modal (SYSTEMS name).
-const BOOKING_SERVICE = "AI and automation";
+const BOOKING_SERVICE = "AI Receptionist";
 
-const TRUST = ["Free digitalization check", "Built and run by the founder", "Replies in 40+ languages", "On your own WhatsApp Business number"];
+const TRUST = ["Free digitalization check", "Built and run by the founder", "Replies in the customer's language", "On your own WhatsApp Business number"];
 
 const PROBLEMS = [
   { icon: Clock, title: "Messages after hours", description: "Enquiries that arrive in the evening or at the weekend wait until someone is back at work." },
@@ -73,14 +72,13 @@ const SOLUTIONS = [
   { icon: Zap, title: "Answers right away", description: "Every message gets a reply right away, day or night, including evenings, weekends and holidays." },
   { icon: HelpCircle, title: "Answers common questions", description: "Prices, opening hours, services, location: answered from the information you give us." },
   { icon: Filter, title: "Asks your qualifying questions", description: "It asks what you would ask before booking: what the customer needs, when it suits them and anything specific to your business." },
-  { icon: CalendarCheck, title: "Books the appointment", description: "Check-ups, viewings and jobs are booked straight into your calendar." },
-  { icon: Repeat, title: "Follows up when a chat goes quiet", description: "If a customer stops replying, it checks in again. It stops as soon as they answer or book." },
+  { icon: CalendarCheck, title: "Books the appointment", description: "Check-ups, viewings and jobs are booked in the calendar we connect." },
+  { icon: Repeat, title: "Follows up when a chat goes quiet", description: "If a customer stops replying, it checks in once. It stops as soon as they answer or book." },
   { icon: UserRound, title: "Hands over to a person", description: "Complaints, unusual requests and anything outside its instructions go to your team, with a summary of the conversation." },
 ];
 
 const EXTRAS = [
-  { icon: Languages, title: "Replies in the customer's language", description: "It detects the language the customer writes in and replies in it, from 40+ languages." },
-  { icon: Mic, title: "Voice notes understood", description: "Voice messages are transcribed and answered like any other message." },
+  { icon: Languages, title: "Replies in the customer's language", description: "It detects the language the customer writes in and replies in it." },
   { icon: SlidersHorizontal, title: "Set up around your business", description: "Built around your services, prices and opening hours, and run for you after launch." },
   { icon: Inbox, title: "Every conversation visible", description: "Your team sees every chat on your own WhatsApp Business number and can take over at any point." },
 ];
@@ -89,7 +87,7 @@ const GUARDRAILS = [
   { icon: ShieldCheck, title: "Answers, intake and booking only", description: "It answers practical questions, collects the details your team needs and books the appointment. It works only from the information and rules you give it." },
   { icon: Stethoscope, title: "In healthcare, never a diagnosis", description: "For dental and medical practices, clinics and wellness centers, the AI handles scheduling, reminders and routine questions. It never diagnoses and never gives medical advice." },
   { icon: UserRound, title: "Anything medical goes to your staff", description: "Medical questions, complaints and anything outside its instructions go straight to a person, with a summary. Your team can take over any conversation." },
-  { icon: Lock, title: "Clear about data", description: "Messages pass through WhatsApp (Meta) and an AI provider such as OpenAI to create the reply. Before we start, we write down which services handle your data and what your customers must be told." },
+  { icon: Lock, title: "Clear about data", description: "Messages pass through WhatsApp (Meta) and an AI provider such as OpenAI or Anthropic to create the reply. Before we start, we write down which services handle your data and what your customers must be told." },
 ];
 
 const STEPS = [
@@ -169,7 +167,7 @@ const AUDIT_BENEFITS = [
 const FAQS = [
   {
     question: "What exactly does the WhatsApp AI do?",
-    answer: "It is an AI assistant on your own WhatsApp Business number, built and run for you by Webimot. It answers every message right away, day or night, replies to common questions, asks the qualifying questions you would ask, books the appointment into your calendar and hands the conversation to a person when one is needed.",
+    answer: "It is an AI assistant on your own WhatsApp Business number, built and run for you by Webimot. It answers messages when your team cannot, also in the evening and at the weekend. It replies to common questions, asks the questions you would ask, books the appointment and hands the conversation to a person when one is needed. It is now being tested at a private clinic.",
   },
   {
     question: "Does the AI run on our own WhatsApp number?",
@@ -181,7 +179,7 @@ const FAQS = [
   },
   {
     question: "Which languages does it handle?",
-    answer: "40+ languages, detected automatically from the first message. Customers write in their own language and get a natural reply in the same language.",
+    answer: "It recognises the language of the first message and replies in it. Before launch we test the languages your customers use most.",
   },
   {
     question: "How does qualification work?",
@@ -189,7 +187,7 @@ const FAQS = [
   },
   {
     question: "How does booking work?",
-    answer: "The AI is connected to your calendar. It offers the times you have marked as free and books the appointment there. If a request does not fit your rules, it goes to your team instead.",
+    answer: "We connect the AI to your calendar. It offers the times you have marked as free and books the appointment there. If a request does not fit your rules, it goes to your team instead.",
   },
   {
     question: "We are a healthcare practice. Does the AI give medical advice?",
@@ -197,7 +195,7 @@ const FAQS = [
   },
   {
     question: "Which services handle our customers' data?",
-    answer: "WhatsApp (Meta) carries the messages, an AI provider such as OpenAI creates the replies, and a workflow tool such as n8n connects the steps. Your CRM or calendar stores the result. You get the exact list for your set-up before we start.",
+    answer: "WhatsApp (Meta) carries the messages, an AI provider such as OpenAI or Anthropic creates the replies, and a workflow tool such as n8n connects the steps. Your CRM or calendar stores the result. You get the exact list for your set-up before we start.",
   },
   {
     question: "How much does it cost?",
@@ -214,10 +212,10 @@ const schema = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      name: "WhatsApp AI",
+      name: "AI Receptionist",
       alternateName: "Webimot WhatsApp AI",
       description:
-        "AI assistant on a business's own WhatsApp Business number, an example of Webimot's AI and automation service. It answers messages day or night in 40+ languages, asks the qualifying questions, books appointments into the calendar and hands over to a person when needed.",
+        "AI assistant on a business's own WhatsApp Business number, an example of Webimot's AI and automation service. It answers messages after closing time, asks the qualifying questions, books appointments and hands over to a person when needed.",
       url: CANONICAL,
       applicationCategory: "BusinessApplication",
       operatingSystem: "WhatsApp Business",
@@ -280,8 +278,8 @@ export default function WhatsAppAIPage() {
   return (
     <>
       <SEO
-        title="WhatsApp AI: An Example of Automation | Webimot"
-        description="An AI assistant on your own WhatsApp Business number that answers questions, books appointments and hands over to your team. One example of our automation."
+        title="AI Receptionist on WhatsApp for Clinics and Businesses"
+        description="An AI receptionist on your own WhatsApp number. It answers after closing time, books appointments and hands over to your team. Now in test at a private clinic."
         keywords="WhatsApp AI agent, WhatsApp Business AI assistant, WhatsApp automation, WhatsApp appointment booking, customer message automation"
         canonicalUrl={CANONICAL}
         schema={schema}
@@ -305,7 +303,7 @@ export default function WhatsAppAIPage() {
                   <SectionHeader
                     as="h1"
                     align="left"
-                    eyebrow={t("whatsappAiPage.hero.eyebrow", "An example of AI and automation")}
+                    eyebrow={t("whatsappAiPage.hero.eyebrow", "AI Receptionist")}
                     title={
                       <>
                         {t("whatsappAiPage.hero.title", "Stop losing customers to")}{" "}
@@ -314,7 +312,7 @@ export default function WhatsAppAIPage() {
                     }
                     lead={t(
                       "whatsappAiPage.hero.lead",
-                      "An AI assistant on your own WhatsApp Business number. It answers right away, day or night and in 40+ languages, asks the qualifying questions you would ask, books the appointment into your calendar and hands over to a person when needed. It is one example of how we automate work that now costs your team time.",
+                      "An AI assistant on your own WhatsApp Business number. It answers when your team cannot, in the customer's language, asks the questions you would ask, books the appointment and hands over to a person when needed. It is now being tested at a private clinic, and we set it up for each business separately.",
                     )}
                     className="max-w-3xl"
                   />

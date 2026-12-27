@@ -266,11 +266,11 @@
     "ctaButton": "Ücretsiz yapay zekâ analizinizi alın"
   },
   "exitPopup": {
-    "title": "Gitmeden önce: ücretsiz yapay zekâ analizi",
+    "title": "Gitmeden önce: ekibinizin en çok zamanını ne alıyor?",
     "desc": "Kurucumuzdan <strong>ücretsiz yapay zekâ analizi</strong> alın: 3 gün içinde, işletmenizdeki en önemli 5 otomasyon fırsatının yazılı listesi, bir plan ve teklifle birlikte.",
-    "cta": "Ücretsiz yapay zekâ analizimi istiyorum",
-    "dismiss": "Şimdi değil, teşekkürler",
-    "trust": "Kredi kartı yok. Taahhüt yok."
+    "cta": "Ücretsiz dijitalleşme analizi isteyin",
+    "dismiss": "Hayır, teşekkürler",
+    "trust": "Sonuçla ne yapacağınıza siz karar verirsiniz."
   },
   "caseStudies": {
     "title": "Çalışmalarımız",

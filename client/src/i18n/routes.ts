@@ -13,7 +13,7 @@ export type PrefixedLang = Exclude<Lang, "en">;
 
 // Languages offered to visitors and search engines. The others still open at their own address
 // (/tr/…), but nothing links to them until their texts match the new site.
-const VISIBLE: readonly Lang[] = ["en", "nl"];
+const VISIBLE: readonly Lang[] = ["en", "nl", "tr"];
 export const isVisibleLang = (lang: Lang) => VISIBLE.includes(lang);
 
 const TRANSLATED = translated as Record<PrefixedLang, string[]>;

@@ -16,7 +16,7 @@ export default function Footer() {
   const L = useL();
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-[#020817]" aria-labelledby="footer-heading">
-      <h2 id="footer-heading" className="sr-only">{L("Footer", "Voettekst")}</h2>
+      <h2 id="footer-heading" className="sr-only">{L("Footer", "Voettekst", "Alt bilgi")}</h2>
       <div className="absolute inset-0 neural-grid pointer-events-none opacity-60" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[1px] bg-gradient-to-r from-transparent via-secondary/30 to-transparent" />
 
@@ -26,19 +26,19 @@ export default function Footer() {
 
           {/* Brand */}
           <div className="sm:col-span-2 lg:pe-8">
-            <Link href="/" className={`mb-4 inline-flex items-center gap-2 ${focusRing}`} aria-label={L("Webimot home", "Webimot homepage")}>
+            <Link href="/" className={`mb-4 inline-flex items-center gap-2 ${focusRing}`} aria-label={L("Webimot home", "Webimot homepage", "Webimot ana sayfa")}>
               <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
                 <span className="text-white font-bold text-lg">W</span>
               </div>
               <span className="text-xl font-bold tracking-tight text-white">Webimot</span>
             </Link>
-            <p className="mb-3 text-sm font-medium text-white/80">{L("Digitalization partner for small and mid-size companies", "Digitaliseringspartner voor kleine en middelgrote bedrijven")}</p>
-            <p className="max-w-sm text-sm leading-relaxed text-white/65">{L("We map how your business works, turn scattered work into clear digital systems, and use AI where it really helps.", "We brengen in kaart hoe uw bedrijf werkt, maken van versnipperd werk duidelijke digitale systemen en gebruiken AI waar het echt helpt.")}</p>
+            <p className="mb-3 text-sm font-medium text-white/80">{L("Digital transformation and automation for growing businesses", "Digitalisering en automatisering voor groeiende bedrijven", "Büyüyen işletmeler için dijital dönüşüm ve otomasyon")}</p>
+            <p className="max-w-sm text-sm leading-relaxed text-white/65">{L("Less manual work. More business growth. We connect your systems, automate repetitive work and use AI where it really helps.", "Minder handwerk. Meer groei. We koppelen uw systemen, automatiseren terugkerend werk en gebruiken AI waar het echt helpt.", "Daha az elle iş. Daha çok büyüme. Sistemlerinizi birbirine bağlıyor, tekrarlayan işleri otomatikleştiriyor, yapay zekâyı gerçekten işe yaradığı yerde kullanıyoruz.")}</p>
           </div>
 
           {/* Services */}
           <div>
-            <h3 className={headingClass}>{L("Services", "Diensten")}</h3>
+            <h3 className={headingClass}>{L("Services", "Diensten", "Hizmetler")}</h3>
             <ul className="md:space-y-1.5">
               {SERVICES.map((service) => (
                 <li key={service.id}>
@@ -50,18 +50,19 @@ export default function Footer() {
                   <Link href={product.href} data-testid={`link-footer-${product.id}`} className={linkClass}>{product.name}</Link>
                 </li>
               ))}
-              <li><Link href="/systems" data-testid="link-footer-services" className={linkStrongClass}>{L("All services", "Alle diensten")} <span aria-hidden="true">→</span></Link></li>
+              <li><Link href="/systems" data-testid="link-footer-services" className={linkStrongClass}>{L("All services", "Alle diensten", "Tüm hizmetler")} <span aria-hidden="true">→</span></Link></li>
             </ul>
           </div>
 
           {/* Company */}
           <div>
-            <h3 className={headingClass}>{L("Company", "Bedrijf")}</h3>
+            <h3 className={headingClass}>{L("Company", "Bedrijf", "Şirket")}</h3>
             <ul className="md:space-y-1.5">
-              <li><Link href="/case-studies" data-testid="link-footer-case-studies" className={linkClass}>{L("Our work", "Ons werk")}</Link></li>
-              <li><Link href="/about" data-testid="link-footer-about" className={linkClass}>{L("About", "Over ons")}</Link></li>
-              <li><Link href="/sia-ahmadi" data-testid="link-footer-founder" className={linkClass}>{L("Sia Ahmadi, founder", "Sia Ahmadi, oprichter")}</Link></li>
-              <li><Link href="/blog" data-testid="link-footer-blog" className={linkClass}>{L("Blog", "Blog (Engels)")}</Link></li>
+              <li><Link href="/clinics" data-testid="link-footer-clinics" className={linkClass}>{L("For clinics", "Voor klinieken", "Klinikler için")}</Link></li>
+              <li><Link href="/case-studies" data-testid="link-footer-case-studies" className={linkClass}>{L("Our work", "Ons werk", "Çalışmalarımız")}</Link></li>
+              <li><Link href="/about" data-testid="link-footer-about" className={linkClass}>{L("About", "Over ons", "Hakkımızda")}</Link></li>
+              <li><Link href="/sia-ahmadi" data-testid="link-footer-founder" className={linkClass}>{L("Sia Ahmadi, founder", "Sia Ahmadi, oprichter", "Sia Ahmadi, kurucu")}</Link></li>
+              <li><Link href="/blog" data-testid="link-footer-blog" className={linkClass}>{L("Blog", "Blog (Engels)", "Blog (İngilizce)")}</Link></li>
               <li><Link href="/contact" data-testid="link-footer-contact" className={linkClass}>Contact</Link></li>
             </ul>
           </div>
@@ -72,7 +73,7 @@ export default function Footer() {
             <ul className="md:space-y-3">
               <li className="flex items-start gap-2.5 text-sm text-white/70">
                 <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-white/50" aria-hidden="true" />
-                <span>{L("Amsterdam, Netherlands", "Amsterdam, Nederland")}</span>
+                <span>{L("Amsterdam, Netherlands", "Amsterdam, Nederland", "Amsterdam, Hollanda")}</span>
               </li>
               <li className="flex items-center gap-2.5 text-sm">
                 <Mail className="h-4 w-4 flex-shrink-0 text-white/50" aria-hidden="true" />
@@ -86,13 +87,13 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2.5 text-sm">
                 <SiInstagram className="h-4 w-4 flex-shrink-0 text-white/50" aria-hidden="true" />
-                <a href="https://www.instagram.com/webimotagency/" target="_blank" rel="noopener noreferrer me" className={linkClass} aria-label={L("Webimot on Instagram (opens in a new tab)", "Webimot op Instagram (opent in een nieuw tabblad)")}>
+                <a href="https://www.instagram.com/webimotagency/" target="_blank" rel="noopener noreferrer me" className={linkClass} aria-label={L("Webimot on Instagram (opens in a new tab)", "Webimot op Instagram (opent in een nieuw tabblad)", "Instagram'da Webimot (yeni sekmede açılır)")}>
                   @webimotagency
                 </a>
               </li>
               <li className="flex items-center gap-2.5 text-sm">
                 <FaLinkedin className="h-4 w-4 flex-shrink-0 text-white/50" aria-hidden="true" />
-                <a href="https://www.linkedin.com/company/webimot-agency/" target="_blank" rel="noopener noreferrer me" className={linkClass} aria-label={L("Webimot on LinkedIn (opens in a new tab)", "Webimot op LinkedIn (opent in een nieuw tabblad)")}>
+                <a href="https://www.linkedin.com/company/webimot-agency/" target="_blank" rel="noopener noreferrer me" className={linkClass} aria-label={L("Webimot on LinkedIn (opens in a new tab)", "Webimot op LinkedIn (opent in een nieuw tabblad)", "LinkedIn'de Webimot (yeni sekmede açılır)")}>
                   LinkedIn
                 </a>
               </li>
@@ -101,10 +102,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-white/60 sm:flex-row">
-          <p className="text-center sm:text-start">&copy; {new Date().getFullYear()} Webimot. {L("All rights reserved.", "Alle rechten voorbehouden.")}</p>
-          <nav aria-label={L("Legal", "Juridisch")} className="flex items-center gap-6">
-            <Link href="/privacy-policy" data-testid="link-footer-privacy" className={`inline-flex min-h-11 items-center md:min-h-0 md:py-1 transition-colors hover:text-white ${focusRing}`}>{L("Privacy policy", "Privacybeleid (Engels)")}</Link>
-            <Link href="/terms-of-service" data-testid="link-footer-terms" className={`inline-flex min-h-11 items-center md:min-h-0 md:py-1 transition-colors hover:text-white ${focusRing}`}>{L("Terms of service", "Voorwaarden (Engels)")}</Link>
+          <p className="text-center sm:text-start">&copy; {new Date().getFullYear()} Webimot. {L("All rights reserved.", "Alle rechten voorbehouden.", "Tüm hakları saklıdır.")}</p>
+          <nav aria-label={L("Legal", "Juridisch", "Yasal")} className="flex items-center gap-6">
+            <Link href="/privacy-policy" data-testid="link-footer-privacy" className={`inline-flex min-h-11 items-center md:min-h-0 md:py-1 transition-colors hover:text-white ${focusRing}`}>{L("Privacy policy", "Privacybeleid", "Gizlilik politikası")}</Link>
+            <Link href="/terms-of-service" data-testid="link-footer-terms" className={`inline-flex min-h-11 items-center md:min-h-0 md:py-1 transition-colors hover:text-white ${focusRing}`}>{L("Terms of service", "Voorwaarden", "Kullanım koşulları")}</Link>
           </nav>
         </div>
       </div>

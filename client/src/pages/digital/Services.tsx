@@ -30,7 +30,7 @@ function ServiceBlock({ service, dark }: { service: DigitalService; dark: boolea
           <h2 id={`${service.id}-title`} className={`text-3xl font-bold leading-tight md:text-4xl ${dark ? "text-white" : "text-slate-900"}`}>{service.name}</h2>
           <p className={`mt-4 text-xl font-semibold leading-snug ${dark ? "text-white" : "text-slate-900"}`}>{service.headline}</p>
           <p className={`mt-5 rounded-lg border px-4 py-3 text-sm leading-relaxed ${dark ? "border-white/10 bg-white/5 text-white/80" : "border-slate-200 bg-slate-50 text-slate-700"}`}>
-            <span className="font-semibold">{L("The problem:", "Het probleem:")}</span> {service.problem.charAt(0).toLowerCase() + service.problem.slice(1)}.
+            <span className="font-semibold">{L("The problem:", "Het probleem:", "Sorun:")}</span> {service.problem.charAt(0).toLowerCase() + service.problem.slice(1)}.
           </p>
         </div>
         <div className="min-w-0 lg:col-span-7">
@@ -42,7 +42,7 @@ function ServiceBlock({ service, dark }: { service: DigitalService; dark: boolea
               </li>
             ))}
           </ul>
-          <h3 className={`mt-8 text-sm font-semibold ${dark ? "text-white/70" : "text-slate-600"}`}>{L("What it includes", "Wat erbij hoort")}</h3>
+          <h3 className={`mt-8 text-sm font-semibold ${dark ? "text-white/70" : "text-slate-600"}`}>{L("What it includes", "Wat erbij hoort", "Neler dahil")}</h3>
           <ul className={`mt-3 divide-y overflow-hidden rounded-2xl border ${dark ? "divide-white/10 border-white/10 bg-white/[0.03]" : "divide-slate-200 border-slate-200 bg-white"}`}>
             {service.parts.map((part) => {
               const row = (
@@ -72,7 +72,7 @@ function ServiceBlock({ service, dark }: { service: DigitalService; dark: boolea
 export default function Services() {
   const { SERVICES } = useDigital();
   const L = useL();
-  const address = L(CANONICAL, `https://webimot.com${localizePath("/systems", "nl")}`);
+  const address = L(CANONICAL, `https://webimot.com${localizePath("/systems", "nl")}`, `https://webimot.com${localizePath("/systems", "tr")}`);
   // The router doesn't scroll to #sections by itself. Addresses of the previous page's sections
   // (/systems#capture) land on the service that covers them now.
   useEffect(() => {
@@ -96,14 +96,14 @@ export default function Services() {
         schema={{
           "@context": "https://schema.org",
           "@type": "Service",
-          name: L("Digitalization services", "Digitaliseringsdiensten"),
+          name: L("Digitalization services", "Digitaliseringsdiensten", "Dijitalleşme hizmetleri"),
           url: address,
-          serviceType: L("Digitalization", "Digitalisering"),
+          serviceType: L("Digitalization", "Digitalisering", "Dijitalleşme"),
           provider: { "@id": "https://webimot.com/#organization" },
           areaServed: ["Europe", "United States"],
           hasOfferCatalog: {
             "@type": "OfferCatalog",
-            name: L("Services", "Diensten"),
+            name: L("Services", "Diensten", "Hizmetler"),
             itemListElement: SERVICES.map((s, i) => ({ "@type": "Offer", position: i + 1, itemOffered: { "@type": "Service", name: s.name, description: s.description, url: `${address}#${s.id}` } })),
           },
         }}
@@ -116,10 +116,10 @@ export default function Services() {
             <div className="absolute inset-0 neural-grid-adaptive pointer-events-none" />
             <div className="container relative z-10 mx-auto max-w-6xl px-6">
               <SystemsPathLayer />
-              <Breadcrumbs items={[{ label: L("Services", "Diensten") }]} />
-              <SectionHeader as="h1" align="left" title={L("From scattered work to one clear system.", "Van versnipperd werk naar één duidelijk systeem.")} lead={L("Four services. Start with the one that solves your biggest problem, and add the next when it runs well.", "Vier diensten. Begin met de dienst die uw grootste probleem oplost, en voeg de volgende toe als alles goed loopt.")} className="max-w-3xl" />
+              <Breadcrumbs items={[{ label: L("Services", "Diensten", "Hizmetler") }]} />
+              <SectionHeader as="h1" align="left" title={L("From scattered work to one clear system.", "Van versnipperd werk naar één duidelijk systeem.", "Dağınık işten tek ve net bir sisteme.")} lead={L("Four services. Start with the one that solves your biggest problem, and add the next when it runs well.", "Vier diensten. Begin met de dienst die uw grootste probleem oplost, en voeg de volgende toe als alles goed loopt.", "Dört hizmet. En büyük sorununuzu çözenle başlayın, iyi yürüyünce sıradakini ekleyin.")} className="max-w-3xl" />
               <div className="mt-8"><CheckButton testId="button-services-check" /></div>
-              <nav aria-label={L("Services on this page", "Diensten op deze pagina")} className="mt-12">
+              <nav aria-label={L("Services on this page", "Diensten op deze pagina", "Bu sayfadaki hizmetler")} className="mt-12">
                 <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   {SERVICES.map((service) => {
                     const Icon = SERVICE_ICONS[service.id];
@@ -138,7 +138,7 @@ export default function Services() {
           {SERVICES.map((service, i) => <ServiceBlock key={service.id} service={service} dark={i % 2 === 1} />)}
           <StepsSection className="bg-slate-50" />
           <OfferSection />
-          <FinalCta title={L("Not sure where to start?", "Weet u niet waar u moet beginnen?")} />
+          <FinalCta title={L("Not sure where to start?", "Weet u niet waar u moet beginnen?", "Nereden başlayacağınızdan emin değil misiniz?")} />
         </main>
         <Footer />
       </div>

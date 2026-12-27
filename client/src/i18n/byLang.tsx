@@ -10,7 +10,7 @@ export function useIsNewSite(): boolean {
   return isVisibleLang(splitLang(location).lang);
 }
 
-/** English and Dutch have the new pages; the hidden languages keep the ones their translations were written for. */
+/** English, Dutch and Turkish have the new pages; the hidden languages keep the ones their translations were written for. */
 export function byLang<N extends Page, O extends Page>(New: N, Old: O) {
   const Component = (props: any) => {
     const Chosen: Page = useIsNewSite() ? New : Old;

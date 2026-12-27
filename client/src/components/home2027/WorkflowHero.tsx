@@ -5,11 +5,12 @@ import { Button } from "@/components/ui/button";
 import { useBookingModal } from "@/hooks/use-booking-modal";
 import { useLiveRender } from "@/lib/prerender";
 import { useThreeMode } from "@/components/three/gate";
-import { HERO, WORKFLOWS, type Block, type FlowStep } from "@/data/homeData";
+import { type Block, type FlowStep } from "@/data/homeData";
+import { useL } from "@/i18n/useDigital";
+import { useHome } from "@/i18n/useHome";
+import { darkFocus } from "./style";
 
 const WorkflowScene = lazy(() => import("./WorkflowScene"));
-
-export const darkFocus = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071a38]";
 
 function BlockView({ b }: { b: Block }) {
   if (b.t === "bubble")
@@ -24,7 +25,7 @@ function BlockView({ b }: { b: Block }) {
     );
   if (b.t === "stars")
     return (
-      <p className="flex gap-1 text-xl leading-none" aria-label={`${b.n} of 5 stars`} role="img">
+      <p className="flex gap-1 text-xl leading-none" aria-label={`${b.n} / 5`} role="img">
         {[0, 1, 2, 3, 4].map((i) => <span key={i} className={i < b.n ? "text-amber-500" : "text-slate-200"}>★</span>)}
       </p>
     );
@@ -47,6 +48,8 @@ const FLOW_MS = 3000;
 
 export default function WorkflowHero() {
   const { openModal } = useBookingModal();
+  const { HERO, WORKFLOWS } = useHome();
+  const L = useL();
   const reduced = useReducedMotion();
   const live = useLiveRender();
   const mode = useThreeMode();
@@ -99,10 +102,10 @@ export default function WorkflowHero() {
             <p className="mt-3 max-w-xl leading-relaxed text-[#c3d3ea]">{HERO.text}</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-start xl:flex-row" data-primary-cta>
               <Button data-testid="button-hero-check" size="lg" onClick={() => openModal()} className={`h-auto min-h-12 rounded-full bg-white px-5 text-base font-semibold text-[#0c2d5a] hover:bg-[#dcebff] ${darkFocus}`}>
-                Get a free digitalization check
+                {L("Get a free digitalization check", "Vraag een gratis check aan", "Ücretsiz analiz isteyin")}
               </Button>
               <Button data-testid="button-hero-demo" size="lg" variant="outline" onClick={seeDemo} className={`h-auto min-h-12 rounded-full bg-transparent [border-color:rgba(255,255,255,0.4)] px-5 text-base font-medium text-white hover:bg-white/10 hover:text-white ${darkFocus}`}>
-                Try the assistant 
+                {L("Try the assistant", "Probeer de assistent", "Asistanı deneyin")}
               </Button>
             </div>
           </div>
@@ -140,7 +143,7 @@ export default function WorkflowHero() {
 
       <div className="relative border-t border-white/10 bg-[#061530]/70 backdrop-blur-sm">
         <div className="container mx-auto grid gap-4 px-6 py-4 lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-10">
-          <div role="group" aria-label="Choose an example" className="-mx-1 flex gap-1 overflow-x-auto px-1">
+          <div role="group" aria-label={L("Choose an example", "Kies een voorbeeld", "Bir örnek seçin")} className="-mx-1 flex gap-1 overflow-x-auto px-1">
             {WORKFLOWS.map((w, i) => (
               <button key={w.id} type="button" aria-pressed={i === which} onClick={() => choose(i)} data-testid={`button-flow-${w.id}`}
                 className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-medium transition-colors ${darkFocus} ${i === which ? "bg-white text-[#0c2d5a]" : "text-[#c3d3ea] hover:bg-white/10 hover:text-white"}`}>
@@ -150,15 +153,15 @@ export default function WorkflowHero() {
           </div>
           <p className="min-h-[3rem] text-[15px] leading-relaxed text-[#dbe7f7] lg:min-h-0" data-testid="text-flow-caption">{flow.steps[step].caption}</p>
           <div className="flex items-center gap-3">
-            <div className="flex items-center" role="group" aria-label="Steps of this example">
+            <div className="flex items-center" role="group" aria-label={L("Steps of this example", "Stappen van dit voorbeeld", "Bu örneğin adımları")}>
               {flow.steps.map((s, i) => (
-                <button key={i} type="button" aria-label={`Step ${i + 1}: ${s.place}`} aria-current={i === step ? "step" : undefined} onClick={() => goTo(i)} className={`grid h-9 w-9 place-items-center rounded-full ${darkFocus}`}>
+                <button key={i} type="button" aria-label={`${L("Step", "Stap", "Adım")} ${i + 1}: ${s.place}`} aria-current={i === step ? "step" : undefined} onClick={() => goTo(i)} className={`grid h-9 w-9 place-items-center rounded-full ${darkFocus}`}>
                   <span className={`h-2.5 rounded-full transition-all duration-300 ${i === step ? "w-6 bg-[#4fe3f7]" : i < step ? "w-2.5 bg-[#4fe3f7]/60" : "w-2.5 bg-white/30"}`} />
                 </button>
               ))}
             </div>
             {!reduced && (
-              <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? "Play the example" : "Pause the example"} className={`grid h-10 w-10 place-items-center rounded-full text-[#c3d3ea] hover:bg-white/10 hover:text-white ${darkFocus}`}>
+              <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? L("Play the example", "Voorbeeld afspelen", "Örneği oynat") : L("Pause the example", "Voorbeeld pauzeren", "Örneği duraklat")} className={`grid h-10 w-10 place-items-center rounded-full text-[#c3d3ea] hover:bg-white/10 hover:text-white ${darkFocus}`}>
                 {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
               </button>
             )}

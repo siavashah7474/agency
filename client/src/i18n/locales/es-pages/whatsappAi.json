@@ -100,10 +100,6 @@
           "description": "Detecta el idioma en que escribe el cliente y responde en ese idioma, entre más de 40."
         },
         {
-          "title": "Entiende notas de voz",
-          "description": "Las notas de voz se transcriben y se responden como cualquier otro mensaje."
-        },
-        {
           "title": "Configurado a la medida de tu negocio",
           "description": "Se configura según tus servicios, tus precios y tu horario, y lo gestionamos por ti después del lanzamiento."
         },

@@ -1,8 +1,9 @@
 import { Component, lazy, Suspense, useState, type ReactNode } from "react";
 import { useReducedMotion } from "framer-motion";
 import { pickThreeMode } from "@/components/three/gate";
-import { OFFICE } from "@/data/homeData";
-import { darkFocus } from "./WorkflowHero";
+import { useL } from "@/i18n/useDigital";
+import { useHome } from "@/i18n/useHome";
+import { darkFocus } from "./style";
 
 // The office is a picture until the visitor asks for the real 3D scene, so it costs nothing before that.
 const OfficeScene = lazy(() => import("./OfficeScene"));
@@ -22,12 +23,15 @@ class Fallback extends Component<{ children: ReactNode; onError: () => void }, {
 
 export default function OfficeShowcase() {
   const reduced = useReducedMotion();
+  const { OFFICE } = useHome();
+  const L = useL();
+  const picture = L("/home/ai-office", "/home/ai-office-nl", "/home/ai-office-tr");
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
   const [note, setNote] = useState("");
 
   const start = () => {
-    if (!reduced && pickThreeMode() === "off") return setNote("This browser can't show the 3D office. The steps below tell the same story.");
+    if (!reduced && pickThreeMode() === "off") return setNote(L("This browser can't show the 3D office. The steps below tell the same story.", "Deze browser kan het 3D-kantoor niet tonen. De stappen hieronder vertellen hetzelfde verhaal.", "Bu tarayıcı 3D ofisi gösteremiyor. Aşağıdaki adımlar aynı hikâyeyi anlatıyor."));
     setNote("");
     setOpen(true);
   };
@@ -42,10 +46,10 @@ export default function OfficeShowcase() {
 
         <div className="relative mt-10 overflow-hidden rounded-[1.75rem] bg-[#cfe0f5] md:mt-14">
           <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[2/1]">
-            <img src="/home/ai-office.webp" srcSet="/home/ai-office-900.webp 900w, /home/ai-office.webp 1800w" sizes="(min-width: 1280px) 1232px, 100vw" width={1800} height={900} loading="lazy" decoding="async" alt="The Webimot AI Office in 3D: rooms for research, writing, design, security and more, each with an AI agent at a desk." className="absolute inset-0 h-full w-full object-cover" />
+            <img src={`${picture}.webp`} srcSet={`${picture}-900.webp 900w, ${picture}.webp 1800w`} sizes="(min-width: 1280px) 1232px, 100vw" width={1800} height={900} loading="lazy" decoding="async" alt={L("The Webimot AI Office in 3D: rooms for research, writing, design, security and more, each with an AI agent at a desk.", "Het AI-kantoor van Webimot in 3D: kamers voor onderzoek, teksten, ontwerp, veiligheid en meer, elk met een AI-agent aan een bureau.", "Webimot yapay zekâ ofisi 3D olarak: araştırma, yazı, tasarım, güvenlik ve diğer odalar, her birinde masasında bir yapay zekâ ajanı.")} className="absolute inset-0 h-full w-full object-cover" />
             {open && (
-              <Fallback onError={() => { setOpen(false); setNote("The 3D office could not start here. The steps below tell the same story."); }}>
-                <Suspense fallback={<p className="absolute inset-x-0 bottom-6 mx-auto w-fit rounded-full bg-[#0c2d5a] px-4 py-2 text-sm" role="status">Opening the office…</p>}>
+              <Fallback onError={() => { setOpen(false); setNote(L("The 3D office could not start here. The steps below tell the same story.", "Het 3D-kantoor kon hier niet starten. De stappen hieronder vertellen hetzelfde verhaal.", "3D ofis burada başlatılamadı. Aşağıdaki adımlar aynı hikâyeyi anlatıyor.")); }}>
+                <Suspense fallback={<p className="absolute inset-x-0 bottom-6 mx-auto w-fit rounded-full bg-[#0c2d5a] px-4 py-2 text-sm" role="status">{L("Opening the office…", "Het kantoor gaat open…", "Ofis açılıyor…")}</p>}>
                   <div className="absolute inset-0"><OfficeScene step={step} reduced={!!reduced} /></div>
                 </Suspense>
               </Fallback>

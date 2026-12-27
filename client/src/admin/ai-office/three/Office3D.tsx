@@ -31,7 +31,7 @@ interface Props {
   onHire: (departmentId?: string) => void;
   onHandoffArrived: (id: string) => void;
   /** The public showcase: no "Add a department", and the page keeps its own scrolling. */
-  showcase?: { background: string };
+  showcase?: { background: string; hint: string };
 }
 
 interface CameraApi {
@@ -184,7 +184,7 @@ export default function Office3D({ state, night, selectedId, filter, reduced, on
         </button>
       </div>
       <p className="pointer-events-none absolute bottom-3 right-3 hidden rounded-full bg-white/80 px-3 py-1 text-[11px] text-slate-600 shadow-sm backdrop-blur dark:bg-slate-900/80 dark:text-slate-300 md:block">
-        {showcase ? "Drag to look around" : "Drag to move · right-drag to turn · scroll to zoom"}
+        {showcase ? showcase.hint : "Drag to move · right-drag to turn · scroll to zoom"}
       </p>
     </div>
   );

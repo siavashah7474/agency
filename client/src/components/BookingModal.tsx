@@ -30,13 +30,27 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { SERVICES } from "@/data/digitalData";
-import { useDigital, useL } from "@/i18n/useDigital";
+import { useL, useSiteLang } from "@/i18n/useDigital";
 import { trackEvent } from "@/components/GoogleAnalytics";
 
-// "What do you need help with" options: the four services, and an escape hatch. The value is always
-// the English name, so the lead email reads the same from every language; the label is translated.
+// "What do you need help with" options: the three offers first, then the wider services, and an escape
+// hatch. The value is always the English name, so the lead email reads the same from every language.
 const NOT_SURE = "Not sure yet";
+type Texts = [english: string, dutch: string, turkish: string];
+const SERVICE_OPTIONS: { value: string; label: Texts }[] = [
+  { value: "AI Receptionist", label: ["AI Receptionist: messages and appointments", "AI Receptionist: berichten en afspraken", "AI Resepsiyonist: mesajlar ve randevular"] },
+  { value: "Business Automation", label: ["Business Automation: orders, invoices, reports", "Bedrijfsautomatisering: orders, facturen, rapporten", "İş Otomasyonu: siparişler, faturalar, raporlar"] },
+  { value: "Reputation AI", label: ["Reputation AI: reviews", "Reputation AI: reviews", "Reputation AI: yorumlar"] },
+  { value: "Digital systems", label: ["Digital systems: CRM, dashboards", "Digitale systemen: CRM, dashboards", "Dijital sistemler: CRM, panolar"] },
+  { value: "Online growth", label: ["Online growth: website, SEO, ads", "Online groei: website, SEO, advertenties", "Dijital büyüme: web sitesi, SEO, reklam"] },
+  { value: "Digitalization plan", label: ["Digitalization plan: where to start", "Digitaliseringsplan: waar te beginnen", "Dijitalleşme planı: nereden başlamalı"] },
+  { value: NOT_SURE, label: ["Not sure yet, help me choose", "Weet ik nog niet, help mij kiezen", "Emin değilim, seçmeme yardım edin"] },
+];
+const CALL_TIMES: { value: "Morning" | "Afternoon" | "Evening"; label: Texts }[] = [
+  { value: "Morning", label: ["Morning", "Ochtend", "Sabah"] },
+  { value: "Afternoon", label: ["Afternoon", "Middag", "Öğleden sonra"] },
+  { value: "Evening", label: ["Evening", "Avond", "Akşam"] },
+];
 
 // Validation messages are written in English in the schema; this maps them to translation keys.
 const VALIDATION_KEYS: Record<string, string> = {
@@ -63,12 +77,13 @@ function FormMessage() {
 const bookingSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
-  // Same rule the server applies (api/index.ts), so the form never accepts a number the API rejects.
+  // Optional. When filled in: the same rule the server applies (api/index.ts), so the form never
+  // accepts a number the API rejects.
   phone: z
     .string()
     .trim()
-    .regex(/^[+\d(][\d\s\-().]{4,}$/, "Please enter a valid phone number, e.g. +31 6 1234 5678")
-    .refine((v) => v.replace(/\D/g, "").length >= 7, "Please enter a valid phone number, e.g. +31 6 1234 5678"),
+    .refine((v) => !v || (/^[+\d(][\d\s\-().]{4,}$/.test(v) && v.replace(/\D/g, "").length >= 7), "Please enter a valid phone number, e.g. +31 6 1234 5678"),
+  callTime: z.enum(["Morning", "Afternoon", "Evening"]).optional(),
   service: z.string().min(1, "Please select a service"),
   message: z.string().optional(),
   // Honeypot — hidden from humans; the API drops any submission that fills it in.
@@ -90,12 +105,9 @@ export default function BookingModal({
 }: BookingModalProps) {
   const { toast } = useToast();
   const { t } = useTranslation();
-  const { SERVICES: translated } = useDigital();
   const L = useL();
-  const serviceOptions = [
-    ...SERVICES.map((service, i) => ({ value: service.name, label: translated[i].name })),
-    { value: NOT_SURE, label: L("Not sure yet, help me choose", "Weet ik nog niet, help mij kiezen") },
-  ];
+  const lang = useSiteLang();
+  const optional = <span className="font-normal text-muted-foreground">{t("bookingModal.fields.optional", "(optional)")}</span>;
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<BookingFormValues>({
@@ -105,6 +117,7 @@ export default function BookingModal({
       email: "",
       phone: "",
       service: defaultService || "",
+      callTime: undefined,
       message: "",
     },
   });
@@ -117,6 +130,7 @@ export default function BookingModal({
         email: "",
         phone: "",
         service: defaultService || "",
+        callTime: undefined,
         message: "",
       });
     }
@@ -128,7 +142,7 @@ export default function BookingModal({
       const response = await fetch("/api/booking", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, lang }),
       });
 
       if (!response.ok) {
@@ -168,7 +182,7 @@ export default function BookingModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[500px]">
+      <DialogContent className="max-h-[calc(100svh-1.5rem)] overflow-y-auto sm:max-w-[500px]">
         <DialogHeader>
           <DialogTitle>{t("bookingModal.title", "Your free digitalization check")}</DialogTitle>
           <DialogDescription>
@@ -225,25 +239,6 @@ export default function BookingModal({
 
             <FormField
               control={form.control}
-              name="phone"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t("bookingModal.fields.phone", "Phone Number *")}</FormLabel>
-                  <FormControl>
-                    <Input
-                      type="tel"
-                      placeholder="+31 6 1234 5678"
-                      {...field}
-                      disabled={isSubmitting}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
               name="service"
               render={({ field }) => (
                 <FormItem>
@@ -259,9 +254,9 @@ export default function BookingModal({
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {serviceOptions.map((service) => (
+                      {SERVICE_OPTIONS.map((service) => (
                         <SelectItem key={service.value} value={service.value}>
-                          {service.label}
+                          {L(...service.label)}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -273,14 +268,53 @@ export default function BookingModal({
 
             <FormField
               control={form.control}
+              name="callTime"
+              render={({ field }) => (
+                <FormItem>
+                  <fieldset disabled={isSubmitting}>
+                    <legend className="mb-2 text-sm font-medium leading-none">{L("When does a call suit you?", "Wanneer komt een gesprek u uit?", "Görüşme için ne zaman uygunsunuz?")} {optional}</legend>
+                    <div className="flex flex-wrap gap-2">
+                      {CALL_TIMES.map((time) => (
+                        <label key={time.value} className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-input px-4 text-sm font-medium transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2">
+                          <input type="radio" name={field.name} value={time.value} checked={field.value === time.value} onChange={() => field.onChange(time.value)} className="sr-only" data-testid={`radio-call-${time.value.toLowerCase()}`} />
+                          {L(...time.label)}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
               name="message"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t("bookingModal.fields.message", "What costs your team the most time?")} <span className="text-muted-foreground font-normal">{t("bookingModal.fields.optional", "(optional)")}</span></FormLabel>
+                  <FormLabel>{t("bookingModal.fields.message", "What costs your team the most time?")} {optional}</FormLabel>
                   <FormControl>
                     <Textarea
                       placeholder={t("bookingModal.fields.messagePlaceholder", "e.g. We copy orders from email into Excel, and nobody knows which list is the latest.")}
                       rows={3}
+                      {...field}
+                      disabled={isSubmitting}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="phone"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t("bookingModal.fields.phoneOptional", L("Phone or WhatsApp", "Telefoon of WhatsApp", "Telefon veya WhatsApp"))} {optional}</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="tel"
+                      placeholder="+31 6 1234 5678"
                       {...field}
                       disabled={isSubmitting}
                     />

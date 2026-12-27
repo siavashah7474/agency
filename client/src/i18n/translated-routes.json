@@ -17,7 +17,12 @@
     "/services/reputation-management",
     "/services/shopify-ecommerce-automation",
     "/products/whatsapp-ai",
-    "/products/reputation-ai"
+    "/products/reputation-ai",
+    "/case-studies",
+    "/case-studies/gloe-zeitz-ai-platform",
+    "/case-studies/gorkem-atsal-clinic",
+    "/privacy-policy",
+    "/terms-of-service"
   ],
   "nl": [
     "/",
@@ -40,7 +45,9 @@
     "/products/reputation-ai",
     "/case-studies",
     "/case-studies/gloe-zeitz-ai-platform",
-    "/case-studies/gorkem-atsal-clinic"
+    "/case-studies/gorkem-atsal-clinic",
+    "/privacy-policy",
+    "/terms-of-service"
   ],
   "es": [
     "/",

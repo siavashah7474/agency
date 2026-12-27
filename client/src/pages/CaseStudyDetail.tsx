@@ -46,7 +46,7 @@ export default function CaseStudyDetail() {
 
   // The two main projects also tell their story: problem, what we did, result, what is in progress.
   const canonical = `https://webimot.com/case-studies/${study.slug}`;
-  const address = L(canonical, `https://webimot.com${localizePath(`/case-studies/${study.slug}`, "nl")}`);
+  const address = L(canonical, `https://webimot.com${localizePath(`/case-studies/${study.slug}`, "nl")}`, `https://webimot.com${localizePath(`/case-studies/${study.slug}`, "tr")}`);
 
   const schema = {
     "@context": "https://schema.org",
@@ -78,7 +78,7 @@ export default function CaseStudyDetail() {
             <ProjectDetailCardsLayer />
             <div className="container mx-auto px-6 text-white relative z-10">
               <Breadcrumbs variant="dark" items={[
-                { label: L("Our work", "Ons werk"), href: "/case-studies" },
+                { label: L("Our work", "Ons werk", "Çalışmalarımız"), href: "/case-studies" },
                 { label: study.client }
               ]} />
 
@@ -105,7 +105,7 @@ export default function CaseStudyDetail() {
               <div className="grid lg:grid-cols-3 gap-12">
                 <div className="lg:col-span-2 space-y-10">
                   <div>
-                    <h2 className="text-2xl font-bold mb-4">{study.aboutHeading ?? L("About the client", "Over de klant")}</h2>
+                    <h2 className="text-2xl font-bold mb-4">{study.aboutHeading ?? L("About the client", "Over de klant", "Müşteri hakkında")}</h2>
                     <p className="text-muted-foreground leading-relaxed">
                       {study.about}
                     </p>
@@ -193,7 +193,7 @@ export default function CaseStudyDetail() {
                 <div className="space-y-6">
                   <Card>
                     <CardContent className="pt-6">
-                      <h3 className="font-semibold mb-4">{L("Services and tools", "Diensten en tools")}</h3>
+                      <h3 className="font-semibold mb-4">{L("Services and tools", "Diensten en tools", "Hizmetler ve araçlar")}</h3>
                       <ul className="space-y-2">
                         {study.services.map((service) => (
                           <li key={service} className="flex items-center gap-2 text-sm">
@@ -207,7 +207,7 @@ export default function CaseStudyDetail() {
 
                   <Card className="bg-primary text-primary-foreground">
                     <CardContent className="pt-6">
-                      <h3 className="font-semibold mb-2">{L("Start with a free digitalization check", "Begin met een gratis digitaliseringscheck")}</h3>
+                      <h3 className="font-semibold mb-2">{L("Start with a free digitalization check", "Begin met een gratis digitaliseringscheck", "Ücretsiz bir dijitalleşme analiziyle başlayın")}</h3>
                       <p className="text-sm opacity-90 mb-4">
                         {OFFER.short}
                       </p>
@@ -228,17 +228,17 @@ export default function CaseStudyDetail() {
                     .map((other) => (
                       <Card key={other.slug}>
                         <CardContent className="pt-6">
-                          <span className="text-xs font-medium text-primary mb-2 block">{L("Another project", "Een ander project")}</span>
+                          <span className="text-xs font-medium text-primary mb-2 block">{L("Another project", "Een ander project", "Başka bir proje")}</span>
                           <h3 className="font-semibold mb-3">{other.client}</h3>
                           <Link href={`/case-studies/${other.slug}`} className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
-                            {L("See this project", "Bekijk dit project")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            {L("See this project", "Bekijk dit project", "Bu projeyi görün")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                           </Link>
                         </CardContent>
                       </Card>
                     ))}
 
                   <Link href="/case-studies" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
-                    {L("Back to our work", "Terug naar ons werk")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    {L("Back to our work", "Terug naar ons werk", "Çalışmalarımıza dönün")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
               </div>

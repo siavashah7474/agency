@@ -1,6 +1,5 @@
 {
   "pages": {
-    "/clinics": "/systems",
     "/small-business": "/systems",
     "/services/reputation-management": "/products/reputation-ai",
     "/services/funnel-automation": "/systems#ai-automation",

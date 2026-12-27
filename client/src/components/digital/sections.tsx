@@ -40,7 +40,7 @@ export function ProblemsSection() {
       <div className="absolute inset-0 neural-grid-adaptive pointer-events-none" />
       <HomeSectionBand scene="audience" />
       <div className="container relative z-10 mx-auto px-6">
-        <SectionHeader id="problems-heading" title={L("Does this sound familiar?", "Herkent u dit?")} lead={L("Most of it is not about people. It is about how the work is set up.", "Meestal ligt het niet aan de mensen, maar aan hoe het werk is ingericht.")} className="mb-12" />
+        <SectionHeader id="problems-heading" title={L("Does this sound familiar?", "Herkent u dit?", "Tanıdık geldi mi?")} lead={L("Most of it is not about people. It is about how the work is set up.", "Meestal ligt het niet aan de mensen, maar aan hoe het werk is ingericht.", "Çoğu zaman sorun insanlarda değil, işin kuruluş biçimindedir.")} className="mb-12" />
         <ul className="mx-auto grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PROBLEMS.map(({ id, title, text }) => {
             const Icon = PROBLEM_ICONS[id];
@@ -79,7 +79,7 @@ export function CaseCard({ study, headingLevel: Heading = "h3" }: { study: MainC
         <Heading className="mt-1 text-2xl font-bold leading-tight text-slate-900">{study.client}</Heading>
         <p className="mt-1 text-sm text-slate-500">{study.kind}</p>
         <dl className="mt-6 flex-1 space-y-4">
-          <CaseRow label={L("Problem", "Probleem")}>{study.problem}</CaseRow>
+          <CaseRow label={L("Problem", "Probleem", "Sorun")}>{study.problem}</CaseRow>
           <CaseRow label={study.highlightsLabel}>
             <ul className="space-y-1.5">
               {study.highlights.map((h) => (
@@ -87,13 +87,13 @@ export function CaseCard({ study, headingLevel: Heading = "h3" }: { study: MainC
               ))}
             </ul>
           </CaseRow>
-          <CaseRow label={L("Result", "Resultaat")}>
+          <CaseRow label={L("Result", "Resultaat", "Sonuç")}>
             {study.result}
           </CaseRow>
           <CaseRow label={study.progressLabel}>{study.progress}</CaseRow>
         </dl>
         <Link href={`/case-studies/${study.slug}`} className={`group mt-6 inline-flex min-h-11 items-center gap-1.5 self-start rounded-md text-sm font-semibold text-primary hover:text-slate-900 ${cardFocus}`}>
-          {L("See what changed", "Bekijk wat er veranderde")}
+          {L("See what changed", "Bekijk wat er veranderde", "Neler değişti, görün")}
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
         </Link>
       </div>
@@ -108,7 +108,7 @@ export function CasesSection() {
     <section className="relative overflow-hidden bg-white py-16 md:py-24" aria-labelledby="cases-heading">
       <HomeSectionBand scene="work" className="h-[260px]" />
       <div className="container relative z-10 mx-auto max-w-6xl px-6">
-        <SectionHeader id="cases-heading" title={L("Our work", "Ons werk")} lead={L("A digital platform designed with a food importer, and a clinic Sia works with today.", "Een digitaal platform, ontworpen met een voedingsimporteur, en een kliniek waar Sia nu mee werkt.")} className="mb-12" />
+        <SectionHeader id="cases-heading" title={L("Our work", "Ons werk", "Çalışmalarımız")} lead={L("A digital platform designed with a food importer, and a clinic Sia works with today.", "Een digitaal platform, ontworpen met een voedingsimporteur, en een kliniek waar Sia nu mee werkt.", "Bir gıda ithalatçısıyla tasarlanan dijital bir platform ve Sia'nın bugün birlikte çalıştığı bir klinik.")} className="mb-12" />
         <div className="grid gap-6 lg:grid-cols-2">
           {MAIN_CASES.map((study) => <CaseCard key={study.slug} study={study} />)}
         </div>
@@ -148,8 +148,8 @@ function ProductCards() {
   const L = useL();
   return (
     <div className="mx-auto mt-14 max-w-6xl" id="products">
-      <h3 className="text-2xl font-bold text-slate-900">{L("Two AI products", "Twee AI-producten")}</h3>
-      <p className="mt-2 text-lg text-slate-600">{L("Each solves one clear problem and is part of a service above.", "Elk product lost één duidelijk probleem op en hoort bij een dienst hierboven.")}</p>
+      <h3 className="text-2xl font-bold text-slate-900">{L("Two AI products", "Twee AI-producten", "İki yapay zekâ ürünü")}</h3>
+      <p className="mt-2 text-lg text-slate-600">{L("Each solves one clear problem and is part of a service above.", "Elk product lost één duidelijk probleem op en hoort bij een dienst hierboven.", "Her biri net bir sorunu çözer ve yukarıdaki bir hizmetin parçasıdır.")}</p>
       <ul className="mt-6 grid gap-5 md:grid-cols-2">
         {PRODUCTS.map((product) => {
           const Icon = PRODUCT_ICONS[product.id];
@@ -164,7 +164,7 @@ function ProductCards() {
                     <p className="mt-2 font-medium leading-snug text-slate-800">{product.headline}</p>
                     <p className="mt-2 flex-1 leading-relaxed text-slate-600">{product.text}</p>
                     <span className="mt-4 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-slate-900">
-                      {L(`See ${product.name}`, `Bekijk ${product.name}`)}
+                      {L(`See ${product.name}`, `Bekijk ${product.name}`, `${product.name} sayfasını görün`)}
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                     </span>
                   </div>
@@ -186,7 +186,7 @@ export function ServicesSection({ products = false }: { products?: boolean }) {
       <div className="absolute inset-0 neural-grid-adaptive pointer-events-none" />
       <HomeSectionBand scene="systems" />
       <div className="container relative z-10 mx-auto px-6">
-        <SectionHeader id="services-heading" title={L("What we do", "Wat we doen")} lead={L("Four services. Start with the one you need most.", "Vier diensten. Begin met de dienst die u het hardst nodig heeft.")} className="mb-12" />
+        <SectionHeader id="services-heading" title={L("What we do", "Wat we doen", "Ne yapıyoruz")} lead={L("Four services. Start with the one you need most.", "Vier diensten. Begin met de dienst die u het hardst nodig heeft.", "Dört hizmet. En çok ihtiyaç duyduğunuzla başlayın.")} className="mb-12" />
         <ul className="mx-auto grid max-w-6xl gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {SERVICES.map((service) => {
             const Icon = SERVICE_ICONS[service.id];
@@ -199,7 +199,7 @@ export function ServicesSection({ products = false }: { products?: boolean }) {
                     <p className="mt-3 font-medium leading-snug text-slate-800">{service.headline}</p>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{service.label}.</p>
                     <span className="mt-5 inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-slate-900">
-                      {L("See what's included", "Bekijk wat erbij hoort")}
+                      {L("See what's included", "Bekijk wat erbij hoort", "Neler dahil, görün")}
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                     </span>
                   </article>
@@ -228,7 +228,7 @@ export function StepsSection({ className = "bg-white" }: { className?: string })
   return (
     <section id="how-we-work" className={`-scroll-mt-4 py-16 md:py-24 ${className}`} aria-labelledby="steps-heading">
       <div className="container mx-auto max-w-6xl px-6">
-        <SectionHeader id="steps-heading" title={L("How we work", "Hoe we werken")} lead={L("One problem at a time, together with the people who do the work.", "Eén probleem tegelijk, samen met de mensen die het werk doen.")} className="mb-12" />
+        <SectionHeader id="steps-heading" title={L("How we work", "Hoe we werken", "Nasıl çalışıyoruz")} lead={L("One problem at a time, together with the people who do the work.", "Eén probleem tegelijk, samen met de mensen die het werk doen.", "Her seferinde tek sorun, işi yapan kişilerle birlikte.")} className="mb-12" />
         <div className="relative mb-6 hidden h-6 lg:block" aria-hidden="true">
           <svg className="absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 1000 24" preserveAspectRatio="none">
             <line x1="125" y1="12" x2="875" y2="12" className="stroke-slate-200" strokeWidth="2" vectorEffect="non-scaling-stroke" />
@@ -265,19 +265,19 @@ export function OfferSection() {
         <div className="relative overflow-hidden rounded-3xl border border-emerald-200 bg-gradient-to-b from-emerald-50 to-white px-5 py-12 sm:px-8 md:px-12 md:py-16">
           <HomeSectionBand scene="riskFree" className="h-[320px]" />
           <div className="relative z-10">
-            <SectionHeader id="offer-heading" title={L("Start small", "Begin klein")} lead={L("First find out what is worth fixing. Then fix one thing well.", "Zoek eerst uit wat de moeite waard is. Pak daarna één ding goed aan.")} className="mb-10" />
+            <SectionHeader id="offer-heading" title={L("Start small", "Begin klein", "Küçük başlayın")} lead={L("First find out what is worth fixing. Then fix one thing well.", "Zoek eerst uit wat de moeite waard is. Pak daarna één ding goed aan.", "Önce neyin düzeltmeye değer olduğunu bulun. Sonra tek bir şeyi iyi düzeltin.")} className="mb-10" />
             <ol className="mx-auto grid max-w-4xl gap-5 md:grid-cols-2">
               <li className="surface-card flex flex-col border-emerald-100 p-6 md:p-8">
-                <p className="text-sm font-semibold text-emerald-800">{L("Step 1", "Stap 1")}</p>
+                <p className="text-sm font-semibold text-emerald-800">{L("Step 1", "Stap 1", "1. adım")}</p>
                 <h3 className="mt-1 text-xl font-bold text-slate-900">{OFFER.name}</h3>
                 <p className="mt-3 flex-1 leading-relaxed text-slate-600">{OFFER.short}</p>
-                <p className="mt-6 text-3xl font-bold text-slate-900">{L("Free", "Gratis")}</p>
+                <p className="mt-6 text-3xl font-bold text-slate-900">{L("Free", "Gratis", "Ücretsiz")}</p>
               </li>
               <li className="surface-card flex flex-col border-emerald-100 p-6 md:p-8">
-                <p className="text-sm font-semibold text-emerald-800">{L("Step 2", "Stap 2")}</p>
-                <h3 className="mt-1 text-xl font-bold text-slate-900">{L("Your first project", "Uw eerste project")}</h3>
-                <p className="mt-3 flex-1 leading-relaxed text-slate-600">{L("One system that solves one clear problem. You see the full price before you decide.", "Eén systeem dat één duidelijk probleem oplost. U ziet de volledige prijs voordat u beslist.")}</p>
-                <p className="mt-6 text-3xl font-bold text-slate-900">{L("Price after the check", "Prijs na de check")}</p>
+                <p className="text-sm font-semibold text-emerald-800">{L("Step 2", "Stap 2", "2. adım")}</p>
+                <h3 className="mt-1 text-xl font-bold text-slate-900">{L("Your first project", "Uw eerste project", "İlk projeniz")}</h3>
+                <p className="mt-3 flex-1 leading-relaxed text-slate-600">{L("One system that solves one clear problem. You see the full price before you decide.", "Eén systeem dat één duidelijk probleem oplost. U ziet de volledige prijs voordat u beslist.", "Net bir sorunu çözen tek bir sistem. Karar vermeden önce fiyatın tamamını görürsünüz.")}</p>
+                <p className="mt-6 text-3xl font-bold text-slate-900">{L("Price after the check", "Prijs na de check", "Fiyat analizden sonra")}</p>
               </li>
             </ol>
             <div className="mt-10 text-center"><CheckButton testId="button-offer-check" /></div>
@@ -297,7 +297,7 @@ export function FinalCta({ title, text }: { title?: string; text?: string }) {
       <CtaWaveLayer />
       <div className="absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-3xl pointer-events-none" />
       <div className="container relative z-10 mx-auto max-w-3xl px-6 text-center">
-        <h2 id="cta-heading" className="mb-4 text-3xl font-bold tracking-tight text-white md:text-4xl">{title ?? L("Find out what to fix first.", "Ontdek wat u eerst moet aanpakken.")}</h2>
+        <h2 id="cta-heading" className="mb-4 text-3xl font-bold tracking-tight text-white md:text-4xl">{title ?? L("Find out what to fix first.", "Ontdek wat u eerst moet aanpakken.", "Önce neyi düzelteceğinizi öğrenin.")}</h2>
         <p className="mx-auto mb-8 max-w-2xl text-lg text-white/70">{text ?? OFFER.short}</p>
         <CheckButton testId="button-final-check" tone="light" />
       </div>

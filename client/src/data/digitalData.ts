@@ -83,7 +83,7 @@ export const SERVICES: DigitalService[] = [
     parts: [
       { name: "Documents and data entry", text: "Invoices, orders and forms read and put where they belong.", href: "/services/ai-ops-autopilot" },
       { name: "Reports", text: "Numbers collected and summarised on a fixed day." },
-      { name: "Customer messages: WhatsApp AI", text: "An AI assistant on your own WhatsApp Business number.", href: "/products/whatsapp-ai" },
+      { name: "Customer messages: AI Receptionist", text: "An AI assistant on your own WhatsApp Business number.", href: "/products/whatsapp-ai" },
       { name: "AI agents", text: "Reminders, checklists and follow-ups, done on time.", href: "/services/ai-ops-autopilot" },
     ],
   },
@@ -138,10 +138,10 @@ export interface Product {
 export const PRODUCTS: Product[] = [
   {
     id: "whatsapp-ai",
-    name: "WhatsApp AI",
-    menu: "Customer messages answered, day and night",
-    headline: "Customer messages answered, day and night.",
-    text: "An AI assistant on your own WhatsApp Business number. It answers questions, books appointments and hands over to your team.",
+    name: "AI Receptionist",
+    menu: "Your WhatsApp front desk after hours",
+    headline: "Your front desk, also when you are closed.",
+    text: "An AI assistant on your own WhatsApp Business number. It answers from your information, books appointments and hands over to your team.",
     service: "ai-automation",
     href: "/products/whatsapp-ai",
   },

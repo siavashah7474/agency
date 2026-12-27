@@ -1,24 +1,24 @@
 {
   "seoMeta": {
     "home": {
-      "title": "Digitaliseringspartner voor kleine en middelgrote bedrijven",
-      "description": "Wij brengen in kaart hoe uw bedrijf werkt, maken van Excel, e-mail en papier duidelijke digitale systemen en automatiseren met AI. Begin met een gratis check."
+      "title": "Digitalisering en automatisering voor groeiende bedrijven",
+      "description": "Webimot koppelt uw systemen, automatiseert terugkerend werk en verbetert uw klantbeheer. Minder handwerk, meer groei. Begin met een gratis check."
     },
     "about": {
       "title": "Over Webimot | Digitaliseringspartner in Amsterdam",
       "description": "Webimot helpt kleine en middelgrote bedrijven in Europa en de VS om van versnipperd handwerk duidelijke digitale systemen te maken. Geleid door Sia Ahmadi."
     },
     "products__whatsapp-ai": {
-      "title": "WhatsApp AI: een voorbeeld van automatisering",
-      "description": "Een AI-assistent op uw eigen WhatsApp Business-nummer die vragen beantwoordt, afspraken inplant en overdraagt aan uw team. Een voorbeeld van automatisering."
+      "title": "AI Receptionist op WhatsApp voor klinieken en bedrijven",
+      "description": "Een AI-receptionist op uw eigen WhatsApp-nummer. Antwoordt na sluitingstijd, plant afspraken in en draagt over aan uw team. Nu in test bij een kliniek."
     },
     "systems": {
       "title": "Diensten: digitale systemen, AI en online groei",
       "description": "Vier diensten voor bedrijven met een team: digitale systemen, AI en automatisering, online groei, en een plan dat laat zien wat u eerst moet aanpakken."
     },
     "clinics": {
-      "title": "AI-automatisering voor zorgpraktijken",
-      "description": "AI-systemen voor tandarts- en medische praktijken, klinieken en wellnesscentra: afspraakverzoeken dag en nacht beantwoord, opvolging verstuurd. Gratis AI-audit."
+      "title": "AI Receptionist voor klinieken en tandartsen",
+      "description": "Een AI-receptionist op het eigen WhatsApp-nummer van uw kliniek. Antwoordt na sluitingstijd, plant eerste bezoeken in en geeft nooit medisch advies."
     },
     "small-business": {
       "title": "AI-automatiseringssystemen voor kleine bedrijven",
@@ -83,6 +83,14 @@
     "products__reputation-ai": {
       "title": "Reputation AI: reviews beheren",
       "description": "Al uw reviews in één inbox. Reputation AI schrijft een conceptantwoord, uw team keurt het goed en klachten krijgen een eigenaar. Onderdeel van online groei."
+    },
+    "privacy-policy": {
+      "title": "Privacybeleid",
+      "description": "Hoe Webimot uw persoonsgegevens verzamelt, gebruikt en beschermt wanneer u onze website bezoekt of onze diensten gebruikt, en welke rechten u heeft."
+    },
+    "terms-of-service": {
+      "title": "Algemene voorwaarden",
+      "description": "Voorwaarden voor het gebruik van de website en de digitaliseringsdiensten van Webimot: betaling, intellectueel eigendom en verantwoordelijkheden."
     }
   }
 }

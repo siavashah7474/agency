@@ -11,7 +11,7 @@ const CANONICAL = "https://webimot.com/case-studies";
 export default function CaseStudies() {
   const { MAIN_CASES } = useDigital();
   const L = useL();
-  const address = L(CANONICAL, `https://webimot.com${localizePath("/case-studies", "nl")}`);
+  const address = L(CANONICAL, `https://webimot.com${localizePath("/case-studies", "nl")}`, `https://webimot.com${localizePath("/case-studies", "tr")}`);
   return (
     <>
       <SEO
@@ -22,7 +22,7 @@ export default function CaseStudies() {
         schema={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: L("Our work", "Ons werk"),
+          name: L("Our work", "Ons werk", "Çalışmalarımız"),
           url: address,
           mainEntity: { "@type": "ItemList", itemListElement: MAIN_CASES.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.client, url: `${address}/${c.slug}` })) },
         }}
@@ -35,11 +35,11 @@ export default function CaseStudies() {
             <div className="absolute inset-0 neural-grid pointer-events-none" />
             <WorkCardsLayer />
             <div className="container relative z-10 mx-auto px-6 text-center text-white">
-              <h1 className="mb-6 text-4xl font-bold md:text-5xl lg:text-6xl">{L("Our work", "Ons werk")}</h1>
-              <p className="mx-auto max-w-2xl text-lg text-white/80 md:text-xl">{L("What the problem was, what we did, what came out of it, and what is still in progress.", "Wat het probleem was, wat we deden, wat het opleverde en waar we nog mee bezig zijn.")}</p>
+              <h1 className="mb-6 text-4xl font-bold md:text-5xl lg:text-6xl">{L("Our work", "Ons werk", "Çalışmalarımız")}</h1>
+              <p className="mx-auto max-w-2xl text-lg text-white/80 md:text-xl">{L("What the problem was, what we did, what came out of it, and what is still in progress.", "Wat het probleem was, wat we deden, wat het opleverde en waar we nog mee bezig zijn.", "Sorun neydi, ne yaptık, ne elde edildi ve neler hâlâ sürüyor.")}</p>
             </div>
           </section>
-          <section className="bg-white py-16 md:py-24" aria-label={L("Main projects", "Belangrijkste projecten")}>
+          <section className="bg-white py-16 md:py-24" aria-label={L("Main projects", "Belangrijkste projecten", "Başlıca projeler")}>
             <div className="container mx-auto grid max-w-6xl gap-6 px-6 lg:grid-cols-2">
               {MAIN_CASES.map((study) => <CaseCard key={study.slug} study={study} headingLevel="h2" />)}
             </div>

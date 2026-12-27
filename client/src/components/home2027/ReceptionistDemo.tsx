@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { DEMO, type DemoTopic } from "@/data/homeData";
+import { type DemoTopic } from "@/data/homeData";
+import { useL } from "@/i18n/useDigital";
+import { useHome } from "@/i18n/useHome";
+import { h2 } from "./style";
 import { trackEvent } from "@/components/GoogleAnalytics";
 
 const TONE: Record<DemoTopic["morning"]["tone"], string> = {
@@ -12,6 +15,8 @@ const TONE: Record<DemoTopic["morning"]["tone"], string> = {
 /** Ask a closed practice something. Written answers, no AI call: free, instant and always safe. */
 export default function ReceptionistDemo() {
   const reduced = useReducedMotion();
+  const { DEMO } = useHome();
+  const L = useL();
   const [asked, setAsked] = useState<string[]>([]);
   const [typing, setTyping] = useState<string | null>(null);
   const log = useRef<HTMLDivElement>(null);
@@ -36,7 +41,7 @@ export default function ReceptionistDemo() {
     <section id="try-it" className="overflow-hidden bg-[#e9f0f9] py-20 md:py-28" aria-labelledby="demo-heading">
       <div className="container mx-auto grid items-center gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_360px_minmax(0,1fr)] lg:gap-14">
         <div className="self-center">
-          <h2 id="demo-heading" className="text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0b1b34] md:text-[3rem] md:leading-[1.1]">{DEMO.title}</h2>
+          <h2 id="demo-heading" className={h2}>{DEMO.title}</h2>
           <p className="mt-4 max-w-md text-lg leading-relaxed text-slate-600">{DEMO.text}</p>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-slate-500">{DEMO.note}</p>
         </div>
@@ -54,7 +59,7 @@ export default function ReceptionistDemo() {
                   <div key={t.id} className="space-y-2.5">
                     <motion.p initial={reduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="ms-auto w-fit max-w-[84%] rounded-2xl rounded-ee-sm bg-[#1d5fe0] px-3.5 py-2.5 text-white">{t.ask}</motion.p>
                     {typing === t.id ? (
-                      <p className="flex w-fit gap-1 rounded-2xl rounded-es-sm bg-white px-4 py-3.5 shadow-sm" aria-label="Writing">
+                      <p className="flex w-fit gap-1 rounded-2xl rounded-es-sm bg-white px-4 py-3.5 shadow-sm" aria-label={L("Writing", "Aan het typen", "Yazıyor")}>
                         {[0, 1, 2].map((i) => <span key={i} className="h-1.5 w-1.5 animate-pulse rounded-full bg-slate-400" style={{ animationDelay: `${i * 160}ms` }} />)}
                       </p>
                     ) : (
@@ -63,7 +68,7 @@ export default function ReceptionistDemo() {
                   </div>
                 ))}
               </div>
-              <div className="flex min-h-[132px] flex-wrap content-center gap-2 border-t border-slate-200 bg-white p-3" role="group" aria-label="Choose a question">
+              <div className="flex min-h-[132px] flex-wrap content-center gap-2 border-t border-slate-200 bg-white p-3" role="group" aria-label={L("Choose a question", "Kies een vraag", "Bir soru seçin")}>
                 {left.map((t) => (
                   <button key={t.id} type="button" disabled={!!typing} onClick={() => ask(t.id)} data-testid={`button-demo-${t.id}`}
                     className="min-h-11 rounded-full border border-[#b9cdea] px-3.5 text-start text-sm font-medium leading-tight text-[#0c2d5a] transition-colors hover:bg-[#e9f0f9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50">
@@ -71,7 +76,7 @@ export default function ReceptionistDemo() {
                   </button>
                 ))}
                 {left.length === 0 && (
-                  <button type="button" disabled={!!typing} onClick={() => setAsked([])} className="mx-auto min-h-11 rounded-full px-4 text-sm font-semibold text-[#0c2d5a] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Start again</button>
+                  <button type="button" disabled={!!typing} onClick={() => setAsked([])} className="mx-auto min-h-11 rounded-full px-4 text-sm font-semibold text-[#0c2d5a] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{L("Start again", "Opnieuw beginnen", "Yeniden başla")}</button>
                 )}
               </div>
             </div>
@@ -79,8 +84,8 @@ export default function ReceptionistDemo() {
         </div>
 
         <div className="self-center lg:ps-2">
-          <h3 className="text-2xl font-semibold tracking-[-0.02em] text-[#0b1b34]">The next morning, 08:00</h3>
-          {topics.length === 0 && <p className="mt-3 leading-relaxed text-slate-600">Your team's list is still empty. Choose a question on the phone.</p>}
+          <h3 className="text-2xl font-semibold tracking-[-0.02em] text-[#0b1b34]">{L("The next morning, 08:00", "De volgende ochtend, 08:00", "Ertesi sabah, 08:00")}</h3>
+          {topics.length === 0 && <p className="mt-3 leading-relaxed text-slate-600">{L("Your team's list is still empty. Choose a question on the phone.", "De lijst van uw team is nog leeg. Kies een vraag op de telefoon.", "Ekibinizin listesi henüz boş. Telefonda bir soru seçin.")}</p>}
           <ul className="mt-5 space-y-3" data-testid="demo-morning">
             <AnimatePresence>
               {topics.filter((t) => t.id !== typing).map((t) => (

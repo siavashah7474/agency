@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { useLiveRender } from "@/lib/prerender";
-import { PILE, type PileItem } from "@/data/homeData";
+import { type PileItem } from "@/data/homeData";
+import { useHome } from "@/i18n/useHome";
 
 // Scrolling tidies the pile: the same six things, first as they arrive and then in one system.
 // With reduced motion, and in the static HTML, the tidy version is shown at once.
@@ -53,6 +54,7 @@ function Item({ item, i, p }: { item: PileItem; i: number; p: MotionValue<number
 
 export default function PileToOrder() {
   const ref = useRef<HTMLElement>(null);
+  const { PILE } = useHome();
   const reduced = useReducedMotion();
   const live = useLiveRender();
   const moving = live && !reduced;

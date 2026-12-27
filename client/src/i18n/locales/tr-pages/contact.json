@@ -2,7 +2,7 @@
   "contactPage": {
     "hero": {
       "title": "Bize Ulaşın",
-      "subtitle": "Ücretsiz yapay zekâ analizi veya dört sistem hakkında sorunuz mu var? Bize yazın, kurucumuz Sia Ahmadi size dönüş yapsın."
+      "subtitle": "Ekibinizin en çok zamanını neyin aldığını bize anlatın. Her mesajı kurucumuz Sia Ahmadi okur ve kendisi yanıtlar."
     },
     "whatsapp": {
       "text": "Bize doğrudan WhatsApp'tan yazın",
@@ -45,12 +45,12 @@
       "weekdays": "Pazartesi - Cuma: 09:00 - 18:00 (CET)",
       "saturday": "Cumartesi: 10:00 - 14:00 (CET)",
       "sunday": "Pazar: Kapalı",
-      "note": "* Yapay zekâ sistemlerimiz biz kapalıyken bile 7/24 çalışır."
+      "note": "Bu saatler dışında da mesaj bırakabilirsiniz."
     },
     "cta": {
-      "title": "Ücretsiz yapay zekâ analiziyle başlayın",
-      "text": "3 gün içinde, işletmenizdeki en önemli 5 otomasyon fırsatının yazılı listesini bir plan ve teklifle birlikte kurucumuzdan alırsınız. Kredi kartı yok, taahhüt yok.",
-      "button": "Ücretsiz yapay zekâ analizinizi alın"
+      "title": "Ücretsiz bir dijitalleşme analiziyle başlayın",
+      "text": "Bir görüşme ve en önemli 3 iyileştirmenizi içeren kısa bir yazılı özet.",
+      "button": "Ücretsiz dijitalleşme analizi isteyin"
     }
   }
 }

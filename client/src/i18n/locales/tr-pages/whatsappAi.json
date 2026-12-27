@@ -1,22 +1,22 @@
 {
   "whatsappAiPage": {
     "breadcrumb": {
-      "systems": "Sistemler"
+      "systems": "Hizmetler"
     },
     "cta": {
-      "audit": "Ücretsiz AI analizinizi alın",
+      "audit": "Ücretsiz dijitalleşme analizi isteyin",
       "whatsapp": "WhatsApp'tan yazın"
     },
     "hero": {
-      "partOf": "Yakalama sisteminin bir parçası",
-      "eyebrow": "WhatsApp AI · Küçük ve yerel işletmeler için",
+      "partOf": "Yapay zekâ ve otomasyonun bir parçası",
+      "eyebrow": "AI Resepsiyonist",
       "title": "Müşterilerinizi",
       "titleHighlight": "yanıtsız kalan WhatsApp mesajları yüzünden kaybetmeyin",
-      "lead": "Kendi WhatsApp Business numaranızda çalışan bir yapay zekâ asistanı. Gece gündüz, 40+ dilde hemen yanıt verir, sizin soracağınız nitelendirme sorularını sorar, randevuyu takviminize kaydeder ve gerektiğinde konuşmayı bir kişiye devreder. Kurucumuz sistemi sizin için kurar ve yönetir; ilk adım ücretsiz bir yapay zekâ analizidir.",
+      "lead": "Kendi WhatsApp Business numaranızda çalışan bir yapay zekâ asistanı. Ekibiniz yanıt veremediğinde müşterinin dilinde yanıt verir, sizin soracağınız soruları sorar, randevuyu oluşturur ve gerektiğinde bir insana devreder. Şu anda özel bir klinikte test ediliyor ve her işletme için ayrı ayrı kuruyoruz.",
       "trust": [
-        "3 günde ücretsiz yapay zekâ analizi",
+        "Ücretsiz dijitalleşme analizi",
         "Kurucu tarafından kurulur ve yönetilir",
-        "40+ dilde yanıt",
+        "Müşterinin dilinde yanıt",
         "Kendi WhatsApp Business numaranızda"
       ],
       "trustLabel": "Temel bilgiler",
@@ -35,7 +35,7 @@
     },
     "problem": {
       "eyebrow": "Sorun",
-      "title": "Küçük işletmeler WhatsApp'tan gelen talepleri neden kaybediyor",
+      "title": "WhatsApp'tan gelen talepler neden kaybolur",
       "lead": "Müşteriler kendilerine uygun olduğunda yazar: akşam, hafta sonu ya da siz başka biriyle ilgilenirken. Yanıt alamazlarsa bir sonraki işletmeye yazarlar.",
       "items": [
         {
@@ -56,7 +56,7 @@
         }
       ],
       "paragraphs": [
-        "Birçok müşteri için WhatsApp'tan yazmak aramaktan daha kolaydır. Ancak küçük bir ekip telefonu gece gündüz takip edemez ve yanıtsız kalan bir mesaj, geri gelmeyebilecek bir taleptir.",
+        "Birçok müşteri için WhatsApp'tan yazmak aramaktan daha kolaydır. Ancak bir ekip telefonu gece gündüz takip edemez ve yanıtsız kalan bir mesaj, geri gelmeyebilecek bir taleptir.",
         "Gece 23:00'te yazıp ertesi sabaha kadar yanıt alamayan biri, çoğu zaman o arada başka bir işletmeye de yazmıştır. Hemen gönderilen, işe yarar bir ilk yanıt konuşmayı sizde tutar."
       ],
       "quote": "Bu bir personel hatası değil. Bu bir",
@@ -82,11 +82,11 @@
         },
         {
           "title": "Randevuyu oluşturur",
-          "description": "Kontroller, yer gösterme randevuları ve işler doğrudan takviminize kaydedilir."
+          "description": "Kontroller, yer göstermeler ve işler, bağladığımız takvime işlenir."
         },
         {
           "title": "Sohbet sessizleşince takip eder",
-          "description": "Müşteri yanıt vermeyi bırakırsa yeniden yazar. Müşteri yanıt verdiği veya randevu aldığı anda durur."
+          "description": "Müşteri yanıt vermeyi bırakırsa bir kez daha yazar. Yanıt verdiğinde ya da randevu aldığında hemen durur."
         },
         {
           "title": "Bir kişiye devreder",
@@ -97,11 +97,7 @@
       "extras": [
         {
           "title": "Müşterinin dilinde yanıt verir",
-          "description": "Müşterinin yazdığı dili algılar ve 40+ dil arasından o dilde yanıt verir."
-        },
-        {
-          "title": "Sesli mesajları anlar",
-          "description": "Sesli mesajlar yazıya dökülür ve diğer mesajlar gibi yanıtlanır."
+          "description": "Müşterinin yazdığı dili tanır ve o dilde yanıt verir."
         },
         {
           "title": "İşletmenize göre kurulur",
@@ -131,8 +127,8 @@
           "description": "Tıbbi sorular, şikâyetler ve talimatlarının dışında kalan her şey bir özetle birlikte doğrudan bir kişiye iletilir. Ekibiniz istediği konuşmayı devralabilir."
         },
         {
-          "title": "GDPR ve AB mevzuatına uygun veri işleme",
-          "description": "GDPR'a uygun, şifreli ve asla üçüncü taraflarla paylaşılmaz. Konuşmalar kendi WhatsApp Business hesabınızda ve sistemlerinizde kalır."
+          "title": "Veriler konusunda açık",
+          "description": "Mesajlar WhatsApp (Meta) ve yanıtı oluşturan OpenAI ya da Anthropic gibi bir yapay zekâ sağlayıcısı üzerinden geçer. Başlamadan önce verilerinizi hangi hizmetlerin işlediğini ve müşterilerinize ne söylemeniz gerektiğini yazılı hale getiririz."
         }
       ]
     },
@@ -141,12 +137,12 @@
       "title": "4 adımlı basit bir süreç",
       "steps": [
         {
-          "title": "Ücretsiz yapay zekâ analizi",
-          "description": "Kurucumuz Sia Ahmadi, aramalarınızın ve mesajlarınızın bugün nasıl karşılandığını inceler. 3 gün içinde en önemli 5 otomasyon fırsatınızın yazılı listesini, bir plan ve bir teklifle birlikte alırsınız."
+          "title": "Ücretsiz dijitalleşme analizi",
+          "description": "Kurucumuz Sia Ahmadi bir görüşmede bugün mesajlarla nasıl ilgilendiğinize bakar. En önemli 3 iyileştirmenizi içeren kısa bir yazılı özet alırsınız."
         },
         {
           "title": "Sia sizin için kurar",
-          "description": "WhatsApp Business numaranızı bağlar ve yapay zekâyı hizmetlerinize, fiyatlarınıza ve çalışma saatlerinize göre kurar. Zaman planı teklifle birlikte gelir ve analizde ortaya çıkanlara bağlıdır. Sizin tarafınızda teknik bilgi gerekmez."
+          "description": "WhatsApp Business numaranızı bağlar ve yapay zekâyı hizmetlerinize, fiyatlarınıza ve çalışma saatlerinize göre kurar. Zaman planı teklifle birlikte gelir. Teknik bilgi gerekmez."
         },
         {
           "title": "Müşteri size yazar",
@@ -165,40 +161,40 @@
       "notForTitle": "Kimler için uygun değil",
       "designedFor": [
         "Müşterileri zaten WhatsApp'tan yazan işletmeler",
-        "Gün içinde, akşam ve hafta sonu gelen her mesaja yetişemeyen küçük ekipler",
-        "Ek personel almadan, sistemin kendileri için kurulup yönetilmesini isteyen işletme sahipleri"
+        "Gün içinde, akşam ve hafta sonu her mesajı yanıtlayamayan ekipler",
+        "Mesajları, randevuları ve takibi tek ve net bir süreçte isteyen yöneticiler"
       ],
       "notFor": [
-        "Müşterileri WhatsApp kullanmayan işletmeler. SMS, cevapsız aramaya mesajla dönüş ve web sitesi sohbeti Yakalama sisteminin diğer parçalarıdır.",
+        "Müşterileri WhatsApp kullanmayan işletmeler. O zaman web sitesi sohbetine, e-postaya ya da SMS'e bakabiliriz.",
         "Her yanıtın bir kişi tarafından yazılmasını isteyen işletmeler"
       ],
       "other": {
         "title": "Farklı işletmeler nasıl kullanıyor",
-        "link": "Küçük işletmelere nasıl yardımcı oluyoruz",
+        "link": "Tüm hizmetleri görün",
         "items": [
           {
             "industry": "Sağlık merkezleri",
             "useCase": "Bir diş muayenehanesi kontrol randevularını oluşturur ve rutin soruları yanıtlar. Tıbbi olan her konu personele aktarılır."
           },
           {
-            "industry": "Emlak ofisleri",
-            "useCase": "Bir emlak danışmanı ilan taleplerini yanıtlar, bütçeyi ve zamanlamayı sorar ve yer gösterme randevusunu oluşturur."
+            "industry": "Toptan satış ve ticaret",
+            "useCase": "Bir tedarikçi stok ve teslimat sorularını yanıtlar, siparişleri satış ekibine iletir."
           },
           {
-            "industry": "Yerel işletmeler",
-            "useCase": "Bir tesisatçı ya da kuaför, ekip sahadayken veya müşteriyle ilgilenirken gelen mesajları yanıtlar ve randevuyu oluşturur."
+            "industry": "Hizmet şirketleri",
+            "useCase": "Bir servis şirketi, ekip yoldayken işin ayrıntılarını toplar ve ziyareti planlar."
           }
         ]
       }
     },
     "pricing": {
       "eyebrow": "Fiyatlar",
-      "title": "Fiyat, ücretsiz yapay zekâ analizinden sonra teklif olarak verilir",
-      "lead": "Analiz, hangi sistemlerin size gerçekten zaman kazandıracağını gösterir; teklif yalnızca bunları kapsar. Karar vermeden önce toplam fiyatı görürsünüz.",
+      "title": "Fiyat, ücretsiz analizden sonra teklif olarak verilir",
+      "lead": "Mesajlarınıza, araçlarınıza ve yapay zekânın ne yapmasını istediğinize bağlıdır. Karar vermeden önce fiyatın tamamını görürsünüz.",
       "points": [
-        "3 günde ücretsiz yapay zekâ analizi; kurucumuz Sia Ahmadi bizzat yapar",
-        "En önemli 5 otomasyon fırsatınızın yazılı listesi, bir plan ve bir teklifle birlikte",
-        "Kredi kartı yok, taahhüt yok"
+        "Kurucumuz Sia Ahmadi ile ücretsiz dijitalleşme analizi",
+        "En önemli 3 iyileştirmenizi içeren kısa bir yazılı özet",
+        "Karar vermeden önce fiyatın tamamını görürsünüz"
       ],
       "setupNote": "Tüm sistemi sizin için kurar ve yapılandırırız. Teknik bilgi gerekmez."
     },
@@ -223,7 +219,7 @@
       "imageAlt": "Webimot Agency'nin kurucusu Sia Ahmadi",
       "eyebrow": "Kurucuyla tanışın",
       "title": "Talepleri bizzat yanıtlamış biri tarafından geliştirildi",
-      "bio": "Webimot'u Ocak 2025'te kurdum ve işi kendim yapıyorum: analizi, kurulumu ve yayına geçişi. Yapay zekâ ajanlarını n8n, OpenAI API ve WhatsApp Cloud API ile geliştiriyorum. 2021'den beri İstanbul'daki özel kliniklerde satış ve pazarlama alanında çalışıyorum; Kasım 2023'ten beri de Dr. Görkem Atsal Clinic'te serbest satış ve pazarlama uzmanı olarak görev yapıyorum. WhatsApp AI, bu talepleri bizzat yanıtlarken keşke olsaydı dediğim çözüm.",
+      "bio": "Webimot'u Ocak 2025'te kurdum ve ilk görüşmeden yayına geçişe kadar işi kendim yapıyorum. Yapay zekâ ajanlarını n8n, OpenAI API ve WhatsApp Cloud API ile geliştiriyorum. 2021'den beri İstanbul'daki özel klinikler için satış ve pazarlama alanında, Kasım 2023'ten beri de Dr. Görkem Atsal Clinic ile çalışıyorum. WhatsApp AI, bu talepleri kendim yanıtlarken elimde olmasını istediğim çözüm.",
       "facts": [
         {
           "label": "2021'den beri klinik satış ve pazarlama",
@@ -234,8 +230,8 @@
           "description": "n8n, OpenAI API ve WhatsApp Cloud API ile geliştirilen WhatsApp yapay zekâ ajanları, CRM'ler ve iş akışları"
         },
         {
-          "label": "Bilgi Teknolojileri Yüksek Lisansı",
-          "description": "Azad Üniversitesi; Rotterdam Business School'da Danışmanlık ve Girişimcilik yüksek lisansı devam ediyor"
+          "label": "Bilgi Teknolojileri yüksek lisansı",
+          "description": "Azad Üniversitesi; ayrıca Rotterdam Business School'dan Consultancy and Entrepreneurship yüksek lisansı"
         },
         {
           "label": "Diller",
@@ -251,7 +247,7 @@
       "items": [
         {
           "question": "WhatsApp AI tam olarak ne yapar?",
-          "answer": "Kendi WhatsApp Business numaranızda çalışan, Webimot'un sizin için kurduğu ve yönettiği bir yapay zekâ asistanıdır. Her mesaja gece gündüz hemen yanıt verir, sık sorulan soruları cevaplar, sizin soracağınız nitelendirme sorularını sorar, randevuyu takviminize kaydeder ve gerektiğinde konuşmayı bir kişiye devreder."
+          "answer": "Kendi WhatsApp Business numaranızda çalışan, Webimot'un sizin için kurup yönettiği bir yapay zekâ asistanıdır. Ekibiniz yanıt veremediğinde, akşam ve hafta sonu da mesajları yanıtlar. Sık sorulan sorulara yanıt verir, sizin soracağınız soruları sorar, randevuyu oluşturur ve gerektiğinde görüşmeyi bir insana devreder. Şu anda özel bir klinikte test ediliyor."
         },
         {
           "question": "Yapay zekâ kendi WhatsApp numaramızda mı çalışıyor?",
@@ -259,35 +255,35 @@
         },
         {
           "question": "Ne kadar hızlı başlayabiliriz?",
-          "answer": "Süreç, 3 gün süren ücretsiz yapay zekâ analiziyle başlar. Kurulumun ne kadar süreceği analizde ortaya çıkanlara bağlıdır; bu yüzden zaman planını, herhangi bir taahhüde girmeden önce teklifle birlikte alırsınız. Kurulumu biz yaparız: siz yalnızca hizmetleriniz, fiyatlarınız, çalışma saatleriniz ve sık sorulan sorularınız hakkında birkaç soruyu yanıtlarsınız."
+          "answer": "Ücretsiz dijitalleşme analiziyle başlar. Kurulumun ne kadar süreceği bulduklarımıza bağlıdır; bu yüzden zaman planını karar vermeden önce teklifle birlikte alırsınız. Kurulumu biz yaparız: siz hizmetleriniz, fiyatlarınız, çalışma saatleriniz ve sık sorulan sorularınız hakkında birkaç soruyu yanıtlarsınız."
         },
         {
           "question": "Hangi dilleri destekliyor?",
-          "answer": "İlk mesajdan otomatik olarak algılanan 40+ dil. Müşterileriniz kendi dillerinde yazar ve aynı dilde doğal bir yanıt alır."
+          "answer": "İlk mesajın dilini tanır ve o dilde yanıt verir. Yayına geçmeden önce müşterilerinizin en çok kullandığı dilleri test ederiz."
         },
         {
           "question": "Nitelendirme nasıl çalışır?",
-          "answer": "Yapay zekâ, randevu vermeden önce sizin soracağınız soruları sorar. Bir emlak danışmanı bütçeyi ve zamanlamayı, bir tesisatçı işi ve adresi, bir diş muayenehanesi ilk geliş olup olmadığını sorabilir. Yanıtlar randevuyla birlikte ekibinize ulaşır; böylece karşılıklı yazışma azalır."
+          "answer": "Yapay zekâ, randevudan önce sizin soracağınız soruları sorar. Bir tedarikçi miktarı ve teslim tarihini, bir servis şirketi işi ve adresi, bir diş muayenehanesi ilk ziyaret olup olmadığını sorabilir. Yanıtlar randevuyla birlikte ekibinize ulaşır; böylece karşılıklı yazışma azalır."
         },
         {
           "question": "Randevu oluşturma nasıl çalışır?",
-          "answer": "Yapay zekâ takviminize bağlıdır. Müsait olarak işaretlediğiniz saatleri önerir ve randevuyu takvime kaydeder. Bir talep kurallarınıza uymuyorsa ekibinize aktarılır."
+          "answer": "Yapay zekâyı takviminize bağlarız. Boş olarak işaretlediğiniz saatleri önerir ve randevuyu oraya işler. Bir talep kurallarınıza uymuyorsa ekibinize gider."
         },
         {
           "question": "Bir sağlık merkeziyiz. Yapay zekâ tıbbi tavsiye veriyor mu?",
           "answer": "Hayır. Sağlık alanında yapay zekâ randevu planlamayı, hatırlatmaları ve rutin soruları üstlenir. Tıbbi olan her konu, konuşmanın özetiyle birlikte personelinize aktarılır. Asla teşhis koymaz."
         },
         {
-          "question": "Müşteri verilerimiz güvende ve GDPR'a uygun mu?",
-          "answer": "Evet. Konuşmalar şifrelenir, AB veri koruma kurallarına (GDPR) göre işlenir ve asla üçüncü taraflarla paylaşılmaz veya herkese açık modelleri eğitmek için kullanılmaz. Müşteri verileri WhatsApp Business hesabınızda ve kendi sistemlerinizde kalır."
+          "question": "Müşterilerimizin verilerini hangi hizmetler işliyor?",
+          "answer": "Mesajları WhatsApp (Meta) taşır, yanıtları OpenAI ya da Anthropic gibi bir yapay zekâ sağlayıcısı oluşturur, adımları n8n gibi bir iş akışı aracı bağlar. Sonucu CRM'iniz ya da takviminiz saklar. Kendi kurulumunuz için tam listeyi başlamadan önce alırsınız."
         },
         {
           "question": "Maliyeti nedir?",
-          "answer": "Fiyat, ücretsiz yapay zekâ analizinden sonra teklif olarak verilir. Analiz, hangi sistemlerin size gerçekten zaman kazandıracağını gösterir; teklif yalnızca bunları kapsar, böylece karar vermeden önce toplam maliyeti görürsünüz. Analizin kendisi ücretsizdir ve devam etme zorunluluğunuz yoktur."
+          "answer": "Fiyat, ücretsiz dijitalleşme analizinden sonra teklif olarak verilir; çünkü mesajlarınıza, araçlarınıza ve ne yapmasını istediğinize bağlıdır. Karar vermeden önce fiyatın tamamını görürsünüz."
         },
         {
           "question": "İşi kim yapıyor?",
-          "answer": "Webimot'un kurucusu Sia Ahmadi. Analizi, kurulumu ve yayına geçişi bizzat yapar ve sonrasında da muhatabınız o olur; böylece işletmenizi tanıyan tek bir kişiyle çalışırsınız."
+          "answer": "Webimot'un kurucusu Sia Ahmadi. Analizi, kurulumu ve yayına geçişi bizzat yapar ve sonrasında da muhatabınız olur; böylece işletmenizi tanıyan tek bir kişiyle çalışırsınız."
         }
       ]
     },
@@ -317,20 +313,20 @@
     },
     "demo": {
       "eyebrow": "Başlayın",
-      "title": "Ücretsiz bir yapay zekâ analiziyle başlayın",
-      "text": "Kurucumuz Sia Ahmadi, 3 gün içinde aramalarınızın ve mesajlarınızın bugün nasıl karşılandığını inceler ve size en önemli 5 otomasyon fırsatınızın yazılı listesini, bir plan ve bir teklifle birlikte gönderir. Kredi kartı yok, taahhüt yok.",
+      "title": "Ücretsiz bir dijitalleşme analiziyle başlayın",
+      "text": "Bir görüşme ve en önemli 3 iyileştirmenizi içeren kısa bir yazılı özet.",
       "benefits": [
         {
-          "title": "3 günde ücretsiz yapay zekâ analizi",
-          "description": "En önemli 5 otomasyon fırsatınız, yazılı olarak"
+          "title": "Ücretsiz dijitalleşme analizi",
+          "description": "En önemli 3 iyileştirmeniz, yazılı olarak"
         },
         {
           "title": "Kurucuyla çalışırsınız",
           "description": "Analizi, kurulumu ve yayına geçişi Sia bizzat yapar"
         },
         {
-          "title": "Kredi kartı yok, taahhüt yok",
-          "description": "Karar vermeden önce planı ve teklifi görürsünüz"
+          "title": "Sürpriz yok",
+          "description": "Karar vermeden önce fiyatın tamamını görürsünüz"
         }
       ]
     },

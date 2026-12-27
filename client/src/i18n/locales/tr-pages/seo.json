@@ -1,36 +1,36 @@
 {
   "seoMeta": {
     "home": {
-      "title": "Küçük ve Yerel İşletmeler için Yapay Zekâ Otomasyonu",
-      "description": "Küçük işletmeler, sağlık merkezleri, emlak ofisleri ve yerel işletmeler için AI otomasyonu: aramalar ve mesajlar yanıtlanır, takip yapılır. Ücretsiz analiz."
+      "title": "Büyüyen işletmeler için dijital dönüşüm ve otomasyon",
+      "description": "Webimot sistemlerinizi birbirine bağlar, tekrarlayan işleri otomatikleştirir ve müşteri yönetimini iyileştirir. Ücretsiz bir analizle başlayın."
     },
     "systems": {
-      "title": "Günlük İşler için Yapay Zekâ Otomasyon Sistemleri",
-      "description": "Küçük ve yerel işletmeler için reklamlar, web ve uygulama geliştirme; talep takibi, randevu planlama ve yorum yönetimi için yapay zekâ sistemleri."
+      "title": "Hizmetler: dijital sistemler, yapay zekâ, dijital büyüme",
+      "description": "Ekibi olan şirketler için dört hizmet: dijital sistemler, yapay zekâ ve otomasyon, dijital büyüme ve önce neyi düzelteceğinizi gösteren bir plan."
     },
     "clinics": {
-      "title": "Sağlık Merkezleri için Yapay Zekâ Otomasyonu",
-      "description": "Diş ve tıp muayenehaneleri, klinikler ve sağlıklı yaşam merkezleri için yapay zekâ: randevu talepleri gece gündüz yanıtlanır, takip yapılır. Ücretsiz analiz."
+      "title": "Klinikler ve diş hekimleri için AI Resepsiyonist",
+      "description": "Kliniğinizin kendi WhatsApp numarasında bir AI resepsiyonist. Kapanıştan sonra yanıt verir, ilk ziyaretleri planlar, asla tıbbi tavsiye vermez."
     },
     "small-business": {
       "title": "Küçük İşletmeler için Yapay Zekâ Sistemleri",
       "description": "Küçük ve yerel işletmeler ve emlak ofisleri için yapay zekâ sistemleri: aramalar ve mesajlar gece gündüz yanıtlanır, otomatik takip, haftalık rapor."
     },
     "services__meta-ads": {
-      "title": "Küçük ve Yerel İşletmeler için Meta Ads Yönetimi",
-      "description": "Küçük ve yerel işletmeler için kendi reklam hesabınızda yürütülen Facebook ve Instagram reklamları. Her yeni talep hemen yanıtlanır, randevuya göre ölçülür."
+      "title": "İşletmeler için Meta Ads yönetimi",
+      "description": "Kendi reklam hesabınızda, CRM'inize bağlı Facebook ve Instagram reklamları. Hangi kampanyaların gerçek müşteri getirdiğini görün."
     },
     "services__google-ads": {
-      "title": "Küçük ve Yerel İşletmeler için Google Ads Yönetimi",
-      "description": "Küçük ve yerel işletmeler için Google arama reklamları: sunduğunuz hizmeti zaten arayanlara ulaşın. Her talep hemen yanıtlanır, randevuya kadar ölçülür."
+      "title": "İşletmeler için Google Ads yönetimi",
+      "description": "Bütçesinin ne yaptığını bilmek isteyen işletmeler için Google arama reklamları: zaten arayanlara ulaşın, talepleri satışa kadar takip edin."
     },
     "services__ai-ops-autopilot": {
-      "title": "Yapay Zekâ Operasyon Otopilotu",
-      "description": "Küçük işletmelerin idari işleri için yapay zekâ ajanları: fatura hatırlatmaları, İK listeleri, toplantı hazırlığı ve tekrarlayan işler mevcut araçlarınızda."
+      "title": "İdari işler için yapay zekâ ve otomasyon",
+      "description": "Günlük idari işlerin otomasyonu: belgeler, fatura hatırlatmaları, kontrol listeleri ve tekrarlayan görevler, ekibinizin zaten kullandığı araçlarda."
     },
     "services__website-development": {
-      "title": "Web Sitesi Geliştirme",
-      "description": "Küçük ve yerel işletmeler, sağlık merkezleri ve emlak ofisleri için web siteleri: hızlı, mobil uyumlu; ziyaretçi arasın, yazsın, randevu alsın diye kurulur."
+      "title": "Ekibi olan şirketler için web siteleri",
+      "description": "Eski sitesi artık yetmeyen şirketler için web siteleri: hızlı, anlaşılır, güncellemesi kolay ve CRM'inize bağlı."
     },
     "services__content-creation": {
       "title": "Sosyal Medya İçerik Üretimi",
@@ -53,16 +53,44 @@
       "description": "Küçük online mağazalar için Shopify ve e-ticaret otomasyonu: ürün araştırması, stok kuralları, fiyatlandırma, terk edilen sepet takibi ve sipariş yönlendirme."
     },
     "contact": {
-      "title": "Webimot İletişim | Ücretsiz AI Analizi",
-      "description": "Amsterdam'daki Webimot'a WhatsApp, e-posta, telefon veya formla ulaşın. Ücretsiz AI analizi isteyin: 3 günde en önemli 5 otomasyon fırsatı, plan ve teklifle."
+      "title": "Webimot İletişim | Ücretsiz dijitalleşme analizi",
+      "description": "Amsterdam'daki Webimot'a e-posta, WhatsApp, telefon ya da formla ulaşın. Ücretsiz analiz isteyin: bir görüşme ve en önemli 3 iyileştirmeniz."
     },
     "about": {
-      "title": "Webimot Hakkında | Yapay Zekâ Otomasyon Ajansı",
-      "description": "Webimot, kurucusu Sia Ahmadi'nin yürüttüğü Amsterdam merkezli AI otomasyon ajansı. Küçük işletmeler, sağlık merkezleri, emlak ofisleri ve yerel işletmeler için."
+      "title": "Webimot Hakkında | Amsterdam'da dijitalleşme ortağı",
+      "description": "Webimot, Avrupa ve ABD'deki küçük ve orta ölçekli şirketlerin dağınık, elle yapılan işini düzenli dijital sistemlere dönüştürür. Kurucu: Sia Ahmadi."
     },
     "products__whatsapp-ai": {
-      "title": "Küçük ve Yerel İşletmeler için WhatsApp AI",
-      "description": "WhatsApp Business numaranızda yapay zekâ asistanı: gece gündüz, 40'tan fazla dilde yanıtlar, randevu oluşturur, ekibinize devreder. Ücretsiz analizle başlayın."
+      "title": "Klinikler ve işletmeler için WhatsApp'ta AI Resepsiyonist",
+      "description": "Kendi WhatsApp numaranızda bir AI resepsiyonist. Kapanıştan sonra yanıt verir, randevu oluşturur, ekibinize devreder. Şu anda bir klinikte test ediliyor."
+    },
+    "sia-ahmadi": {
+      "title": "Sia Ahmadi | Webimot'un kurucusu",
+      "description": "Amsterdam'daki Webimot'un kurucusu Sia Ahmadi, küçük ve orta ölçekli şirketlerin dağınık işini düzenli dijital sistemlere dönüştürmesine yardım ediyor."
+    },
+    "case-studies": {
+      "title": "Çalışmalarımız: uygulamada dijital sistemler",
+      "description": "İki proje: gıda ithalatçısı Gloe & Zeitz için bir platform prototipi ve İstanbul'daki Dr. Görkem Atsal Clinic için süren dijital çalışma."
+    },
+    "case-studies__gloe-zeitz-ai-platform": {
+      "title": "Gloe & Zeitz: bir yapay zekâ platformu prototipi",
+      "description": "Gıda ithalatçısı Gloe & Zeitz ile bir yıllık yüksek lisans projesi: şirket çalışanlarının test ettiği, prototip olarak geliştirilen bir yapay zekâ platformu."
+    },
+    "case-studies__gorkem-atsal-clinic": {
+      "title": "Dr. Görkem Atsal Clinic: tablolardan tek bir CRM'e",
+      "description": "İstanbul'daki bir klinik için Kasım 2023'ten beri süren çalışma: web sitesi, reklam, CRM, satış süreci ve BT desteği, pek çok tablo yerine."
+    },
+    "products__reputation-ai": {
+      "title": "Reputation AI: yorum yönetimi",
+      "description": "Tüm yorumlarınız tek gelen kutusunda. Reputation AI yanıt taslağını yazar, ekibiniz onaylar, her şikâyetin bir sorumlusu olur. Dijital büyümenin parçası."
+    },
+    "privacy-policy": {
+      "title": "Gizlilik Politikası",
+      "description": "Web sitemizi ziyaret ettiğinizde veya hizmetlerimizi kullandığınızda Webimot'un kişisel verilerinizi nasıl topladığı, kullandığı ve koruduğu, ve haklarınız."
+    },
+    "terms-of-service": {
+      "title": "Kullanım Koşulları",
+      "description": "Webimot'un web sitesi ve dijitalleşme hizmetleri için koşullar: ödeme, fikri mülkiyet ve müşterinin sorumlulukları."
     }
   }
 }

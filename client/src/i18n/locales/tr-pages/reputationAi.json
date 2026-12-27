@@ -1,25 +1,20 @@
 {
-  "seoMeta": {
-    "products__reputation-ai": {
-      "title": "Reputation AI: Yerel İşletmeler için Yapay Zekâ Yorum Yönetimi",
-      "description": "Webimot Reputation AI her yorumu okur, yanıt taslağını hazırlar, sorun olduğunda vaka açar ve gerçek müşterilerinizi yorum yazmaya davet eder. Demoyu isteyin."
-    }
-  },
   "reputationAiPage": {
     "breadcrumb": {
-      "systems": "Sistemler"
+      "systems": "Hizmetler"
     },
     "hero": {
-      "eyebrow": "Reputation AI · Yorum yönetimi",
-      "title": "Yanıtlayan, takip eden ve",
-      "titleHighlight": "neyi düzeltmeniz gerektiğini söyleyen bir yapay zekâ itibar yöneticisi",
-      "lead": "Webimot Reputation AI her yorumu okur, yanıtın taslağını hazırlar, bir sorun olduğunda vaka açar ve gerçek müşterilerinizi görüşlerini paylaşmaya davet eder. Hassas konularda karar her zaman sizdedir.",
+      "eyebrow": "Dijital büyümenin bir parçası",
+      "title": "Her yorum görülür,",
+      "titleHighlight": "yanıtı onayınızı bekler",
+      "lead": "Yorumlar pek çok siteden gelir ve hepsini takip etmeye kimsenin vakti yoktur. Reputation AI onları tek bir gelen kutusunda toplar ve her yorum için bir yanıt taslağı yazar. Hassas olanı ekibiniz onaylar, bir şikâyet de sorumlusu olan bir dosyaya dönüşür.",
       "note": "Demo örnek verilerle çalışır, tarayıcınızda açılır ve kayıt gerektirmez.",
-      "noteRequest": "E-posta adresinizi bırakın, demo bağlantısını size gönderelim. Demo örnek verilerle çalışır, tarayıcınızda açılır ve kayıt gerektirmez."
+      "noteRequest": "E-posta adresinizi bırakın, demo bağlantısını size gönderelim. Demo örnek verilerle çalışır, tarayıcınızda açılır ve kayıt gerektirmez.",
+      "service": "Dijital büyümenin tamamını görün"
     },
     "cta": {
       "demo": "Canlı demoyu açın",
-      "audit": "Ücretsiz AI analizinizi alın",
+      "audit": "Ücretsiz dijitalleşme analizi isteyin",
       "request": "Demoyu isteyin"
     },
     "video": {
@@ -82,8 +77,8 @@
           "text": "Şüpheli yorumlar, uyarı işaretleri ve kanıt dosyaları."
         },
         {
-          "title": "Yapay Zekâ Otopilot",
-          "text": "Yapay zekânın ne kadarını kendi başına yapacağını seçin ve yaptığı her şeyi görün."
+          "title": "Yapay zekâ ne kadarını yapsın",
+          "text": "Yapay zekânın kendi başına neleri yapabileceğini seçin ve yaptığı her şeyi görün."
         },
         {
           "title": "Raporlar",
@@ -126,7 +121,7 @@
     "plans": {
       "eyebrow": "Paketler",
       "title": "Tek şubeyle başlayın, çok şubeye doğru büyüyün",
-      "lead": "Fiyat, ücretsiz yapay zekâ analizinden sonra teklif olarak verilir; yalnızca ihtiyacınız olan için ödersiniz.",
+      "lead": "Fiyat, ücretsiz dijitalleşme analizinden sonra teklif olarak verilir. Karar vermeden önce fiyatın tamamını görürsünüz.",
       "items": [
         {
           "tagline": "Tek şube, Google yorumları, yapay zekâ yanıtları.",
@@ -188,7 +183,7 @@
         },
         {
           "q": "Yanıtları benim onayım olmadan yayınlar mı?",
-          "a": "Yalnızca siz izin verirseniz. AI Autopilot'ta yapay zekânın kendi başına ne kadar iş yapacağını siz seçersiniz ve yaptığı her şeyi görebilirsiniz. Olumsuz yorumlara ve hassas konulara verilen yanıtlar her zaman bir kişinin onayını bekler."
+          "a": "Yalnızca siz izin verirseniz. Yapay zekânın ne kadarını kendi yapacağını siz seçersiniz ve yaptığı her şeyi görürsünüz. Olumsuz yorumlara ve hassas konulara verilen yanıtlar her zaman bir insanı bekler."
         },
         {
           "q": "Hangi yorum platformlarını kapsıyor?",
@@ -208,23 +203,23 @@
         },
         {
           "q": "Demoyu nasıl görebilirim ve ücreti nedir?",
-          "a": "Bu sayfadaki forma bilgilerinizi bırakın, demo bağlantısını size e-postayla gönderelim. Demo örnek verilerle çalışır, tarayıcınızda açılır ve kayıt gerektirmez. Fiyat, ücretsiz AI analizinden sonra belirlenir; yalnızca ihtiyacınız olan için ödersiniz."
+          "a": "Bu sayfadaki forma bilgilerinizi bırakın, demo bağlantısını size e-postayla gönderelim. Demo örnek verilerle çalışır, tarayıcınızda açılır ve kayıt gerektirmez. Fiyat, ücretsiz dijitalleşme analizinden sonra teklif olarak verilir. Karar vermeden önce fiyatın tamamını görürsünüz."
         }
       ]
     },
     "form": {
       "title": "Demo e-posta kutunuza gelsin",
-      "text": "Nereye göndereceğimizi söyleyin. Rehberli turuyla birlikte tam demonun bağlantısını alırsınız; kendi işletmeniz için kurulumunu görmek istediğinizde ücretsiz AI analizi için randevu alabilirsiniz.",
+      "text": "Nereye göndereceğimizi söyleyin. Rehberli turuyla birlikte tam demonun bağlantısını alırsınız. Kendi işletmeniz için kurulmuş halini görmek isterseniz ücretsiz bir dijitalleşme analizi isteyin.",
       "name": "Adınız",
       "email": "E-posta adresiniz",
-      "business": "İşletme veya klinik adı",
+      "business": "Şirket adı",
       "phone": "Telefon veya WhatsApp",
       "optional": "(isteğe bağlı)",
       "submit": "Demoyu bana gönderin",
       "sending": "Gönderiliyor…",
       "sentTitle": "Teşekkürler, talebiniz bize ulaştı",
-      "sentText": "Demo bağlantısını size e-postayla göndereceğiz. Bir iş günü içinde gelmezse spam klasörünüze bakın ya da webimot.info@gmail.com adresine yazın.",
-      "error": "Talep gönderilemedi. Lütfen tekrar deneyin ya da webimot.info@gmail.com adresine yazın.",
+      "sentText": "Demo bağlantısını size e-postayla göndereceğiz. Bir iş günü içinde gelmezse spam klasörünüze bakın ya da info@webimot.com adresine yazın.",
+      "error": "Talep gönderilemedi. Lütfen tekrar deneyin ya da info@webimot.com adresine yazın.",
       "privacy": "Bilgilerinizi yalnızca demoyu göndermek ve bununla ilgili sizinle iletişime geçmek için kullanırız.",
       "privacyLink": "Gizlilik politikası"
     }

@@ -32,7 +32,7 @@ function lazyWithPreload(factory: () => Promise<{ default: ComponentType<any> }>
 
 const Home = byLang(lazyWithPreload(() => import("@/pages/digital/Home")), lazyWithPreload(() => import("@/pages/Home")));
 const Systems = byLang(lazyWithPreload(() => import("@/pages/digital/Services")), lazyWithPreload(() => import("@/pages/Systems")));
-const importClinics = () => import("@/pages/Clinics");
+const importClinics = () => import("@/pages/digital/Clinics");
 const Clinics = lazyWithPreload(importClinics);
 const importSmallBusiness = () => import("@/pages/SmallBusiness");
 const SmallBusiness = lazyWithPreload(importSmallBusiness);

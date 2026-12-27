@@ -1,18 +1,18 @@
 {
   "bookingModal": {
-    "title": "Ücretsiz Yapay Zekâ Analizinizi Planlayın",
-    "description": "Formu doldurun; kurucumuz kısa bir ilk görüşme için uygun saatlerle size dönüş yapsın. Ücretsiz yapay zekâ analiziniz bu görüşmeden sonraki 3 gün içinde gelir.",
+    "title": "Ücretsiz dijitalleşme analiziniz",
+    "description": "Formu doldurun; kurucumuz Sia size görüşme saatleri göndersin. Görüşmeden sonra en önemli 3 iyileştirmenizi içeren kısa bir yazılı özet alırsınız.",
     "fields": {
       "name": "Ad Soyad *",
       "namePlaceholder": "Adınız",
       "email": "E-posta *",
       "emailPlaceholder": "siz@sirketiniz.com",
       "phone": "Telefon Numarası *",
-      "service": "İlgilendiğiniz hizmet *",
-      "servicePlaceholder": "Bir hizmet seçin",
-      "message": "En büyük zorluğunuz nedir?",
+      "service": "Hangi konuda yardıma ihtiyacınız var? *",
+      "servicePlaceholder": "Birini seçin",
+      "message": "Ekibinizin en çok zamanını ne alıyor?",
       "optional": "(isteğe bağlı)",
-      "messagePlaceholder": "örn. Müşterilerle ilgilenirken aramaları kaçırıyoruz ve kimsenin takip yapacak vakti olmuyor..."
+      "messagePlaceholder": "örn. Siparişleri e-postadan Excel'e kopyalıyoruz ve hangi listenin güncel olduğunu kimse bilmiyor."
     },
     "services": {
       "capture": "Yakalama sistemi (WhatsApp · SMS · Web sohbeti · Google İşletme Profili)",
@@ -27,7 +27,7 @@
       "nameMin": "Ad en az 2 karakter olmalıdır",
       "emailInvalid": "Lütfen geçerli bir e-posta adresi girin",
       "phoneInvalid": "Lütfen geçerli bir telefon numarası girin, örn. +90 532 123 45 67",
-      "serviceRequired": "Lütfen bir hizmet seçin"
+      "serviceRequired": "Lütfen birini seçin"
     },
     "toast": {
       "successTitle": "Talebiniz alındı!",
@@ -37,6 +37,6 @@
     },
     "cancel": "İptal",
     "submitting": "Gönderiliyor...",
-    "submit": "Ücretsiz analiz talep edin"
+    "submit": "Ücretsiz analizimi iste"
   }
 }

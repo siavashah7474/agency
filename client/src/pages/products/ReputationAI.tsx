@@ -37,7 +37,7 @@ import { useDir } from "@/i18n/useDir";
 
 const CANONICAL = "https://webimot.com/products/reputation-ai";
 
-const BOOKING_SERVICE = "Online growth";
+const BOOKING_SERVICE = "Reputation AI";
 
 const JOBS = [
   { icon: Inbox, title: "One inbox for every review", text: "Google, Trustpilot, Facebook and industry directories in one queue, translated and sorted by urgency." },

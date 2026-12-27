@@ -2,14 +2,13 @@ import { Link } from "wouter";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useBookingModal } from "@/hooks/use-booking-modal";
-import { OFFERS } from "@/data/homeData";
-import { darkFocus } from "./WorkflowHero";
-
-const lightFocus = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+import { useL } from "@/i18n/useDigital";
+import { useHome } from "@/i18n/useHome";
+import { darkFocus, h2, onDark, onLight } from "./style";
 
 /** The hours a practice is closed, with what the assistant did in them. */
-function NightLine() {
-  const { night } = OFFERS.receptionist;
+export function NightLine() {
+  const { night } = useHome().OFFERS.receptionist;
   return (
     <figure className="mt-12 md:mt-16">
       <div className="hidden md:block">
@@ -52,12 +51,13 @@ function Points({ items, dark = false }: { items: string[]; dark?: boolean }) {
 
 export default function Offers() {
   const { openModal } = useBookingModal();
+  const { OFFERS } = useHome();
+  const L = useL();
   const { receptionist: r, automation: a, reputation: q } = OFFERS;
-  const ask = () => openModal("AI and automation");
   return (
     <section id="offers" className="bg-white py-20 md:py-28" aria-labelledby="offers-heading">
       <div className="container mx-auto px-6">
-        <h2 id="offers-heading" className="text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0b1b34] md:text-[3rem] md:leading-[1.1]">{OFFERS.title}</h2>
+        <h2 id="offers-heading" className={h2}>{OFFERS.title}</h2>
         <p className="mt-4 max-w-xl text-lg leading-relaxed text-slate-600">{OFFERS.text}</p>
 
         <article className="relative mt-10 overflow-hidden rounded-[1.75rem] bg-[#0c2d5a] px-6 py-10 text-white sm:px-10 md:mt-14 lg:px-16 lg:py-16" data-testid="offer-receptionist">
@@ -67,8 +67,8 @@ export default function Offers() {
               <h3 className="text-3xl font-semibold tracking-[-0.025em] md:text-[2.75rem] md:leading-[1.05]">{r.name}</h3>
               <p className="mt-4 max-w-md text-xl leading-snug text-[#dbe7f7] md:text-2xl">{r.line}</p>
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <Button size="lg" onClick={ask} data-testid="button-offer-receptionist" className={`h-auto min-h-12 rounded-full bg-white px-6 text-base font-semibold text-[#0c2d5a] hover:bg-[#dcebff] ${darkFocus}`}>{r.cta}</Button>
-                <Link href={r.href} className={`rounded font-medium text-white underline decoration-white/40 underline-offset-4 hover:decoration-white ${darkFocus}`}>How it works</Link>
+                <Button size="lg" onClick={() => openModal("AI Receptionist")} data-testid="button-offer-receptionist" className={onDark}>{r.cta}</Button>
+                <Link href={r.href} className={`rounded font-medium text-white underline decoration-white/40 underline-offset-4 hover:decoration-white ${darkFocus}`}>{L("How it works", "Zo werkt het", "Nasıl çalışır")}</Link>
               </div>
             </div>
             <div className="lg:pt-2">
@@ -85,12 +85,12 @@ export default function Offers() {
               <h3 className="text-2xl font-semibold tracking-[-0.02em] text-[#0b1b34] md:text-3xl">{a.name}</h3>
               <p className="mb-6 mt-3 text-lg leading-snug text-slate-700">{a.line}</p>
               <Points items={a.points} />
-              <Button size="lg" onClick={ask} data-testid="button-offer-automation" className={`mt-7 h-auto min-h-12 rounded-full bg-[#0c2d5a] px-6 text-base font-semibold text-white hover:bg-[#123f7e] ${lightFocus}`}>{a.cta}</Button>
+              <Button size="lg" onClick={() => openModal("Business Automation")} data-testid="button-offer-automation" className={`mt-7 ${onLight}`}>{a.cta}</Button>
             </div>
             {/* An invoice becomes a line in the books. */}
             <div className="relative mx-auto h-[250px] w-full max-w-[250px] [perspective:900px]" aria-hidden="true">
               <div className="absolute left-2 top-0 h-[200px] w-[152px] rounded-[3px] bg-white p-4 shadow-[0_24px_34px_-18px_rgba(12,45,90,0.5)] [transform:rotateY(18deg)_rotateZ(-5deg)]">
-                <p className="text-sm font-semibold text-slate-900">Invoice 2044</p>
+                <p className="text-sm font-semibold text-slate-900">{L("Invoice 2044", "Factuur 2044", "Fatura 2044")}</p>
                 {[80, 62, 90, 48].map((w, i) => <span key={i} className="mt-3 block h-1.5 rounded bg-slate-200" style={{ width: `${w}%` }} />)}
                 <p className="mt-5 inline-block rounded bg-[#bdf3fb] px-1.5 text-sm font-semibold text-[#0b4654]">€1,280</p>
               </div>
@@ -108,7 +108,7 @@ export default function Offers() {
             <Points items={q.points} />
             <p className="mt-5 text-sm text-[#285a66]">{q.status}</p>
             <div className="mt-auto pt-7">
-              <Link href={q.href} data-testid="link-offer-reputation" className={`inline-flex min-h-12 items-center rounded-full bg-[#0c2d5a] px-6 font-semibold text-white hover:bg-[#123f7e] ${lightFocus}`}>{q.cta}</Link>
+              <Link href={q.href} data-testid="link-offer-reputation" className={`inline-flex items-center ${onLight}`}>{q.cta}</Link>
             </div>
           </article>
         </div>

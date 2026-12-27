@@ -105,10 +105,29 @@ async function sendMail(to: string, subject: string, html: string, replyTo?: str
 const sendLeadEmail = (subject: string, html: string, replyTo: string) =>
   sendMail(LEAD_NOTIFICATION_EMAIL, subject, html, replyTo);
 
+// The same confirmation for someone who used the Dutch or Turkish form.
+const BOOKING_CONFIRMATION = {
+  nl: {
+    subject: "We hebben uw aanvraag voor een digitaliseringscheck ontvangen",
+    html: (name: string) => `<p>Beste ${name},</p>
+     <p>Bedankt voor uw aanvraag bij ${SITE_NAME}. We sturen u tijden voor een gesprek. Na het gesprek krijgt u een korte samenvatting op papier met uw 3 belangrijkste verbeteringen.</p>
+     <p>Heeft u eerder antwoord nodig? Stuur ons een WhatsApp-bericht: <a href="https://wa.me/31628753175">+31 6 2875 3175</a></p>
+     <p>Het team van Webimot<br/><a href="https://webimot.com/nl">webimot.com</a></p>`,
+  },
+  tr: {
+    subject: "Dijitalleşme analizi talebinizi aldık",
+    html: (name: string) => `<p>Merhaba ${name},</p>
+     <p>${SITE_NAME} ile iletişime geçtiğiniz için teşekkürler. Görüşme için uygun saatleri size göndereceğiz. Görüşmeden sonra en önemli 3 iyileştirmenizi içeren kısa bir yazılı özet alırsınız.</p>
+     <p>Daha hızlı yanıt için WhatsApp'tan yazabilirsiniz: <a href="https://wa.me/31628753175">+31 6 2875 3175</a></p>
+     <p>Webimot ekibi<br/><a href="https://webimot.com/tr">webimot.com</a></p>`,
+  },
+};
+
 // Short acknowledgement so the visitor has something in their inbox right away.
-async function sendVisitorConfirmation(email: string, name: string, kind: "booking" | "contact"): Promise<boolean> {
-  const subject = kind === "booking" ? "We received your request for a digitalization check" : "We received your message";
-  const html = `<p>Hi ${esc(name)},</p>
+async function sendVisitorConfirmation(email: string, name: string, kind: "booking" | "contact", lang?: unknown): Promise<boolean> {
+  const own = kind === "booking" && (lang === "nl" || lang === "tr") ? BOOKING_CONFIRMATION[lang] : undefined;
+  const subject = own?.subject ?? (kind === "booking" ? "We received your request for a digitalization check" : "We received your message");
+  const html = own ? own.html(esc(name)) : `<p>Hi ${esc(name)},</p>
      <p>Thanks for reaching out to ${SITE_NAME}. ${
        kind === "booking"
          ? "We'll reply with available times for a call. After the call you get a short written summary of your top 3 improvements."
@@ -203,20 +222,22 @@ app.post("/api/booking", async (req, res) => {
   try {
     if (isBot(req.body)) return res.status(200).json({ success: true });
 
-    const { name, email, phone, service, message } = req.body;
-    if (!name || !email || !phone || !service) {
-      return res.status(400).json({ message: "All fields are required" });
+    const { name, email, phone, service, message, callTime, lang } = req.body;
+    if (!name || !email || !service) {
+      return res.status(400).json({ message: "Name, email and what you need help with are required" });
     }
     const sName = sanitizeInput(String(name));
     const sEmail = sanitizeInput(String(email));
-    const sPhone = sanitizeInput(String(phone));
+    const sPhone = phone ? sanitizeInput(String(phone)) : "";
     const sService = sanitizeInput(String(service));
-    const sMessage = message ? sanitizeInput(String(message)) : "";
+    // The preferred time travels with the message, so it shows everywhere the message does.
+    const when = ["Morning", "Afternoon", "Evening"].includes(callTime) ? `Best time for a call: ${String(callTime).toLowerCase()}` : "";
+    const sMessage = [when, message ? sanitizeInput(String(message)) : ""].filter(Boolean).join("\n\n");
 
     if (!EMAIL_RE.test(sEmail)) {
       return res.status(400).json({ message: "Invalid email address" });
     }
-    if (!PHONE_RE.test(sPhone)) {
+    if (sPhone && !PHONE_RE.test(sPhone)) {
       return res.status(400).json({ message: "Invalid phone number" });
     }
     if (sName.length > 100 || sEmail.length > 255 || sPhone.length > 50 || sService.length > 100 || sMessage.length > 5000) {
@@ -224,14 +245,15 @@ app.post("/api/booking", async (req, res) => {
     }
 
     const stored = await storeLead("bookings", {
-      name: sName, email: sEmail, phone: sPhone, service: sService, message: sMessage || null,
+      name: sName, email: sEmail, phone: sPhone || null, service: sService, message: sMessage || null,
     });
     const notified = await sendLeadEmail(
       `New Booking Request from ${sName}`,
       `<h2>New Booking Request</h2>
        <p><strong>Name:</strong> ${esc(sName)}</p>
        <p><strong>Email:</strong> ${esc(sEmail)}</p>
-       <p><strong>Phone:</strong> ${esc(sPhone)}</p>
+       <p><strong>Phone:</strong> ${sPhone ? esc(sPhone) : "Not provided"}</p>
+       <p><strong>Language of the page:</strong> ${lang === "nl" ? "Dutch" : lang === "tr" ? "Turkish" : "English"}</p>
        <p><strong>Service:</strong> ${esc(sService)}</p>
        <p><strong>Message:</strong></p>
        <p style="white-space:pre-wrap">${sMessage ? esc(sMessage) : "Not provided"}</p>
@@ -246,7 +268,7 @@ app.post("/api/booking", async (req, res) => {
     }
 
     // Awaited: Vercel may freeze the function as soon as the response is sent.
-    await sendVisitorConfirmation(sEmail, sName, "booking").catch(() => {});
+    await sendVisitorConfirmation(sEmail, sName, "booking", lang).catch(() => {});
     res.status(200).json({ message: "Booking request received successfully", success: true });
   } catch (err) {
     console.error("Booking error:", err);

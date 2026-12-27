@@ -54,7 +54,7 @@ export const SERVICES: DigitalService[] = [
     parts: [
       { name: "Documenten en invoer", text: "Facturen, orders en formulieren gelezen en op de juiste plek gezet.", href: "/services/ai-ops-autopilot" },
       { name: "Rapporten", text: "Cijfers verzameld en samengevat op een vaste dag." },
-      { name: "Klantberichten: WhatsApp AI", text: "Een AI-assistent op uw eigen WhatsApp Business-nummer.", href: "/products/whatsapp-ai" },
+      { name: "Klantberichten: AI Receptionist", text: "Een AI-assistent op uw eigen WhatsApp Business-nummer.", href: "/products/whatsapp-ai" },
       { name: "AI-agents", text: "Herinneringen, checklists en opvolging, op tijd gedaan.", href: "/services/ai-ops-autopilot" },
     ],
   },
@@ -97,10 +97,10 @@ export const SERVICES: DigitalService[] = [
 export const PRODUCTS: Product[] = [
   {
     id: "whatsapp-ai",
-    name: "WhatsApp AI",
-    menu: "Klantberichten beantwoord, dag en nacht",
-    headline: "Klantberichten beantwoord, dag en nacht.",
-    text: "Een AI-assistent op uw eigen WhatsApp Business-nummer. Hij beantwoordt vragen, plant afspraken in en draagt over aan uw team.",
+    name: "AI Receptionist",
+    menu: "Uw WhatsApp-receptie na sluitingstijd",
+    headline: "Uw receptie, ook als u gesloten bent.",
+    text: "Een AI-assistent op uw eigen WhatsApp Business-nummer. Hij antwoordt met uw informatie, plant afspraken in en draagt over aan uw team.",
     service: "ai-automation",
     href: "/products/whatsapp-ai",
   },
