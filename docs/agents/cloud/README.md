@@ -18,6 +18,6 @@ Instructions for the agents that run as cloud scheduled tasks (claude.ai/code/ro
 | Atlas, new businesses | atlas-new.md | Monday 09:30 |
 | Ava, evening report | evening-report.md | every day 20:00 |
 
-`office.sh` has the commands for the office, the team notes and drafts. `story-kit/` makes 3D stories, posts and blog covers for free; `page-shots.mjs` takes pictures of our own pages. This repository is public: no secrets, client data or private details in these files.
+`office.sh` has the commands for the office, the team notes and drafts. `story-kit/` makes 3D stories, posts and blog covers for free; `blog-post.mjs` checks a blog post in three languages (Quill) and puts it in the site's files (release job); `page-shots.mjs` takes pictures of our own pages. This repository is public: no secrets, client data or private details in these files.
 
 What an agent may do with a connector is limited in the task itself with `disallowed_tools` (session_context), which takes a tool away completely; patterns such as `mcp__Vercel__create_*` work. The connector's `permitted_tools` only skips the question and blocks nothing. Only Jack's publishing task keeps the tools that post to Instagram, and only the release job keeps `create_deployment`.

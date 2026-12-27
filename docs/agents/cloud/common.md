@@ -24,7 +24,7 @@ You run unattended: never stop to ask a question. Use Europe/Amsterdam for every
 - **Our work** (https://webimot.com/case-studies): Gloe & Zeitz is a study project with a food importer: a tested prototype with simulated data, never put into use, and not a client. The clinic in Istanbul is ongoing work by Sia. Say only what those pages say, and no figures.
 - **Words:** simple and direct. Never "autopilot", "revolutionize", "cutting-edge" or "AI-powered everything". Don't use the old names Capture, Follow-up, Operations or Reporting system.
 - **Links:** only pages a visitor can find in the menu, or posts on /blog. Not to hidden pages: /clinics, /small-business, /services/reputation-management, /services/branding, /services/content-creation, /services/funnel-automation, /services/shopify-ecommerce-automation, the medical tourism posts.
-- **Languages:** the website is in English and Dutch (/nl). Write English, unless your file says otherwise.
+- **Languages:** the website is in English, Dutch (/nl) and Turkish (/tr). Write English, unless your file says otherwise.
 - **Older notes:** ideas, topics and plans from before 27 Dec 2026 follow the old message. Use one only if it fits this section, and rewrite it.
 
 Channels it may name: WhatsApp, email, SMS, website chat and forms, Google Business Profile.
