@@ -125,7 +125,7 @@ export default function AdsService() {
     <Page seo={{ title: page.seoTitle, description: page.seoDescription, keywords: page.keywords, path: `/services/${slug}`, schema }}>
       <PageHero title={tp.headline} lead={tp.lead} note={heroChecks.slice(1).join(". ") + "."}
         crumbs={[{ label: t("adsPage.breadcrumbSystems", "Services"), href: "/systems" }, { label: marketing.crumb, href: "/services/digital-marketing" }, { label: `${platform} Ads` }]}
-        actions={<Actions dark main={{ label: L(`Have my ${platform} Ads checked`, `Laat mijn ${platform} Ads nakijken`, `${platform} reklamlarımı inceleyin`), ask: "Online growth", testId: `button-${slug}` }} second={{ label: t("adsPage.faqSection.otherLink", "See {{platform}} Ads management", { platform: other.platform }), href: `/services/${other.slug}` }} />}>
+        actions={<Actions dark main={{ label: L(`Have my ${platform} Ads checked`, `Laat mijn ${platform} Ads nakijken`, `${platform} reklamlarımı inceleyin`), ask: "Online growth", testId: `button-${slug}` }} second={{ label: L(`See ${other.platform} Ads`, `Bekijk ${other.platform} Ads`, `${other.platform} Ads sayfası`), href: `/services/${other.slug}` }} />}>
         <AdPreview key={slug} kind={slug} />
       </PageHero>
       {google ? [problems, included, road, method] : [road, problems, included, method]}
