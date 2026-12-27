@@ -5,7 +5,7 @@
 window.SCENE = {
   bg: "#10233f", // dark background tint
   a: Y, // accent colour of the second headline line
-  pill: "SMALL BUSINESSES", // the topic
+  pill: "WHATSAPP AI", // the topic
   h: "Sign says closed.<br><u>Phone says “hi”.</u>", // <u> gets the accent colour
   cta: "What happens to your evening messages?<span>Tell us where you get stuck.</span>",
   note: "", // e.g. "ILLUSTRATIVE EXAMPLE" when the picture shows a made-up message

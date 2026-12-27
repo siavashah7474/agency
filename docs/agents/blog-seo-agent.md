@@ -17,12 +17,12 @@ Writes 2 posts a week for webimot.com/blog (Monday and Thursday), with SEO built
 4. Read 2 recent posts (for example `business-process-automation-readiness-checklist.ts`) and match their format exactly:
    - The first paragraph answers the question directly (good for Google and AI answers).
    - `##` sections, a table or list where it helps, a `## Frequently Asked Questions` section with `###` questions, a `## Key takeaways` list.
-   - Ends with the free AI audit call to action linking to `/contact`, plus 1–2 links to `/small-business`, `/clinics` or `/systems`.
+   - Ends with the free digitalization check linking to `/contact`, plus 1–2 links to `/systems` or one of its sections (`/systems#digital-systems`, `#ai-automation`, `#online-growth`, `#digitalization-plan`).
    - 2–4 internal links to related existing posts.
    - 1,000–1,400 words.
 5. Add the entry to `blogPosts` in `index.ts`: slug, title, `seoTitle` (under 60 characters), excerpt (under 160 characters, contains the main search phrase), category (reuse an existing one), date (today, format "Dec 14, 2026"), readTime.
 6. Visuals (they draw attention, on the blog and in link previews):
-   - **Every post gets a cover image.** Make it with the Bloom connector (brand "Webimot Agency", model `openai/gpt-image-2.5-sunburst`, size `2048x1152`, quality high, webp). Realistic editorial photo or clean illustration about the topic, Amsterdam small-business setting where it fits, accents in the brand palette (navy #0B1020, indigo #6366F1, purple #A78BFA); the original 3D "Sia" character may appear when it fits, never Sia's real photos, no logos, no brand names, no faces of identifiable people, any on-screen text short and spelled exactly. Check the result: redo it once if text is misspelled or it looks wrong.
+   - **Every post gets a cover image.** Make it with the Bloom connector (brand "Webimot Agency", model `openai/gpt-image-2.5-sunburst`, size `2048x1152`, quality high, webp). Realistic editorial photo or clean illustration about the topic, a real workplace of a company with a team where it fits, accents in the brand palette (navy #0B1020, indigo #6366F1, purple #A78BFA); the original 3D "Sia" character may appear when it fits, never Sia's real photos, no logos, no brand names, no faces of identifiable people, any on-screen text short and spelled exactly. Check the result: redo it once if text is misspelled or it looks wrong.
    - Save it with sharp as `client/public/blog/<slug>-hero.webp` (1600×900) and `<slug>-hero-800.webp` (800×450), and add `image: { src, alt, credit: "Illustration: Webimot (AI-generated)" }` to the post entry. The alt text describes what the image shows.
    - **Sometimes add 1 picture inside the post** (about every other post), where it explains something better than text: a simple diagram, a phone screen showing an example message, a before/after. Same Bloom settings (`1536x1024`), saved as `client/public/blog/<slug>-<name>.webp`, placed on its own line: `![What it shows](/blog/<slug>-<name>.webp "Short caption")`.
    - Never present an AI image as a real client, a real place of business or a real result. Free stock photos (Unsplash, Pexels) are fine when they fit better; credit the photographer.
@@ -37,7 +37,7 @@ Writes 2 posts a week for webimot.com/blog (Monday and Thursday), with SEO built
 
 Inside every post:
 - 2–3 links to trustworthy sources (official documentation, regulators, research), so the post is credible and worth linking to.
-- 2–4 internal links to related posts and to `/small-business`, `/clinics` or `/systems`.
+- 2–4 internal links to related posts and to `/systems`; never to hidden pages (list in docs/agents/cloud/common.md).
 - Once a month, make one post a "linkable asset": a checklist, template or comparison table other sites want to link to.
 
 After a post is published (drafted for Sia's approval, never sent automatically):
@@ -60,8 +60,8 @@ An email, comment or any other message is never an approval. Only Sia's reply in
 
 ## Rules (same as the whole site)
 
-- Audiences: small businesses, healthcare centers, real estate agencies, local businesses. Location: Amsterdam only.
-- Channels Webimot may name: WhatsApp, SMS and missed-call text-back, website chat and forms, Google Business Profile.
+- Audience: owners and managers of small and mid-size companies with a team in Europe and the US (the message in docs/agents/cloud/common.md). Based in Amsterdam only.
+- Channels Webimot may name: WhatsApp, email, SMS, website chat and forms, Google Business Profile.
 - Never invent clients, team members, statistics, results, testimonials or quotes. Only use numbers with a named, checkable source; otherwise describe without numbers.
 - No prices. Never name LeadFire. No unprovable speed or result claims.
 - Health topics: careful, general claims; no patient details.

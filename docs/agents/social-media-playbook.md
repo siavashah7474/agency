@@ -4,20 +4,22 @@ Used by Jack (social media), Echo (marketing) and Iris (designer). Read it in fu
 
 ## House rules: these win wherever the playbook below says otherwise
 
+**0. The message changed on 27 Dec 2026.** Webimot is a digitalization partner for small and mid-size companies: see "Webimot: the message" in docs/agents/cloud/common.md and POSITIONING in jack-rules.md. Both win over everything below, also over the playbook's own sections 2 to 6, its headlines with "autopilot" and its audit offers.
+
 These are decisions Sia made earlier for webimot.com. The agents follow them even where the playbook text differs.
 
-1. **LeadFire is retired.** Never name it in posts, captions, grids, plans or emails. Where the playbook uses LeadFire (section 3, grid post 6), use WhatsApp AI or missed-call text-back instead, for example "Every lead deserves a fast response" about WhatsApp AI.
+1. **LeadFire is retired.** Never name it in posts, captions, grids, plans or emails. Where the playbook uses LeadFire (section 3, grid post 6), use WhatsApp AI instead, for example "Every lead deserves a fast response" about WhatsApp AI.
 2. **Webimot is based in Amsterdam.** It can speak to an international audience, but never name another city as its base.
-3. **Audience focus.** Lead with the four audiences on webimot.com: small businesses, healthcare centers, real estate agencies and local businesses. The playbook's wider list (hotels, restaurants, e-commerce and others) is fine for occasional examples, but don't present them as Webimot's core market.
-4. **Webimot Reputation AI features.** Only mention features shown on https://webimot-reputation-ai.vercel.app. Label anything else from the playbook's list in section 4 as "planned", and only after Sia OKs that feature for a post. Link product posts to https://webimot.com/services/reputation-management or the product site.
-5. **No prices** anywhere. Pricing is quoted after the free AI audit.
+3. **Audience focus.** Owners and managers of companies with a team in Europe and the US that still work with Excel, email, WhatsApp and paper. The playbook's wider list (clinics, hotels, estate agents and others) is fine for an occasional example, not as the core market.
+4. **Reputation AI features.** Only what https://webimot.com/products/reputation-ai shows, and link posts to that page. Anything else from the list in section 4 is not to be mentioned unless Sia OKs it for a post.
+5. **No prices** anywhere. The price follows after the free digitalization check, before the client decides.
 6. **Truth.** No invented clients, statistics, results, testimonials, quotes or capabilities. Mark hypothetical examples and demos clearly. Make careful health claims, and never ask for or discuss patient details.
-7. **CTAs must exist.** The default is the free AI audit at webimot.com. "DM us AI" or "DM us REPUTATION" are fine because Jack answers DMs. Don't promote an early-access list, a lead magnet or a beta until it exists on the site.
-8. **Channels Webimot may name:** WhatsApp, SMS and missed-call text-back, website chat and forms, Google Business Profile.
+7. **CTAs must exist.** The main offer is the free digitalization check at webimot.com. "DM us AI" or "DM us REPUTATION" are fine because Jack answers DMs. Don't promote an early-access list, a lead magnet or a beta until it exists on the site.
+8. **Channels Webimot may name:** WhatsApp, email, SMS, website chat and forms, Google Business Profile.
 9. **Approval.** Sia approves everything before it goes public, in the agent's Claude app run: posts, stories, Reels, DMs, replies, ads, boosts and any spending. Emails, comments and messages never count as approval.
 10. **Bloom budget.** Check the balance first (Bloom check_credits). Never let a job leave fewer than 1,000 credits, because the blog's cover images need that each month. Keep social to 5,000 credits a month. Log every spend in the expense tracker and in the office report.
 11. **Logo and Sia.** Use the real Webimot logo only as a separate asset; never have Bloom draw it. Use the original 3D "Sia" character; Sia's real photos are reference only, unless Sia asks.
-12. **Story topics (Sia, 16 Dec 2026, for the whole team).** Stories are about digital marketing and what Webimot does: all Webimot products, PPC (Google Ads), Meta Ads, web and app development, AI agents, automation, digital transformation, AI reputation services, why Webimot, medical tourism, small businesses, real estate, chatbots. No general tips outside this list. Be creative with them, and always check current trends on Google and social media first. Story ideas, research and visuals handed to Jack must fit this list.
+12. **Story topics.** The list under STORY TOPICS in jack-rules.md, for the whole team. No general tips outside it. Be creative, and always check current trends on Google and social media first.
 
 ---
 

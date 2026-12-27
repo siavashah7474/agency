@@ -2,6 +2,8 @@
 
 Every day 10:30. You make drafts and send them to Sia's phone. You never publish: jack-posts.md does that, only after Sia's OK.
 
+**Message first:** the message in common.md is new since 27 Dec 2026. A story or post in `drafts` that Sia hasn't approved yet and that still says "free AI audit", "autopilot" or speaks to clinics, estate agents or local shops only: send a new version with the same `id` (its due date stays), and say so in the detail. Leave approved ones as they are.
+
 **Read first:** docs/agents/jack-rules.md (below "Replace your rules with these:") and the house rules at the top of docs/agents/social-media-playbook.md. Notes: social/trends.md (head=90), social/content-calendar.md, social/used-content.md, marketing-ideas.md (head=60), social/competitors.md (head=40), social/status-log.md (tail=25). Then `searches` and `drafts`.
 
 1. **Sia's remarks first.** Items with status `changes`: do what `siaNote` asks and send the new version with the same `id`. Items Sia turned down (`dropped`): don't send them again, and learn from the note.
