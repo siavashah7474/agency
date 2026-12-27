@@ -1220,6 +1220,30 @@ async function withDb<T>(fn: (sql: postgres.Sql) => Promise<T>): Promise<T> {
   }
 }
 
+/**
+ * Runs queries one after another. The site reaches the database through Supabase's shared pooler, which doesn't
+ * support several queries at once on one connection (Promise.all): the answers may never come. A query that gets no
+ * answer stops the request after 12 seconds, so nobody waits for the 5 minutes Vercel allows.
+ */
+async function inTurn<T extends readonly unknown[]>(what: string, queries: [...T]): Promise<{ -readonly [K in keyof T]: Awaited<T[K]> }> {
+  const results: unknown[] = [];
+  for (const [i, query] of queries.entries()) {
+    let timer: NodeJS.Timeout | undefined;
+    const late = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => {
+        console.error(`${what}: no answer from the database on query ${i + 1} of ${queries.length}`);
+        reject(fail(504, "The database didn't answer. Try again in a minute."));
+      }, 12_000);
+    });
+    try {
+      results.push(await Promise.race([query, late])); // a query starts when it is awaited
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return results as { -readonly [K in keyof T]: Awaited<T[K]> };
+}
+
 async function dbStatus(): Promise<"ready" | "missing" | "no-connection"> {
   if (!dbUrl) return "no-connection";
   try {
@@ -2319,7 +2343,7 @@ app.get("/api/office/day", async (req, res) => {
   if (!DAY_RE.test(day) || Number.isNaN(Date.parse(day))) return res.status(400).json({ message: "date must look like 2026-12-28." });
   try {
     res.json(await withDesk(async (sql) => {
-      const [events, waiting, agents] = await Promise.all([
+      const [events, waiting, agents] = await inTurn("office day", [
         sql`select agent_id as agent, type, message, to_char(at at time zone 'Europe/Amsterdam', 'HH24:MI') as time from public.office_events
             where (at at time zone 'Europe/Amsterdam')::date = ${day}::date order by at limit 500`,
         sql`select agent_id as agent, title, 'question' as what from public.desk_asks where answer is null and done_at is null
@@ -2355,7 +2379,7 @@ app.get("/api/admin/desk", async (req, res) => {
   if (!dbUrl) return res.status(503).json({ message: "No database connection." });
   try {
     res.json(await withDesk(async (sql) => {
-      const [clients, asks, enquiries, agents, tasks, events, items] = await Promise.all([
+      const [clients, asks, enquiries, agents, tasks, events, items] = await inTurn("desk load", [
         sql.unsafe(`select ${CLIENT_SELECT} from public.crm_clients`),
         sql.unsafe(`select a.id, a.agent_id as "agentId", a.title, a.detail, a.options, cardinality(a.email_ids) as emails, a.created_at as "createdAt",
               a.answer, a.answered_at as "answeredAt", a.picked_up_at is not null as "pickedUp", jsonb_array_length(a.approved_emails) as "approvedCount",
