@@ -2,25 +2,23 @@ import { useRoute, Link, useLocation } from "wouter";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
-import { sortedBlogPosts, getPostBody, loadPostBody } from "@/data/blogData";
+import { categoryName, getPostBody, loadPostBody, postDate, postsIn, readTimeIn, sortedBlogPosts } from "@/data/blogData";
 import { isHiddenPost, withoutHiddenLinks } from "@/data/hiddenPages";
-import { OFFER } from "@/data/digitalData";
 import { Actions, Section } from "@/components/site/kit";
 import { darkFocus, lightFocus, textLink } from "@/components/home2027/style";
 import NotFound from "@/pages/not-found";
 import { ArrowLeft } from "lucide-react";
 import { useViewsLabel } from "@/hooks/use-blog-views";
 import AuthorBox from "@/components/AuthorBox";
+import { localizePath, type Lang } from "@/i18n/routes";
+import { useDigital, useL, useSiteLang } from "@/i18n/useDigital";
 import { useEffect, useState, type MouseEvent } from "react";
-
-// Previous/next, related articles and categories only offer posts that are not hidden.
-const blogPosts = sortedBlogPosts.filter((p) => !isHiddenPost(p.slug));
 
 // Pulls question/answer pairs out of a post's FAQ section. Answers are flattened to plain
 // text (no markdown) because they end up inside JSON-LD, not rendered HTML.
 function extractFaqs(content: string): { question: string; answer: string }[] {
   const lines = content.split("\n");
-  const start = lines.findIndex((l) => /^##\s+(frequently asked questions|faqs?)\b/i.test(l.trim()));
+  const start = lines.findIndex((l) => /^##\s+(frequently asked questions|faqs?|veelgestelde vragen|sık sorulan sorular)\b/i.test(l.trim()));
   if (start === -1) return [];
   const plain = (s: string) =>
     s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\*([^*]+)\*/g, "$1").trim();
@@ -44,29 +42,37 @@ export default function BlogPost() {
   const [, params] = useRoute("/blog/:slug");
   const [, navigate] = useLocation();
   const slug = params?.slug;
+  const L = useL();
+  const siteLang = useSiteLang();
+  const { OFFER } = useDigital();
   const views = useViewsLabel(slug ?? "");
 
   // blogPosts is sorted newest-first, so "prev" is the newer post and "next" the older one.
-  const post = sortedBlogPosts.find(p => p.slug === slug);
+  // Previous/next, related articles and categories only offer posts that are not hidden.
+  const blogPosts = postsIn(siteLang).filter((p) => !isHiddenPost(p.slug));
+  const translated = postsIn(siteLang).find((p) => p.slug === slug);
+  // A post without a translation exists at its English address only; LangRouter sends the visitor there.
+  const lang = translated ? siteLang : "en";
+  const post = translated ?? sortedBlogPosts.find((p) => p.slug === slug);
   const currentIndex = blogPosts.findIndex(p => p.slug === slug);
   const prevPost = currentIndex > 0 ? blogPosts[currentIndex - 1] : null;
   const nextPost = currentIndex >= 0 && currentIndex < blogPosts.length - 1 ? blogPosts[currentIndex + 1] : null;
 
   // The article body is its own download. It is usually ready before the first render (the
   // app preloads it for the page being opened); otherwise it arrives a moment later.
-  const [body, setBody] = useState(() => (slug ? getPostBody(slug) : undefined));
+  const [body, setBody] = useState(() => (slug ? getPostBody(slug, lang) : undefined));
   useEffect(() => {
     if (!post) return;
     let current = true;
-    setBody(getPostBody(post.slug));
-    loadPostBody(post.slug).then(
+    setBody(getPostBody(post.slug, lang));
+    loadPostBody(post.slug, lang).then(
       (text) => current && setBody(text),
       () => current && setBody(""),
     );
     return () => {
       current = false;
     };
-  }, [post]);
+  }, [post, lang]);
 
   // Count one view per post per browser tab session (our own counter, /api/blog-view).
   // No cookies or visitor data: the server only adds 1 to this post's count for today.
@@ -111,6 +117,10 @@ export default function BlogPost() {
     .map((n) => String(n).padStart(2, "0"))
     .join("-");
 
+  const category = categoryName(post.category, lang);
+  const url = (path: string) => `https://webimot.com${localizePath(path, lang)}`;
+  const pageUrl = url(`/blog/${post.slug}`);
+
   // Posts with a "## Frequently Asked Questions" section (### question / answer paragraphs)
   // also emit FAQPage schema, so AI search engines and Google can lift the answers directly.
   const faqs = extractFaqs(body ?? "");
@@ -120,7 +130,7 @@ export default function BlogPost() {
       <SEO
         title={post.seoTitle ?? post.title}
         description={post.excerpt}
-        keywords={`${post.category.toLowerCase()}, digitalization, business automation, Webimot blog`}
+        keywords={`${category.toLocaleLowerCase(lang)}, ${L("digitalization, business automation", "digitalisering, bedrijfsautomatisering", "dijitalleşme, iş otomasyonu")}, Webimot blog`}
         canonicalUrl={`https://webimot.com/blog/${post.slug}`}
         ogType="article"
         ogImage={post.image ? `https://webimot.com${post.image.src}` : undefined}
@@ -133,27 +143,27 @@ export default function BlogPost() {
               "@type": "BlogPosting",
               "headline": post.title,
               "description": post.excerpt,
-              "articleSection": post.category,
+              "articleSection": category,
               "datePublished": publishedIso,
               "dateModified": publishedIso,
-              "inLanguage": "en",
-              "url": `https://webimot.com/blog/${post.slug}`,
-              "mainEntityOfPage": `https://webimot.com/blog/${post.slug}`,
+              "inLanguage": lang,
+              "url": pageUrl,
+              "mainEntityOfPage": pageUrl,
               "image": post.image ? `https://webimot.com${post.image.src}` : "https://webimot.com/og-image.png",
               "author": {
                 "@type": "Person",
                 "@id": "https://webimot.com/about#founder",
                 "name": "Sia Ahmadi",
-                "url": "https://webimot.com/sia-ahmadi",
+                "url": url("/sia-ahmadi"),
               },
               "publisher": { "@id": "https://webimot.com/#organization" },
             },
             {
               "@type": "BreadcrumbList",
               "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://webimot.com/" },
-                { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://webimot.com/blog" },
-                { "@type": "ListItem", "position": 3, "name": post.title, "item": `https://webimot.com/blog/${post.slug}` },
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": url("/") },
+                { "@type": "ListItem", "position": 2, "name": "Blog", "item": url("/blog") },
+                { "@type": "ListItem", "position": 3, "name": post.title, "item": pageUrl },
               ],
             },
             ...(faqs.length
@@ -175,16 +185,16 @@ export default function BlogPost() {
           <header className="relative overflow-hidden bg-[#071a38] text-white">
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_85%_at_88%_100%,#1a56b5_0%,rgba(15,55,120,0.5)_40%,rgba(7,26,56,0)_78%)]" />
             <div className={`container relative mx-auto px-6 pt-8 md:pt-12 ${cover ? "pb-36 md:pb-56" : "pb-16 md:pb-20"}`}>
-              <Link href="/blog" className={`inline-flex min-h-11 items-center gap-2 rounded text-[#c3d3ea] hover:text-white ${darkFocus}`}><ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />Back to Blog</Link>
+              <Link href="/blog" className={`inline-flex min-h-11 items-center gap-2 rounded text-[#c3d3ea] hover:text-white ${darkFocus}`}><ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />{L("Back to Blog", "Terug naar het blog", "Bloga dön")}</Link>
               <div className="mx-auto mt-6 max-w-4xl md:mt-10">
-                <Link href={`/blog?category=${encodeURIComponent(post.category)}`} className={`rounded font-medium text-[#4fe3f7] hover:underline ${darkFocus}`}>{post.category}</Link>
+                <Link href={`/blog?category=${encodeURIComponent(post.category)}`} className={`rounded font-medium text-[#4fe3f7] hover:underline ${darkFocus}`}>{category}</Link>
                 <h1 className="mt-3 text-[2.1rem] font-semibold leading-[1.1] tracking-[-0.035em] [overflow-wrap:break-word] md:text-[3.4rem] md:leading-[1.07]">{post.title}</h1>
                 <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[#c3d3ea] md:text-xl">{post.excerpt}</p>
                 <div className="mt-7 flex items-center gap-4" data-testid="text-blog-byline">
                   <img src="/sia-ahmadi-480.webp" alt="" width={1200} height={1600} decoding="async" className="h-12 w-12 shrink-0 rounded-full object-cover object-top" />
                   <p className="leading-snug text-[#c3d3ea]">
-                    By{" "}<Link href="/sia-ahmadi" rel="author" className={`rounded font-semibold text-white underline underline-offset-4 ${darkFocus}`}>Sia Ahmadi</Link>, founder of Webimot<br />
-                    {post.date}, {post.readTime}{views && <span title={views.title} data-testid="text-post-views">, {views.text}</span>}
+                    {L("By", "Door", "Yazan:")}{" "}<Link href="/sia-ahmadi" rel="author" className={`rounded font-semibold text-white underline underline-offset-4 ${darkFocus}`}>Sia Ahmadi</Link>{L(", founder of Webimot", ", oprichter van Webimot", ", Webimot kurucusu")}<br />
+                    {postDate(post.date, lang)}, {readTimeIn(post.readTime, lang)}{views && <span title={views.title} data-testid="text-post-views">, {views.text}</span>}
                   </p>
                 </div>
               </div>
@@ -213,7 +223,7 @@ export default function BlogPost() {
                   prose-td:border-b prose-td:border-[#c9d8ec] prose-td:p-3"
                 onClick={handleContentClick}
                 aria-busy={body === undefined}
-                dangerouslySetInnerHTML={{ __html: formatContent(withoutHiddenLinks(body ?? "")) }}
+                dangerouslySetInnerHTML={{ __html: formatContent(withoutHiddenLinks(body ?? ""), lang) }}
               />
               <AuthorBox />
             </div>
@@ -222,25 +232,25 @@ export default function BlogPost() {
           <section className="bg-[#0c2d5a] py-14 text-white md:py-16" aria-label={OFFER.name}>
             <div className="container mx-auto flex flex-col gap-7 px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
               <div><h2 className="text-2xl font-semibold tracking-[-0.02em] md:text-3xl">{OFFER.name}</h2><p className="mt-2 max-w-2xl text-lg leading-relaxed text-[#c3d3ea]">{OFFER.short}</p></div>
-              <Actions dark className="shrink-0" main={{ label: OFFER.cta, testId: "button-blog-cta" }} second={{ label: "Try the five questions", href: "/digitalization-check" }} />
+              <Actions dark className="shrink-0" main={{ label: OFFER.cta, testId: "button-blog-cta" }} second={{ label: L("Try the five questions", "Doe de vijf vragen", "Beş soruyu yanıtlayın"), href: "/digitalization-check" }} />
             </div>
           </section>
 
-          <Section title="Read next">
+          <Section title={L("Read next", "Lees verder", "Sıradaki yazılar")}>
             <ul className="grid gap-12 md:grid-cols-3 md:gap-10">
               {next.map((p) => (
                 <li key={p.slug}>
                   <Link href={`/blog/${p.slug}`} className={`group block rounded-xl ${lightFocus}`}>
                     {p.image && <img src={p.image.src.replace(/\.webp$/, "-800.webp")} alt="" width={800} height={450} loading="lazy" decoding="async" className="aspect-video w-full rounded-xl object-cover" />}
-                    <span className="mt-5 block font-medium text-[#174fc0]">{p.category}</span>
+                    <span className="mt-5 block font-medium text-[#174fc0]">{categoryName(p.category, lang)}</span>
                     <h3 className="mt-1 text-xl font-semibold leading-snug tracking-[-0.01em] text-[#0b1b34] decoration-[#35c9e2] decoration-2 underline-offset-4 group-hover:underline">{p.title}</h3>
                   </Link>
                 </li>
               ))}
             </ul>
-            <nav className="mt-14 grid gap-6 border-t border-[#c9d8ec] pt-8 sm:grid-cols-2 sm:gap-12" aria-label="Newer and older articles">
-              {prevPost ? <p className="text-slate-500">Newer<br /><Link href={`/blog/${prevPost.slug}`} className={textLink}>{prevPost.title}</Link></p> : <span />}
-              {nextPost && <p className="text-slate-500 sm:text-end">Older<br /><Link href={`/blog/${nextPost.slug}`} className={textLink}>{nextPost.title}</Link></p>}
+            <nav className="mt-14 grid gap-6 border-t border-[#c9d8ec] pt-8 sm:grid-cols-2 sm:gap-12" aria-label={L("Newer and older articles", "Nieuwere en oudere artikelen", "Daha yeni ve daha eski makaleler")}>
+              {prevPost ? <p className="text-slate-500">{L("Newer", "Nieuwer", "Daha yeni")}<br /><Link href={`/blog/${prevPost.slug}`} className={textLink}>{prevPost.title}</Link></p> : <span />}
+              {nextPost && <p className="text-slate-500 sm:text-end">{L("Older", "Ouder", "Daha eski")}<br /><Link href={`/blog/${nextPost.slug}`} className={textLink}>{nextPost.title}</Link></p>}
             </nav>
           </Section>
         </main>
@@ -259,7 +269,8 @@ function escapeHtml(text: string): string {
     .replace(/'/g, '&#x27;');
 }
 
-function formatContent(content: string): string {
+function formatContent(content: string, lang: Lang): string {
+  const formatInlineMarkdown = (text: string) => inlineMarkdown(text, lang);
   return content
     .split('\n')
     .map(line => {
@@ -286,14 +297,15 @@ function formatContent(content: string): string {
         // Temporary tag so ordered items can be grouped separately from bullet items below.
         return `<oli>${formatInlineMarkdown(escapeHtml(ordered[1]))}</oli>`;
       }
-      if (line.startsWith('| ')) {
+      if (line.startsWith('|')) {
         // Skip separator rows (| --- | --- |)
         // Dropped entirely (not left as a blank line), so the header row stays in the same table as the body rows.
         if (/^\|[\s\-:|]+\|$/.test(line.trim())) return null;
         const cells = line.split('|').filter(c => c.trim() !== '').map(c => `<td>${formatInlineMarkdown(escapeHtml(c.trim()))}</td>`).join('');
         return `<tr>${cells}</tr>`;
       }
-      if (line.trim() === '') {
+      // Empty lines, and --- dividers (the headings already separate the sections).
+      if (/^-*$/.test(line.trim())) {
         return '';
       }
       return `<p>${formatInlineMarkdown(escapeHtml(line))}</p>`;
@@ -315,13 +327,13 @@ function isInternalLink(href: string): boolean {
   return href.startsWith('/') || href.startsWith('#') || /^https?:\/\/(www\.)?(webimot|webimotagency)\.com(\/|$)/i.test(href);
 }
 
-function formatInlineMarkdown(text: string): string {
+function inlineMarkdown(text: string, lang: Lang): string {
   return text
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label: string, href: string) => {
       if (isInternalLink(href)) {
         // Internal links: same tab, and strip the absolute domain so wouter can handle them.
         const path = href.replace(/^https?:\/\/(www\.)?(webimot|webimotagency)\.com/i, '') || '/';
-        return `<a href="${path}" class="${LINK_CLASS}">${label}</a>`;
+        return `<a href="${localizePath(path, lang)}" class="${LINK_CLASS}">${label}</a>`;
       }
       return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="${LINK_CLASS}">${label}</a>`;
     })

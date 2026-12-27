@@ -77,14 +77,14 @@ export default function Footer() {
               <li><Link href="/case-studies" data-testid="link-footer-case-studies" className={linkClass}>{L("Our work", "Ons werk", "Çalışmalarımız")}</Link></li>
               <li><Link href="/about" data-testid="link-footer-about" className={linkClass}>{L("About", "Over ons", "Hakkımızda")}</Link></li>
               <li><Link href="/sia-ahmadi" data-testid="link-footer-founder" className={linkClass}>{L("Sia Ahmadi, founder", "Sia Ahmadi, oprichter", "Sia Ahmadi, kurucu")}</Link></li>
-              <li><Link href="/blog" data-testid="link-footer-blog" className={linkClass}>{L("Blog", "Blog (Engels)", "Blog (İngilizce)")}</Link></li>
-              <li><Link href="/contact" data-testid="link-footer-contact" className={linkClass}>Contact</Link></li>
+              <li><Link href="/blog" data-testid="link-footer-blog" className={linkClass}>Blog</Link></li>
+              <li><Link href="/contact" data-testid="link-footer-contact" className={linkClass}>{L("Contact", "Contact", "İletişim")}</Link></li>
             </ul>
           </div>
 
           {/* Contact */}
           <div>
-            <h3 className={headingClass}>Contact</h3>
+            <h3 className={headingClass}>{L("Contact", "Contact", "İletişim")}</h3>
             <ul className="md:space-y-3">
               <li className="flex items-start gap-2.5 text-sm text-white/70">
                 <MapPin className="mt-0.5 h-4 w-4 flex-shrink-0 text-white/50" aria-hidden="true" />

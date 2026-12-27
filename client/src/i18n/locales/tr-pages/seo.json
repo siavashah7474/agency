@@ -123,6 +123,10 @@
     "digitalization-check": {
       "title": "KOBİ'ler için ücretsiz dijitalleşme analizi",
       "description": "Beş soruyu yanıtlayıp ilk tahmini alın, ücretsiz bir görüşmeden sonra en önemli 3 iyileştirmenizi yazılı olarak öğrenin."
+    },
+    "blog": {
+      "title": "Blog: dijitalleşme üzerine uygulamalı rehberler",
+      "description": "Daha az elle iş isteyen işletmeler için uygulamalı rehberler: otomasyon, belgeler, raporlama, web siteleri ve reklamlar, sade bir dille."
     }
   }
 }

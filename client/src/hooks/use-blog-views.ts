@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { useL, useSiteLang } from "@/i18n/useDigital";
 
 // View counts per blog post from /api/blog-views (Google Analytics once it is connected,
 // otherwise the last 30 days from Vercel Web Analytics or our own counter). Labels stay hidden until a post has MIN_VIEWS_TO_SHOW views, so new
@@ -30,10 +31,14 @@ export function formatViews(n: number): string {
 // The label text for one post, or null when it should stay hidden.
 export function useViewsLabel(slug: string): { text: string; title: string } | null {
   const { data } = useBlogViews();
+  const L = useL();
+  const lang = useSiteLang();
   const n = data?.views?.[slug];
   if (!data || !n || n < MIN_VIEWS_TO_SHOW) return null;
+  const views = L("views", "keer bekeken", "görüntülenme");
+  const all = `${n.toLocaleString(lang)} ${views}`;
   return {
-    text: `${formatViews(n)} views`,
-    title: data.period === "30d" ? `${n.toLocaleString("en")} views in the last 30 days` : `${n.toLocaleString("en")} views`,
+    text: `${formatViews(n)} ${views}`,
+    title: data.period === "30d" ? L(`${all} in the last 30 days`, `${all} in de laatste 30 dagen`, `Son 30 günde ${all}`) : all,
   };
 }

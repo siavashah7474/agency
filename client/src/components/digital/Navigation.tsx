@@ -75,7 +75,7 @@ export default function Navigation() {
     { href: "/ai-office", label: L("AI Office", "AI-kantoor", "AI Ofis") },
     { href: "/about", label: L("About", "Over ons", "Hakkımızda") },
     { href: "/blog", label: "Blog" },
-    { href: "/contact", label: "Contact" },
+    { href: "/contact", label: L("Contact", "Contact", "İletişim") },
   ];
   const onRoute = (href: string) => location === href || location.startsWith(`${href}/`);
   const servicesActive = onRoute("/systems") || location.startsWith("/services/") || location.startsWith("/products/") || location.startsWith("/industries/") || location === "/clinics";

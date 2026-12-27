@@ -11,6 +11,7 @@ import PageViewCounter from "@/components/PageViewCounter";
 import CookieConsent from "@/components/CookieConsent";
 import { endHydration, isPrerendering, useLiveRender } from "@/lib/prerender";
 import LangRouter from "@/i18n/LangRouter";
+import { isTranslated, splitLang } from "@/i18n/routes";
 import { byLang } from "@/i18n/byLang";
 import { useTranslation } from "react-i18next";
 
@@ -127,7 +128,9 @@ export function preloadRoute(pathname: string): Promise<unknown> {
   // pre-rendered article is replaced in one step, without its text disappearing briefly.
   const article = pathname.match(/^\/blog\/([^/]+)\/?$/);
   if (!article) return page;
-  return Promise.all([page, import("@/data/blogData").then((m) => m.loadPostBody(article[1])).catch(() => {})]);
+  const { lang } = splitLang(window.location.pathname);
+  const bodyLang = (lang === "nl" || lang === "tr") && isTranslated(lang, pathname) ? lang : "en";
+  return Promise.all([page, import("@/data/blogData").then((m) => m.loadPostBody(article[1], bodyLang)).catch(() => {})]);
 }
 
 function PageLoader() {

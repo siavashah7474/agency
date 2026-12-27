@@ -95,7 +95,7 @@ The same logic applies after a viewing (feedback request, second-viewing offer, 
 
 Every agency has a CRM or spreadsheet with hundreds of buyers who enquired in the last 18 months and never bought. Some are still in the market; a few may now be sellers.
 
-Reactivation is a batch job: the AI matches each dormant buyer's recorded budget and area to current listings, sends a personalised WhatsApp or email ("You were looking at two-bedroom flats in De Pijp last spring; three new ones came on this week"), and returns to the agent only the people who respond. [Lead reactivation](/systems#convert) exists for exactly this, and because the leads were already paid for once, reaching them again costs little.
+Reactivation is a batch job: the AI matches each dormant buyer's recorded budget and area to current listings, sends a personalised WhatsApp or email ("You were looking at two-bedroom flats in De Pijp last spring; three new ones came on this week"), and returns to the agent only the people who respond. [Lead reactivation](/systems#ai-automation) exists for exactly this, and because the leads were already paid for once, reaching them again costs little.
 
 The order of rollout matters: capture first, then follow-up, then reactivation, then a weekly report showing response time, qualification rate and viewings booked per 100 enquiries. Measure the last 100 portal enquiries before you start so the change can be proven, and go live on one branch, reading every transcript for two weeks before widening.
 

@@ -51,6 +51,6 @@
 - [AI Receptionist](https://webimot.com/products/whatsapp-ai)
 - [Reputation AI](https://webimot.com/products/reputation-ai)
 - [Contact](https://webimot.com/contact)
-- [Blog](https://webimot.com/blog)
+- [Blog](https://webimot.com/blog), also in Dutch (https://webimot.com/nl/blog) and Turkish (https://webimot.com/tr/blog)
 - Dutch: https://webimot.com/nl, Turkish: https://webimot.com/tr
 - [More detail for language models](https://webimot.com/llms-full.txt)

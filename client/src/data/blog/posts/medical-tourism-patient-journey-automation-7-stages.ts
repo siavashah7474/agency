@@ -48,7 +48,7 @@ Once the doctor has decided on a plan, the patient wants three things: what will
 
 Few patients book on the day they receive a quote. They think, compare and talk to family. Clinics that send one message and then wait lose patients who were only undecided.
 
-**Automate:** a planned series of follow-ups over the following days and weeks that stops the moment the patient replies or books. **Keep human:** the call or voice message that settles the last doubt. The [Follow-up system](/systems#convert) runs this stage.
+**Automate:** a planned series of follow-ups over the following days and weeks that stops the moment the patient replies or books. **Keep human:** the call or voice message that settles the last doubt. The [Follow-up system](/systems#ai-automation) runs this stage.
 
 ## Stage 6: Travel and treatment
 

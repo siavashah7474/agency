@@ -85,7 +85,7 @@ export default function WhatsAppAIPage() {
       <CaseTeaser slug="gorkem-atsal-clinic" {...clinics.work} />
       <Faq title={k("faq.title", "Frequently asked questions")} items={faqs} />
 
-      <Section title={k("blog.title", "From the blog")} lead={L("", "De artikelen zijn in het Engels.", "Makaleler İngilizcedir.") || undefined} beside>
+      <Section title={k("blog.title", "From the blog")} beside>
         <ul className="space-y-7">{POSTS.map((p, i) => <li key={p.slug}><Link href={`/blog/${p.slug}`} className={`${textLink} text-xl leading-snug`}>{k(`blog.posts.${i}.title`, p.title)}</Link><p className="mt-1.5 leading-relaxed text-slate-600">{k(`blog.posts.${i}.description`, p.description)}</p></li>)}</ul>
       </Section>
 

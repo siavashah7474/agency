@@ -123,6 +123,10 @@
     "digitalization-check": {
       "title": "Gratis digitaliseringscheck voor het mkb",
       "description": "Beantwoord vijf vragen voor een eerste inschatting en krijg na een gratis gesprek uw 3 belangrijkste verbeteringen op papier."
+    },
+    "blog": {
+      "title": "Blog: praktische gidsen over digitalisering",
+      "description": "Praktische gidsen voor bedrijven die minder handwerk willen: automatisering, documenten, rapportages, websites en advertenties, in gewone taal."
     }
   }
 }

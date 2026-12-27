@@ -1,6 +1,8 @@
 // The blog's list of posts: everything except the article body.
 // To add a post: add an entry here and create posts/<slug>.ts exporting the markdown body.
 // Bodies are separate files so opening one article downloads only that article.
+// To translate a post: add its texts to index.nl.ts / index.tr.ts, its body to nl/<slug>.ts / tr/<slug>.ts and
+// "/blog/<slug>" to i18n/translated-routes.json. Until then the post is on the English blog only.
 
 export interface BlogPost {
   slug: string;
@@ -24,6 +26,17 @@ export interface BlogImage {
   credit?: string;
   /** A text-only cover that repeats the post title: used on cards and in link previews, not shown again inside the post. */
   titleCard?: boolean;
+  /** There is readable text in the picture, so /blog/nl/ and /blog/tr/ hold a version in that language (title cards always have one). */
+  hasText?: boolean;
+}
+
+/** The texts of one post in another language: index.nl.ts and index.tr.ts, with the body in nl/<slug>.ts and tr/<slug>.ts. */
+export interface PostText {
+  title: string;
+  seoTitle?: string;
+  excerpt: string;
+  /** Describes the cover image. Not needed for a title card, whose picture is /blog/<lang>/<slug>-hero.webp. */
+  alt?: string;
 }
 
 export const blogPosts: BlogPost[] = [
@@ -39,6 +52,7 @@ export const blogPosts: BlogPost[] = [
       src: "/blog/website-chat-or-contact-form-small-business-hero.webp",
       alt: "Illustration of two cards side by side: a website chat with a chatbot answering a question about opening hours, and a contact form with name, email and message fields",
       credit: "Illustration: Webimot",
+      hasText: true,
     },
   },
   {

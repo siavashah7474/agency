@@ -10,7 +10,7 @@ import { getPreferredLang, isTranslated, localizePath, setPreferredLang, splitLa
 // language is opened: its main file (locales/<lng>.json — header, footer, home, About) plus
 // its page files (locales/<lng>-pages/*.json, one per page or component, top-level key = its
 // namespace). Components call t("clinics.some.key", "English text"), so English stays inline
-// as the default. Blog posts, case studies and legal pages exist in English only.
+// as the default. Blog posts have their own files per language (data/blog).
 i18n.use(initReactI18next).init({
   resources: { en: { translation: en } },
   lng: "en",
