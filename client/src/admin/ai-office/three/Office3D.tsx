@@ -30,6 +30,8 @@ interface Props {
   onSelect: (agentId: string) => void;
   onHire: (departmentId?: string) => void;
   onHandoffArrived: (id: string) => void;
+  /** The public showcase: no "Add a department", and the page keeps its own scrolling. */
+  showcase?: { background: string };
 }
 
 interface CameraApi {
@@ -41,7 +43,7 @@ const VIEW_DIR = new THREE.Vector3(6.5, 7.3, 6.5).normalize();
 const CAMERA_DISTANCE = 60;
 const WALK_SPEED = 2.8; // metres per second
 
-export default function Office3D({ state, night, selectedId, filter, reduced, onSelect, onHire, onHandoffArrived }: Props) {
+export default function Office3D({ state, night, selectedId, filter, reduced, onSelect, onHire, onHandoffArrived, showcase }: Props) {
   const layout = useMemo(() => computeLayout(state.departments, FLOOR_COLUMNS), [state.departments]);
   const api = useRef<CameraApi | null>(null);
   const [zoomedIn, setZoomedIn] = useState(false);
@@ -99,13 +101,15 @@ export default function Office3D({ state, night, selectedId, filter, reduced, on
     });
 
   return (
-    <div className="relative h-full w-full overflow-hidden" style={{ background: night ? "linear-gradient(180deg,#141218,#1d1a22)" : "linear-gradient(180deg,#f3efe8,#e4ddd1)" }}>
-      <Canvas shadows dpr={[1, 1.75]} gl={{ antialias: false, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.05 }} className="touch-none" aria-hidden="true">
+    <div className="relative h-full w-full overflow-hidden" style={{ background: showcase ? showcase.background : night ? "linear-gradient(180deg,#141218,#1d1a22)" : "linear-gradient(180deg,#f3efe8,#e4ddd1)" }}>
+      <Canvas shadows dpr={[1, 1.75]} gl={{ antialias: false, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.05 }} className={showcase ? "[touch-action:pan-y!important]" : "touch-none"} aria-hidden="true">
         <Scene night={night}>
           <OrthographicCamera makeDefault position={[W / 2 + VIEW_DIR.x * CAMERA_DISTANCE, VIEW_DIR.y * CAMERA_DISTANCE, D / 2 + VIEW_DIR.z * CAMERA_DISTANCE]} zoom={30} near={0.1} far={200} />
           <OrbitControls
             makeDefault
             enableDamping={!reduced}
+            enableZoom={!showcase}
+            enabled={!(showcase && narrow)}
             screenSpacePanning={false}
             minPolarAngle={0.5}
             maxPolarAngle={1.15}
@@ -131,7 +135,7 @@ export default function Office3D({ state, night, selectedId, filter, reduced, on
               />
             );
           })}
-          <NewRoomSpot x0={layout.nextSlot.x0} z0={layout.nextSlot.y0} onHire={() => onHire(undefined)} />
+          {!showcase && <NewRoomSpot x0={layout.nextSlot.x0} z0={layout.nextSlot.y0} onHire={() => onHire(undefined)} />}
           {people.map((p) => (
             <Agent3D
               key={p.a.id}
@@ -180,7 +184,7 @@ export default function Office3D({ state, night, selectedId, filter, reduced, on
         </button>
       </div>
       <p className="pointer-events-none absolute bottom-3 right-3 hidden rounded-full bg-white/80 px-3 py-1 text-[11px] text-slate-600 shadow-sm backdrop-blur dark:bg-slate-900/80 dark:text-slate-300 md:block">
-        Drag to move · right-drag to turn · scroll to zoom
+        {showcase ? "Drag to look around" : "Drag to move · right-drag to turn · scroll to zoom"}
       </p>
     </div>
   );

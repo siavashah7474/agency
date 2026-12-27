@@ -195,6 +195,47 @@ function ScrollManager() {
   return null;
 }
 
+// On phones the two floating buttons (WhatsApp and the chat) would cover the text and the page's own
+// main button. They step aside while the visitor scrolls down to read, and while a main button is on
+// screen, and come back on the way up: see .cta-in-view and .reading-down in index.css.
+function FloatingButtonsGuard() {
+  const [location] = useLocation();
+  useEffect(() => {
+    const seen = new Set<Element>();
+    const watched = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+      document.body.classList.toggle("cta-in-view", seen.size > 0);
+    });
+    const look = () =>
+      document.querySelectorAll("[data-primary-cta]").forEach((el) => {
+        if (watched.has(el)) return;
+        watched.add(el);
+        io.observe(el);
+      });
+    look();
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 12) return;
+      const end = y + window.innerHeight > document.documentElement.scrollHeight - 200;
+      document.body.classList.toggle("reading-down", y > last && !end);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    // The page itself may still be loading.
+    const mo = new MutationObserver(look);
+    mo.observe(document.getElementById("root") ?? document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      document.body.classList.remove("cta-in-view", "reading-down");
+    };
+  }, [location]);
+  return null;
+}
+
 function WhatsAppButton() {
   const { t } = useTranslation();
   // On phones the button would sit on top of the hero content, so it appears once
@@ -210,6 +251,7 @@ function WhatsAppButton() {
   return (
     <a
       href="https://wa.me/31628753175"
+      data-floating
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t("shell.whatsappFab", "Chat with us on WhatsApp")}
@@ -259,6 +301,7 @@ export default function App() {
                 </Suspense>
               )}
               {live && <CookieConsent />}
+              <FloatingButtonsGuard />
               <WhatsAppButton />
               <Toaster />
             </LangRouter>

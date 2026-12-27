@@ -399,6 +399,18 @@
   }
 }
 
+/* Phones: WhatsApp and the chat step aside while reading down and while the page's main button is on screen */
+@media (max-width: 639px) {
+  [data-floating] {
+    transition: opacity 0.2s;
+  }
+  .cta-in-view:not(.chat-open) [data-floating],
+  .reading-down:not(.chat-open) [data-floating] {
+    opacity: 0 !important;
+    visibility: hidden;
+  }
+}
+
 /* Reduced motion: stop decorative loops and shorten every transition/animation */
 @media (prefers-reduced-motion: reduce) {
   *,

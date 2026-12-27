@@ -177,7 +177,7 @@ export default function AriaChat({ variant = "general" }: { variant?: Variant })
   );
 
   return (
-    <div dir={dir} className="fixed bottom-6 end-6 z-50 flex flex-col items-end gap-3" data-testid="aria-chat">
+    <div dir={dir} className="fixed bottom-6 end-6 z-50 flex flex-col items-end gap-3" data-floating data-testid="aria-chat">
       {open && (
         <div
           role="dialog"

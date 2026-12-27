@@ -161,7 +161,7 @@ export default function Navigation() {
       </a>
       <header
        
-        className={`sticky top-0 z-50 w-full border-b bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/75 transition-[border-color,box-shadow] duration-300 ${
+        className={`sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-md transition-[border-color,box-shadow] duration-300 ${
           scrolled || mobileMenuOpen || servicesOpen ? "border-slate-200 shadow-[0_1px_2px_rgba(15,23,42,0.06)]" : "border-transparent"
         }`}
       >
