@@ -2698,7 +2698,16 @@ app.get("/api/admin/office", async (req, res) => {
           from public.office_events order by at desc limit 400`;
       const chats = await sql`select id, agent_id, sender, text, at, delivered_at
           from public.office_chats where at > now() - interval '30 days' order by at limit 500`;
-      return { agents, tasks, events, chats, reporting: !!process.env.OFFICE_REPORT_TOKEN };
+      // Drafts wait on the desk (/admin/drafts/<agent>). The office only says how many, and opens without them too.
+      const drafts = await sql`select agent_id as "agentId", count(*)::int as waiting,
+            count(*) filter (where due = (now() at time zone 'Europe/Amsterdam')::date)::int as today
+          from public.desk_items
+          where status = 'waiting'
+          group by agent_id order by today desc, waiting desc, agent_id`.catch((err) => {
+        console.error("admin office drafts error:", err?.message ?? err);
+        return [];
+      });
+      return { agents, tasks, events, chats, drafts, reporting: !!process.env.OFFICE_REPORT_TOKEN };
     });
     res.json(data);
   } catch (err: any) {

@@ -30,7 +30,7 @@ const TYPE_LABEL: Partial<Record<ActivityEvent["type"], string>> = {
   hired: "Hired",
 };
 
-export function Approvals({ state, onApprove, onSelect }: { state: OfficeState; onApprove: (taskId: string) => void; onSelect: (agentId: string) => void }) {
+export function Approvals({ state, onApprove, onSelect }: { state: OfficeState; onApprove?: (taskId: string) => void; onSelect: (agentId: string) => void }) {
   const waiting = Object.values(state.tasks).filter((t) => t.status === "awaiting_approval");
   if (!waiting.length) return null;
   return (
@@ -48,7 +48,7 @@ export function Approvals({ state, onApprove, onSelect }: { state: OfficeState; 
   );
 }
 
-function ApprovalRow({ task, state, onApprove, onSelect }: { task: Task; state: OfficeState; onApprove: (id: string) => void; onSelect: (id: string) => void }) {
+function ApprovalRow({ task, state, onApprove, onSelect }: { task: Task; state: OfficeState; onApprove?: (id: string) => void; onSelect: (id: string) => void }) {
   const agent = state.agents[task.agentIds[0]];
   return (
     <li className="flex items-center gap-3 rounded-xl border border-orange-200 bg-orange-50 p-2.5 dark:border-orange-500/30 dark:bg-orange-500/10">
@@ -58,7 +58,7 @@ function ApprovalRow({ task, state, onApprove, onSelect }: { task: Task; state: 
       </button>
       {task.approvalNote ? (
         <span className="max-w-[9rem] shrink-0 text-right text-[11px] leading-snug text-orange-900 dark:text-orange-200">{task.approvalNote}</span>
-      ) : (
+      ) : onApprove && (
         <button
           type="button"
           onClick={() => onApprove(task.id)}

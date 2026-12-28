@@ -212,6 +212,8 @@ export interface OfficeState {
   chatBusy?: string[];
   /** Per agent: why the last chat message got no instant reply. */
   chatNote?: Record<string, string>;
+  /** Live mode: finished drafts waiting for Sia's OK on the desk, per agent; what is due today comes first. */
+  drafts?: { agentId: string; waiting: number; today: number }[];
   /** true while any shown activity is simulated. */
   demo: boolean;
   /** Live mode: the server has an OFFICE_REPORT_TOKEN, so agents can report. */

@@ -2,6 +2,7 @@ import { ArrowLeft, Check, ClipboardList, MessageSquare, Pause, Play, ShieldChec
 import { useEffect, useRef } from "react";
 import type { Agent, OfficeState } from "@shared/ai-office";
 import { timeAgo } from "./ActivityFeed";
+import { draftsHref, draftsOf } from "./DraftsBar";
 
 // Details of one agent, with its controls. Opens when an agent is clicked.
 
@@ -21,7 +22,8 @@ interface Props {
   onClose: () => void;
   onPause: (paused: boolean) => void;
   onAssign: () => void;
-  onApprove: (taskId: string) => void;
+  /** Missing in the demo: nothing can be approved there. */
+  onApprove?: (taskId: string) => void;
   /** Opens the office chat on this agent. */
   onChat: () => void;
 }
@@ -34,6 +36,7 @@ export default function AgentPanel({ agent, state, onClose, onPause, onAssign, o
     .sort((a, b) => (b.doneAt ?? "").localeCompare(a.doneAt ?? ""))
     .slice(0, 4);
   const waiting = Object.values(state.tasks).filter((t) => t.agentIds.includes(agent.id) && t.status === "awaiting_approval" && !t.approvalNote);
+  const drafts = draftsOf(state, agent.id);
   const status = agent.paused ? { text: "Paused", tone: "bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300" } : STATUS_LABEL[agent.status];
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -71,6 +74,12 @@ export default function AgentPanel({ agent, state, onClose, onPause, onAssign, o
           </p>
         )}
 
+        {drafts && (
+          <a href={draftsHref(agent.id)} className="flex min-h-11 items-center justify-center rounded-full bg-slate-900 px-4 text-sm font-semibold text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200">
+            {drafts.waiting === 1 ? "Look at 1 draft and approve it" : `Look at ${drafts.waiting} drafts and approve them`}
+          </a>
+        )}
+
         {/* controls */}
         <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={() => onPause(!agent.paused)} className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
@@ -83,14 +92,15 @@ export default function AgentPanel({ agent, state, onClose, onPause, onAssign, o
           <button type="button" onClick={onChat} className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
             <MessageSquare className="h-4 w-4" /> Chat
           </button>
-          <button
-            type="button"
-            disabled={!waiting.length}
-            onClick={() => waiting[0] && onApprove(waiting[0].id)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-orange-300 px-3 py-2 text-sm font-medium text-orange-800 hover:bg-orange-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-400 dark:border-orange-500/40 dark:text-orange-300 dark:hover:bg-orange-500/10 dark:disabled:border-slate-800 dark:disabled:text-slate-600"
-          >
-            <Check className="h-4 w-4" /> Approve{waiting.length > 1 ? ` (${waiting.length})` : ""}
-          </button>
+          {onApprove && waiting.length > 0 && (
+            <button
+              type="button"
+              onClick={() => waiting[0] && onApprove(waiting[0].id)}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-orange-300 px-3 py-2 text-sm font-medium text-orange-800 hover:bg-orange-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-400 dark:border-orange-500/40 dark:text-orange-300 dark:hover:bg-orange-500/10 dark:disabled:border-slate-800 dark:disabled:text-slate-600"
+            >
+              <Check className="h-4 w-4" /> Approve{waiting.length > 1 ? ` (${waiting.length})` : ""}
+            </button>
+          )}
         </div>
 
         <Block title="Current task">

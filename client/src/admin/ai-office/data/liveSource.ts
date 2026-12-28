@@ -24,6 +24,7 @@ interface OfficeResponse {
   tasks: Row[];
   events: Row[];
   chats: Row[];
+  drafts?: OfficeState["drafts"];
   reporting: boolean;
 }
 
@@ -142,6 +143,7 @@ function build(data: OfficeResponse | undefined, previous: OfficeState): OfficeS
     locations,
     social: socialFrom(events),
     chats,
+    drafts: data?.drafts ?? previous.drafts,
     demo: false,
     reporting: data?.reporting ?? previous.reporting,
     loading: false,

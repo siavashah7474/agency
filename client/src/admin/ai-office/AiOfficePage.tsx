@@ -8,6 +8,7 @@ import AgentPanel from "./AgentPanel";
 import Reports from "./Reports";
 import CalendarView from "./CalendarView";
 import ChatView from "./ChatView";
+import DraftsBar, { waitingDrafts } from "./DraftsBar";
 import WebsiteView from "./WebsiteView";
 import { createLiveSource } from "./data/liveSource";
 import { createMockSource } from "./data/mockSource";
@@ -83,7 +84,7 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
   const kpis = [
     { label: "Active", value: `${hired.filter((a) => !a.paused && a.status !== "error" && a.status !== "offline").length}/${hired.length}` },
     { label: "Done today", value: hired.reduce((n, a) => n + a.tasksDoneToday, 0) },
-    { label: "To approve", value: Object.values(state.tasks).filter((t) => t.status === "awaiting_approval").length, warn: true },
+    { label: "To approve", value: Object.values(state.tasks).filter((t) => t.status === "awaiting_approval").length + waitingDrafts(state), warn: true },
     { label: "Handoffs", value: state.events.filter((e) => e.type === "handoff").length },
     { label: "Errors", value: agents.filter((a) => a.status === "error").length, bad: true },
   ];
@@ -121,6 +122,9 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
     setHireOpen(true);
   };
 
+  // The demo has no Approve buttons: a tap there looked like a real approval.
+  const onApprove = state.demo ? undefined : (taskId: string) => source.approve(taskId);
+
   const panel = selected && (
     <AgentPanel
       agent={selected}
@@ -128,7 +132,7 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
       onClose={() => setSelectedId(undefined)}
       onPause={(paused) => source.setPaused(selected.id, paused)}
       onAssign={() => openAssign(selected.id)}
-      onApprove={(taskId) => source.approve(taskId)}
+      onApprove={onApprove}
       onChat={() => openChat(selected.id)}
     />
   );
@@ -234,6 +238,8 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
         </div>
       )}
 
+      <DraftsBar state={state} onLive={token ? () => setMode("live") : undefined} />
+
       <div className="flex min-h-0 flex-1">
         <main className="relative min-w-0 flex-1 overflow-y-auto lg:overflow-hidden">
           {view === "map" ? (
@@ -266,7 +272,7 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
             </div>
           ) : view === "reports" ? (
             <div className="min-h-full bg-[#f7f3ec] dark:bg-[#17151a] lg:h-full lg:overflow-y-auto">
-              <Reports state={state} onApprove={(id) => source.approve(id)} onSelect={setSelectedId} />
+              <Reports state={state} onApprove={onApprove} onSelect={setSelectedId} />
             </div>
           ) : view === "chat" ? (
             <ChatView state={state} filter={filter} agentId={chatAgent} seen={seen} onAgent={setChatAgent} onSeen={markSeen} onSend={(id, text) => source.sendChat(id, text)} onOpenDesk={setSelectedId} />
@@ -287,7 +293,7 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
           )}
           {/* on small screens the approvals and activity follow below */}
           <div className={`border-t border-slate-200 dark:border-slate-800 lg:hidden ${view === "reports" || view === "chat" || view === "website" ? "hidden" : ""}`}>
-            <Approvals state={state} onApprove={(id) => source.approve(id)} onSelect={setSelectedId} />
+            <Approvals state={state} onApprove={onApprove} onSelect={setSelectedId} />
             <ActivityFeed state={state} onSelect={setSelectedId} limit={25} />
           </div>
         </main>
@@ -295,7 +301,7 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
         <aside className={`hidden w-[360px] shrink-0 flex-col border-l border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 ${(view === "calendar" || view === "chat" || view === "website") && !panel ? "" : "lg:flex"}`} aria-label="Activity and agent details">
           {panel || (
             <>
-              <Approvals state={state} onApprove={(id) => source.approve(id)} onSelect={setSelectedId} />
+              <Approvals state={state} onApprove={onApprove} onSelect={setSelectedId} />
               <ActivityFeed state={state} onSelect={setSelectedId} />
             </>
           )}

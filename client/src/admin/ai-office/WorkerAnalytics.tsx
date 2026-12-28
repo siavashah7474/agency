@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import type { Agent, OfficeState } from "@shared/ai-office";
+import { waitingDrafts } from "./DraftsBar";
 
 // Office → Analytics: how each worker is doing. Everything is computed from the office state,
 // so it shows demo numbers today and real ones once agents report into Supabase.
@@ -56,7 +57,7 @@ export default function WorkerAnalytics({ state, filter, onSelect }: { state: Of
           color: dept?.color ?? "#94a3b8",
           doneToday: a.tasksDoneToday,
           inProgress: mine.filter((t) => t.status === "in_progress" || t.status === "queued").length,
-          toApprove: mine.filter((t) => t.status === "awaiting_approval").length,
+          toApprove: mine.filter((t) => t.status === "awaiting_approval").length + waitingDrafts(state, a.id),
           failed: mine.filter((t) => t.status === "failed").length,
           avgMinutes: durations.length ? durations.reduce((x, y) => x + y, 0) / durations.length : undefined,
           handoffs: state.events.filter((e) => e.type === "handoff" && e.agentId === a.id).length,

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ActivityEvent, Agent, OfficeState, Task } from "@shared/ai-office";
 import { timeAgo } from "./ActivityFeed";
+import { draftsHref, waitingDrafts } from "./DraftsBar";
 
 // Reports: a calm summary of what the agents did. One sentence and four figures on top; below
 // that, what needs you, the team and what they made, with the week's chart beside them on a
@@ -34,7 +35,7 @@ function byDay<T>(items: T[], at: (item: T) => number): { day: number; label: st
   return groups;
 }
 
-export default function Reports({ state, onApprove, onSelect }: { state: OfficeState; onApprove: (taskId: string) => void; onSelect: (agentId: string) => void }) {
+export default function Reports({ state, onApprove, onSelect }: { state: OfficeState; onApprove?: (taskId: string) => void; onSelect: (agentId: string) => void }) {
   const [period, setPeriod] = useState<Period>("7d");
   const [agentId, setAgentId] = useState<string>();
   const days = PERIODS.find((p) => p.id === period)!.days;
@@ -84,6 +85,7 @@ export default function Reports({ state, onApprove, onSelect }: { state: OfficeS
   const when = period === "today" ? "Today" : period === "7d" ? "This week" : "In the last 30 days";
   const maxAgent = Math.max(1, ...r.agents.map((x) => x.done));
   const trend = r.total - r.donePrev;
+  const needsYou = r.waiting.length + waitingDrafts(state);
 
   return (
     <div className="ao-reports mx-auto max-w-5xl px-4 pb-12 pt-5 text-stone-900 dark:text-stone-100 sm:px-6">
@@ -96,9 +98,9 @@ export default function Reports({ state, onApprove, onSelect }: { state: OfficeS
       <p className="mt-6 max-w-3xl text-[1.65rem] font-semibold leading-[1.2] tracking-[-0.01em]">
         {when} your team finished <Num>{r.total}</Num> {r.total === 1 ? "task" : "tasks"}
         {r.published ? <>, including <Num>{r.published}</Num> published {r.published === 1 ? "post" : "posts"}</> : null}.{" "}
-        {r.waiting.length ? (
+        {needsYou ? (
           <span className="text-orange-700 dark:text-orange-400">
-            {r.waiting.length} {r.waiting.length === 1 ? "needs" : "need"} your OK.
+            {needsYou} {needsYou === 1 ? "needs" : "need"} your OK.
           </span>
         ) : (
           <span className="text-stone-500 dark:text-stone-400">Nothing is waiting for you.</span>
@@ -113,7 +115,7 @@ export default function Reports({ state, onApprove, onSelect }: { state: OfficeS
           items={[
             { label: "Finished", value: r.total },
             { label: "In progress", value: r.inProgress },
-            { label: "Waiting for your OK", value: r.waiting.length, tone: r.waiting.length ? "warn" : undefined },
+            { label: "Waiting for your OK", value: needsYou, tone: needsYou ? "warn" : undefined },
             { label: "Failed", value: r.failed, tone: r.failed ? "bad" : undefined },
           ]}
         />
@@ -135,7 +137,7 @@ export default function Reports({ state, onApprove, onSelect }: { state: OfficeS
                     </button>
                     {t.approvalNote ? (
                       <span className="max-w-[11rem] text-right text-xs text-stone-500 dark:text-stone-400">{t.approvalNote}</span>
-                    ) : (
+                    ) : onApprove && (
                       <button
                         type="button"
                         onClick={() => onApprove(t.id)}
@@ -361,7 +363,7 @@ function AgentReport({
   period: Period;
   onPeriod: (p: Period) => void;
   onBack: () => void;
-  onApprove: (taskId: string) => void;
+  onApprove?: (taskId: string) => void;
   onSelect: (agentId: string) => void;
 }) {
   const days = PERIODS.find((p) => p.id === period)!.days;
@@ -396,6 +398,8 @@ function AgentReport({
   }, [a, state, days]);
   const when = period === "today" ? "Today" : period === "7d" ? "This week" : "In the last 30 days";
   const never = !(Date.parse(a.lastActivityAt) > 0);
+  const drafts = waitingDrafts(state, a.id);
+  const needsYou = r.waiting.length + drafts;
 
   const task = a.currentTaskId ? state.tasks[a.currentTaskId] : undefined;
   const status = a.paused
@@ -438,13 +442,18 @@ function AgentReport({
       <p className="mt-6 max-w-3xl text-[1.45rem] font-semibold leading-[1.25]">
         {when} {a.name} finished <Num>{r.total}</Num> {r.total === 1 ? "task" : "tasks"}
         {r.avg !== undefined ? r.avg < 1 ? <>, usually in under a minute</> : <>, usually in about {minutes(r.avg)}</> : null}.{" "}
-        {r.waiting.length ? <span className="text-orange-700 dark:text-orange-400">{r.waiting.length} waiting for your OK.</span> : null}
+        {needsYou ? <span className="text-orange-700 dark:text-orange-400">{needsYou} waiting for your OK.</span> : null}
       </p>
       <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
         {task && a.status !== "idle" && !a.paused ? `Now: ${task.title}. ` : ""}
         {never ? "No reports yet." : `Last active ${timeAgo(a.lastActivityAt)}.`}
         {a.live ? " Live agent." : ""}
       </p>
+      {drafts > 0 && (
+        <a href={draftsHref(a.id)} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-stone-900 px-4 text-sm font-semibold text-white dark:bg-stone-100 dark:text-stone-900">
+          {drafts === 1 ? "Look at 1 draft" : `Look at ${drafts} drafts`}
+        </a>
+      )}
 
       <Card className="mt-6">
         <Figures
@@ -470,7 +479,7 @@ function AgentReport({
                     </span>
                     {t.approvalNote ? (
                       <span className="max-w-[11rem] text-right text-xs text-stone-500 dark:text-stone-400">{t.approvalNote}</span>
-                    ) : (
+                    ) : onApprove && (
                       <button type="button" onClick={() => onApprove(t.id)} className="min-h-11 shrink-0 rounded-full bg-stone-900 px-4 text-sm font-semibold text-white dark:bg-stone-100 dark:text-stone-900">
                         Approve
                       </button>
