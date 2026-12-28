@@ -8,7 +8,7 @@ import AgentPanel from "./AgentPanel";
 import Reports from "./Reports";
 import CalendarView from "./CalendarView";
 import ChatView from "./ChatView";
-import DraftsBar, { waitingDrafts } from "./DraftsBar";
+import DraftsBar, { draftsHref, waitingDrafts } from "./DraftsBar";
 import WebsiteView from "./WebsiteView";
 import { REQUESTS } from "./Requests";
 import { useDesk } from "../desk/useDesk";
@@ -171,6 +171,9 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
             <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-900 dark:bg-amber-500/15 dark:text-amber-300" title="Everything on this page is simulated.">
               Demo data
             </span>
+          )}
+          {mode === "live" && token && (
+            <a href={draftsHref("social")} className="inline-flex h-9 shrink-0 items-center rounded-full border border-slate-300 px-3 text-xs font-semibold text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">Social drafts</a>
           )}
         </div>
 
