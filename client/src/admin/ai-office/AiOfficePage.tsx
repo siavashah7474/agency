@@ -1,5 +1,5 @@
 import { useReducedMotion } from "framer-motion";
-import { Activity, CalendarDays, ClipboardList, FileText, Globe, LayoutList, LogOut, Map as MapIcon, MessagesSquare, Moon, Sun, UserPlus, BarChart3 } from "lucide-react";
+import { Activity, CalendarDays, ClipboardList, FileText, Globe, LayoutList, LogOut, Map as MapIcon, MessagesSquare, Moon, Sun, UserPlus, Users, BarChart3 } from "lucide-react";
 import { Suspense, lazy, type ComponentProps, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ActivityFeed, Approvals } from "./ActivityFeed";
 import AgentList from "./AgentList";
@@ -196,6 +196,9 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
             <button type="button" aria-pressed={view === "map"} onClick={() => setView("map")} className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "map" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
               <MapIcon className="h-3.5 w-3.5" /> Office
             </button>
+            <a href="/admin/team" className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+              <Users className="h-3.5 w-3.5" /> Team
+            </a>
             <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")} className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${view === "list" ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "text-slate-600 dark:text-slate-300"}`}>
               <LayoutList className="h-3.5 w-3.5" /> List
             </button>
