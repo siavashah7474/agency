@@ -1911,57 +1911,110 @@ app.post("/api/office/file", async (req, res) => {
 
 // Anyone with the link: Instagram fetches a post's picture or video here. The name is 32 random
 // characters. An iPhone plays a video only when it can ask for a stretch of it (Range).
+// The database refused or dropped the connection (its shared pool is full, or a network hiccup). A read can be tried again.
+const DB_BUSY = /ECHECKOUTTIMEOUT|EMAXCONN|too many (clients|connections)|remaining connection slots|connection (closed|ended|destroyed)|CONNECT_TIMEOUT|ECONNRESET|ECONNREFUSED/i;
+const dbBusy = (err: any) => DB_BUSY.test(`${err?.code ?? ""} ${err?.message ?? ""}`) || ["53300", "57P03", "CONNECTION_CLOSED", "CONNECTION_ENDED", "CONNECTION_DESTROYED"].includes(err?.code);
+
+/** One connection for reading a file. When the database is busy it waits a moment and tries again, twice, on a new connection. */
+function fileReader() {
+  // fetch_types off: files need no array types, and that lookup is one query less on every new connection.
+  const open = () => postgres(dbUrl!, { prepare: false, max: 1, idle_timeout: 2, connect_timeout: 10, fetch_types: false, onnotice: () => {} });
+  let sql = open();
+  return {
+    async read<T>(query: (sql: postgres.Sql) => Promise<T>): Promise<T> {
+      for (let tries = 0; ; tries++) {
+        try {
+          return await query(sql);
+        } catch (err: any) {
+          if (tries >= 2 || !dbBusy(err)) throw err;
+          console.warn(`file read: database busy, try ${tries + 2} (${err?.message ?? err})`);
+          await sql.end({ timeout: 1 }).catch(() => {});
+          await new Promise((ok) => setTimeout(ok, 300 * (tries + 1)));
+          sql = open();
+        }
+      }
+    },
+    close: () => sql.end({ timeout: 5 }).catch(() => {}),
+  };
+}
+
+const SMALL_FILE = 4_000_000; // pictures: read as a whole and kept by the CDN; videos go out piece by piece
+
 app.get("/api/files/:id", async (req, res) => {
   res.setHeader("X-Robots-Tag", "noindex");
   if (!FILE_ID_RE.test(req.params.id) || !dbUrl) return res.status(404).json({ message: "Not found." });
+  const db = fileReader();
   try {
-    await withDesk(async (sql) => {
-      const [file] = await sql`select type, size from public.desk_files where id = ${req.params.id} and sha256 is not null`;
-      if (!file) return void res.status(404).json({ message: "Not found." });
-      const size = Number(file.size);
-      let from = 0;
-      let to = size - 1;
-      const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? "");
-      const ranged = !!range && !!(range[1] || range[2]);
-      if (ranged) {
-        if (range![1]) {
-          from = Number(range![1]);
-          if (range![2]) to = Math.min(to, Number(range![2]));
-        } else from = Math.max(0, size - Number(range![2]));
-        if (from > to) {
-          res.setHeader("Content-Range", `bytes */${size}`);
-          return void res.status(416).end();
-        }
-        res.setHeader("Content-Range", `bytes ${from}-${to}/${size}`);
+    const parts = await db.read((sql) => sql`select f.type, f.size as total, p.n, p.size from public.desk_files f
+        join public.desk_file_parts p on p.file_id = f.id where f.id = ${req.params.id} and f.sha256 is not null order by p.n`);
+    if (!parts.length) return void res.status(404).json({ message: "Not found." });
+    const size = Number(parts[0].total);
+    let from = 0;
+    let to = size - 1;
+    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? "");
+    const ranged = !!range && !!(range[1] || range[2]);
+    if (ranged) {
+      if (range![1]) {
+        from = Number(range![1]);
+        if (range![2]) to = Math.min(to, Number(range![2]));
+      } else from = Math.max(0, size - Number(range![2]));
+      if (from > to) {
+        res.setHeader("Content-Range", `bytes */${size}`);
+        return void res.status(416).end();
       }
+    }
+    // The pieces this answer needs, each with its own stretch of bytes.
+    let start = 0;
+    const pieces: { n: number; a: number; length: number }[] = [];
+    for (const p of parts) {
+      const a = Math.max(from - start, 0);
+      const b = Math.min(to - start, p.size - 1);
+      start += p.size;
+      if (a <= b) pieces.push({ n: p.n, a, length: b - a + 1 });
+    }
+    const piece = async (p: (typeof pieces)[number]): Promise<Buffer> => {
+      const [row] = await db.read((sql) => sql`select substring(bytes from ${p.a + 1}::int for ${p.length}::int) as chunk
+          from public.desk_file_parts where file_id = ${req.params.id} and n = ${p.n}`);
+      return row.chunk;
+    };
+    const head = () => {
+      if (ranged) res.setHeader("Content-Range", `bytes ${from}-${to}/${size}`);
       res.status(ranged ? 206 : 200);
-      res.setHeader("Content-Type", file.type);
+      res.setHeader("Content-Type", parts[0].type);
       res.setHeader("Content-Length", to - from + 1);
       res.setHeader("Accept-Ranges", "bytes");
       res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
       res.setHeader("X-Content-Type-Options", "nosniff");
-      if (req.method === "HEAD") return void res.end();
-      const rows = await sql`select n, size from public.desk_file_parts where file_id = ${req.params.id} order by n`;
-      let start = 0;
-      for (const p of rows) {
-        const a = Math.max(from - start, 0);
-        const b = Math.min(to - start, p.size - 1);
-        start += p.size;
-        if (a > b || res.destroyed) continue;
-        // One piece at a time, so a 30 MB video never sits in memory as a whole.
-        const [{ chunk }] = await sql`select substring(bytes from ${a + 1}::int for ${b - a + 1}::int) as chunk from public.desk_file_parts where file_id = ${req.params.id} and n = ${p.n}`;
-        if (!res.write(chunk)) {
-          await new Promise<void>((ok) => {
-            const go = () => (res.off("drain", go), res.off("close", go), ok());
-            res.on("drain", go).on("close", go);
-          });
-        }
+    };
+    if (req.method === "HEAD") return void (head(), res.end());
+
+    if (size <= SMALL_FILE) {
+      // The whole picture first, then the connection goes back, then it is sent. A file never changes under its name.
+      const chunks: Buffer[] = [];
+      for (const p of pieces) chunks.push(await piece(p));
+      await db.close();
+      head();
+      if (!ranged) res.setHeader("Vercel-CDN-Cache-Control", "public, max-age=2592000");
+      return void res.end(Buffer.concat(chunks));
+    }
+    // One piece at a time, so a 30 MB video never sits in memory as a whole.
+    for (const p of pieces) {
+      const chunk = await piece(p);
+      if (res.destroyed) break; // the viewer left: ask the database for nothing more
+      if (!res.headersSent) head();
+      if (!res.write(chunk)) {
+        await new Promise<void>((ok) => {
+          const go = () => (res.off("drain", go), res.off("close", go), ok());
+          res.on("drain", go).on("close", go);
+        });
       }
-      res.end();
-    });
+    }
+    res.end();
   } catch (err) {
     if (res.headersSent) return void res.destroy();
     deskError(res, err, "file read");
+  } finally {
+    await db.close();
   }
 });
 

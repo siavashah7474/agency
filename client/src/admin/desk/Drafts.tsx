@@ -1,5 +1,5 @@
 import { ArrowLeft } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { DraftItem } from "@shared/desk";
 import { btn, dayLabel, field, nameOf, Problem, shortDate } from "./parts";
 import { type Desk, useAction } from "./useDesk";
@@ -60,6 +60,19 @@ export default function Drafts({ items, agentId, desk, onBack }: { items: DraftI
   );
 }
 
+/** A video that loads nothing until it comes into view. A Reel shows its cover and loads when Sia presses play. */
+function Video({ id, cover, label }: { id: string; cover?: string; label: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    if (cover || !ref.current) return;
+    const watch = new IntersectionObserver((seen) => seen.some((e) => e.isIntersecting) && (setNear(true), watch.disconnect()), { rootMargin: "200px" });
+    watch.observe(ref.current);
+    return () => watch.disconnect();
+  }, [cover]);
+  return <video ref={ref} src={pictureOf(id)} poster={cover && pictureOf(cover)} controls playsInline preload={near ? "metadata" : "none"} aria-label={label} className="max-h-[70dvh] max-w-full shrink-0 snap-center rounded-xl" />;
+}
+
 export function Draft({ item: i, desk }: { item: DraftItem; desk: Desk }) {
   const { busy, error, run } = useAction();
   const [asking, setAsking] = useState(false);
@@ -78,7 +91,7 @@ export function Draft({ item: i, desk }: { item: DraftItem; desk: Desk }) {
         <div className={`flex snap-x snap-mandatory gap-2 overflow-x-auto bg-[#e3e9f3] p-2 ${i.files.length === 1 ? "justify-center" : ""}`} tabIndex={i.files.length > 1 ? 0 : undefined} aria-label={i.files.length > 1 ? `${i.files.length} pictures, scroll sideways` : undefined}>
           {i.files.map((f) =>
             f.type.startsWith("video/") ? (
-              <video key={f.id} src={pictureOf(f.id)} controls playsInline preload="metadata" aria-label={f.alt || i.title} className="max-h-[70dvh] max-w-full shrink-0 snap-center rounded-xl" />
+              <Video key={f.id} id={f.id} cover={i.kind === "reel" ? i.files.find((c) => c.type.startsWith("image/"))?.id : undefined} label={f.alt || i.title} />
             ) : (
               <figure key={f.id} className="max-w-full shrink-0 snap-center">
                 {i.kind === "release" && <figcaption className="px-1 pb-1.5 text-sm font-semibold">{f.alt}</figcaption>}
