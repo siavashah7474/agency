@@ -1,7 +1,9 @@
 import { ArrowLeft, ClipboardList, Send, UserRound } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Agent, ChatMessage, OfficeState, Task } from "@shared/ai-office";
+import type { Desk } from "../desk/useDesk";
 import { AgentFigure } from "./AgentSprite";
+import Requests, { REQUESTS, requestsOf } from "./Requests";
 import { ON_REQUEST, nextRun } from "./schedule";
 import { alpha } from "./theme";
 
@@ -59,6 +61,7 @@ type Item = { kind: "message"; at: string; message: ChatMessage } | { kind: "tas
 
 export default function ChatView({
   state,
+  desk,
   filter,
   agentId,
   seen,
@@ -68,6 +71,8 @@ export default function ChatView({
   onOpenDesk,
 }: {
   state: OfficeState;
+  /** Live mode: what the agents want from Sia. */
+  desk?: Desk;
   filter: string;
   agentId?: string;
   /** Per agent, the time of the newest message Sia has seen. */
@@ -91,13 +96,32 @@ export default function ChatView({
   }, [state.agents, state.chats, filter]);
 
   const agent = agentId ? state.agents[agentId] : undefined;
+  const requests = desk?.data ? requestsOf(desk.data) : undefined;
+  const [from, setFrom] = useState<string>(); // Requests of one agent only
+  const showRequests = (id?: string) => {
+    setFrom(id);
+    onAgent(REQUESTS);
+  };
+  const onRequests = agentId === REQUESTS;
 
   return (
     <div className="flex h-full min-h-[380px]">
-      <nav className={`w-full shrink-0 overflow-y-auto border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 md:block md:w-72 md:border-r ${agent ? "hidden" : ""}`} aria-label="Conversations">
+      <nav className={`w-full shrink-0 overflow-y-auto border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 md:block md:w-72 md:border-r ${agent || (desk && onRequests) ? "hidden" : ""}`} aria-label="Conversations">
         <h2 className="px-4 pb-1 pt-4 text-sm font-semibold text-slate-900 dark:text-white">Chat</h2>
         <p className="px-4 pb-3 text-xs text-slate-500 dark:text-slate-400">Talk to an agent directly.</p>
         <ul>
+          {desk && (
+            <li>
+              <button type="button" onClick={() => showRequests()} aria-current={onRequests || !agent ? "true" : undefined} className={`flex min-h-11 w-full items-center gap-3 px-4 py-2.5 text-left ${onRequests || !agent ? "bg-slate-100 dark:bg-slate-800" : ""} hover:bg-slate-50 dark:hover:bg-slate-800/60`}>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-orange-100 text-orange-800 dark:bg-orange-500/15 dark:text-orange-300" aria-hidden><ClipboardList className="h-4 w-4" /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-semibold text-slate-900 dark:text-white">Requests</span>
+                  <span className="block truncate text-xs text-slate-500 dark:text-slate-400">Waiting for your answer</span>
+                </span>
+                {!!requests?.total && <Count n={requests.total} />}
+              </button>
+            </li>
+          )}
           {people.map((a) => {
             const m = last(a.id);
             const unread = !!m && m.from === "agent" && m.at > (seen[a.id] ?? "") && a.id !== agentId;
@@ -123,6 +147,7 @@ export default function ChatView({
                       {unread && <span className="ml-auto h-2 w-2 shrink-0 rounded-full bg-blue-600" aria-label="New reply" />}
                     </span>
                   </span>
+                  {!!requests?.byAgent.get(a.id) && <Count n={requests.byAgent.get(a.id)!} />}
                 </button>
               </li>
             );
@@ -132,7 +157,11 @@ export default function ChatView({
       </nav>
 
       {agent ? (
-        <Thread key={agent.id} agent={agent} color={colorOf(agent)} state={state} onBack={() => onAgent(undefined)} onSeen={onSeen} onSend={onSend} onOpenDesk={onOpenDesk} />
+        <Thread key={agent.id} agent={agent} requests={requests?.byAgent.get(agent.id) ?? 0} onRequests={() => showRequests(agent.id)} color={colorOf(agent)} state={state} onBack={() => onAgent(undefined)} onSeen={onSeen} onSend={onSend} onOpenDesk={onOpenDesk} />
+      ) : desk ? (
+        <div className={`min-w-0 flex-1 ${onRequests ? "flex" : "hidden md:flex"}`}>
+          <Requests desk={desk} agentId={from} onAgent={setFrom} onBack={() => onAgent(undefined)} />
+        </div>
       ) : (
         <div className="hidden flex-1 place-items-center p-8 text-center md:grid">
           <p className="max-w-xs text-sm text-slate-500 dark:text-slate-400">Pick an agent on the left to ask about their work or to give them something to do.</p>
@@ -142,8 +171,14 @@ export default function ChatView({
   );
 }
 
+const Count = ({ n }: { n: number }) => (
+  <span className="grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-[#c2410c] px-1.5 text-[11px] font-bold tabular-nums text-white">{n}<span className="sr-only"> waiting for you</span></span>
+);
+
 function Thread({
   agent,
+  requests,
+  onRequests,
   color,
   state,
   onBack,
@@ -152,6 +187,9 @@ function Thread({
   onOpenDesk,
 }: {
   agent: Agent;
+  /** How many things this agent wants from Sia. */
+  requests: number;
+  onRequests: () => void;
   color: string;
   state: OfficeState;
   onBack: () => void;
@@ -217,6 +255,12 @@ function Thread({
           <UserRound className="h-3.5 w-3.5" /> Desk
         </button>
       </header>
+
+      {requests > 0 && (
+        <button type="button" onClick={onRequests} className="flex min-h-11 items-center justify-center gap-2 border-b border-orange-200 bg-orange-50 px-4 text-sm font-semibold text-orange-900 dark:border-orange-500/30 dark:bg-orange-500/10 dark:text-orange-200">
+          <ClipboardList className="h-4 w-4" aria-hidden /> {requests === 1 ? `${agent.name} has 1 request for you` : `${agent.name} has ${requests} requests for you`}
+        </button>
+      )}
 
       <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-6" aria-live="polite">
         <div className="mx-auto flex max-w-2xl flex-col gap-1.5">

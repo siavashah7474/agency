@@ -60,7 +60,7 @@ export default function Drafts({ items, agentId, desk, onBack }: { items: DraftI
   );
 }
 
-function Draft({ item: i, desk }: { item: DraftItem; desk: Desk }) {
+export function Draft({ item: i, desk }: { item: DraftItem; desk: Desk }) {
   const { busy, error, run } = useAction();
   const [asking, setAsking] = useState(false);
   const [note, setNote] = useState("");
@@ -137,7 +137,7 @@ function stateOf(i: DraftItem) {
   return i.pickedUp ? "Being published now." : i.due ? `Approved for ${shortDate(i.due)}.` : "Approved. It goes out at the next run.";
 }
 
-function Decided({ item: i, desk }: { item: DraftItem; desk: Desk }) {
+export function Decided({ item: i, desk }: { item: DraftItem; desk: Desk }) {
   const { busy, error, run } = useAction();
   const undo = !i.pickedUp && !!i.decidedAt && ["approved", "changes", "dropped"].includes(i.status);
   const picture = i.files.find((f) => f.type.startsWith("image/"));

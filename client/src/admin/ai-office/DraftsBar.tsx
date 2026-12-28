@@ -8,7 +8,7 @@ export const draftsOf = (state: OfficeState, agentId: string) => (state.demo ? u
 export const waitingDrafts = (state: OfficeState, agentId?: string) => (state.demo ? [] : state.drafts ?? []).reduce((n, d) => n + (!agentId || d.agentId === agentId ? d.waiting : 0), 0);
 export const draftsHref = (agentId: string) => `/admin/drafts/${encodeURIComponent(agentId)}`;
 
-export default function DraftsBar({ state, onLive }: { state: OfficeState; onLive?: () => void }) {
+export default function DraftsBar({ state, onLive, onAll }: { state: OfficeState; onLive?: () => void; onAll: () => void }) {
   if (state.demo) {
     return onLive ? (
       <div role="status" className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
@@ -36,6 +36,9 @@ export default function DraftsBar({ state, onLive }: { state: OfficeState; onLiv
             </a>
           </li>
         ))}
+        <li>
+          <button type="button" onClick={onAll} className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold underline underline-offset-4">All requests</button>
+        </li>
       </ul>
     </nav>
   );

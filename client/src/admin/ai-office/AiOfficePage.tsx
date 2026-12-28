@@ -1,6 +1,6 @@
 import { useReducedMotion } from "framer-motion";
 import { Activity, CalendarDays, ClipboardList, FileText, Globe, LayoutList, LogOut, Map as MapIcon, MessagesSquare, Moon, Sun, UserPlus, BarChart3 } from "lucide-react";
-import { Suspense, lazy, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { Suspense, lazy, type ComponentProps, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ActivityFeed, Approvals } from "./ActivityFeed";
 import AgentList from "./AgentList";
 import WorkerAnalytics from "./WorkerAnalytics";
@@ -10,6 +10,8 @@ import CalendarView from "./CalendarView";
 import ChatView from "./ChatView";
 import DraftsBar, { waitingDrafts } from "./DraftsBar";
 import WebsiteView from "./WebsiteView";
+import { REQUESTS } from "./Requests";
+import { useDesk } from "../desk/useDesk";
 import { createLiveSource } from "./data/liveSource";
 import { createMockSource } from "./data/mockSource";
 import OfficeCanvas from "./OfficeCanvas";
@@ -45,6 +47,11 @@ const isDaytime = () => {
   const h = new Date().getHours();
   return h >= 7 && h < 20;
 };
+
+/** The live chat also loads the desk: the agents' requests, with their real buttons. */
+function LiveChat({ token, ...chat }: { token: string } & ComponentProps<typeof ChatView>) {
+  return <ChatView {...chat} desk={useDesk(token)} />;
+}
 
 export default function AiOfficePage({ account }: { account?: { email: string; token?: string; onSignOut: () => void } } = {}) {
   const token = account?.token;
@@ -124,6 +131,8 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
 
   // The demo has no Approve buttons: a tap there looked like a real approval.
   const onApprove = state.demo ? undefined : (taskId: string) => source.approve(taskId);
+
+  const chat = { state, filter, agentId: chatAgent, seen, onAgent: setChatAgent, onSeen: markSeen, onSend: (id: string, text: string) => source.sendChat(id, text), onOpenDesk: setSelectedId };
 
   const panel = selected && (
     <AgentPanel
@@ -238,7 +247,8 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
         </div>
       )}
 
-      <DraftsBar state={state} onLive={token ? () => setMode("live") : undefined} />
+      {/* the live chat shows the same requests itself */}
+      {(state.demo || view !== "chat") && <DraftsBar state={state} onLive={token ? () => setMode("live") : undefined} onAll={() => openChat(REQUESTS)} />}
 
       <div className="flex min-h-0 flex-1">
         <main className="relative min-w-0 flex-1 overflow-y-auto lg:overflow-hidden">
@@ -275,7 +285,7 @@ export default function AiOfficePage({ account }: { account?: { email: string; t
               <Reports state={state} onApprove={onApprove} onSelect={setSelectedId} />
             </div>
           ) : view === "chat" ? (
-            <ChatView state={state} filter={filter} agentId={chatAgent} seen={seen} onAgent={setChatAgent} onSeen={markSeen} onSend={(id, text) => source.sendChat(id, text)} onOpenDesk={setSelectedId} />
+            mode === "live" && token ? <LiveChat token={token} {...chat} /> : <ChatView {...chat} />
           ) : view === "website" ? (
             <WebsiteView />
           ) : view === "calendar" ? (

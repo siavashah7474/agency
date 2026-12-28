@@ -126,7 +126,7 @@ function DraftCard({ agentId, items, onOpen }: { agentId: string; items: DraftIt
   );
 }
 
-function AskCard({ ask: a, desk, onReview }: { ask: Ask; desk: Desk; onReview: (id: string) => void }) {
+export function AskCard({ ask: a, desk, onReview }: { ask: Ask; desk: Desk; onReview: (id: string) => void }) {
   const { busy, error, run } = useAction();
   const answer = (option: string) => run(option, () => desk.act("/api/admin/desk/answer", { askId: a.id, answer: option, version: a.version ?? undefined }));
   const name = nameOf(a.agentId);
@@ -168,7 +168,7 @@ function AskCard({ ask: a, desk, onReview }: { ask: Ask; desk: Desk; onReview: (
   );
 }
 
-function TaskCard({ task: t, desk }: { task: DeskTask; desk: Desk }) {
+export function TaskCard({ task: t, desk }: { task: DeskTask; desk: Desk }) {
   const { busy, error, run } = useAction();
   const agent = t.agentIds[0];
   return (
