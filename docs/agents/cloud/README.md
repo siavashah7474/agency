@@ -9,7 +9,7 @@ Instructions for the agents that run as cloud scheduled tasks (claude.ai/code/ro
 | Echo, marketing | echo.md | Monday and Thursday 14:00 |
 | Jack, publishing | jack-posts.md | every day 10:00 and 18:00 |
 | Jack, ideas and drafts | jack-drafts.md | every day 10:30 |
-| Quill, blog drafts | quill.md | Monday and Thursday 09:00 |
+| Quill, blog drafts | quill.md | Monday 09:00 (the one article of the week), Thursday 09:00 (corrections, or the article if Monday's run failed) |
 | Iris, designs | iris.md | Friday 15:00 |
 | Milo, page reviews | milo.md | Tuesday 11:00 |
 | Kai, website improvements | kai.md | Wednesday 11:00 |
