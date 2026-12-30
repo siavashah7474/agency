@@ -45,7 +45,7 @@ function Item({ item, i, p }: { item: PileItem; i: number; p: MotionValue<number
       </motion.div>
       <motion.div style={{ opacity: tidy }} className="absolute inset-0 flex flex-col justify-between rounded-xl bg-white p-3.5 ring-1 ring-[#cfdcee] sm:p-4">
         <span className="text-[13px] font-medium text-[#1d5fe0]">{item.tidy.area}</span>
-        <span className="truncate font-semibold text-[#0b1b34]">{item.tidy.text}</span>
+        <span className="text-sm font-semibold leading-tight text-[#0b1b34] sm:text-base">{item.tidy.text}</span>
         <span className="text-[13px] font-medium text-[#0b6b7d]">{item.tidy.state}</span>
       </motion.div>
     </motion.li>

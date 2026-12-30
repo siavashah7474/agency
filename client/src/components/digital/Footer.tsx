@@ -20,7 +20,7 @@ export default function Footer() {
       <div className="absolute inset-0 neural-grid pointer-events-none opacity-60" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[1px] bg-gradient-to-r from-transparent via-secondary/30 to-transparent" />
 
-      <div className="container relative z-10 mx-auto px-4 py-14 sm:px-6 md:py-16">
+      <div className="container relative z-10 mx-auto px-4 pb-40 pt-14 sm:px-6 md:py-16">
         {/* Brand + three link columns */}
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-6 lg:gap-8">
 

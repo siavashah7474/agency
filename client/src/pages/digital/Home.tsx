@@ -234,7 +234,7 @@ export default function Home() {
               <h2 id="cta-heading" className="text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[5.2rem]">{CLOSING.slogan}</h2>
               <div className="mt-8 flex flex-col gap-7 md:flex-row md:items-center md:justify-between md:gap-16" data-primary-cta>
                 <p className="max-w-xl text-lg leading-relaxed text-[#c3d3ea] md:text-xl">{CLOSING.text}</p>
-                <Button size="lg" onClick={() => openModal()} data-testid="button-final-check" className={`shrink-0 ${onDark} min-h-14 px-8 text-lg`}>{L("Tell us what takes time", "Vertel ons wat tijd kost", "Neyin zaman aldığını anlatın")}</Button>
+                <Button size="lg" onClick={() => openModal()} data-testid="button-final-check" className={`shrink-0 ${onDark} min-h-14 px-5 text-base sm:px-8 sm:text-lg`}>{L("Get a free digitalization check", "Vraag een gratis check aan", "Ücretsiz analiz isteyin")}</Button>
               </div>
             </div>
           </section>
