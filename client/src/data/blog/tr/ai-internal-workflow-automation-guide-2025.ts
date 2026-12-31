@@ -12,7 +12,7 @@ Ekibinizin tekrarlı veri işlerine harcadığı zamanı, her faturaya giden eme
 
 Faturaları elle işlemek, bir işletmedeki en pahalı ve hataya en açık süreçlerden biridir. Çalışanlar faturaları e-postayla alır, bilgileri elle çıkarır, siparişlerle eşleştirir, muhasebe yazılımına girer ve onayların peşinden koşar. Hepsi elle.
 
-### [Webimot yapay zekâ otomasyonu](/systems) ne yapar
+### Webimot yapay zekâ otomasyonu ne yapar
 [Webimot'un yapay zekâsı](/systems) gelen faturaları her biçimde (PDF, görsel, e-posta metni) okur ve otomatik olarak:
 - Tedarikçi adını, fatura numarasını, tutarları, kalemleri ve son ödeme tarihini çıkarır
 - Faturaları ERP'nizdeki ya da muhasebenizdeki siparişlerle eşleştirir

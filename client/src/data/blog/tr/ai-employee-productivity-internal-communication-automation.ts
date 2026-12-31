@@ -139,7 +139,7 @@ Zaman kazancı rakamı yayımlamıyoruz, çünkü ekipten ekibe çok değişiyor
 
 Aynı kaydı başladıktan birkaç ay sonra tekrarlayın. Aradaki farkı saatlik giderinizle çarptığınızda otomasyonun ekibiniz için değerini bulursunuz.
 
-## [Webimot](/) kurulum yol haritası
+## Webimot kurulum yol haritası
 
 Aşağıdaki sıra alışılmış olandır. Kendi ekibinizin takvimi analizde bulunanlara bağlıdır ve teklifle birlikte gelir.
 

@@ -20,7 +20,7 @@ Temel fark şu: **WhatsApp konuşmaları kişisel hissettirir**. İnsanlar hızl
 
 Kurala dayalı basit sohbet botları WhatsApp'ta bu yüzden başarısız olur. Mekanik gelirler. Beklenmedik sorularda takılırlar. Güven yerine bıkkınlık yaratırlar.
 
-2026'da işe yarayan, **yapay zekâ üzerine kurulmuş WhatsApp otomasyonudur**: bağlamı anlayan, beklenmedik mesajlarla rahatça başa çıkan, her dilde doğal yanıt veren ve insan olmadan gerçek işlemler yapan (randevu, CRM güncellemesi, takip planlama) büyük dil modellerine dayalı sistemler.
+2026'da işe yarayan, **yapay zekâ üzerine kurulmuş WhatsApp otomasyonudur**: bağlamı anlayan, beklenmedik mesajlarla rahatça başa çıkan, pek çok dilde doğal yanıt veren ve insan olmadan gerçek işlemler yapan (randevu, CRM güncellemesi, takip planlama) büyük dil modellerine dayalı sistemler.
 
 ---
 
@@ -43,17 +43,17 @@ Bu bilgiler otomatik olarak CRM'inize kaydedilir, puanlanır ve talebi doğru ye
 
 **Otomasyonla:** ilk yanıt hemen gider ve yukarıdakilerin tamamı, saat öğleden sonra 2 de olsa gece 2 de olsa, aynı konuşmada otomatik gerçekleşir.
 
-### Akış 2: Fotoğraf ve belgelerin ön kontrolü
+### Akış 2: Fotoğraf ve belgeler için güvenli bir yol
 
-Tıp, estetik ve diş işletmelerinde kişiler taleple birlikte sık sık fotoğraf gönderir: saç dökülmesi, diş durumu, cilt sorunu ya da estetik işlem yapılacak bölge.
+Tıp, estetik ve diş işletmelerinde kişiler taleple birlikte çoğu zaman fotoğraf göndermek ister: saç dökülmesi, diş durumu, cilt sorunu ya da estetik işlem yapılacak bölge. Bu fotoğraflar sağlık verisidir. Yeri WhatsApp geçmişi değil, hasta dosyasıdır.
 
-Burada Vision AI yardımcı olur: bu görselleri otomatik alma, kontrol etme ve düzenleme becerisi. Yapay zekâ asistanınız şunları yapabilir:
-- Fotoğrafı aldığını bildirir, setin eksiksiz ve kullanılabilir olduğunu (doğru açılar, net, iyi ışık) kontrol eder
+Bu yüzden otomasyon güvenli bir yol göstersin, örneğin güvenli bir yükleme formu. Yapay zekâ asistanınız şunları yapabilir:
+- Fotoğrafların neden ve nereye yükleneceğini anlatır
 - Görüşmede nelerin konuşulacağını anlatır
-- Doktorun ihtiyaç duyacağı eksik fotoğrafları ya da geçmiş bilgisini ister
-- Düzenlenmiş vakayı incelemesi için klinik ekibinize iletir
+- Fotoğraflar gelmediyse bir kez hatırlatır
+- Talebi klinik ekibinize iletir
 
-Bu eskiden tamamen elle yapılıyordu. Yapay zekâ fotoğraflardan hiçbir değerlendirme yapmaz, tanı koymaz: değerlendirme, tedavi seçimi ve kesin fiyat klinik ekibinize aittir.
+Biri yine de sohbetten fotoğraf gönderirse asistan görüş bildirmez, fotoğrafı ekibinize iletir. Değerlendirme, tedavi seçimi ve kesin fiyat klinik ekibinize aittir.
 
 ### Akış 3: Randevu alma
 

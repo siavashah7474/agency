@@ -45,7 +45,7 @@ Beklemenin bedeli iyi belgelenmiş durumda. Harvard Business Review'un 2.241 ABD
 Bunu altı aşamalı bir hat gibi düşünün. Her aşama, bugün danışmanın ya da ofis yöneticisinin elle yaptığı bir işi ortadan kaldırır.
 
 1. **Bütün talepleri tek yerde toplamak.** Portal e-postaları, web formları, Meta ve Google talep reklamları, WhatsApp mesajları ve SMS'ler ilan numarasıyla birlikte tek bir sıraya düşer. İyi bir [yapay zekâ ve otomasyon](/systems#ai-automation) kurulumunda hiçbir talep gelen kutusunda beklemez.
-2. **Hemen, alıcının dilinde yanıt vermek.** Asistan konuşmayı WhatsApp ya da SMS ile başlatır, evin uygun olduğunu doğrular ve sık sorulanları (aidat, enerji etiketi, otopark, yapım yılı) ilan bilgilerinden yanıtlar. Amsterdam, Lizbon, Alicante ya da İstanbul'daki uluslararası alıcılar Almanca, İngilizce, Arapça veya Rusça yazar; asistan 40'tan fazla dilde otomatik uyum sağlar.
+2. **Hemen, alıcının dilinde yanıt vermek.** Asistan konuşmayı WhatsApp ya da SMS ile başlatır, evin uygun olduğunu doğrular ve sık sorulanları (aidat, enerji etiketi, otopark, yapım yılı) ilan bilgilerinden yanıtlar. Amsterdam, Lizbon, Alicante ya da İstanbul'daki uluslararası alıcılar Almanca, İngilizce, Arapça veya Rusça yazar; asistan alıcının yazdığı dilde yanıt verir. Alıcılarınızın dillerini başlamadan önce test edin.
 3. **Bütçeyi, zamanlamayı ve finansmanı sormak.** Sohbet havasında üç ila beş soru: ne zaman taşınmak istiyorsunuz, bütçe aralığınız nedir, nakit mi kredi mi, satacağınız bir ev var mı. Yanıtlar kimsenin okumadığı bir sohbet kaydına değil, CRM'e yazılır.
 4. **Gezmeyi ayarlamak.** Danışmanın takviminden güncel boş saatler, onay, yol tarifi, hatırlatma ve erteleme; telefon görüşmesi olmadan.
 5. **Yanıt gelene kadar takip etmek.** İlk yazışmadan, gezmeden ya da tekliften sonra sessizleşen alıcılara WhatsApp ve e-postayla düzenli bir mesaj dizisi gider; yanıt verdikleri anda durur.
@@ -70,7 +70,7 @@ Portal taleplerinin geldiği sıradan bir haftada iki senaryonun karşılaştır
 | Aşama | Yapay zekâ olmadan | Emlak danışmanları için yapay zekâ ile |
 | --- | --- | --- |
 | Akşam gelen portal talebine ilk yanıt | Ertesi iş günü, çoğu zaman daha geç | Günün her saati hemen |
-| Dil | Nöbetçi danışman ne konuşuyorsa | 40'tan fazla dil, otomatik algılanır |
+| Dil | Nöbetçi danışman ne konuşuyorsa | Alıcının yazdığı dil |
 | Ön sorular | Alıcı açarsa bir telefon görüşmesi | Kimse aramadan önce sohbette yanıtlanan üç ila beş soru |
 | Gezme ayarlama | E-posta ya da telefonla gidip gelme | Konuşma içinde önerilen güncel takvim saatleri |
 | Takip denemeleri | Akılda kaldıkça bir ya da iki | Beş düzenli temas, yanıt gelince durur |
@@ -125,7 +125,7 @@ Neyin bağlandığına göre değişir. Ofisin kendi numarasındaki WhatsApp AI 
 
 - Büyük emlak markalarının web sitelerinden gelen taleplerin %68'i 24 saat içinde yanıt almıyor ([Florida Realtors](https://www.floridarealtors.org/news-media/news-articles/2026/10/real-estate-inquiries-often-fail-reach-agents)). Bir saat içinde yanıt vermek sizi şimdiden en hızlı onda bire sokar.
 - Saat 21:40'ta gelen talep işin özüdür: hemen iletişim, bütçe, zamanlama ve finansman soruları, gezmeyi ayarlama, beş kez takip, eski alıcılara yeniden ulaşma.
-- Kanal WhatsApp'tır, çünkü alıcılar onu hemen okur. Yapay zekâ ofisin kendi numarasında 40'tan fazla dilde çalışır.
+- Kanal WhatsApp'tır, çünkü alıcılar onu hemen okur. Yapay zekâ ofisin kendi numarasında çalışır ve alıcının dilinde yanıt verir.
 - Sırayla kurun: toplama, takip, yeniden ulaşma, raporlama. Gezmeler, değerlemeler ve pazarlık danışmanlarda kalır; yapay zekâ peşinden koşmayı ortadan kaldırır.
 
 Saat 21:40 senaryosunun kendi ofisinizde nasıl işleyeceğini görmek isterseniz Webimot'un ücretsiz dijitalleşme analiziyle başlayın: bir görüşme, ardından en önemli 3 iyileştirmeniz yazılı olarak. [Ücretsiz dijitalleşme analizi isteyin](/contact).

@@ -85,7 +85,7 @@ Daha gelişmiş kurulumlar tek bir asistan kullanmaz; her biri işin bir bölüm
 
 Bir medikal turizm kliniğinde şunlar olabilir:
 - **Karşılama asistanı** — ilk teması kurar, ön soruları sorar, tedavi ve bütçe bilgisini toplar
-- **Fotoğraf asistanı** — hasta fotoğraflarını alır, eksiksiz ve kullanılabilir olduklarını kontrol eder, doktorun incelemesi için düzenler (değerlendirme yapmaz, tanı koymaz)
+- **Dosya asistanı** — hastalara fotoğraf ve belgeler için güvenli bir bağlantı gönderir, dosya tamamlanınca doktora haber verir (değerlendirme yapmaz, tanı koymaz)
 - **Randevu asistanı** — takvimlere bakar ve görüşme saatlerini onaylar
 - **Takip asistanı** — hemen randevu almayanlara takip dizilerini yürütür
 - **Rapor asistanı** — talepleri, sonuçları ve genel durumu özetleyen haftalık raporlar hazırlar
@@ -122,7 +122,7 @@ Bütün yapay zekâ asistanları aynı değildir. Seçenekleri değerlendirirken
 
 **2. Çok dillilik** — Uluslararası müşterilere hizmet veriyorsanız asistanınız Arapça, Almanca, Rusça, Felemenkçe, Fransızca ve diğer büyük dilleri akıcı kullanmalı, yalnızca yanıt çevirmemeli.
 
-**3. Fotoğraflarla çalışma** — Tıp ve estetik işletmeleri için fotoğrafları alabilmek, eksiksiz olduklarını kontrol etmek ve doktor için düzenlemek önemli bir ölçüttür. Her platformda bulunmaz.
+**3. Fotoğraf ve belgeler** — Tıp ve estetik işletmeleri için: fotoğraflar sohbet dışında, güvenli bir yoldan gelebiliyor mu ve asistan her değerlendirmeyi doktora bırakıyor mu? Her platformda bulunmaz.
 
 **4. İnsana devretme** — İyi bir asistan ne zaman devredeceğini bilir. Acil sorular, karmaşık durumlar ve duygusal açıdan hassas konuşmalar sorunsuzca bir insana geçmeli.
 

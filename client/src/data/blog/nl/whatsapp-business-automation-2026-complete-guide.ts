@@ -20,7 +20,7 @@ Het belangrijkste verschil: **WhatsApp-gesprekken voelen persoonlijk**. Mensen v
 
 Daarom mislukken eenvoudige chatbots met vaste regels op WhatsApp. Ze voelen mechanisch. Ze lopen vast bij onverwachte vragen. Ze geven frustratie in plaats van vertrouwen.
 
-Wat in 2026 wel werkt, is **WhatsApp-automatisering die met AI is gebouwd**: systemen op basis van grote taalmodellen die de context begrijpen, goed omgaan met onverwachte vragen, in elke taal natuurlijk antwoorden en echt iets doen (boeken, het CRM bijwerken, opvolging plannen) zonder dat er een mens bij hoeft.
+Wat in 2026 wel werkt, is **WhatsApp-automatisering die met AI is gebouwd**: systemen op basis van grote taalmodellen die de context begrijpen, goed omgaan met onverwachte vragen, in veel talen natuurlijk antwoorden en echt iets doen (boeken, het CRM bijwerken, opvolging plannen) zonder dat er een mens bij hoeft.
 
 ---
 
@@ -43,17 +43,17 @@ Deze gegevens komen automatisch in uw CRM, krijgen een score en bepalen de volge
 
 **Met automatisering:** het eerste antwoord komt meteen, en al het bovenstaande gebeurt automatisch in hetzelfde gesprek, of het nu 2 uur 's middags of 2 uur 's nachts is.
 
-### Workflow 2: Foto's en documenten vooraf controleren
+### Workflow 2: Foto's en documenten veilig ontvangen
 
-Bij medische, cosmetische en tandheelkundige bedrijven sturen mensen vaak foto's mee: van haaruitval, tanden, de huid of een plek voor een cosmetische behandeling.
+Bij medische, cosmetische en tandheelkundige bedrijven willen mensen vaak foto's meesturen: van haaruitval, tanden, de huid of een plek voor een cosmetische behandeling. Die foto's zijn gezondheidsgegevens. Ze horen in het patiëntdossier en niet in een WhatsApp-geschiedenis.
 
-Vision AI helpt hier: beelden automatisch ontvangen, controleren en ordenen. Uw AI-agent kan:
-- De foto bevestigen en controleren of de set compleet en bruikbaar is (juiste hoeken, scherp, goed licht)
+Laat de automatisering daarom een veilige manier aanbieden, zoals een beveiligd uploadformulier. Uw AI-agent kan:
+- Uitleggen waarom en waar iemand de foto's uploadt
 - Uitleggen wat er in het consult aan bod komt
-- Vragen om ontbrekende foto's of voorgeschiedenis die de arts nodig heeft
-- Het geordende geval doorgeven aan uw medische team
+- Iemand één keer herinneren als de foto's nog niet binnen zijn
+- De aanvraag doorgeven aan uw medische team
 
-Dit was vroeger volledig handwerk. De AI beoordeelt niets en stelt geen diagnose op basis van de foto's. De beoordeling, de keuze van de behandeling en de definitieve prijs zijn aan uw medische team.
+Stuurt iemand toch een foto in de chat, dan geeft de agent geen oordeel en geeft hij de foto door aan uw team. De beoordeling, de keuze van de behandeling en de definitieve prijs zijn aan uw medische team.
 
 ### Workflow 3: Afspraken boeken
 

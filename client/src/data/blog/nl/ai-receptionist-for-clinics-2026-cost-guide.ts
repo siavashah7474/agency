@@ -1,6 +1,6 @@
 // Article body (markdown) for /nl/blog/ai-receptionist-for-clinics-2026-cost-guide. Title and excerpt live in ../index.nl.ts.
 export default `
-Een AI-receptionist voor klinieken is software die elke aanvraag van een patiënt via WhatsApp en webchat meteen beantwoordt, in de taal van de patiënt. Daarna stelt hij de eerste vragen, verzamelt waar nodig foto's voor de arts en boekt het consult rechtstreeks in uw agenda. Hij dicht het gat tussen "bericht ontvangen" en "een mens heeft geantwoord", het gat waarin de meeste klinieken patiënten verliezen. Of het zich terugbetaalt, hangt af van het aantal aanvragen en de waarde van uw behandelingen. Het rekenvoorbeeld hieronder laat zien hoe u dat controleert.
+Een AI-receptionist voor klinieken is software die elke aanvraag van een patiënt via WhatsApp en webchat meteen beantwoordt, in de taal van de patiënt. Daarna stelt hij de praktische vragen en boekt hij het consult rechtstreeks in uw agenda. Hij dicht het gat tussen "bericht ontvangen" en "een mens heeft geantwoord", het gat waarin de meeste klinieken patiënten verliezen. Of het zich terugbetaalt, hangt af van het aantal aanvragen en de waarde van uw behandelingen. Het rekenvoorbeeld hieronder laat zien hoe u dat controleert.
 
 ## Wat een AI-receptionist voor klinieken echt doet
 
@@ -9,9 +9,9 @@ Kort gezegd: hij doet het eerste deel van baliegesprekken, dat steeds hetzelfde 
 Een moderne AI-receptionist is geen chatbot met knoppen en vaste antwoorden. Het is een AI-agent die is verbonden met uw WhatsApp Business-nummer en websitechat, en toegang heeft tot uw agenda, prijslijst en veelgestelde vragen over behandelingen. In een gemiddelde kliniek voor haartransplantatie, tandheelkunde of cosmetische chirurgie doet hij dit:
 
 - **WhatsApp en webchat** — antwoordt meteen, 24/7, ook in het weekend en op feestdagen
-- **Talen** — herkent automatisch de taal van de patiënt en antwoordt daarin (Duits, Arabisch, Engels, Nederlands, Russisch, Frans, Turks en meer dan 40 andere)
-- **Eerste vragen** — vraagt wat uw coördinatoren ook vragen: behandeling, planning, budget, aandachtspunten in de medische voorgeschiedenis, woonplaats
-- **Foto's verzamelen** — neemt foto's van haar, tanden of huid aan, controleert of ze compleet en bruikbaar zijn en ordent ze voor de arts, die beslist of iemand in aanmerking komt en wat het behandelplan wordt
+- **Talen** — herkent de taal van de patiënt en antwoordt daarin. Test vooraf de talen die uw patiënten het meest gebruiken
+- **Eerste vragen** — vraagt wat uw coördinatoren ook vragen: behandeling, planning, budget, woonplaats. De medische voorgeschiedenis is voor de arts, niet voor de chat
+- **Foto's** — legt uit hoe een patiënt veilig foto's kan delen, bijvoorbeeld via een beveiligd uploadformulier. Foto's zijn gezondheidsgegevens: ze horen in het patiëntdossier en niet in een chatgeschiedenis. De arts bekijkt ze en beslist of iemand in aanmerking komt en wat het behandelplan wordt
 - **Boeken** — biedt vrije tijden uit Google Agenda of Calendly aan en bevestigt het consult
 - **Overdracht** — geeft het gesprek aan een vaste coördinator zodra een patiënt om een mens vraagt, een complicatie noemt of klaar is om een aanbetaling te doen
 - **Opvolging** — stuurt een herinnering aan patiënten die stil werden na een offerte (meestal als onderdeel van een apart opvolgsysteem)
@@ -37,7 +37,7 @@ Hij vervangt het deel van het baliewerk dat zich herhaalt en haast heeft. Hij ve
 - Bereikbaarheid via WhatsApp en webchat in de nacht, het weekend en op feestdagen
 - Vertraging bij het eerste antwoord terwijl coördinatoren bellen of met patiënten bezig zijn
 - Steeds dezelfde antwoorden over prijzen en behandelingen vertalen
-- Foto's opvragen, controleren en ordenen voordat een arts ze ziet
+- Steeds opnieuw uitleggen hoe en waar patiënten foto's kunnen insturen
 - Heen en weer schrijven om een tijd te vinden
 - Patiëntgegevens uit de chat naar het CRM kopiëren
 
@@ -56,7 +56,7 @@ De kern: de goedkoopste optie per maand is zelden de goedkoopste per geboekte pa
 
 ### 1. Software die u zelf instelt (per gebruiker of per minuut)
 
-Algemene tools voor een AI-receptionist worden als maandabonnement verkocht, vaak met kosten per minuut voor telefoongesprekken en een limiet op het aantal gesprekken. Goedkope tools zien er op papier aantrekkelijk uit, maar weten vaak niets van klinieken, kunnen niet met foto's omgaan en zijn niet op meerdere talen afgestemd. Iemand uit uw team wordt dan de beheerder, en de fouten van de eerste maand gebeuren bij echte patiënten. Weet u nog niet of u een assistent voor de telefoon of voor berichten zoekt, vergelijk dan eerst [AI-telefoniste en AI-receptionist op WhatsApp](/ai-receptionist-telefoon-of-whatsapp).
+Algemene tools voor een AI-receptionist worden als maandabonnement verkocht, vaak met kosten per minuut voor telefoongesprekken en een limiet op het aantal gesprekken. Goedkope tools zien er op papier aantrekkelijk uit, maar weten vaak niets van klinieken, hebben geen regels voor medische vragen en zijn niet op meerdere talen afgestemd. Iemand uit uw team wordt dan de beheerder, en de fouten van de eerste maand gebeuren bij echte patiënten. Weet u nog niet of u een assistent voor de telefoon of voor berichten zoekt, vergelijk dan eerst [AI-telefoniste en AI-receptionist op WhatsApp](/ai-receptionist-telefoon-of-whatsapp).
 
 ### 2. Beheerde dienst (wij doen het voor u)
 
@@ -93,7 +93,7 @@ Gebruik deze lijst bij elke demo. Kan een aanbieder een punt niet live laten zie
 
 1. **Echte koppeling met WhatsApp Business** — geen widget die op WhatsApp lijkt. Vraag om een gesprek op een echt WhatsApp Business-nummer, waarbij sjablonen en toestemming goed zijn geregeld.
 2. **Automatische taalherkenning** — stuur een bericht in het Duits en ga halverwege over op Arabisch. De agent hoort mee te gaan zonder dat u dat zegt.
-3. **Omgaan met foto's** — stuur een foto van haar of tanden en kijk of de agent controleert of die bruikbaar is, om ontbrekende hoeken vraagt en hem aan een arts doorgeeft zonder zelf te oordelen. Klinieken werken met foto's; de meeste algemene tools negeren ze.
+3. **Omgaan met foto's** — vraag de agent waar u een foto van haar of tanden naartoe kunt sturen. Hij hoort een veilige manier te noemen, zoals een uploadformulier. Stuur er daarna toch een in de chat: hij hoort geen oordeel te geven en hem door te geven aan een mens.
 4. **Terugschrijven naar agenda en CRM** — de boeking hoort in Google Agenda of Calendly te komen, en het patiëntdossier in HubSpot, Pipedrive of uw klinieksoftware, zonder dat iemand gegevens kopieert.
 5. **Regels voor overdracht die u bepaalt** — leg precies vast wanneer een coördinator het overneemt (aanbetaling, complicatie, vip, gefrustreerde toon) en controleer of de melding bij de juiste persoon aankomt.
 6. **Medische grenzen** — de agent mag nooit een diagnose stellen, resultaten beloven of een definitieve prijs geven voor een geval dat een arts nog niet heeft bekeken. Vraag hoe dat wordt afgedwongen, en neem geen genoegen met een belofte.
@@ -117,11 +117,11 @@ Dat hangt af van het model. Software die u zelf instelt, is een maandabonnement 
 
 ### Kan een AI-receptionist ook telefoongesprekken aannemen, naast WhatsApp?
 
-Sommige producten hebben een spraakagent die oproepen aanneemt, gegevens noteert en boekt. Telefonie wordt meestal per minuut gerekend, dus let op de voorwaarden bij extra gebruik. Bij internationale klinieken komt het overgrote deel binnen via WhatsApp en webchat, dus de meeste beginnen daar. De assistent van Webimot kan antwoorden via WhatsApp, sms en websitechat.
+Sommige producten hebben een spraakagent die oproepen aanneemt, gegevens noteert en boekt. Telefonie wordt meestal per minuut gerekend, dus let op de voorwaarden bij extra gebruik. Bij internationale klinieken komt het overgrote deel binnen via WhatsApp en webchat, dus de meeste beginnen daar. De assistent van Webimot werkt op WhatsApp en neemt de telefoon niet op. Gebruiken uw patiënten geen WhatsApp, dan kunnen we kijken naar websitechat, e-mail of sms.
 
 ### Is een AI-receptionist geschikt voor een tandartspraktijk, of alleen voor haarklinieken?
 
-Hij werkt voor elke kliniek met aanvragen die zich herhalen en haast hebben: tandheelkunde, haartransplantatie, cosmetische chirurgie, ivf, dermatologie en bureaus voor medisch toerisme. De kennis en de regels voor foto's verschillen; het systeem is hetzelfde. Bekijk onze [AI Receptionist voor klinieken en tandartsen](/clinics).
+Hij werkt voor elke kliniek met aanvragen die zich herhalen en haast hebben: tandheelkunde, haartransplantatie, cosmetische chirurgie, ivf, dermatologie en bureaus voor medisch toerisme. De kennis en de regels voor medische vragen verschillen; het systeem is hetzelfde. Bekijk onze [AI Receptionist voor klinieken en tandartsen](/clinics).
 
 ### Weten patiënten dat ze met AI praten?
 
@@ -133,11 +133,11 @@ Dat hangt af van de omvang. Bij een beheerde dienst beantwoordt u vragen over be
 
 ## Kort samengevat
 
-- Een AI-receptionist voor klinieken antwoordt, stelt de eerste vragen, verzamelt foto's voor de arts en boekt, 24/7 en in meer dan 40 talen. Coördinatoren houden de consulten en het afronden.
+- Een AI-receptionist voor klinieken antwoordt, stelt de praktische vragen en boekt, 24/7 en in de talen die u heeft getest. Coördinatoren houden de consulten en het afronden.
 - Snelheid is de reden: bedrijven die binnen een uur contact opnemen, hebben bijna zeven keer zo veel kans op een serieus gesprek ([Harvard Business Review](https://hbr.org/2011/03/the-short-life-of-online-sales-leads)), en aanvragen voor medisch toerisme komen 's nachts binnen.
 - Drie kostenmodellen: zelf instellen met een abonnement, een beheerde dienst of maatwerk. Beoordeel ze op kosten per geboekte patiënt, niet per maand.
 - In het rekenvoorbeeld (300 aanvragen per maand, gemiddelde behandeling van €2.500) is elk procentpunt meer boekingen ongeveer €3.000 per maand waard. Reken het na met uw eigen cijfers.
-- Eis een echte WhatsApp-koppeling, taalherkenning, omgaan met foto's, terugschrijven naar agenda en CRM, regels voor overdracht, medische grenzen en een weekrapport.
+- Eis een echte WhatsApp-koppeling, taalherkenning, een veilige manier om foto's te sturen, terugschrijven naar agenda en CRM, regels voor overdracht, medische grenzen en een weekrapport.
 
 Wilt u weten hoe dit er voor uw eigen kliniek uitziet, dan biedt Webimot een gratis digitaliseringscheck: een gesprek, en daarna uw 3 belangrijkste verbeteringen op papier. [Vraag een gratis digitaliseringscheck aan](/contact).
 `;

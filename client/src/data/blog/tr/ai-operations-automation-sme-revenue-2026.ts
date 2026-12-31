@@ -28,7 +28,7 @@ Otomasyonla gelir arasındaki en doğrudan bağ budur. Saatlerce yanıt bekleyen
 
 Klinikler, ajanslar, danışmanlık firmaları ve e-ticaret mağazaları gibi talep alan her işletme için ilk otomatikleştirilecek şey genellikle hızlı yanıt veren ve ön eleme yapan bir yapay zekâ asistanıdır.
 
-**[Webimot'un WhatsApp yapay zekâ asistanı](/clinics)** bunun için kuruldu; Almanca, Arapça, İngilizce, Felemenkçe, Rusça ve Fransızca dâhil 40'tan fazla dilde yanıt verir.
+**[Webimot'un WhatsApp yapay zekâ asistanı](/clinics)** bunun için kuruldu. Müşterinizin yazdığı dilde yanıt verir; yayına almadan önce müşterilerinizin en çok kullandığı dilleri test ederiz.
 
 ### 2. Belge işleme ve fatura otomasyonu
 

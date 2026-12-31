@@ -12,7 +12,7 @@ Here are five internal workflows that are good first candidates for [Webimot's A
 
 Manual invoice handling is one of the most expensive and error-prone processes in any business. Staff receive invoices by email, extract details manually, match them to purchase orders, enter data into accounting software, and chase approvals — all by hand.
 
-### What [Webimot AI Automation](/systems) Does
+### What Webimot AI Automation Does
 [Webimot's AI](/systems) reads incoming invoices from any format (PDF, image, email body) and automatically:
 - Extracts vendor name, invoice number, amounts, line items, and due dates
 - Matches invoices against purchase orders in your ERP or accounting system

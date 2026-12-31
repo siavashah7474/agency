@@ -89,7 +89,7 @@ export const postTexts: Record<string, PostText> = {
   "ai-receptionist-for-clinics-2026-cost-guide": {
     title: "AI-receptionist voor klinieken in 2026: wat kost het en hoe kiest u",
     seoTitle: "AI-receptionist voor klinieken 2026: kosten en keuzehulp",
-    excerpt: "Een AI-receptionist beantwoordt dag en nacht aanvragen via WhatsApp en uw website, verzamelt foto's voor de arts en boekt consulten. Kosten en keuzehulp.",
+    excerpt: "Een AI-receptionist beantwoordt dag en nacht aanvragen via WhatsApp en uw website, stelt de praktische vragen en boekt consulten. Kosten en keuzehulp.",
     alt: "Een lege balie van een kliniek in de avond met een vaste telefoon, een tablet die een oproep aanneemt naast een agenda, munten en een rekenmachine",
   },
   "ai-automation-for-small-business-2026-what-to-automate-first": {

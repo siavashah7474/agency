@@ -45,7 +45,7 @@ Wat wachten kost, is goed onderzocht. Harvard Business Review bekeek 2.241 Ameri
 Zie het als een route met zes stappen. Elke stap neemt een taak weg die een makelaar of officemanager nu met de hand doet.
 
 1. **Alle aanvragen op één plek.** E-mails van woningsites, websiteformulieren, leadadvertenties van Meta en Google, en WhatsApp-berichten en sms'jes komen in één lijst met het objectnummer erbij. Met goede [AI en automatisering](/systems#ai-automation) blijft geen aanvraag in een inbox liggen.
-2. **Meteen antwoorden, in de taal van de koper.** De AI-agent opent het gesprek via WhatsApp of sms, bevestigt of de woning beschikbaar is en beantwoordt gewone vragen (servicekosten, energielabel, parkeren, bouwjaar) uit de gegevens van de woning. Internationale kopers in Amsterdam, Lissabon, Alicante of Istanbul schrijven in het Duits, Engels, Arabisch of Russisch; de agent gaat automatisch mee in meer dan 40 talen.
+2. **Meteen antwoorden, in de taal van de koper.** De AI-agent opent het gesprek via WhatsApp of sms, bevestigt of de woning beschikbaar is en beantwoordt gewone vragen (servicekosten, energielabel, parkeren, bouwjaar) uit de gegevens van de woning. Internationale kopers in Amsterdam, Lissabon, Alicante of Istanbul schrijven in het Duits, Engels, Arabisch of Russisch; de agent antwoordt in de taal waarin de koper schrijft. Test vooraf de talen van uw kopers.
 3. **Budget, planning en financiering vragen.** Drie tot vijf vragen in een gesprek: wanneer wilt u verhuizen, wat is uw budget, eigen geld of hypotheek, moet u eerst verkopen. De antwoorden komen in het CRM en niet in een chat die niemand leest.
 4. **De bezichtiging boeken.** Vrije tijden uit de agenda van de makelaar, bevestiging, route, herinneringen en verzetten, zonder te bellen.
 5. **Opvolgen tot er een antwoord is.** Kopers die stil worden na het eerste gesprek, een bezichtiging of een offerte krijgen een vaste reeks berichten via WhatsApp en e-mail, die stopt zodra ze antwoorden.
@@ -70,7 +70,7 @@ Zo verhouden de twee scenario's zich in een gewone week met aanvragen via woning
 | Stap | Zonder AI | Met AI voor makelaars |
 | --- | --- | --- |
 | Eerste antwoord op een aanvraag in de avond | Volgende werkdag, vaak later | Meteen, op elk uur |
-| Talen | Wat de makelaar van dienst spreekt | Meer dan 40 talen, automatisch herkend |
+| Talen | Wat de makelaar van dienst spreekt | De taal waarin de koper schrijft |
 | Eerste vragen | Een telefoontje, als de koper opneemt | Drie tot vijf vragen beantwoord in de chat, voordat iemand belt |
 | Bezichtiging boeken | Heen en weer mailen of bellen | Vrije tijden uit de agenda, aangeboden in het gesprek |
 | Opvolgen | Een of twee keer, uit het hoofd | Vijf vaste momenten, stopt bij antwoord |
@@ -125,7 +125,7 @@ Dat hangt af van wat er wordt gekoppeld. De WhatsApp AI op het eigen nummer van 
 
 - 68% van de aanvragen via websites van grote makelaarsmerken krijgt binnen 24 uur geen antwoord ([Florida Realtors](https://www.floridarealtors.org/news-media/news-articles/2026/10/real-estate-inquiries-often-fail-reach-agents)). Met een antwoord binnen het uur hoort u al bij de snelste tien procent.
 - De aanvraag om 21.40 uur is het hele verhaal: meteen contact, budget, planning en financiering vragen, de bezichtiging boeken, vijf keer opvolgen en oude kopers opnieuw benaderen.
-- WhatsApp is het kanaal omdat kopers het meteen lezen. De AI werkt op het eigen nummer van het kantoor, in meer dan 40 talen.
+- WhatsApp is het kanaal omdat kopers het meteen lezen. De AI werkt op het eigen nummer van het kantoor en antwoordt in de taal van de koper.
 - Voer het op volgorde in: vastleggen, opvolgen, opnieuw benaderen, rapporteren. Makelaars houden bezichtigingen, waardebepalingen en onderhandelingen; de AI neemt het najagen weg.
 
 Wilt u weten hoe die aanvraag om 21.40 uur bij uw eigen kantoor zou lopen, begin dan met de gratis digitaliseringscheck van Webimot: een gesprek, en daarna uw 3 belangrijkste verbeteringen op papier. [Vraag een gratis digitaliseringscheck aan](/contact).

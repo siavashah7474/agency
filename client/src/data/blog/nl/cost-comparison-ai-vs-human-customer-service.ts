@@ -41,13 +41,13 @@ Wilt u alle uren door mensen laten dekken, dan heeft u nodig:
 
 ### Doorlopende kosten
 - Het systeem draaiend houden en onderhouden. U krijgt de prijs na de gratis digitaliseringscheck en ziet de volledige prijs voordat u beslist
-- Alle ondersteunde talen inbegrepen, meer dan 40
+- De talen van uw klanten, getest voor de livegang
 - Geen extra diensten voor nachten of weekenden
 
-### Wat u krijgt met [Webimot AI](/systems)
+### Wat u krijgt met Webimot AI
 - 24/7 bereikbaar
 - Een eerste antwoord meteen, dag en nacht
-- Gesprekken in meer dan 40 talen
+- Gesprekken in de taal waarin uw klant schrijft
 - Vaste antwoorden op basis van informatie die u heeft goedgekeurd
 - Capaciteit die niet afhangt van het aantal medewerkers
 
@@ -67,7 +67,7 @@ Het is zelden alleen kosten tegenover kosten. Met AI verandert meestal ook de be
 |--------|------------|---------------|
 | Reactietijd | Hangt af van bezetting en tijdstip | Antwoordt meteen |
 | Bereikbaarheid | Werktijden of diensten | 24/7 |
-| Talen | De talen die uw medewerkers spreken | Meer dan 40 |
+| Talen | De talen die uw medewerkers spreken | De taal waarin de klant schrijft |
 | Vaste kwaliteit | Verschilt per persoon | Elke keer dezelfde goedgekeurde informatie |
 | Meegroeien | Beperkt door aantal medewerkers | Niet gebonden aan aantal medewerkers |
 

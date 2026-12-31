@@ -41,13 +41,13 @@ To cover all hours with human agents, you need:
 
 ### Ongoing Costs
 - Running and maintaining the system. Pricing is quoted after the free digitalization check, and you see the full price before you decide
-- All 40+ supported languages included
+- The languages your customers use, tested before launch
 - No extra shifts to pay for at night or on weekends
 
-### What [Webimot AI](/systems) Gets You
+### What Webimot AI Gets You
 - 24/7 availability
 - First replies sent right away, day or night
-- Conversations in 40+ languages
+- Conversations in the language your customer writes in
 - Consistent answers based on your approved information
 - Capacity that does not depend on headcount
 
@@ -67,7 +67,7 @@ The comparison is rarely just cost against cost. An AI setup usually changes cov
 |--------|------------|---------------|
 | Response time | Depends on staffing and time of day | Replies right away |
 | Availability | Working hours or shifts | 24/7 |
-| Languages | Those your staff speak | 40+ |
+| Languages | Those your staff speak | The language the customer writes in |
 | Consistency | Varies by person | Same approved information every time |
 | Scalability | Limited by headcount | Not tied to headcount |
 

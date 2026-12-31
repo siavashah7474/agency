@@ -139,7 +139,7 @@ Wij publiceren geen cijfers over tijdwinst, omdat die per team sterk verschillen
 
 Doe hetzelfde een paar maanden na de start. Het verschil, keer uw loonkosten per uur, is wat de automatisering voor uw team waard is.
 
-## Hoe [Webimot](/) dit invoert
+## Hoe Webimot dit invoert
 
 De volgorde hieronder is gebruikelijk. De planning voor uw eigen team hangt af van wat de check vindt en krijgt u bij de offerte.
 

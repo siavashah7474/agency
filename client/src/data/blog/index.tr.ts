@@ -90,7 +90,7 @@ export const postTexts: Record<string, PostText> = {
   "ai-receptionist-for-clinics-2026-cost-guide": {
     title: "2026'da klinikler için yapay zekâ resepsiyonisti: maliyeti ve nasıl seçilir",
     seoTitle: "Klinikler için yapay zekâ resepsiyonisti: maliyet rehberi",
-    excerpt: "Yapay zekâ resepsiyonisti WhatsApp ve web taleplerini 7/24 yanıtlar, doktor için fotoğraf toplar ve randevu alır. Maliyeti ve nasıl seçileceği.",
+    excerpt: "Yapay zekâ resepsiyonisti WhatsApp ve web taleplerini 7/24 yanıtlar, pratik soruları sorar ve randevu alır. Maliyeti ve nasıl seçileceği.",
     alt: "Akşam saatinde boş bir klinik bankosu; masa telefonu, randevu takviminin yanında aramayı yanıtlayan bir tablet, bozuk paralar ve hesap makinesi",
   },
   "ai-automation-for-small-business-2026-what-to-automate-first": {

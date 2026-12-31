@@ -45,7 +45,7 @@ The cost of waiting is well documented: the Harvard Business Review audit of 2,2
 Think of it as a six-stage pipeline, each stage removing a task that an agent or office coordinator currently does by hand.
 
 1. **Capture every lead in one place.** Portal emails, website forms, Meta and Google lead ads, and WhatsApp and text messages are all pulled into one queue with the listing reference attached. With good [AI and automation](/systems#ai-automation), no lead sits in an inbox.
-2. **Reply right away, in the buyer's language.** The AI agent opens the conversation on WhatsApp or by text message, confirms availability and answers the obvious questions (service charges, energy label, parking, year built) from the listing data. International buyers in Amsterdam, Lisbon, Alicante or Istanbul write in German, English, Arabic or Russian; the agent follows automatically across 40+ languages.
+2. **Reply right away, in the buyer's language.** The AI agent opens the conversation on WhatsApp or by text message, confirms availability and answers the obvious questions (service charges, energy label, parking, year built) from the listing data. International buyers in Amsterdam, Lisbon, Alicante or Istanbul write in German, English, Arabic or Russian; the agent answers in the language the buyer writes in. Test the languages your buyers use before you start.
 3. **Qualify budget, timeline and financing.** Three to five conversational questions: when do you want to move, what is your budget range, cash or mortgage, do you have a property to sell. Answers are written to the CRM, not to a chat log nobody reads.
 4. **Book the viewing.** Live slots from the listing agent's calendar, confirmation, directions, reminders and reschedules, without a phone call.
 5. **Follow up until there is an answer.** Buyers who go quiet after the first exchange, a viewing or a quote get a structured sequence across WhatsApp and email that stops the moment they reply.
@@ -70,7 +70,7 @@ Here is how the two scenarios compare over a typical week of portal enquiries.
 | Stage | Without AI | With AI for real estate agents |
 |---|---|---|
 | First reply to an evening portal lead | Next working day, often later | Right away, any hour |
-| Language handling | Whatever the agent on duty speaks | 40+ languages, detected automatically |
+| Language handling | Whatever the agent on duty speaks | The language the buyer writes in |
 | Qualification | A phone call, if the buyer answers | Three to five questions answered in chat before anyone calls |
 | Viewing booking | Email or phone back-and-forth | Live calendar slots offered in the conversation |
 | Follow-up attempts | One or two, from memory | Five structured touches, stopped on reply |
@@ -125,7 +125,7 @@ It depends on what is connected. The WhatsApp AI on the agency's own number is t
 
 - 68% of website enquiries to large real estate brands get no response within 24 hours ([Florida Realtors](https://www.floridarealtors.org/news-media/news-articles/2026/10/real-estate-inquiries-often-fail-reach-agents)); replying within an hour already puts you in the top tenth.
 - The 21:40 portal lead is the whole business case: contact right away, qualify budget, timeline and financing, book the viewing, follow up five times, reactivate old buyers.
-- WhatsApp is the channel because buyers read it immediately; the AI runs on the agency's own number in 40+ languages.
+- WhatsApp is the channel because buyers read it immediately; the AI runs on the agency's own number and answers in the buyer's language.
 - Roll out in order: capture, follow-up, reactivation, reporting. Agents keep viewings, valuations and negotiation; the AI removes the chasing.
 
 If you would like to know how the 21:40 scenario would play out in your own agency, start with Webimot's free digitalization check: a call, then your top 3 improvements in writing. [Get a free digitalization check](/contact).

@@ -20,7 +20,7 @@ The key difference: **WhatsApp conversations feel personal**. Users expect fast,
 
 This is why simple rule-based chatbots fail on WhatsApp. They feel mechanical. They break when leads ask unexpected questions. They create frustration instead of confidence.
 
-What works in 2026 is **AI-native WhatsApp automation** — systems built on large language models that understand context, handle unexpected inputs gracefully, respond naturally in any language, and take real actions (booking, CRM updates, follow-up scheduling) without any human involvement.
+What works in 2026 is **AI-native WhatsApp automation** — systems built on large language models that understand context, handle unexpected inputs gracefully, respond naturally in many languages, and take real actions (booking, CRM updates, follow-up scheduling) without any human involvement.
 
 ---
 
@@ -43,17 +43,17 @@ This qualification data gets stored automatically in your CRM, scored, and used 
 
 **With automation:** The first reply lands right away and all of the above happens automatically within the same conversation, whether it's 2 PM or 2 AM.
 
-### Workflow 2: Photo and Document Pre-Qualification
+### Workflow 2: Photos and Documents, Through a Safe Route
 
-For medical, aesthetic, dental, and cosmetic businesses, leads frequently send photos as part of their enquiry — a hair loss photo, dental condition image, skin concern, body area for cosmetic treatment.
+For medical, aesthetic, dental, and cosmetic businesses, leads often want to send photos with their enquiry: hair loss, a dental condition, a skin concern, a body area for cosmetic treatment. Those photos are health data. They belong in the patient file, not in a WhatsApp history.
 
-Vision AI — the ability to receive, check and organise these images automatically — helps here. Your AI agent can:
-- Acknowledge the photo and check that the set is complete and usable (right angles, sharp, well lit)
+So let the automation show them a safe route, such as a secure upload form. Your AI agent can:
+- Explain why and where to upload the photos
 - Set expectations for what the consultation will cover
-- Ask for any missing photos or history the doctor will need
-- Pass the organised case to your clinical team for review
+- Remind the person once if the photos have not arrived
+- Pass the request to your clinical team
 
-This used to be a fully manual process. The AI does not evaluate or diagnose anything from the photos: the assessment, the choice of procedure and the final price belong to your clinical team.
+If someone sends a photo in the chat anyway, the agent gives no opinion and passes it to your team. The assessment, the choice of procedure and the final price belong to your clinical team.
 
 ### Workflow 3: Appointment Booking
 

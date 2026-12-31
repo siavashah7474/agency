@@ -12,7 +12,7 @@ Hier zijn vijf interne workflows die goede eerste kandidaten zijn voor [AI-autom
 
 Facturen met de hand verwerken is een van de duurste processen in een bedrijf, en er gaat veel mis. Medewerkers krijgen facturen per e-mail, halen de gegevens eruit, koppelen ze aan inkooporders, voeren ze in de boekhouding in en gaan achter goedkeuringen aan. Allemaal met de hand.
 
-### Wat [AI-automatisering van Webimot](/services/ai-ops-autopilot) doet
+### Wat AI-automatisering van Webimot doet
 [De AI van Webimot](/services/ai-ops-autopilot) leest binnenkomende facturen in elke vorm (pdf, afbeelding, tekst van een e-mail) en doet dit automatisch:
 - Haalt leverancier, factuurnummer, bedragen, regels en vervaldatum eruit
 - Koppelt facturen aan inkooporders in uw ERP of boekhouding

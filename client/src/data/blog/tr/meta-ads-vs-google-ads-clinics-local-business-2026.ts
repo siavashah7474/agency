@@ -79,7 +79,7 @@ Aklınızda tutacağınız kural: iki platformda da yasal sağlık hizmetlerinin
 
 İlke şu: hasta dokunduğunda reklamın işi biter. İlk yanıt ve sonraki 30 gün bir kişiye değil, bir sisteme ait olmalı. Uygulamada şöyle görünür:
 
-- **Toplama.** Meta formundan, Google Ads açılış sayfasından ya da click-to-WhatsApp reklamından gelen her talep, hastanın dilinde (40'tan fazla dil) hemen bir ilk yanıt, ön sorular ve güncel görüşme saatleri alır. Form ve reklam taleplerine bu ilk yanıt otomatik gider; WhatsApp konuşmasını ise fotoğraflar dâhil [WhatsApp AI](/products/whatsapp-ai) yürütür.
+- **Toplama.** Meta formundan, Google Ads açılış sayfasından ya da click-to-WhatsApp reklamından gelen her talep, hastanın dilinde hemen bir ilk yanıt, ön sorular ve güncel görüşme saatleri alır. Form ve reklam taleplerine bu ilk yanıt otomatik gider; WhatsApp konuşmasını ise [WhatsApp AI](/products/whatsapp-ai) yürütür. Fotoğraflar sohbetten değil, güvenli bir yükleme formundan gelir.
 - **Takip.** Tekliften sonra sessizleşen talepler WhatsApp, e-posta ve SMS'ten oluşan çok adımlı bir diziye girer; kişi yanıt verdiğinde ya da randevu aldığında dizi durur. İlk gün soğuk olan Meta taleplerini geri kazanmak için olan adım budur.
 - **Kaynak.** Her talep kaynağını (platform, kampanya, reklam) CRM'e taşır ve alınan randevu, iki platformun da optimize ettiği dönüşüm olarak geri yazılır.
 - **Raporlama.** Pazartesi raporu platforma ve kampanyaya göre randevu başına maliyeti gösterir; bütçe kararı böylece bir rakama dönüşür.

@@ -85,7 +85,7 @@ Uitgebreidere systemen gebruiken niet één AI-agent, maar **een groep gespecial
 
 Een kliniek voor medisch toerisme kan bijvoorbeeld deze agents hebben:
 - **Intake-agent** — doet het eerste contact, stelt de eerste vragen en verzamelt behandeling en budget
-- **Foto-agent** — ontvangt foto's van patiënten, controleert of ze compleet en bruikbaar zijn en ordent ze voor de arts (hij beoordeelt niet en stelt geen diagnose)
+- **Dossier-agent** — stuurt patiënten een beveiligde link voor foto's en documenten en laat de arts weten wanneer het dossier compleet is (hij beoordeelt niet en stelt geen diagnose)
 - **Boekingsagent** — kijkt in agenda's en bevestigt tijden voor consulten
 - **Opvolgagent** — stuurt vervolgberichten aan wie niet meteen boekte
 - **Rapportage-agent** — maakt elke week een overzicht van aanvragen, resultaten en hoe het ervoor staat
@@ -122,7 +122,7 @@ Niet alle AI-agents zijn gelijk. Let bij het vergelijken op:
 
 **2. Meerdere talen** — Heeft u internationale klanten, dan moet uw agent vloeiend zijn in Arabisch, Duits, Russisch, Nederlands, Frans en andere grote talen, en niet alleen antwoorden vertalen.
 
-**3. Omgaan met foto's** — Voor medische en cosmetische bedrijven is het belangrijk dat de agent foto's kan ontvangen, controleren of ze compleet zijn en ze voor de arts kan ordenen. Niet elk platform kan dat.
+**3. Foto's en documenten** — Voor medische en cosmetische bedrijven: kunnen foto's veilig en buiten de chat om binnenkomen, en laat de agent elke beoordeling aan de arts? Niet elk platform kan dat.
 
 **4. Overdracht aan een mens** — Een goede AI-agent weet wanneer hij moet overdragen. Dringende vragen, lastige gevallen en gevoelige gesprekken horen soepel bij een mens terecht te komen.
 

@@ -41,13 +41,13 @@ Bütün saatleri insanlarla karşılamak için şunlar gerekir:
 
 ### Sürekli giderler
 - Sistemin çalıştırılması ve bakımı. Fiyat, ücretsiz dijitalleşme analizinden sonra verilir; karar vermeden önce tam fiyatı görürsünüz
-- Desteklenen 40'tan fazla dilin tamamı dâhil
+- Müşterilerinizin kullandığı diller, yayından önce test edilir
 - Gece ya da hafta sonu için ek vardiya ücreti yok
 
-### [Webimot AI](/systems) ile ne elde edersiniz
+### Webimot AI ile ne elde edersiniz
 - 7/24 erişilebilirlik
 - Gece gündüz hemen gönderilen ilk yanıtlar
-- 40'tan fazla dilde konuşma
+- Müşterinizin yazdığı dilde konuşma
 - Onayladığınız bilgilere dayanan tutarlı yanıtlar
 - Çalışan sayısına bağlı olmayan kapasite
 
@@ -67,7 +67,7 @@ Karşılaştırma nadiren yalnızca maliyete karşı maliyettir. Yapay zekâ kur
 |--------|------------|---------------|
 | Yanıt süresi | Kadroya ve saate bağlı | Hemen yanıt verir |
 | Erişilebilirlik | Mesai saatleri ya da vardiyalar | 7/24 |
-| Diller | Çalışanlarınızın konuştukları | 40'tan fazla |
+| Diller | Çalışanlarınızın konuştukları | Müşterinin yazdığı dil |
 | Tutarlılık | Kişiden kişiye değişir | Her seferinde aynı onaylı bilgi |
 | Büyüyebilme | Çalışan sayısıyla sınırlı | Çalışan sayısına bağlı değil |
 

@@ -1,6 +1,6 @@
 // Article body (markdown) for /blog/ai-receptionist-for-clinics-2026-cost-guide. Title, date and excerpt live in ../index.ts.
 export default `
-An AI receptionist for clinics is software that answers every patient enquiry on WhatsApp and web chat right away, in the patient's language, then qualifies the patient, collects photos for the doctor where relevant and books the consultation straight into your calendar. It replaces the gap between "message received" and "human replied" — the gap where most clinics lose patients. Whether it pays for itself depends on your enquiry volume and treatment value; the worked example below shows how to check.
+An AI receptionist for clinics is software that answers every patient enquiry on WhatsApp and web chat right away, in the patient's language, then asks the practical questions and books the consultation straight into your calendar. It replaces the gap between "message received" and "human replied" — the gap where most clinics lose patients. Whether it pays for itself depends on your enquiry volume and treatment value; the worked example below shows how to check.
 
 ## What an AI receptionist for clinics actually does
 
@@ -9,9 +9,9 @@ The short version: it does the repetitive first part of front-desk conversations
 A modern clinic receptionist AI is not a scripted chatbot with buttons. It is an AI agent connected to your WhatsApp Business number and website chat, with access to your calendar, price list and treatment FAQs. In a typical hair transplant, dental or cosmetic surgery clinic it handles:
 
 - **WhatsApp and web chat** — replies right away, 24/7, including weekends and public holidays
-- **Languages** — detects the patient's language automatically and answers in it (German, Arabic, English, Dutch, Russian, French, Turkish and 40+ more)
-- **Qualification** — asks the questions your coordinators ask: procedure, timeline, budget range, medical history flags, city of residence
-- **Photo collection** — accepts hair, teeth or skin photos, checks they are complete and usable and organises them for the doctor, who decides candidacy and the graft or treatment plan (see our guide to [Vision AI photo evaluation](/blog/vision-ai-photo-evaluation-medical-tourism))
+- **Languages** — recognises the patient's language and answers in it. Test the languages your patients use most before you go live
+- **Qualification** — asks the questions your coordinators ask: procedure, timeline, budget range, city of residence. Medical history is for the doctor, not for the chat
+- **Photos** — explains how a patient can share photos safely, for example through a secure upload form. Photos are health data: they belong in the patient file, not in a chat history. The doctor looks at them and decides candidacy and the treatment plan
 - **Booking** — offers free slots from Google Calendar or Calendly and confirms the consultation
 - **Hand-off** — passes the conversation to a named coordinator the moment a patient asks for a human, mentions a complication or is ready to pay a deposit
 - **Follow-up** — nudges patients who went quiet after a quote (usually as part of a separate follow-up system)
@@ -37,7 +37,7 @@ It replaces the repetitive, time-critical part of front-desk work; it does not r
 - Night, weekend and holiday coverage of WhatsApp and web chat
 - First-reply delays while coordinators are on calls or with patients
 - Translating and re-translating the same price and procedure answers
-- Chasing, checking and organising photos before a doctor sees them
+- Explaining again and again how and where to send photos
 - Calendar back-and-forth to find a slot
 - Copying patient details from chat into the CRM
 
@@ -56,7 +56,7 @@ The takeaway: the cheapest option per month is rarely the cheapest option per bo
 
 ### 1. Self-serve software (per seat or per minute)
 
-Generic AI receptionist tools are sold as monthly subscriptions, often with per-minute charges for voice calls and tiered limits on conversations. Self-serve tools at the low end of the market look attractive on paper but often ship with no clinic-specific knowledge, no photo handling and no multilingual tuning. Someone on your team becomes the part-time administrator, and the first month of mistakes happens in front of real patients.
+Generic AI receptionist tools are sold as monthly subscriptions, often with per-minute charges for voice calls and tiered limits on conversations. Self-serve tools at the low end of the market look attractive on paper but often ship with no clinic-specific knowledge, no rules for medical questions and no multilingual tuning. Someone on your team becomes the part-time administrator, and the first month of mistakes happens in front of real patients.
 
 ### 2. Managed retainer (done for you)
 
@@ -93,7 +93,7 @@ Use this in every demo. If a vendor cannot show you an item live, assume it does
 
 1. **Native WhatsApp Business integration** — not a widget that imitates WhatsApp. Ask to see a conversation on a real WhatsApp Business number with templates and opt-in handled properly.
 2. **Automatic language detection** — send a message in German, then switch to Arabic mid-conversation. The agent should follow without being told.
-3. **Photo handling** — send a hair or teeth photo and see whether the agent checks it is usable, asks for any missing angles and passes it to a doctor without offering an assessment of its own. Clinics live on photos; most generic tools ignore them.
+3. **Photo handling** — ask the agent where to send a hair or teeth photo. It should point to a safe route, such as an upload form. Then send one in the chat anyway: it should give no opinion and pass it to a person.
 4. **Calendar and CRM write-back** — the booking should appear in Google Calendar or Calendly and the patient record in HubSpot, Pipedrive or your clinic software, without anyone copying data.
 5. **Human hand-off rules you control** — define exactly when a coordinator takes over (deposit, complication, VIP, frustrated tone) and confirm the notification reaches the right person.
 6. **Medical guardrails** — the agent must never diagnose, promise results or quote a final price for a case a doctor has not reviewed. Ask how this is enforced, not just promised.
@@ -117,11 +117,11 @@ It depends on the model: self-serve software is sold as a monthly subscription (
 
 ### Can an AI receptionist handle phone calls as well as WhatsApp?
 
-Some AI receptionist products include a voice agent that answers calls, takes details and books. Phone handling is usually priced per minute, so check the overage terms. For international clinics the volume is overwhelmingly on WhatsApp and web chat, so most start there. Webimot's assistant can answer on WhatsApp, SMS and website chat.
+Some AI receptionist products include a voice agent that answers calls, takes details and books. Phone handling is usually priced per minute, so check the overage terms. For international clinics the volume is overwhelmingly on WhatsApp and web chat, so most start there. Webimot's assistant works on WhatsApp and does not answer the phone. If your patients do not use WhatsApp, we can look at website chat, email or SMS instead.
 
 ### Is an AI receptionist suitable for a dental clinic or only for hair transplant clinics?
 
-It works for any clinic with repetitive, time-sensitive enquiries: dental, hair transplant, cosmetic surgery, IVF, dermatology and medical tourism agencies. The knowledge base and photo rules change; the system is the same. See [AI systems for clinics](/clinics).
+It works for any clinic with repetitive, time-sensitive enquiries: dental, hair transplant, cosmetic surgery, IVF, dermatology and medical tourism agencies. The knowledge base and the rules for medical questions change; the system is the same. See [AI systems for clinics](/clinics).
 
 ### Will patients know they are talking to an AI?
 
@@ -133,11 +133,11 @@ It depends on the scope. With a managed service you answer questions about proce
 
 ## Key takeaways
 
-- An AI receptionist for clinics answers, qualifies, collects photos for the doctor and books 24/7 in 40+ languages; coordinators keep the consultations and the closing.
+- An AI receptionist for clinics answers, asks the practical questions and books, 24/7 and in the languages you have tested; coordinators keep the consultations and the closing.
 - Speed is the business case: firms that contact leads within an hour are nearly seven times as likely to qualify them ([Harvard Business Review](https://hbr.org/2011/03/the-short-life-of-online-sales-leads)), and medical tourism enquiries arrive at night.
 - Three cost models — self-serve subscription, managed retainer, custom build. Judge them by cost per booked patient, not per month.
 - In the illustrative example (300 enquiries a month, €2,500 average treatment), each percentage point of booking rate is worth roughly €3,000 a month. Run it with your own numbers.
-- Demand native WhatsApp, language detection, photo handling, calendar/CRM write-back, hand-off rules, medical guardrails and weekly reporting.
+- Demand native WhatsApp, language detection, a safe route for photos, calendar/CRM write-back, hand-off rules, medical guardrails and weekly reporting.
 
 If you want to know what this would look like for your own clinic, Webimot offers a free digitalization check: a call, then your top 3 improvements in writing. [Get a free digitalization check](/contact).
 `;

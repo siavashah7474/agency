@@ -42,7 +42,7 @@ Een schema dat voor de meeste klinieken werkt:
 3. **Op de dag zelf, 2 tot 3 uur van tevoren**: een kort bericht als "Tot 14.00 uur, hier is de route."
 4. **Voor patiënten die reizen**: een extra bericht op de aankomstdag met vervoer en hotel.
 
-Wat de AI doet: stuurt elk bericht vanuit een door WhatsApp goedgekeurd sjabloon, in de herkende taal, en beantwoordt meteen de vragen die terugkomen ("Mag ik vooraf eten?", "Kan ik er parkeren?"). Dat lukt een balie met mensen niet op grote schaal: een herinnering die een gesprek opent en niet afsluit. Bij Webimot loopt dit via [WhatsApp AI](/products/whatsapp-ai), dezelfde agent die de eerste aanvraag behandelde. De patiënt ziet dus één doorlopend gesprek en geen herinnering van een onbekend nummer.
+Wat de AI doet: stuurt elk bericht vanuit een door WhatsApp goedgekeurd sjabloon, in de herkende taal, en beantwoordt meteen de vragen die terugkomen ("Wat moet ik meenemen?", "Kan ik er parkeren?"). Een medische vraag, bijvoorbeeld of iemand vooraf mag eten, gaat naar uw team. Dat lukt een balie met mensen niet op grote schaal: een herinnering die een gesprek opent en niet afsluit. Bij Webimot loopt dit via [WhatsApp AI](/products/whatsapp-ai), dezelfde agent die de eerste aanvraag behandelde. De patiënt ziet dus één doorlopend gesprek en geen herinnering van een onbekend nummer.
 
 ### Stap 3: Een aanbetaling voor waardevolle en eerste afspraken
 
@@ -72,7 +72,7 @@ Kies het kanaal waarmee uw patiënten u nu al bereiken. Voor de meeste klinieken
 | --- | --- | --- | --- | --- |
 | Patiënt kan antwoorden en verzetten | Ja, in hetzelfde gesprek | Beperkt | Vaak te laat gelezen | Ja |
 | Kaart, foto van de arts, documenten | Ja | Nee | Ja | Nee |
-| Talen | Automatisch herkend, meer dan 40 | Eén per sjabloon | Eén per sjabloon | Hangt af van de medewerker |
+| Talen | De taal van de patiënt | Eén per sjabloon | Eén per sjabloon | Hangt af van de medewerker |
 | Werkt 's avonds en in het weekend | Ja | Ja | Ja | Nee |
 | Werktijd per herinnering | Geen | Geen | Geen | 3 tot 5 minuten plus terugbellen |
 | Beantwoordt vragen van patiënten | Ja, meteen | Nee | Nee | Ja, tijdens openingstijden |

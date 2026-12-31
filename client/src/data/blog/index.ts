@@ -376,7 +376,7 @@ export const blogPosts: BlogPost[] = [
     slug: "ai-receptionist-for-clinics-2026-cost-guide",
     title: "AI Receptionist for Clinics in 2026: What It Costs and How to Choose",
     seoTitle: "AI Receptionist for Clinics 2026: Cost & Buyer's Guide",
-    excerpt: "An AI receptionist for clinics answers WhatsApp and web enquiries 24/7, collects photos for the doctor, qualifies patients and books consultations. What it costs and how to choose one.",
+    excerpt: "An AI receptionist for clinics answers WhatsApp and web enquiries 24/7, asks the practical questions and books consultations. What it costs and how to choose one.",
     category: "AI Automation",
     date: "Nov 1, 2026",
     readTime: "10 min read",

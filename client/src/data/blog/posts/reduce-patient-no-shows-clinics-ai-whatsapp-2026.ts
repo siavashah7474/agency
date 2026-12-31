@@ -42,7 +42,7 @@ A reminder schedule that works for most clinics:
 3. **Day of, 2 to 3 hours before**: a brief "See you at 14:00, here is the map" message.
 4. **For travelling patients**: an extra message on arrival day with transfer and hotel details.
 
-What the AI does: sends each message from a WhatsApp-approved template, in the detected language, and answers the questions that come back ("Can I eat before?", "Is there parking?") right away. This is the part a human front desk cannot do at scale: a reminder that opens a conversation rather than ending one. At Webimot this runs through [WhatsApp AI](/products/whatsapp-ai), the same agent that handled the original enquiry, so the patient sees one continuous conversation instead of a reminder from an unknown number.
+What the AI does: sends each message from a WhatsApp-approved template, in the detected language, and answers the questions that come back ("What should I bring?", "Is there parking?") right away. A medical question, such as whether to eat before a treatment, goes to your team. This is the part a human front desk cannot do at scale: a reminder that opens a conversation rather than ending one. At Webimot this runs through [WhatsApp AI](/products/whatsapp-ai), the same agent that handled the original enquiry, so the patient sees one continuous conversation instead of a reminder from an unknown number.
 
 ### Step 3: A deposit for high-value and first-time slots
 
@@ -72,7 +72,7 @@ Choose the channel your patients already use to reach you. For most clinics outs
 |---|---|---|---|---|
 | Two-way: patient can reply and reschedule | Yes, same thread | Limited | Rarely read in time | Yes |
 | Rich content (map, doctor photo, documents) | Yes | No | Yes | No |
-| Languages | Auto-detected, 40+ | One per template | One per template | Depends on staff |
+| Languages | The patient's own language | One per template | One per template | Depends on staff |
 | Works evenings and weekends | Yes | Yes | Yes | No |
 | Staff time per reminder | None | None | None | 3 to 5 minutes plus call-backs |
 | Answers patient questions | Yes, right away | No | No | Yes, during hours |

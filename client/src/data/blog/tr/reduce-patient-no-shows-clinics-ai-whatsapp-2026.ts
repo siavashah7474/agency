@@ -42,7 +42,7 @@ Hatırlatma, hastanın gerçekten okuduğu kanaldan geldiğinde işe yarar. What
 3. **Aynı gün, 2 ila 3 saat önce**: "14:00'te görüşmek üzere, konum burada" gibi kısa bir mesaj.
 4. **Seyahat eden hastalar için**: varış gününde transfer ve otel bilgileriyle ek bir mesaj.
 
-Yapay zekânın yaptığı: her mesajı WhatsApp onaylı bir şablondan, algılanan dilde gönderir ve gelen soruları ("Öncesinde yemek yiyebilir miyim?", "Otopark var mı?") hemen yanıtlar. İnsanlardan oluşan bir bankonun büyük ölçekte yapamadığı budur: konuşmayı bitiren değil, başlatan bir hatırlatma. Webimot'ta bunu ilk talebi de karşılayan asistan, yani [WhatsApp AI](/products/whatsapp-ai) yapar. Böylece hasta, bilinmeyen bir numaradan gelen hatırlatma yerine tek ve kesintisiz bir konuşma görür.
+Yapay zekânın yaptığı: her mesajı WhatsApp onaylı bir şablondan, algılanan dilde gönderir ve gelen soruları ("Yanımda ne getirmeliyim?", "Otopark var mı?") hemen yanıtlar. Tedaviden önce yemek yenip yenmeyeceği gibi tıbbi sorular ekibinize gider. İnsanlardan oluşan bir bankonun büyük ölçekte yapamadığı budur: konuşmayı bitiren değil, başlatan bir hatırlatma. Webimot'ta bunu ilk talebi de karşılayan asistan, yani [WhatsApp AI](/products/whatsapp-ai) yapar. Böylece hasta, bilinmeyen bir numaradan gelen hatırlatma yerine tek ve kesintisiz bir konuşma görür.
 
 ### Adım 3: Değerli saatler ve ilk randevular için kapora
 
@@ -72,7 +72,7 @@ Hastalarınızın size zaten ulaştığı kanalı seçin. ABD dışındaki klini
 | --- | --- | --- | --- | --- |
 | Hasta yanıtlayıp erteleyebilir | Evet, aynı konuşmada | Sınırlı | Nadiren zamanında okunur | Evet |
 | Harita, doktor fotoğrafı, belgeler | Evet | Hayır | Evet | Hayır |
-| Diller | Otomatik algılanır, 40'tan fazla | Şablon başına bir dil | Şablon başına bir dil | Çalışana bağlı |
+| Diller | Hastanın kendi dili | Şablon başına bir dil | Şablon başına bir dil | Çalışana bağlı |
 | Akşam ve hafta sonu çalışır | Evet | Evet | Evet | Hayır |
 | Hatırlatma başına çalışan süresi | Yok | Yok | Yok | 3 ila 5 dakika ve geri aramalar |
 | Hasta sorularını yanıtlar | Evet, hemen | Hayır | Hayır | Evet, mesai saatlerinde |

@@ -1,6 +1,6 @@
 // Article body (markdown) for /tr/blog/ai-receptionist-for-clinics-2026-cost-guide. Title and excerpt live in ../index.tr.ts.
 export default `
-Klinikler için yapay zekâ resepsiyonisti, WhatsApp ve web sohbetinden gelen her hasta talebini hemen, hastanın kendi dilinde yanıtlayan bir yazılımdır. Ardından ilk soruları sorar, gerekiyorsa doktor için fotoğraf toplar ve görüşmeyi doğrudan takviminize ekler. "Mesaj geldi" ile "bir insan yanıtladı" arasındaki boşluğu kapatır; kliniklerin çoğu hastalarını bu boşlukta kaybeder. Kendini amorti edip etmeyeceği talep sayınıza ve tedavi değerinize bağlıdır. Aşağıdaki örnek hesap bunu nasıl kontrol edeceğinizi gösteriyor.
+Klinikler için yapay zekâ resepsiyonisti, WhatsApp ve web sohbetinden gelen her hasta talebini hemen, hastanın kendi dilinde yanıtlayan bir yazılımdır. Ardından pratik soruları sorar ve görüşmeyi doğrudan takviminize ekler. "Mesaj geldi" ile "bir insan yanıtladı" arasındaki boşluğu kapatır; kliniklerin çoğu hastalarını bu boşlukta kaybeder. Kendini amorti edip etmeyeceği talep sayınıza ve tedavi değerinize bağlıdır. Aşağıdaki örnek hesap bunu nasıl kontrol edeceğinizi gösteriyor.
 
 ## Klinikler için yapay zekâ resepsiyonisti gerçekte ne yapar
 
@@ -9,9 +9,9 @@ Kısacası: banko konuşmalarının hep tekrarlanan ilk kısmını üstlenir. Ko
 Bugünün yapay zekâ resepsiyonisti, düğmeli ve ezbere konuşan bir sohbet botu değildir. WhatsApp Business numaranıza ve web sitesi sohbetinize bağlı, takviminize, fiyat listenize ve tedavi sorularınıza erişen bir yapay zekâ asistanıdır. Tipik bir saç ekimi, diş ya da estetik cerrahi kliniğinde şunları yapar:
 
 - **WhatsApp ve web sohbeti** — hafta sonu ve resmî tatiller dâhil 7/24 hemen yanıt verir
-- **Diller** — hastanın dilini otomatik algılar ve o dilde yanıtlar (Almanca, Arapça, İngilizce, Felemenkçe, Rusça, Fransızca, Türkçe ve 40'tan fazla dil daha)
-- **Ön eleme** — koordinatörlerinizin sorduğu soruları sorar: tedavi, zamanlama, bütçe aralığı, tıbbi geçmişte dikkat edilecekler, yaşadığı şehir
-- **Fotoğraf toplama** — saç, diş ya da cilt fotoğraflarını alır, eksiksiz ve kullanılabilir olduklarını kontrol eder ve doktor için düzenler; uygunluğa ve greft ya da tedavi planına doktor karar verir ([Vision AI ile fotoğraf değerlendirme](/blog/vision-ai-photo-evaluation-medical-tourism) rehberimize bakın)
+- **Diller** — hastanın dilini tanır ve o dilde yanıtlar. Hastalarınızın en çok kullandığı dilleri yayına almadan önce test edin
+- **Ön eleme** — koordinatörlerinizin sorduğu soruları sorar: tedavi, zamanlama, bütçe aralığı, yaşadığı şehir. Tıbbi geçmiş sohbetin değil, doktorun konusudur
+- **Fotoğraflar** — hastaya fotoğraflarını güvenle nasıl paylaşacağını anlatır, örneğin güvenli bir yükleme formuyla. Fotoğraflar sağlık verisidir: yeri sohbet geçmişi değil, hasta dosyasıdır. Fotoğraflara doktor bakar; uygunluğa ve tedavi planına da o karar verir
 - **Randevu** — Google Takvim ya da Calendly'deki boş saatleri önerir ve görüşmeyi onaylar
 - **Devir** — hasta bir insan istediğinde, bir komplikasyondan söz ettiğinde ya da kapora ödemeye hazır olduğunda konuşmayı adı belli bir koordinatöre aktarır
 - **Takip** — tekliften sonra sessizleşen hastalara hatırlatma gönderir (genellikle ayrı bir takip sisteminin parçası olarak)
@@ -37,7 +37,7 @@ Banko işinin tekrarlanan ve aceleye gelen kısmının yerini alır. 6.000 €'l
 - WhatsApp ve web sohbetinde gece, hafta sonu ve tatil nöbeti
 - Koordinatörler telefonda ya da hastayla ilgilenirken geciken ilk yanıtlar
 - Aynı fiyat ve tedavi yanıtlarını tekrar tekrar çevirmek
-- Doktor görmeden önce fotoğrafları istemek, kontrol etmek ve düzenlemek
+- Fotoğrafların nasıl ve nereye gönderileceğini tekrar tekrar anlatmak
 - Uygun saat bulmak için karşılıklı yazışmak
 - Hasta bilgilerini sohbetten CRM'e kopyalamak
 
@@ -56,7 +56,7 @@ Personel gideriyle otomasyonun kalem kalem karşılaştırması için [müşteri
 
 ### 1. Kendi kurduğunuz yazılım (kullanıcı ya da dakika başına)
 
-Genel amaçlı yapay zekâ resepsiyonist araçları aylık abonelikle satılır; çoğu zaman sesli aramalar için dakika ücreti ve konuşma sayısında kademeli sınırlar vardır. Alt fiyat dilimindeki araçlar kâğıt üzerinde cazip görünür, ama çoğunlukla kliniklere özgü bilgisi, fotoğraf desteği ve çok dilli ayarı yoktur. Ekibinizden biri yarı zamanlı yöneticiye dönüşür ve ilk ayın hataları gerçek hastaların önünde yaşanır.
+Genel amaçlı yapay zekâ resepsiyonist araçları aylık abonelikle satılır; çoğu zaman sesli aramalar için dakika ücreti ve konuşma sayısında kademeli sınırlar vardır. Alt fiyat dilimindeki araçlar kâğıt üzerinde cazip görünür, ama çoğunlukla kliniklere özgü bilgisi, tıbbi sorular için kuralları ve çok dilli ayarı yoktur. Ekibinizden biri yarı zamanlı yöneticiye dönüşür ve ilk ayın hataları gerçek hastaların önünde yaşanır.
 
 ### 2. Yönetilen hizmet (sizin için yapılır)
 
@@ -93,7 +93,7 @@ Bunu her tanıtımda kullanın. Satıcı bir maddeyi canlı gösteremiyorsa o ö
 
 1. **Gerçek WhatsApp Business bağlantısı** — WhatsApp'a benzeyen bir eklenti değil. Şablonların ve onayın doğru yönetildiği, gerçek bir WhatsApp Business numarasında bir konuşma görmek isteyin.
 2. **Otomatik dil algılama** — Almanca bir mesaj gönderin, konuşmanın ortasında Arapçaya geçin. Asistan söylenmeden uyum sağlamalı.
-3. **Fotoğraflarla çalışma** — bir saç ya da diş fotoğrafı gönderin. Asistan fotoğrafın kullanılabilir olduğunu kontrol ediyor, eksik açıları istiyor ve kendi değerlendirmesini yapmadan doktora iletiyor mu, bakın. Klinikler fotoğrafla çalışır; genel araçların çoğu bunu yok sayar.
+3. **Fotoğraflarla çalışma** — asistana saç ya da diş fotoğrafını nereye göndereceğinizi sorun. Yükleme formu gibi güvenli bir yol göstermeli. Sonra yine de sohbetten bir fotoğraf gönderin: görüş bildirmemeli ve bir insana iletmeli.
 4. **Takvime ve CRM'e geri yazma** — randevu Google Takvim ya da Calendly'de, hasta kaydı HubSpot, Pipedrive ya da klinik yazılımınızda, kimse veri kopyalamadan görünmeli.
 5. **Kurallarını sizin koyduğunuz devir** — koordinatörün tam olarak ne zaman devreye gireceğini belirleyin (kapora, komplikasyon, VIP, gergin üslup) ve bildirimin doğru kişiye ulaştığını doğrulayın.
 6. **Tıbbi sınırlar** — asistan asla tanı koymamalı, sonuç vaat etmemeli, doktorun incelemediği bir vaka için kesin fiyat vermemeli. Bunun yalnızca söz olarak değil, nasıl uygulandığını sorun.
@@ -117,11 +117,11 @@ Modele bağlıdır. Kendi kurduğunuz yazılım aylık abonelikle satılır (ara
 
 ### Yapay zekâ resepsiyonisti WhatsApp'ın yanında telefon aramalarını da yanıtlayabilir mi?
 
-Bazı ürünlerde aramaları yanıtlayan, bilgi alan ve randevu oluşturan bir sesli asistan bulunur. Telefon genellikle dakika başına ücretlendirilir, aşım koşullarını kontrol edin. Uluslararası kliniklerde yoğunluğun çok büyük kısmı WhatsApp ve web sohbetindedir, bu yüzden çoğu oradan başlar. Webimot'un asistanı WhatsApp, SMS ve web sitesi sohbetinde yanıt verebilir.
+Bazı ürünlerde aramaları yanıtlayan, bilgi alan ve randevu oluşturan bir sesli asistan bulunur. Telefon genellikle dakika başına ücretlendirilir, aşım koşullarını kontrol edin. Uluslararası kliniklerde yoğunluğun çok büyük kısmı WhatsApp ve web sohbetindedir, bu yüzden çoğu oradan başlar. Webimot'un asistanı WhatsApp'ta çalışır, telefonu yanıtlamaz. Hastalarınız WhatsApp kullanmıyorsa web sitesi sohbeti, e-posta ya da SMS seçeneklerine bakabiliriz.
 
 ### Diş kliniği için uygun mu, yoksa yalnızca saç ekimi klinikleri için mi?
 
-Tekrarlanan ve hızlı yanıt isteyen talepleri olan her klinikte çalışır: diş, saç ekimi, estetik cerrahi, tüp bebek, dermatoloji ve medikal turizm acenteleri. Bilgi tabanı ve fotoğraf kuralları değişir, sistem aynıdır. [Klinikler için yapay zekâ sistemlerine](/clinics) bakın.
+Tekrarlanan ve hızlı yanıt isteyen talepleri olan her klinikte çalışır: diş, saç ekimi, estetik cerrahi, tüp bebek, dermatoloji ve medikal turizm acenteleri. Bilgi tabanı ve tıbbi sorular için kurallar değişir, sistem aynıdır. [Klinikler için yapay zekâ sistemlerine](/clinics) bakın.
 
 ### Hastalar yapay zekâ ile konuştuklarını bilecek mi?
 
@@ -133,11 +133,11 @@ Kapsama bağlıdır. Yönetilen hizmette siz tedaviler, fiyatlar ve sık sorulan
 
 ## Kısaca
 
-- Klinikler için yapay zekâ resepsiyonisti 7/24, 40'tan fazla dilde yanıt verir, ön eleme yapar, doktor için fotoğraf toplar ve randevu alır. Görüşmeler ve sonuçlandırma koordinatörlerde kalır.
+- Klinikler için yapay zekâ resepsiyonisti 7/24, test ettiğiniz dillerde yanıt verir, pratik soruları sorar ve randevu alır. Görüşmeler ve sonuçlandırma koordinatörlerde kalır.
 - Gerekçesi hızdır: bir saat içinde dönen şirketlerin talebi ciddi bir görüşmeye çevirme olasılığı neredeyse yedi kat fazladır ([Harvard Business Review](https://hbr.org/2011/03/the-short-life-of-online-sales-leads)) ve medikal turizm talepleri gece gelir.
 - Üç maliyet modeli var: kendi kurduğunuz abonelik, yönetilen hizmet, özel geliştirme. Bunları ay başına değil, randevu alan hasta başına maliyetle değerlendirin.
 - Örnek hesapta (ayda 300 talep, ortalama 2.500 €'luk tedavi) randevu oranındaki her puan ayda yaklaşık 3.000 € değerinde. Kendi rakamlarınızla hesaplayın.
-- Gerçek WhatsApp bağlantısı, dil algılama, fotoğraf desteği, takvime ve CRM'e geri yazma, devir kuralları, tıbbi sınırlar ve haftalık raporlama isteyin.
+- Gerçek WhatsApp bağlantısı, dil algılama, fotoğraflar için güvenli bir yol, takvime ve CRM'e geri yazma, devir kuralları, tıbbi sınırlar ve haftalık raporlama isteyin.
 
 Bunun kendi kliniğiniz için nasıl olacağını öğrenmek isterseniz Webimot ücretsiz bir dijitalleşme analizi sunuyor: bir görüşme, ardından en önemli 3 iyileştirmeniz yazılı olarak. [Ücretsiz dijitalleşme analizi isteyin](/contact).
 `;

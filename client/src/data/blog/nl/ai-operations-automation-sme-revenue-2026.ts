@@ -28,7 +28,7 @@ Het werkt eenvoudig. Een mogelijke klant, een patiënt die een kliniek zoekt of 
 
 Voor elk bedrijf dat aanvragen krijgt, zoals klinieken, bureaus, adviseurs en webwinkels, is een AI-agent die snel antwoordt en de eerste vragen stelt meestal het eerste om te automatiseren.
 
-**[De WhatsApp AI-agent van Webimot](/products/whatsapp-ai)** is hiervoor gemaakt, met antwoorden in meer dan 40 talen, waaronder Duits, Arabisch, Engels, Nederlands, Russisch en Frans.
+**[De WhatsApp AI-agent van Webimot](/products/whatsapp-ai)** is hiervoor gemaakt. Hij antwoordt in de taal waarin uw klant schrijft, en voor de livegang testen we de talen die uw klanten het meest gebruiken.
 
 ### 2. Documenten en facturen automatisch verwerken
 

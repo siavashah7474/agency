@@ -139,7 +139,7 @@ We do not publish time-saving figures, because they vary a lot between teams. Me
 
 Repeat the same log a couple of months after go-live. The difference, multiplied by your hourly cost, is the value of the automation for your team.
 
-## [Webimot](/) Implementation Roadmap
+## Webimot Implementation Roadmap
 
 The order below is typical. The timeline for your own team depends on what the check finds and comes with the quote.
 

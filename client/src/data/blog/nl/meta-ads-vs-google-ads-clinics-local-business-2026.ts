@@ -79,7 +79,7 @@ Het vervelende deel: het advertentieaccount kan prima zijn terwijl het erachter 
 
 Het principe: het werk van de advertentie stopt als de patiënt tikt. Het eerste antwoord en de volgende 30 dagen horen bij een systeem en niet bij één persoon. In de praktijk gaat dat zo:
 
-- **Vastleggen.** Elke aanvraag via een Meta-formulier, een landingspagina van Google Ads of een click-to-WhatsApp-advertentie krijgt meteen een eerste antwoord in de taal van de patiënt (meer dan 40 talen), met de eerste vragen en vrije tijden voor een consult. Aanvragen via formulieren en advertenties krijgen dat eerste antwoord automatisch, en [WhatsApp AI](/products/whatsapp-ai) voert het WhatsApp-gesprek zelf, inclusief foto's.
+- **Vastleggen.** Elke aanvraag via een Meta-formulier, een landingspagina van Google Ads of een click-to-WhatsApp-advertentie krijgt meteen een eerste antwoord in de taal van de patiënt, met de eerste vragen en vrije tijden voor een consult. Aanvragen via formulieren en advertenties krijgen dat eerste antwoord automatisch, en [WhatsApp AI](/products/whatsapp-ai) voert het WhatsApp-gesprek zelf. Foto's gaan via een beveiligd uploadformulier en niet via de chat.
 - **Opvolgen.** Aanvragen die na een offerte stil worden, krijgen een reeks berichten via WhatsApp, e-mail en sms, die stopt zodra iemand antwoordt of boekt. Deze stap is bedoeld om Meta-aanvragen terug te winnen die op dag één nog niet warm waren.
 - **Herkomst.** Bij elke aanvraag komt de bron (platform, campagne, advertentie) in het CRM, en het geboekte consult gaat terug als de conversie waarop beide platforms sturen.
 - **Rapporteren.** Een maandagrapport toont de kosten per geboekt consult per platform en campagne. Zo wordt de budgetkeuze een getal.
