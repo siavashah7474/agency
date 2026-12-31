@@ -1,6 +1,6 @@
 // Article body (markdown) for /tr/blog/ai-for-dental-clinics-2026-patient-journey-automation. Title and excerpt live in ../index.tr.ts.
 export default `
-Diş klinikleri için yapay zekâ, tek bir bölümde durmak yerine hastanın yolculuğunu izlediğinde en iyi sonucu verir. İlk WhatsApp talebini hemen yanıtlar, diş hekimi için fotoğrafları toplar ve fiyat aralığını paylaşır, görüşmeyi ayarlar, tedavi planı ve sigorta evraklarını hazırlar, hastayı kontrol ve yorum için geri getirir. Bu adımların her biri, iki üniteli bir kliniğin bugün hastalar arasında elle yaptığı, tekrarlanan ve aceleye gelen bir iştir. Yapay zekâya başlamak için doğal yer bu yüzden tedavi odası değil bankodur. Bu rehber yolculuğu aşama aşama çıkarıyor, neyi otomatikleştirip neyi insanda bırakacağınızı gösteriyor ve hafta hafta gerçekçi bir takvim veriyor.
+Diş klinikleri için yapay zekâ, tek bir bölümde durmak yerine hastanın yolculuğunu izlediğinde en iyi sonucu verir. İlk WhatsApp talebini hemen yanıtlar, fiyat aralığını paylaşır, görüşmeyi ayarlar, tedavi planı ve sigorta evraklarını hazırlar, hastayı kontrol ve yorum için geri getirir. Bu adımların her biri, iki üniteli bir kliniğin bugün hastalar arasında elle yaptığı, tekrarlanan ve aceleye gelen bir iştir. Yapay zekâya başlamak için doğal yer bu yüzden tedavi odası değil bankodur. Bu rehber yolculuğu aşama aşama çıkarıyor, neyi otomatikleştirip neyi insanda bırakacağınızı gösteriyor ve hafta hafta gerçekçi bir takvim veriyor.
 
 ## Diş klinikleri için yapay zekâ neden artık tıbbi değil, bankoyla ilgili bir karar
 
@@ -24,25 +24,27 @@ Bu aşamayı hız belirler. Harvard Business Review'un 2.241 şirketi incelediğ
 
 Yapay zekânın otomatikleştirdikleri:
 
-- WhatsApp, SMS ve web sohbetinden gelen her talebi 7/24, hemen ve hastanın dilinde yanıtlar (40'tan fazla dil otomatik algılanır)
+- WhatsApp mesajlarını gece gündüz hemen, hastanın yazdığı dilde yanıtlar. Hastalarınızın dillerini başlamadan önce test edin
 - Resepsiyonistinizin günde yirmi kez yanıtladığı soruları yanıtlar: tedaviler, pakete nelerin dâhil olduğu, kaç ziyaret gerektiği, yurt dışından gelen hastaların kalış süresi, ödeme yolları
-- Ön soruları sorar: hangi dişler, amaç, ağrı var mı, önceki diş tedavileri, zamanlama, şehir
-- Acil durumları (şişlik, travma, şiddetli ağrı) telefonla doğrudan adı belli bir kişiye yönlendirir ve kimse bilgi kopyalamadan CRM'inizde hasta kaydını açar
+- Pratik soruları sorar: yeni hasta mı, kayıtlı hasta mı, kontrol mü, ilk görüşme mi, hangi günler uygun
+- Hiçbir şikâyeti değerlendirmez. Ağrı, şişlik ya da kaza gibi kelimelerde kliniğin acil numarasını hemen gönderir ve mesajı ekibin listesinde en üste koyar. Neyin acil olduğuna hekim karar verir
 
 İnsanda kalan: tıbbi olan her şey, her şikâyet ve bir insan isteyen her hasta. Devir anında ve aynı konuşma içinde görünür olmalı.
 
-## 2. aşama: Fotoğraf toplama, vaka hazırlığı ve fiyat aralığı
+## 2. aşama: Fotoğraf ve fiyat aralığı, sohbette sağlık verisi olmadan
 
-Hastalar paradan önce fotoğraf gönderir, genellikle ilk on mesaj içinde. Bugün o fotoğraf hekimin boş bir anını bekler, hasta da onunla birlikte bekler.
+Hastalar çoğu zaman randevudan önce fotoğraf göndermek ister. Bir hastanın diş fotoğrafı da röntgeni de sağlık verisidir; KVKK'ya göre özel nitelikli kişisel veri sayılır. Yeri sohbet geçmişi değil, hasta dosyasıdır.
+
+Bu yüzden önce fotoğrafların size nasıl ulaşacağına karar verin: ziyaret sırasında, güvenli bir yükleme formuyla ya da klinik yazılımınızın hasta portalıyla. Nerede saklanacağını, kimin görebileceğini ve ne zaman silineceğini yazılı hâle getirin. Yurt dışından hasta alıyorsanız [sağlık turizmi CRM'i](/saglik-turizmi-crm) sayfamız bunu nasıl düzenleyeceğinizi anlatır.
 
 Yapay zekânın otomatikleştirdikleri:
 
-- Fotoğrafı alır, kullanılabilir olup olmadığını (ışık, açı, diş arkının tamamı görünüyor mu) kontrol eder, değilse daha iyisini ister
-- Hekimin yanında ihtiyaç duyduğu bilgileri toplar (hangi dişler, amaç, önceki tedaviler, ağrı) ve hastaya vakayı bir diş hekiminin inceleyeceğini söyler; uygunluk, tedavi ya da kaplama sayısı hakkında görüş bildirmez
+- Hekim fotoğraf istiyorsa, hastaya bunu güvenle nasıl paylaşacağını anlatır
 - Yayımladığınız fiyat listesinden, nelerin dâhil olduğuyla birlikte bir aralık verir, asla sabit bir rakam vermez
-- Fotoğrafı, yanıtları ve notları hekim için bir araya getirir; hekim her şey tek yerdeyken vakayı birkaç dakikada değerlendirir
+- Vakayı bir diş hekiminin inceleyeceğini söyler; uygunluk, tedavi ya da kaplama sayısı hakkında görüş bildirmez
+- Biri yine de fotoğraf gönderirse yorum yapmaz, mesajı ekibe iletir
 
-İnsanda kalan: değerlendirmenin kendisi ve kesin fiyat. Yapay zekânın görevi, hekimin incelemesini iki dakikalık bir işe indirmektir. Sınırlar, [Vision AI ile fotoğraf değerlendirme](/blog/vision-ai-photo-evaluation-medical-tourism) rehberimizde saç ve cilt vakaları için anlattıklarımızla aynıdır: tanı yok, uygunluk kararı yok, sonuç sözü yok, hekim bakmadan kesin fiyat yok.
+İnsanda kalan: fotoğraflara bakmak, değerlendirmenin kendisi ve kesin fiyat. Sınırlar basittir: tanı yok, uygunluk kararı yok, sonuç sözü yok, hekim bakmadan kesin fiyat yok.
 
 ## 3. aşama: Görüşmeyi ayarlamak ve hastanın gelmesini sağlamak
 
@@ -50,14 +52,14 @@ Randevu almak kolay otomatikleşir; önemli olan gelmektir. Finlandiya'da 2,5 mi
 
 Yapay zekânın otomatikleştirdikleri:
 
-- Google Takvim'den ya da klinik yazılımınızdan güncel boş saatleri önerir ve randevuyu WhatsApp konuşmasının içinde alır
+- Bağladığınız takvimden boş saatleri önerir ve randevuyu WhatsApp konuşmasının içinde alır. Klinik yazılımınızın bağlanıp bağlanamayacağı kullandığınız pakete bağlıdır
 - Tarih, hastanın saat dilimindeki saat, adres, harita ve getireceklerini içeren onayı hemen gönderir
 - 48 saat önce ve aynı gün, hastanın dilinde, tek yanıtla erteleme seçeneğiyle hatırlatır
 - Gelmeyen herkese 24 saat içinde yeni randevu önerisiyle ulaşır
 
 İnsanda kalan: kapora kuralları, özel düzenlemeler ve katılım rakamlarının haftalık incelemesi.
 
-Webimot'ta bunların hepsini ilk talebi de yanıtlayan asistan, [WhatsApp AI](/products/whatsapp-ai) yapar. Böylece hasta "kaplama ne kadar" sorusundan "salı 10:00'da görüşmek üzere" mesajına kadar tek bir konuşma yaşar.
+Webimot'ta ilk yanıtı ve randevuyu [WhatsApp AI](/products/whatsapp-ai) üstlenir. Böylece hasta "kaplama ne kadar" sorusundan "salı 10:00'da görüşmek üzere" mesajına kadar tek bir konuşma yaşar. Asistan şu anda özel bir klinikte test ediliyor. Hangi hatırlatma ve takip mesajlarını göndereceği her klinikle ayrıca kararlaştırılır.
 
 ## 4. aşama: Tedavi planı, onam ve sigorta evrakları
 
@@ -72,7 +74,7 @@ Yapay zekânın otomatikleştirdikleri:
 
 İnsanda kalan: planın kendisi, onam görüşmesi ve hastaya ya da sigortacıya bir şey gitmeden önceki son kontrol. Hekim taslağı inceler, kendisi yazmaz.
 
-Bu, Webimot'un [yapay zekâ ve otomasyon](/systems#ai-automation) hizmetinin bir parçasıdır: belgeyi okur, önemli olanı çıkarır, klinik yazılımınıza ya da tablonuza yazar ve her istisnayı bir insana yönlendirir.
+Webimot bu tür belge işlerini [yapay zekâ ve otomasyon](/services/ai-ops-autopilot) hizmeti kapsamında kurabilir: sistem belgeyi okur, önemli olanı çıkarır ve bir tabloya, bağlantıya izin veriyorsa klinik yazılımınıza yazar. Her istisna bir insana gider.
 
 ## 5. aşama: Kontrol, yorum ve yeniden ulaşma
 
@@ -83,7 +85,7 @@ Yapay zekânın otomatikleştirdikleri:
 - Hastaya ve tedaviye göre belirlenen aralıkta, seçilebilecek güncel saatlerle kontrol davetleri gönderir
 - Doğru anda (tamamlanmış, ağrısız bir ziyaretten sonra) Google yorumu ister ve her yoruma tek tıkla onaylayabileceğiniz bir yanıt taslağı yazar
 - Planın ortasında duran hastalara hatırlatır: "Kronunuz takılmaya hazır; bu hafta için üç saat burada"
-- 12 ila 24 aydır gelmeyen hastalara, onlara uygun kişisel bir mesajla yeniden ulaşır
+- 12 ila 24 aydır gelmeyen hastalara, mesaj almaya izin verdilerse yazar
 - Hasta randevu aldığında, yanıt verdiğinde ya da vazgeçtiğini söylediğinde diziyi hemen durdurur
 
 İnsanda kalan: kontrol aralıklarıyla ilgili tıbbi karar ve içinde şikâyet ya da tedavi sorusu olan her yanıt.
@@ -94,8 +96,8 @@ Bu iki şey demektir: zamanlanmış mesajlar için takip dizileri ve sessiz hast
 
 | Aşama | Yapay zekâ ile otomatikleştirin | İnsanda bırakın |
 | --- | --- | --- |
-| Talep | İlk yanıt, sık sorulanlar, ön eleme, dil, CRM kaydı | Acil durumlar, şikâyetler, insan isteyen herkes |
-| Fotoğraf ve fiyat | Fotoğraf toplama ve kalite kontrolü, fiyat aralığı, vakayı hazırlama | Klinik değerlendirme, uygunluk, kesin fiyat |
+| Talep | İlk yanıt, sık sorulanlar, pratik sorular, dil, ekip için liste | Acil durumlar, şikâyetler, insan isteyen herkes |
+| Fotoğraf ve fiyat | Fiyat aralığı, fotoğrafın güvenle nasıl paylaşılacağını anlatma | Fotoğraflara bakmak, klinik değerlendirme, uygunluk, kesin fiyat |
 | Randevu ve geliş | Saat önerme, onay, hatırlatmalar, kapora bağlantısı, erteleme, gelmeyenleri takip | Kapora kuralları, özel düzenlemeler |
 | Tedavi planı ve evraklar | Plan taslağı, hasta özeti, belge okuma, sigorta formları, dosyalama | Plan, onam, göndermeden önce son kontrol |
 | Kontrol ve yorumlar | Kontrol davetleri, yorum istekleri ve yanıt taslakları, yeniden ulaşma | Kontrol aralıkları, tıbbi sorulara yanıtlar |
@@ -104,15 +106,15 @@ Bu iki şey demektir: zamanlanmış mesajlar için takip dizileri ve sessiz hast
 
 Yönetilen bir kurulum için dürüst yanıt şu: ilk aşamayı kapsayan WhatsApp AI ile başlayın, sonra birkaç haftada bir aşama ekleyin. Aşağıdaki haftaları bir söz olarak değil, örnek bir sıra olarak görün. Kendi kliniğinizin takvimi analizde ne bulunduğuna bağlıdır ve teklifle birlikte gelir.
 
-**1. hafta: 1. ve 3. aşama için tanışma ve kurulum.** Fiyat aralıklarıyla tedavi listesini, paketlere dâhil olanları, çalışma saatlerini, hastaların en çok sorduğu yirmi soruyu, fotoğraf kurallarınızı (yapay zekâ ne söyleyebilir, ne söyleyemez) ve devir kurallarını toplayın. WhatsApp Business numarasını ve Google Takvim'i bağlayın. Değişimi kanıtlayabilmek için bugünkü ilk yanıt sürenizi ve randevu oranınızı kaydedin. Asistan sizin bilgi tabanınızla kurulur ve gerçek WhatsApp numaranıza bağlanır; klinikten teknik iş istenmez.
+**1. hafta: 1. ve 3. aşama için tanışma ve kurulum.** Fiyat aralıklarıyla tedavi listesini, paketlere dâhil olanları, çalışma saatlerini, hastaların en çok sorduğu yirmi soruyu, fotoğraf ve tıbbi sorular için kurallarınızı, acil durum metnini ve devir kurallarını toplayın. WhatsApp Business numarasını ve Google Takvim'i bağlayın. Değişimi kanıtlayabilmek için bugünkü ilk yanıt sürenizi ve randevu oranınızı kaydedin. Asistan sizin bilgi tabanınızla kurulur ve gerçek WhatsApp numaranıza bağlanır; klinikten teknik iş istenmez.
 
 **2. hafta: Test ve ince ayar.** Ekip, hizmet verdiğiniz her dilde gerçekçi mesajlarla test eder; zor olanlar dâhil ("Acır mı?", "Daha ucuza olur mu?", "Dişim az önce düştü"). Komutları değil, bilgi tabanını düzeltin.
 
 **3. hafta: Gözetim altında çalışma.** Bu ilk haftalarda bir koordinatör her gün bütün konuşmaları okur ve düzeltmeleri iletir. Hastalara bir yapay zekâ asistanıyla konuştukları söylenir.
 
-**4. hafta: 2. aşama, fotoğraflar eklenir.** Fotoğraf desteği hekiminizin kurallarıyla açılır. Hekim hazırlanan ilk vakaları inceler ve gerekirse fotoğraf yönergelerini sıkılaştırır.
+**4. hafta: 2. aşama, fiyat aralıkları.** Fiyat aralıkları, hekiminizin onayladığı ifadelerle eklenir. Klinik ayrıca fotoğrafları güvenle almanın bir yolunu seçer ve nerede saklandığını yazılı hâle getirir.
 
-**5 ila 6. hafta: 4. aşama, evraklar.** Belge işleme klinik yazılımınıza ya da tablolarınıza bağlanır; tedavi planı şablonları ve sigorta formları tanımlanır.
+**5 ila 6. hafta: 4. aşama, evraklar.** Belge işleme tablolarınıza, mümkünse klinik yazılımınıza bağlanır; tedavi planı şablonları ve sigorta formları tanımlanır.
 
 **7 ila 8. hafta: 5. aşama, kontroller ve yorumlar.** Tedaviye göre kontrol kuralları belirlenir, yorum isteğinin zamanı ayarlanır ve sessiz hasta listesine küçük gruplar hâlinde ulaşılır.
 
@@ -122,19 +124,23 @@ Yönetilen bir kurulum için dürüst yanıt şu: ilk aşamayı kapsayan WhatsAp
 
 ### Yapay zekâ bir diş kliniğinde gerçekte ne yapabilir?
 
-2026'da yapay zekâ en çok koltuğun çevresindeki saatlerde işe yarar: WhatsApp ve web taleplerini hemen hastanın dilinde yanıtlamak, hekim için fotoğraf toplamak ve fiyat aralığını paylaşmak, randevu almak ve hatırlatmak, hekimin notlarından tedavi planı ve sigorta evrakı taslağı hazırlamak, kontrol davetleri ve yorum istekleri göndermek. Tanı ve tedavi kararları hekimde kalır; ADA araştırması da diş hekimlerinin çizgiyi burada istediğini gösteriyor.
+2026'da yapay zekâ en çok koltuğun çevresindeki saatlerde işe yarar: WhatsApp mesajlarını hemen hastanın dilinde yanıtlamak, fiyat aralığını paylaşmak, randevu almak ve hatırlatmak, hekimin notlarından tedavi planı ve sigorta evrakı taslağı hazırlamak, kontrol davetleri ve yorum istekleri göndermek. Tanı ve tedavi kararları hekimde kalır; ADA araştırması da diş hekimlerinin çizgiyi burada istediğini gösteriyor.
 
 ### Yapay zekâ asistanı hastaya tanı ya da sabit fiyat verir mi?
 
-Vermemeli; iyi ayarlanmış bir asistan bunu yapamayacak şekilde kurulur. Asistan fotoğrafları ve geçmişi toplar, yayımladığınız listeden fiyat aralığını paylaşır, muayeneden sonra hekimin onaylayacağını açıkça belirtir ve tıbbi olan her şeyi bir insana iletir. Son değerlendirme ve kesin fiyat her zaman hekimden gelir.
+Vermemeli; iyi ayarlanmış bir asistan bunu yapamayacak şekilde kurulur. Asistan yayımladığınız listeden fiyat aralığını paylaşır, muayeneden sonra hekimin onaylayacağını açıkça belirtir ve tıbbi olan her şeyi bir insana iletir. Son değerlendirme ve kesin fiyat her zaman hekimden gelir.
+
+### Hastalar WhatsApp'tan fotoğraf gönderebilir mi?
+
+Tercihen hayır. Bir hastanın diş fotoğrafı sağlık verisidir ve sohbet geçmişi onu saklamak için doğru yer değildir. Fotoğrafı ziyaret sırasında ya da güvenli bir yükleme formu veya hasta portalı üzerinden isteyin. Hasta yine de gönderirse asistan yorum yapmaz, ekibiniz devralır.
 
 ### Bir diş kliniği yapay zekâya ne kadar hızlı başlayabilir?
 
-Kaç aşamayı otomatikleştirdiğinize bağlıdır. Talep ve randevu aşamalarını kapsayan WhatsApp AI önce gelir ve klinikten teknik iş istemez; ardından gözetim altında birkaç haftalık test ve ince ayar yapılır. Fotoğraf desteği, evrak otomasyonu ve kontrol dizileri ilk aşama oturunca eklenir. Webimot'ta takvim teklifle birlikte gelir ve ücretsiz dijitalleşme analizinde bulduklarımıza bağlıdır.
+Kaç aşamayı otomatikleştirdiğinize bağlıdır. Talep ve randevu aşamalarını kapsayan WhatsApp AI önce gelir ve klinikten teknik iş istemez; ardından gözetim altında birkaç haftalık test ve ince ayar yapılır. Fiyat aralıkları, evrak otomasyonu ve kontrol dizileri ilk aşama oturunca eklenir. Webimot'ta takvim teklifle birlikte gelir ve ücretsiz dijitalleşme analizinde bulduklarımıza bağlıdır.
 
 ### Bu, iki üniteli küçük bir klinikte de çalışır mı, yoksa yalnızca büyük gruplar için mi?
 
-Küçük kliniklerde iyi çalışır, çünkü bankodaki darboğazı en keskin onlar hisseder: tek bir resepsiyonist aynı anda saat 22:00'de WhatsApp'ı yanıtlayamaz, tedavi planı yazamaz ve kontrol listesini arayamaz. Sistem talep sayınıza göre boyutlandırılır ve WhatsApp Business, Google Takvim, klinik yazılımınız gibi zaten kullandığınız araçlara bağlanır.
+Küçük kliniklerde iyi çalışır, çünkü bankodaki darboğazı en keskin onlar hisseder: tek bir resepsiyonist aynı anda saat 22:00'de WhatsApp'ı yanıtlayamaz, tedavi planı yazamaz ve kontrol listesini arayamaz. Sistem talep sayınıza göre boyutlandırılır ve WhatsApp Business ve Google Takvim gibi zaten kullandığınız araçlara, izin veriyorsa klinik yazılımınıza da bağlanır.
 
 ### İşe yaradığını nasıl anlarız?
 
