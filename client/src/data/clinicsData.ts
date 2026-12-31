@@ -91,7 +91,7 @@ export const CLINICS: Record<SiteLang, ClinicTexts> = {
     breadcrumb: "Voor klinieken",
     hero: {
       title: "Uw receptie, ook na sluitingstijd.",
-      lead: "Patiënten schrijven 's avonds, in het weekend en tijdens behandelingen. De AI Receptionist antwoordt op uw eigen WhatsApp-nummer, plant eerste bezoeken in en laat uw team een duidelijke lijst voor de ochtend na.",
+      lead: "Patiënten schrijven 's avonds, in het weekend en tijdens behandelingen. De AI Receptionist voor klinieken en tandartspraktijken antwoordt op uw eigen WhatsApp-nummer, plant eerste bezoeken in en laat uw team een duidelijke lijst voor de ochtend na.",
       cta: "Plan een demo voor uw kliniek",
       second: "Probeer het zelf",
     },
@@ -105,7 +105,7 @@ export const CLINICS: Record<SiteLang, ClinicTexts> = {
       ],
     },
     rules: {
-      title: "Wat hij doet, en wat hij nooit doet",
+      title: "Wat de AI-receptionist doet, en wat hij nooit doet",
       lead: "Hij werkt als een zorgvuldige collega aan de balie: behulpzaam bij praktische zaken, en snel met het erbij halen van een mens.",
       doesTitle: "Dit doet hij",
       does: ["Zeggen dat hij een AI-assistent is", "Praktische vragen beantwoorden met uw eigen informatie", "Uw vrije tijden aanbieden en een eerste bezoek inplannen", "Eén keer opvolgen als een gesprek stilvalt", "Stil blijven terwijl uw team aan het werk is, als u dat wilt", "Een ochtendlijst nalaten: ingepland, terugbellen, eerst bellen"],
@@ -113,7 +113,7 @@ export const CLINICS: Record<SiteLang, ClinicTexts> = {
       never: ["Een diagnose of behandeladvies geven", "Een medicijn noemen", "Gokken als uw informatie geen antwoord heeft", "Blijven schrijven naar iemand die stop zegt"],
     },
     start: {
-      title: "Zo beginnen we, zonder risico voor uw patiënten",
+      title: "Zo start uw praktijk met een AI-receptionist",
       lead: "Uw eigen team test eerst. Hij gaat pas live als u tevreden bent.",
       steps: [
         { name: "Verzamelen", text: "We verzamelen de vragen die uw balie krijgt, en schrijven samen met u de antwoorden." },
@@ -145,9 +145,11 @@ export const CLINICS: Record<SiteLang, ClinicTexts> = {
         { name: "CRM en planning", text: "Aanvragen, afspraken en opvolging op één plek in plaats van in losse lijsten.", href: "/systems#digital-systems" },
       ],
     },
-    faqTitle: "Wat klinieken het eerst vragen",
+    faqTitle: "Wat klinieken en tandartsen het eerst vragen",
     faqs: [
       { question: "Vervangt hij onze balie?", answer: "Nee. Hij vangt de uren en momenten op waarop niemand kan antwoorden, en geeft alles waar een mens voor nodig is door aan uw team." },
+      { question: "Is dit een AI-telefoniste die de telefoon opneemt?", answer: "Nee. Hij beantwoordt berichten op WhatsApp en voert geen telefoongesprekken. Zoekt u vooral iemand die de telefoon opneemt, dan past een AI-telefoniste beter bij uw praktijk, en dat zeggen we ook. Wat wij wel kunnen inrichten, is een automatisch bericht na een gemiste oproep." },
+      { question: "Werkt het ook voor een tandartspraktijk?", answer: "Ja. Hij plant controles en eerste bezoeken in en beantwoordt praktische vragen, bijvoorbeeld over openingstijden en parkeren. Pijn, klachten en andere medische vragen gaan naar uw team." },
       { question: "Wat gebeurt er met een medische vraag?", answer: "De assistent zegt dat hij geen medisch advies kan geven, geeft de vraag door aan uw team en zet hem bovenaan de ochtendlijst. Bij dringende woorden, zoals pijn op de borst, stuurt hij de noodtekst die uw kliniek heeft geschreven." },
       { question: "Gebruikt hij ons eigen nummer?", answer: "Ja. Hij werkt op uw eigen WhatsApp Business-nummer. Uw team kan elk gesprek lezen en op elk moment overnemen." },
       { question: "Is hij al in gebruik?", answer: "Hij wordt getest bij een privékliniek. We koppelen hem voor elke kliniek apart, en uw eigen team test hem voordat een patiënt hem ziet." },

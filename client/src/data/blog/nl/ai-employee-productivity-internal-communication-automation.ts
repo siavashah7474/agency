@@ -10,7 +10,7 @@ Bedrijven zijn druk met AI voor verkoop en klantenservice, en terecht, want daar
 - Steeds dezelfde berichten, rapporten en documenten die opnieuw worden geschreven
 - Takenborden, projectstatussen en voortgang die met de hand worden bijgewerkt
 
-Hier is niemand schuldig aan. Het is de gewone wrijving van samenwerken. [AI-automatisering van Webimot](/systems) is gemaakt om een groot deel daarvan weg te halen.
+Hier is niemand schuldig aan. Het is de gewone wrijving van samenwerken. [AI-automatisering van Webimot](/services/ai-ops-autopilot) is gemaakt om een groot deel daarvan weg te halen.
 
 ## De drie pijlers van interne AI-automatisering
 
@@ -149,7 +149,7 @@ De volgorde hieronder is gebruikelijk. De planning voor uw eigen team hangt af v
 - Taken laten maken vanuit Slack of Teams met [Webimot AI](/systems)
 
 ### Fase 2: Projecten
-- [AI-automatisering van Webimot](/systems) koppelen aan uw projecttools, zodat die zich vanzelf bijwerken
+- [AI-automatisering van Webimot](/services/ai-ops-autopilot) koppelen aan uw projecttools, zodat die zich vanzelf bijwerken
 - Deadlines bewaken en vooraf waarschuwen
 - Binnenkomend werk automatisch verdelen
 
@@ -161,13 +161,13 @@ De volgorde hieronder is gebruikelijk. De planning voor uw eigen team hangt af v
 ### Doorlopend: meten en verbeteren
 - Elk kwartaal de bespaarde tijd per workflow bijhouden
 - Nieuwe knelpunten zoeken als het team groeit
-- [Automatisering van Webimot](/systems) uitbreiden naar nieuwe terugkerende taken
+- [Automatisering van Webimot](/services/ai-ops-autopilot) uitbreiden naar nieuwe terugkerende taken
 
 ## Een voordeel dat groeit
 
-Het voordeel van [AI-automatisering van Webimot](/systems) wordt groter in de loop van de tijd. Groeit uw team, dan groeit de bespaarde tijd mee, terwijl de kosten van de automatisering veel langzamer stijgen.
+Het voordeel van [AI-automatisering van Webimot](/services/ai-ops-autopilot) wordt groter in de loop van de tijd. Groeit uw team, dan groeit de bespaarde tijd mee, terwijl de kosten van de automatisering veel langzamer stijgen.
 
-Dat is het blijvende voordeel van [geautomatiseerd](/systems#ai-automation) intern werk: het systeem groeit met u mee, en uw team houdt aandacht voor wat belangrijk is.
+Dat is het blijvende voordeel van [geautomatiseerd](/services/ai-ops-autopilot) intern werk: het systeem groeit met u mee, en uw team houdt aandacht voor wat belangrijk is.
 
 ## Beginnen
 

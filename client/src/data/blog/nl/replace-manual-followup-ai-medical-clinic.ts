@@ -93,5 +93,5 @@ Het team van de kliniek hoeft niets technisch te doen. De aanbieder richt het sy
 
 De WhatsApp AI-agent van Webimot doet het eerste antwoord, de eerste vragen, het opvolgen en de overdracht: volledig beheerd, met meteen antwoord, dag en nacht. [Bekijk hoe de WhatsApp AI-agent van Webimot werkt](/products/whatsapp-ai) of [vraag een gratis digitaliseringscheck aan](/contact): een gesprek en een korte samenvatting op papier met uw 3 belangrijkste verbeteringen.
 
-Lees ook: [AI-automatisering in medisch toerisme](/blog/ai-automation-medical-tourism-clinics), [hoe AI-assistenten internationale patiënten begeleiden](/blog/ai-assistant-medical-tourism-patient-journey) en [waarom haarklinieken internationale aanvragen verliezen](/blog/why-clinics-lose-international-leads).
+Lees ook: [onze AI Receptionist voor klinieken](/clinics), [wat een AI-receptionist kost en hoe u kiest](/blog/ai-receptionist-for-clinics-2026-cost-guide) en [minder no-shows in 5 stappen](/blog/reduce-patient-no-shows-clinics-ai-whatsapp-2026).
 `;

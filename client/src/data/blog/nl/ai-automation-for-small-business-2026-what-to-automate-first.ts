@@ -26,7 +26,7 @@ De volgorde volgt de drie vragen hierboven. Hoeveel tijd elke taak bespaart, han
 
 ### 1. Het eerste antwoord op elke nieuwe aanvraag
 
-De taak: er komt een aanvraag binnen via WhatsApp, sms, de chat of het formulier op uw website of een advertentie, en iemand moet antwoorden. De automatisering: een AI-agent antwoordt meteen, in de taal van de klant, stelt twee of drie eerste vragen en boekt een gesprek of stuurt de juiste informatie. Waarom eerst: Harvard Business Review bekeek 2.241 bedrijven, en wie binnen een uur contact opnam, had bijna zeven keer zo veel kans op een serieus gesprek ([Harvard Business Review](https://hbr.org/2011/03/the-short-life-of-online-sales-leads)). De meeste kleine bedrijven komen 's avonds en in het weekend niet in de buurt van een uur. Tools: WhatsApp Business API, sms, websitechat en formulieren, gekoppeld aan Google Agenda of Calendly. Dit hoort bij de dienst [AI en automatisering](/systems#ai-automation) van Webimot. Het scheelt de uren voor eerste antwoorden en bereikt aanvragen die vroeger doodliepen.
+De taak: er komt een aanvraag binnen via WhatsApp, sms, de chat of het formulier op uw website of een advertentie, en iemand moet antwoorden. De automatisering: een AI-agent antwoordt meteen, in de taal van de klant, stelt twee of drie eerste vragen en boekt een gesprek of stuurt de juiste informatie. Waarom eerst: Harvard Business Review bekeek 2.241 bedrijven, en wie binnen een uur contact opnam, had bijna zeven keer zo veel kans op een serieus gesprek ([Harvard Business Review](https://hbr.org/2011/03/the-short-life-of-online-sales-leads)). De meeste kleine bedrijven komen 's avonds en in het weekend niet in de buurt van een uur. Tools: WhatsApp Business API, sms, websitechat en formulieren, gekoppeld aan Google Agenda of Calendly. Op WhatsApp doet de [AI Receptionist](/products/whatsapp-ai) van Webimot dit. Het scheelt de uren voor eerste antwoorden en bereikt aanvragen die vroeger doodliepen.
 
 ### 2. Opvolging bij aanvragen die stil werden
 
@@ -38,7 +38,7 @@ De taak: heen en weer schrijven om een tijd te vinden, en mensen die de afspraak
 
 ### 4. Facturen, bonnen en documenten van leveranciers
 
-De taak: pdf's en foto's van facturen lezen en de cijfers in boekhoudsoftware of een spreadsheet typen. De automatisering: een AI-agent voor documenten haalt leverancier, bedrag, datum en regels eruit, koppelt ze aan bestellingen, zet ze in uw boekhouding of Google Sheets en meldt alles wat afwijkt aan een mens. Dit hoort bij onze dienst [AI en automatisering](/systems#ai-automation). Hoe meer documenten, hoe meer tijd het scheelt.
+De taak: pdf's en foto's van facturen lezen en de cijfers in boekhoudsoftware of een spreadsheet typen. De automatisering: een AI-agent voor documenten haalt leverancier, bedrag, datum en regels eruit, koppelt ze aan bestellingen, zet ze in uw boekhouding of Google Sheets en meldt alles wat afwijkt aan een mens. Dit hoort bij onze dienst [AI-automatisering voor het mkb](/services/ai-ops-autopilot). Hoe meer documenten, hoe meer tijd het scheelt.
 
 ### 5. Intakeformulieren, contracten en papieren van nieuwe klanten
 

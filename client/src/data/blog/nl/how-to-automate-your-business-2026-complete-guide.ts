@@ -146,5 +146,5 @@ Een goede eerste stap is een gratis digitaliseringscheck: een gesprek over hoe h
 
 [Webimot Agency](https://webimot.com) biedt dit gratis aan. De oprichter doet het zelf.
 
-[Vraag een gratis digitaliseringscheck aan](/contact).
+[Vraag een gratis digitaliseringscheck aan](/contact), of lees eerst hoe wij [bedrijfsprocessen automatiseren met AI](/services/ai-ops-autopilot).
 `;

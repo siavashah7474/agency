@@ -77,5 +77,5 @@ Er hoeft 's nachts niemand online te zijn, maar er moet wel een weg naar een med
 - Vraag alleen de gegevens die u nodig heeft, en leg vast hoe lang u chats bewaart.
 - Bekijk elke week de chats en formulieren die onbeantwoord bleven, en los de gaten eerst op.
 
-De [gratis digitaliseringscheck](/contact) van Webimot kijkt waar uw aanvragen nu binnenkomen, ook via uw websitechat en formulieren, en laat zien welk kanaal eerst moet antwoorden. Lees bij [onze diensten](/systems) hoe dit bij uw bedrijf past. Voor het bredere plaatje begint u met de [gids over een automatisch bericht na een gemiste oproep](/blog/missed-call-text-back-local-business) en de [gids over WhatsApp Business-automatisering](/blog/whatsapp-business-automation-2026-complete-guide).
+De [gratis digitaliseringscheck](/contact) van Webimot kijkt waar uw aanvragen nu binnenkomen, ook via uw websitechat en formulieren, en laat zien welk kanaal eerst moet antwoorden. Komen veel vragen via WhatsApp, bekijk dan de [AI Receptionist op WhatsApp](/products/whatsapp-ai). Voor het bredere plaatje begint u met de [gids over een automatisch bericht na een gemiste oproep](/blog/missed-call-text-back-local-business) en de [gids over WhatsApp Business-automatisering](/blog/whatsapp-business-automation-2026-complete-guide).
 `;

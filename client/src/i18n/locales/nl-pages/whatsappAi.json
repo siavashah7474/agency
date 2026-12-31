@@ -12,7 +12,7 @@
       "eyebrow": "AI Receptionist",
       "title": "Verlies geen klanten meer door",
       "titleHighlight": "onbeantwoorde WhatsApp-berichten",
-      "lead": "Een AI-assistent op uw eigen WhatsApp Business-nummer. Hij antwoordt wanneer uw team dat niet kan, in de taal van de klant, stelt de vragen die u zelf zou stellen, plant de afspraak in en draagt over aan een mens als dat nodig is. Hij wordt nu getest bij een privékliniek, en we richten hem voor elk bedrijf apart in.",
+      "lead": "De AI Receptionist is een WhatsApp AI-agent op uw eigen WhatsApp Business-nummer. Hij antwoordt wanneer uw team dat niet kan, in de taal van de klant, stelt de vragen die u zelf zou stellen, plant de afspraak in en draagt over aan een mens als dat nodig is. Hij wordt nu getest bij een privékliniek, en we richten hem voor elk bedrijf apart in.",
       "trust": [
         "Gratis digitaliseringscheck",
         "Gebouwd en beheerd door de oprichter",
@@ -65,7 +65,7 @@
     },
     "solution": {
       "eyebrow": "De oplossing",
-      "title": "Een AI-assistent op uw eigen WhatsApp-nummer",
+      "title": "WhatsApp automatiseren met AI, op uw eigen nummer",
       "lead": "Wij koppelen een AI-assistent aan uw WhatsApp Business-nummer en richten hem in rond uw diensten, prijzen en openingstijden. Hij behandelt elk bericht zodra het binnenkomt, in de taal van de klant, dag en nacht.",
       "items": [
         {
@@ -134,7 +134,7 @@
     },
     "howItWorks": {
       "eyebrow": "Hoe het werkt",
-      "title": "Een eenvoudig proces in 4 stappen",
+      "title": "Zo werkt de WhatsApp AI-agent, in 4 stappen",
       "steps": [
         {
           "title": "Gratis digitaliseringscheck",
@@ -156,7 +156,7 @@
     },
     "whoIsItFor": {
       "eyebrow": "Voor wie",
-      "title": "Is de WhatsApp AI geschikt voor uw bedrijf?",
+      "title": "Is een WhatsApp AI-agent geschikt voor uw bedrijf?",
       "designedForTitle": "Ontworpen voor",
       "notForTitle": "Niet voor",
       "designedFor": [
@@ -244,9 +244,19 @@
     "faq": {
       "badge": "FAQ",
       "title": "Veelgestelde vragen",
+      "extra": [
+        {
+          "question": "Is dit een WhatsApp-chatbot?",
+          "answer": "Ja, maar niet een met vaste knoppen. Een gewone chatbot volgt een menu. Deze AI-agent begrijpt een bericht in gewone taal, antwoordt met de informatie die u ons geeft en plant de afspraak in. Weet hij iets niet, dan gaat het gesprek naar uw team."
+        },
+        {
+          "question": "Neemt hij ook de telefoon op, zoals een AI-telefoniste?",
+          "answer": "Nee. Hij beantwoordt berichten op WhatsApp en voert geen telefoongesprekken. Wilt u vooral dat de telefoon wordt opgenomen, dan past een AI-telefoniste beter bij u, en dat zeggen we ook. Wat wij wel kunnen inrichten, is een automatisch bericht na een gemiste oproep."
+        }
+      ],
       "items": [
         {
-          "question": "Wat doet de WhatsApp AI precies?",
+          "question": "Wat doet de AI Receptionist op WhatsApp precies?",
           "answer": "Het is een AI-assistent op uw eigen WhatsApp Business-nummer, door Webimot voor u gebouwd en beheerd. Hij beantwoordt berichten wanneer uw team dat niet kan, ook 's avonds en in het weekend. Hij geeft antwoord op veelgestelde vragen, stelt de vragen die u zelf zou stellen, plant de afspraak in en draagt het gesprek over aan een medewerker wanneer dat nodig is. Hij wordt nu getest bij een privékliniek."
         },
         {

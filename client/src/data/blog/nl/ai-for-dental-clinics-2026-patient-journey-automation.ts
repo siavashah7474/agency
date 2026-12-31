@@ -42,7 +42,7 @@ Wat AI automatiseert:
 - Geeft een prijsklasse uit uw gepubliceerde prijslijst, met wat erbij hoort, en nooit een vast bedrag
 - Bundelt foto, antwoorden en notities voor de tandarts, die het geval in een paar minuten kan beoordelen met alles op één plek
 
-Wat bij mensen blijft: de beoordeling zelf en de definitieve offerte. De AI moet van de beoordeling door de tandarts een klus van twee minuten maken. De grenzen zijn dezelfde als bij haar en huid, zoals beschreven in onze gids over [foto's beoordelen met Vision AI](/blog/vision-ai-photo-evaluation-medical-tourism): geen diagnose, geen besluit over geschiktheid, geen beloofd resultaat en geen definitieve prijs voordat een tandarts heeft gekeken.
+Wat bij mensen blijft: de beoordeling zelf en de definitieve offerte. De AI moet van de beoordeling door de tandarts een klus van twee minuten maken. De grenzen zijn dezelfde als bij haar en huid: geen diagnose, geen besluit over geschiktheid, geen beloofd resultaat en geen definitieve prijs voordat een tandarts heeft gekeken.
 
 ## Fase 3: Het consult boeken en zorgen dat de patiënt komt
 
@@ -72,7 +72,7 @@ Wat AI automatiseert:
 
 Wat bij mensen blijft: het plan zelf, het gesprek over toestemming en de laatste controle voordat iets naar een patiënt of verzekeraar gaat. De tandarts beoordeelt een concept en hoeft het niet zelf te typen.
 
-Dit hoort bij de dienst [AI en automatisering](/systems#ai-automation) van Webimot: die leest het document, haalt eruit wat belangrijk is en schrijft het in uw praktijksoftware of spreadsheet. Elke uitzondering gaat naar een mens.
+Dit hoort bij de dienst [AI en automatisering](/services/ai-ops-autopilot) van Webimot: die leest het document, haalt eruit wat belangrijk is en schrijft het in uw praktijksoftware of spreadsheet. Elke uitzondering gaat naar een mens.
 
 ## Fase 5: Controle, reviews en opnieuw benaderen
 
@@ -116,7 +116,7 @@ Het eerlijke antwoord bij een beheerde dienst: begin met de WhatsApp AI voor de 
 
 **Week 7 tot 8: Fase 5 met controles en reviews.** Per behandeling worden regels voor oproepen ingesteld, het moment voor het reviewverzoek wordt gekozen, en de lijst met stille patiënten wordt in kleine groepen benaderd.
 
-**Doorlopend:** een weekrapport met reactietijd, aanvragen, geboekte en bezochte consulten, verstuurde plannen en geboekte controles. Cijfers die niemand rapporteert, verbeteren niet. Voor het bredere plaatje bekijkt u [AI-systemen voor klinieken](/clinics).
+**Doorlopend:** een weekrapport met reactietijd, aanvragen, geboekte en bezochte consulten, verstuurde plannen en geboekte controles. Cijfers die niemand rapporteert, verbeteren niet. Voor het bredere plaatje bekijkt u de [AI Receptionist voor klinieken en tandartsen](/clinics).
 
 ## Veelgestelde vragen
 

@@ -8,7 +8,7 @@ Toch gebruiken de meeste bedrijven WhatsApp nog zoals in 2019: met de hand, beri
 
 WhatsApp Business automatiseren verandert dat. Dit is een gids voor 2026 om de hele route van uw WhatsApp-aanvragen te automatiseren, zonder het persoonlijke te verliezen dat WhatsApp zo goed maakt.
 
-Deze gids is voor elk bedrijf dat via WhatsApp verkoopt. Heeft u een kliniek met internationale patiënten, dan behandelt de kortere [gids over WhatsApp-automatisering voor medisch toerisme](/blog/whatsapp-automation-medical-tourism) de versie voor klinieken.
+Deze gids is voor elk bedrijf dat via WhatsApp verkoopt. Heeft u een kliniek met internationale patiënten, dan leest u op onze pagina over [digitale systemen voor esthetische klinieken](/industries/aesthetic-clinics) hoe het daar werkt.
 
 ---
 
@@ -157,7 +157,7 @@ De snelste route:
 
 Hoelang dit duurt, hangt af van hoeveel systemen er worden gekoppeld en of u maatwerk nodig heeft. Bij Webimot krijgt u de planning samen met de offerte, en die hangt af van wat we in de gratis digitaliseringscheck vinden.
 
-Wilt u dat dit voor uw bedrijf wordt gebouwd, ingericht en beheerd, zonder dat uw team nieuwe tools hoeft te leren of de techniek hoeft te beheren, dan regelt [Webimot Agency](https://webimot.com) het van begin tot eind.
+Wilt u dat dit voor uw bedrijf wordt gebouwd, ingericht en beheerd, zonder dat uw team nieuwe tools hoeft te leren of de techniek hoeft te beheren, dan regelt Webimot het van begin tot eind. Bekijk onze [WhatsApp AI-agent](/products/whatsapp-ai).
 
 [Vraag een gratis digitaliseringscheck aan](/contact). Dat is een gesprek, gevolgd door een korte samenvatting op papier met uw 3 belangrijkste verbeteringen.
 `;

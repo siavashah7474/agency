@@ -87,5 +87,5 @@ In kleine bedrijven verandert het meestal waar medewerkers hun tijd aan besteden
 - Een proces dat voor twee of meer vragen zakt, moet eerst beter worden voordat er software bij komt.
 - Zijn meerdere processen klaar, begin dan met het proces dat het dichtst bij de omzet zit.
 
-De [gratis digitaliseringscheck](/contact) van Webimot kijkt naar uw eigen processen en noemt de eerste drie om te verbeteren. Bekijk [onze diensten](/systems).
+De [gratis digitaliseringscheck](/contact) van Webimot kijkt naar uw eigen processen en noemt de eerste drie om te verbeteren. Wilt u het daarna laten bouwen, lees dan hoe wij [bedrijfsprocessen automatiseren](/services/ai-ops-autopilot) voor het mkb.
 `;

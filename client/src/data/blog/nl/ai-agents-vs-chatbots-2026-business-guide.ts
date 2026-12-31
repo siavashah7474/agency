@@ -138,5 +138,7 @@ Een AI-agent werkt dag en nacht, spreekt veel talen en vergeet geen opvolging.
 
 **Beantwoordt uw huidige "AI" alleen vragen en doet uw team de rest nog met de hand, dan heeft u een chatbot en nog geen AI-oplossing.**
 
+Zien hoe een AI-agent op WhatsApp werkt? Bekijk de [AI Receptionist](/products/whatsapp-ai).
+
 [Vraag een gratis digitaliseringscheck aan](/contact) om te zien waar een AI-agent uw team werk uit handen neemt. Dat is een gesprek, gevolgd door een korte samenvatting op papier met uw 3 belangrijkste verbeteringen.
 `;

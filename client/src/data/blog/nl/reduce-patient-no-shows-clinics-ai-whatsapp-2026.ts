@@ -62,7 +62,7 @@ Er blijft altijd iemand weg. Wat er in de volgende 24 uur gebeurt, bepaalt of di
 
 De cijfers laten zien dat deze groep aandacht verdient. Een Fins registeronderzoek naar 2,5 miljoen afspraken in de openbare tandzorg vond dat **5% van de patiënten verantwoordelijk was voor 21,8% van alle no-shows** ([BMC Oral Health](https://pmc.ncbi.nlm.nih.gov/articles/PMC12535098/)). Een kleine groep blijft steeds weg. Uw systeem hoort de tweede gemiste afspraak dus op te merken en die patiënt anders te behandelen, bijvoorbeeld met een aanbetaling of alleen tijden op korte termijn.
 
-Wat de AI doet: [opvolgreeksen](/systems#ai-automation) sturen de berichten op vaste momenten aan recente no-shows en stoppen zodra de patiënt opnieuw boekt of zich afmeldt. Reactivering richt zich op de langere lijst: patiënten die maanden geleden wegbleven en nooit terugkwamen.
+Wat de AI doet: [opvolgreeksen](/services/ai-ops-autopilot) sturen de berichten op vaste momenten aan recente no-shows en stoppen zodra de patiënt opnieuw boekt of zich afmeldt. Reactivering richt zich op de langere lijst: patiënten die maanden geleden wegbleven en nooit terugkwamen.
 
 ## Automatische herinneringen: WhatsApp, sms, e-mail en telefoon vergeleken
 
@@ -123,6 +123,8 @@ Ja, als de AI verbonden is met de actuele vrije tijden in Google Agenda of uw kl
 - Herinneringen per bericht verhogen de opkomst van ongeveer 68% naar ongeveer 79% ([Cochrane](https://www.cochrane.org/evidence/CD007458_mobile-phone-messaging-reminders-attendance-healthcare-appointments)). Voor de rest zijn bevestigen, aanbetalen, makkelijk verzetten en opnieuw benaderen nodig.
 - WhatsApp met een AI-agent geeft herinneringen in twee richtingen en in meerdere talen, die vragen meteen beantwoorden en geen werktijd kosten.
 - Meet het percentage no-shows elke week per groep, en zie alles van aanvraag tot bezoek als één systeem.
+
+Bekijk ook wat onze [AI Receptionist voor klinieken](/clinics) doet, en wat hij nooit doet.
 
 Wilt u weten welke van de vijf stappen uw kliniek het meest helpt, dan kijkt de gratis digitaliseringscheck van Webimot hoe uw boekingen en herinneringen nu lopen en krijgt u de 3 belangrijkste verbeteringen op papier. [Vraag een gratis digitaliseringscheck aan](/contact).
 `;

@@ -32,7 +32,7 @@ Wilt u alle uren door mensen laten dekken, dan heeft u nodig:
 
 ## Kosten van klantenservice met AI
 
-[Het AI-automatiseringsplatform van Webimot](/systems) is gemaakt om gewone aanvragen over te nemen, zodat uw team zich kan richten op de gesprekken waar een mens voor nodig is.
+[De AI Receptionist van Webimot](/products/whatsapp-ai) is gemaakt om gewone aanvragen over te nemen, zodat uw team zich kan richten op de gesprekken waar een mens voor nodig is.
 
 ### Invoering
 - Inrichting en aanpassing aan uw kliniek
@@ -83,7 +83,7 @@ De beste aanpak is een combinatie: [Webimot AI](/systems) zorgt voor aantallen e
 
 ## Waar het rendement vandaan komt
 
-Of [AI-automatisering van Webimot](/systems) loont voor uw kliniek, hangt af van uw cijfers. Het rendement komt meestal van:
+Of [een AI-receptionist](/clinics) loont voor uw kliniek, hangt af van uw cijfers. Het rendement komt meestal van:
 - Lagere personeelskosten voor gewone aanvragen
 - Sneller antwoord op nieuwe aanvragen
 - Aanvragen die buiten kantooruren worden opgevangen

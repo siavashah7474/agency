@@ -174,7 +174,7 @@ export const AUTOMATION = tri<ServiceTexts>(
   {
     crumb: "AI en automatisering",
     title: "Niemand is aangenomen om te kopiëren en plakken.",
-    lead: "Facturen, orders, formulieren, herinneringen en rapporten. Het systeem leest ze en zet ze klaar, een mens kijkt één keer en keurt goed. Uw team houdt de uren over voor werk waar een hoofd voor nodig is.",
+    lead: "Wij automatiseren bedrijfsprocessen voor het mkb: facturen, orders, formulieren, herinneringen en rapporten. Het systeem leest ze en zet ze klaar, een mens kijkt één keer en keurt goed. Uw team houdt de uren over voor werk waar een hoofd voor nodig is.",
     main: "Laat ons uw papierwerk zien", second: "Probeer het met een document",
     problem: { title: "Werk dat zichzelf herhaalt", items: [
       { head: "Overtypen", text: "Van de e-mail naar Excel, van Excel naar de factuur." },
@@ -182,20 +182,23 @@ export const AUTOMATION = tri<ServiceTexts>(
       { head: "Dubbel controleren", text: "Omdat een typefout meer kost dan het nakijken." },
       { head: "Rapporten met de hand", text: "Elke maand een halve dag, en oud nieuws als ze klaar zijn." },
     ] },
-    work: { title: "Wat we u uit handen kunnen nemen", lead: "We beginnen met één van deze. Loopt die goed, dan kiest u de volgende.", items: [
+    work: { title: "Welke processen u kunt automatiseren", lead: "We beginnen met één van deze. Loopt die goed, dan kiest u de volgende.", items: [
       { head: "Documenten en invoer", text: "Facturen, orders en formulieren worden gelezen en op de juiste plek gezet. Een mens keurt goed." },
       { head: "Herinneringen en opvolging", text: "Betaalherinneringen, ontbrekende stukken en open offertes gaan op tijd de deur uit, in uw toon." },
       { head: "Rapporten", text: "De cijfers worden op een vaste dag verzameld en komen met één alinea uitleg." },
       { head: "Interne checklists", text: "Nieuwe collega, nieuwe klant, nieuwe order: elke stap heeft een eigenaar en een datum." },
     ] },
-    benefits: { title: "Wat u mag verwachten", items: [
+    benefits: { title: "Wat procesautomatisering u oplevert", items: [
       { head: "Uren komen terug", text: "We tellen vooraf hoe lang het werk nu duurt, en meten het daarna opnieuw." },
       { head: "Minder fouten", text: "Gegevens worden één keer gelezen en hergebruikt, niet opnieuw getypt." },
       { head: "U houdt de controle", text: "Elke actie wordt vastgelegd, en u bepaalt wat zonder mens de deur uit mag." },
     ] },
     proof: { title: "Van e-mail naar order, zonder typen", text: "In het prototype voor voedingsimporteur Gloe & Zeitz leest het platform een bestelmail, zet de order klaar en maakt een conceptantwoord. Een mens controleert het voordat er iets wordt verstuurd. De medewerkers testten het met gesimuleerde gegevens.", link: "Bekijk de schermen" },
-    faqTitle: "Wat bedrijven vragen",
+    faqTitle: "Wat bedrijven vragen over AI-automatisering",
     faqs: [
+      { question: "Welke bedrijfsprocessen kan ik het beste eerst automatiseren?", answer: "Werk dat vaak voorkomt, vaste regels volgt en nu al digitaal is, zoals facturen invoeren, herinneringen sturen of elke week hetzelfde rapport maken. Begin met één proces. Loopt dat goed, dan kiest u het volgende." },
+      { question: "Is AI ook iets voor het mkb?", answer: "Ja. Eén taak die elke week uren kost, is genoeg om mee te beginnen. U heeft geen eigen IT-afdeling nodig: wij bouwen het en laten uw team zien hoe het werkt." },
+      { question: "Hoe verloopt een AI-implementatie?", answer: "Eerst kijken we mee hoe het werk nu gaat en hoe lang het duurt. Daarna koppelen we de tools die u al heeft en testen we met voorbeelden uit uw eigen werk. Pas als u tevreden bent, gaat het systeem aan het werk, en een mens blijft goedkeuren wat belangrijk is." },
       { question: "Met welke tools werkt het?", answer: "Meestal met wat u al heeft: e-mail, Excel of Google Sheets, Google Workspace, Notion, Slack, en de meeste CRM- en boekhoudprogramma's met een koppeling. We controleren die van u voordat we een prijs geven." },
       { question: "En als de AI iets verkeerd leest?", answer: "Hij laat zien wat hij vond en waar. Een mens keurt bedragen en ongewone zaken goed. Weet hij het niet zeker, dan vraagt hij het in plaats van te gokken." },
       { question: "Zijn onze gegevens veilig?", answer: "Voordat we beginnen krijgt u een lijst van elke dienst die uw gegevens verwerkt, en spreken we op papier af hoe lang ze bewaard blijven. De toegang is beperkt tot wat de taak nodig heeft." },

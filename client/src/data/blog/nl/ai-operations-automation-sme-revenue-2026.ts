@@ -28,7 +28,7 @@ Het werkt eenvoudig. Een mogelijke klant, een patiënt die een kliniek zoekt of 
 
 Voor elk bedrijf dat aanvragen krijgt, zoals klinieken, bureaus, adviseurs en webwinkels, is een AI-agent die snel antwoordt en de eerste vragen stelt meestal het eerste om te automatiseren.
 
-**[De WhatsApp AI-agent van Webimot](/clinics)** is hiervoor gemaakt, met antwoorden in meer dan 40 talen, waaronder Duits, Arabisch, Engels, Nederlands, Russisch en Frans.
+**[De WhatsApp AI-agent van Webimot](/products/whatsapp-ai)** is hiervoor gemaakt, met antwoorden in meer dan 40 talen, waaronder Duits, Arabisch, Engels, Nederlands, Russisch en Frans.
 
 ### 2. Documenten en facturen automatisch verwerken
 
@@ -36,7 +36,7 @@ Facturen met de hand verwerken kost bij elk document werktijd, en over een maand
 
 AI-documentverwerking leest facturen in elke vorm (pdf, e-mail, afbeelding), haalt de juiste gegevens eruit en zet ze in uw boekhouding. Onduidelijke gevallen worden gemeld, zodat een mens ze controleert.
 
-De dienst [AI en automatisering](/systems#ai-automation) van Webimot is hiervoor bedoeld: facturen van leveranciers, intakeformulieren van patiënten, contracten en onkostenbonnen.
+De dienst [AI en automatisering](/services/ai-ops-autopilot) van Webimot is hiervoor bedoeld: facturen van leveranciers, intakeformulieren van patiënten, contracten en onkostenbonnen.
 
 ### 3. Interne rapporten en wekelijkse overzichten
 
@@ -65,7 +65,7 @@ Verkoop- en klantteams besteden elke dag een flink deel van hun tijd aan het CRM
 - Persoonlijke berichten sturen op vaste momenten
 - Een melding geven als een belangrijke aanvraag stil is geworden
 
-De dienst [AI en automatisering](/systems#ai-automation) van Webimot dekt automatisch opvolgen en opnieuw contact zoeken.
+De dienst [AI en automatisering](/services/ai-ops-autopilot) van Webimot dekt automatisch opvolgen en opnieuw contact zoeken.
 
 ## Van kosten besparen naar omzet: een eerlijk beeld
 

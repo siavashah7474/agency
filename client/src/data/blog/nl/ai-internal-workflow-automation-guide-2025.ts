@@ -6,14 +6,14 @@ De meeste bedrijven automatiseren vooral naar buiten toe: klantenservice, verkoo
 
 Denk aan de tijd die uw team kwijt is aan gegevens, het werk aan elke factuur, de administratie bij elke nieuwe medewerker en de uren die managers aan rapporten besteden. Tel dat op voor het hele team en het zijn echte kosten, voor taken die weinig toevoegen.
 
-Hier zijn vijf interne workflows die goede eerste kandidaten zijn voor [AI-automatisering van Webimot](/systems).
+Hier zijn vijf interne workflows die goede eerste kandidaten zijn voor [AI-automatisering van Webimot](/services/ai-ops-autopilot).
 
 ## 1. Facturen en crediteuren verwerken
 
 Facturen met de hand verwerken is een van de duurste processen in een bedrijf, en er gaat veel mis. Medewerkers krijgen facturen per e-mail, halen de gegevens eruit, koppelen ze aan inkooporders, voeren ze in de boekhouding in en gaan achter goedkeuringen aan. Allemaal met de hand.
 
-### Wat [AI-automatisering van Webimot](/systems) doet
-[De AI van Webimot](/systems) leest binnenkomende facturen in elke vorm (pdf, afbeelding, tekst van een e-mail) en doet dit automatisch:
+### Wat [AI-automatisering van Webimot](/services/ai-ops-autopilot) doet
+[De AI van Webimot](/services/ai-ops-autopilot) leest binnenkomende facturen in elke vorm (pdf, afbeelding, tekst van een e-mail) en doet dit automatisch:
 - Haalt leverancier, factuurnummer, bedragen, regels en vervaldatum eruit
 - Koppelt facturen aan inkooporders in uw ERP of boekhouding
 - Meldt verschillen, zodat een mens ernaar kijkt
@@ -134,7 +134,7 @@ Niet elke automatisering is gelijk. Gebruik dit globale overzicht om te bepalen 
 
 Zo schat u het rendement voor uw eigen bedrijf in:
 - **Nu:** tel de uren per week op die uw team aan de taken hierboven besteedt, en vermenigvuldig met uw loonkosten per uur
-- **Na [automatisering door Webimot](/systems):** een deel van die uren kan naar waardevoller werk; hoe groot dat deel is, hangt af van de workflow
+- **Na [automatisering door Webimot](/services/ai-ops-autopilot):** een deel van die uren kan naar waardevoller werk; hoe groot dat deel is, hangt af van de workflow
 
 Vergelijk dat met de kosten om de automatisering te bouwen en te laten draaien. Hoe snel het zich terugbetaalt, hangt af van hoeveel uren u vrijmaakt en wat het bouwen kost. Reken het dus uit met uw eigen cijfers.
 

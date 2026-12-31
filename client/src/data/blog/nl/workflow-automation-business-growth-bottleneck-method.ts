@@ -56,9 +56,9 @@ Elk bedrijf is anders, dus meet uw eigen workflow. Dit zijn de plekken waar het 
 
 | Stap in de workflow | Waarom werk wacht | Een gebruikelijke oplossing |
 | --- | --- | --- |
-| Eerste antwoord op een aanvraag | Aanvragen komen buiten kantooruren binnen | Een AI-agent antwoordt meteen en stelt de eerste vragen ([AI en automatisering](/systems#ai-automation)) |
-| Opvolging na een offerte | Niemand heeft tijd om na te bellen | Automatische opvolging die stopt zodra de klant antwoordt ([AI en automatisering](/systems#ai-automation)) |
-| Gegevens en documenten invoeren | Gebeurt in stapels als er tijd is | Documenten worden gelezen en ingevoerd zodra ze binnenkomen ([AI en automatisering](/systems#ai-automation)) |
+| Eerste antwoord op een aanvraag | Aanvragen komen buiten kantooruren binnen | Een AI-agent antwoordt meteen en stelt de eerste vragen ([AI Receptionist op WhatsApp](/products/whatsapp-ai)) |
+| Opvolging na een offerte | Niemand heeft tijd om na te bellen | Automatische opvolging die stopt zodra de klant antwoordt ([AI en automatisering](/services/ai-ops-autopilot)) |
+| Gegevens en documenten invoeren | Gebeurt in stapels als er tijd is | Documenten worden gelezen en ingevoerd zodra ze binnenkomen ([AI en automatisering](/services/ai-ops-autopilot)) |
 | Rapportage | Cijfers worden elke maand met de hand verzameld | Een weekrapport dat vanzelf klaarstaat ([digitale systemen](/systems#digital-systems)) |
 
 ## Een uitgewerkt voorbeeld
@@ -97,5 +97,5 @@ Niet om te beginnen. In kaart brengen en meten kan op papier. Sommige knelpunten
 - Breng één workflow in kaart, meet waar werk wacht, los die stap op en meet opnieuw.
 - Haal een stap eerst weg of maak hem eenvoudiger voordat u hem automatiseert, en laat gesprekken waarin vertrouwen ontstaat bij mensen.
 
-De [gratis digitaliseringscheck](/contact) van Webimot kijkt naar uw belangrijkste workflow en noemt het knelpunt. Bekijk [onze diensten](/systems).
+De [gratis digitaliseringscheck](/contact) van Webimot kijkt naar uw belangrijkste workflow en noemt het knelpunt. Lees ook hoe wij [processen automatiseren](/services/ai-ops-autopilot).
 `;

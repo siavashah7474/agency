@@ -23,7 +23,7 @@ Oudere tools stopten bij OCR: ze maakten van een scan tekst en lieten de rest aa
 3. **Doorsturen.** Het document gaat waar het hoort: goedgekeurde facturen naar de boekhouding, intakeformulieren naar het CRM, contracten naar de lijst om te tekenen en de klantmap, uitzonderingen naar een vaste persoon met een reden in één regel ("totaal wijkt €12,40 af van de regels").
 4. **Bijwerken.** Gecontroleerde gegevens komen in uw vaste systeem — Xero, QuickBooks, Exact, Moneybird, HubSpot, Pipedrive, Google Sheets — en het origineel wordt opgeborgen met een link, zodat een accountant of collega het binnen een paar seconden vindt.
 
-Dit hoort bij de dienst [AI en automatisering](/systems#ai-automation) van Webimot: die leest de documenten, zet de gegevens op de juiste plek en geeft een mens alleen de gevallen waar een oordeel voor nodig is.
+Dit hoort bij de dienst [AI en automatisering](/services/ai-ops-autopilot) van Webimot: die leest de documenten, zet de gegevens op de juiste plek en geeft een mens alleen de gevallen waar een oordeel voor nodig is.
 
 ## OCR, sjablonen of AI: drie manieren om invoerwerk te automatiseren
 

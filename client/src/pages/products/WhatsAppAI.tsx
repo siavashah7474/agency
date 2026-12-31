@@ -13,7 +13,8 @@ import { useTexts } from "@/i18n/tri";
 const PATH = "/products/whatsapp-ai";
 const ASK = "AI Receptionist";
 
-const SCHEMA = {
+/** What search engines read about the page. The questions are the ones the visitor sees, in the visitor's language. */
+const schemaFor = (faqs: { question: string; answer: string }[]) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -28,9 +29,9 @@ const SCHEMA = {
       provider: { "@type": "Organization", name: "Webimot Agency", url: "https://webimot.com" },
       featureList: [...SOLUTIONS, ...EXTRAS].map((f) => f.title),
     },
-    faqSchema(FAQS),
+    faqSchema(faqs),
   ],
-};
+});
 
 /** The flagship product. The visitor's own opening hours lead the page, then the assistant itself. */
 export default function WhatsAppAIPage() {
@@ -40,11 +41,14 @@ export default function WhatsAppAIPage() {
   const clinics = useTexts(CLINICS);
   const k = (key: string, english: string) => t(`whatsappAiPage.${key}`, english);
   const name = PRODUCTS[0].name;
-  const faqs = FAQS.map((f, i) => ({ question: k(`faq.items.${i}.question`, f.question), answer: k(`faq.items.${i}.answer`, f.answer) }));
+  // A language can add questions of its own (faq.extra), after the second one.
+  const extra = t("whatsappAiPage.faq.extra", { returnObjects: true, defaultValue: [] }) as { question: string; answer: string }[];
+  const shared = FAQS.map((f, i) => ({ question: k(`faq.items.${i}.question`, f.question), answer: k(`faq.items.${i}.answer`, f.answer) }));
+  const faqs = [...shared.slice(0, 2), ...(Array.isArray(extra) ? extra : []), ...shared.slice(2)];
   const demo = L("Plan a demo", "Plan een demo", "Demo planlayın");
 
   return (
-    <Page seo={{ path: PATH, title: "AI Receptionist on WhatsApp for Clinics and Businesses", description: "An AI receptionist on your own WhatsApp number. It answers after closing time, books appointments and hands over to your team. Now in test at a private clinic.", keywords: "WhatsApp AI agent, AI receptionist, WhatsApp Business AI assistant, WhatsApp appointment booking, after hours customer messages", schema: SCHEMA }}>
+    <Page seo={{ path: PATH, title: "AI Receptionist on WhatsApp for Clinics and Businesses", description: "An AI receptionist on your own WhatsApp number. It answers after closing time, books appointments and hands over to your team. Now in test at a private clinic.", keywords: "WhatsApp AI agent, AI receptionist, WhatsApp Business AI assistant, WhatsApp appointment booking, after hours customer messages", schema: schemaFor(faqs) }}>
       <PageHero layout="stack" title={<>{k("hero.title", "Stop losing customers to")} {k("hero.titleHighlight", "unanswered WhatsApp messages")}</>} lead={k("hero.lead", "An AI assistant on your own WhatsApp Business number. It answers when your team cannot, in the customer's language, asks the questions you would ask, books the appointment and hands over to a person when needed. It is now being tested at a private clinic, and we set it up for each business separately.")}
         crumbs={[{ label: k("breadcrumb.systems", "Services"), href: "/systems" }, { label: name }]}
         actions={<Actions dark main={{ label: demo, ask: ASK, testId: "button-receptionist-demo" }} second={{ label: L("Try the assistant", "Probeer de assistent", "Asistanı deneyin"), href: "#try-it" }} />}>

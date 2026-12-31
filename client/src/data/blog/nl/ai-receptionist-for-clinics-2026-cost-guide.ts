@@ -11,7 +11,7 @@ Een moderne AI-receptionist is geen chatbot met knoppen en vaste antwoorden. Het
 - **WhatsApp en webchat** — antwoordt meteen, 24/7, ook in het weekend en op feestdagen
 - **Talen** — herkent automatisch de taal van de patiënt en antwoordt daarin (Duits, Arabisch, Engels, Nederlands, Russisch, Frans, Turks en meer dan 40 andere)
 - **Eerste vragen** — vraagt wat uw coördinatoren ook vragen: behandeling, planning, budget, aandachtspunten in de medische voorgeschiedenis, woonplaats
-- **Foto's verzamelen** — neemt foto's van haar, tanden of huid aan, controleert of ze compleet en bruikbaar zijn en ordent ze voor de arts, die beslist of iemand in aanmerking komt en wat het behandelplan wordt (lees onze gids over [foto's beoordelen met Vision AI](/blog/vision-ai-photo-evaluation-medical-tourism))
+- **Foto's verzamelen** — neemt foto's van haar, tanden of huid aan, controleert of ze compleet en bruikbaar zijn en ordent ze voor de arts, die beslist of iemand in aanmerking komt en wat het behandelplan wordt
 - **Boeken** — biedt vrije tijden uit Google Agenda of Calendly aan en bevestigt het consult
 - **Overdracht** — geeft het gesprek aan een vaste coördinator zodra een patiënt om een mens vraagt, een complicatie noemt of klaar is om een aanbetaling te doen
 - **Opvolging** — stuurt een herinnering aan patiënten die stil werden na een offerte (meestal als onderdeel van een apart opvolgsysteem)
@@ -121,7 +121,7 @@ Sommige producten hebben een spraakagent die oproepen aanneemt, gegevens noteert
 
 ### Is een AI-receptionist geschikt voor een tandartspraktijk, of alleen voor haarklinieken?
 
-Hij werkt voor elke kliniek met aanvragen die zich herhalen en haast hebben: tandheelkunde, haartransplantatie, cosmetische chirurgie, ivf, dermatologie en bureaus voor medisch toerisme. De kennis en de regels voor foto's verschillen; het systeem is hetzelfde. Bekijk [AI-systemen voor klinieken](/clinics).
+Hij werkt voor elke kliniek met aanvragen die zich herhalen en haast hebben: tandheelkunde, haartransplantatie, cosmetische chirurgie, ivf, dermatologie en bureaus voor medisch toerisme. De kennis en de regels voor foto's verschillen; het systeem is hetzelfde. Bekijk onze [AI Receptionist voor klinieken en tandartsen](/clinics).
 
 ### Weten patiënten dat ze met AI praten?
 

@@ -171,5 +171,5 @@ Verdeel uw content over deze thema's:
 
 Succes op social media komt niet van de ene op de andere dag. Het vraagt om volhouden, goede content en een plan.
 
-Hulp nodig bij wat er gebeurt nadat iemand interesse toont? [Webimot](/) beheert Meta-advertenties op Facebook en Instagram en verbindt ze met een AI-assistent op WhatsApp. Zo krijgt elke nieuwe aanvraag meteen antwoord, en een herinnering als het stil blijft. [Vraag een gratis digitaliseringscheck aan](/contact): een gesprek en een korte samenvatting op papier met uw 3 belangrijkste verbeteringen.
+Hulp nodig bij wat er gebeurt nadat iemand interesse toont? [Webimot](/) beheert Meta-advertenties op Facebook en Instagram en verbindt ze met een [AI-assistent op WhatsApp](/products/whatsapp-ai). Zo krijgt elke nieuwe aanvraag meteen antwoord, en een herinnering als het stil blijft. [Vraag een gratis digitaliseringscheck aan](/contact): een gesprek en een korte samenvatting op papier met uw 3 belangrijkste verbeteringen.
 `;

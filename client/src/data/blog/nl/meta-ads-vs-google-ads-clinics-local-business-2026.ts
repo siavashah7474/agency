@@ -18,7 +18,7 @@ Wat is veranderd, is de automatisering. Performance Max en zoekcampagnes met bre
 
 De cijfers bevestigen de prijs van interesse. De benchmarks van LocaliQ voor zoekadvertenties in 2026 geven over alle sectoren een gemiddelde van $5,42 per klik en $66,69 per aanvraag. Voor tandartsen is dat $8,00 per klik en $72,97 per aanvraag, en voor artsen en chirurgen $4,76 en $40,04. Het zijn Amerikaanse cijfers ([LocaliQ](https://localiq.com/blog/search-advertising-benchmarks/)). Laat een kliniek bij die prijzen een op de vier aanvragen onbeantwoord, dan verbrandt ze een kwart van haar budget voordat iemand een patiënt spreekt.
 
-Waar Google wint: zoekopdrachten naar een behandeling of "bij mij in de buurt", dringende diensten waarbij niemand op Instagram zit, zoekopdrachten voor medisch toerisme met een stad en een behandeling (lees onze gids over [Google Ads voor medisch toerisme](/blog/google-ads-medical-tourism-2025)), en het beschermen van uw merknaam. Onze [Google Ads-dienst](/services/google-ads) maakt zoekcampagnes die aanvragen doorgeven aan een systeem dat meteen antwoordt, en niet aan een contactformulier.
+Waar Google wint: zoekopdrachten naar een behandeling of "bij mij in de buurt", dringende diensten waarbij niemand op Instagram zit, zoekopdrachten voor medisch toerisme met een stad en een behandeling, en het beschermen van uw merknaam. Onze [Google Ads-dienst](/services/google-ads) maakt zoekcampagnes die aanvragen doorgeven aan een systeem dat meteen antwoordt, en niet aan een contactformulier.
 
 ## Meta Ads voor klinieken en lokale bedrijven in 2026
 

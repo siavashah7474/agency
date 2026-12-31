@@ -135,5 +135,7 @@ SEO is geen snelle oplossing. Reken op:
 
 Maar het loont: blijvend, gratis bezoek van mensen die actief naar uw diensten zoeken.
 
+Een patiënt die u via Google vindt, schrijft vaak buiten openingstijden. Bekijk hoe een [AI Receptionist voor klinieken](/clinics) dan antwoordt.
+
 Hulp nodig om van bezoekers uit Google geboekte afspraken te maken? [Vraag een gratis digitaliseringscheck aan](/contact). Dat is een gesprek, gevolgd door een korte samenvatting op papier met uw 3 belangrijkste verbeteringen.
 `;

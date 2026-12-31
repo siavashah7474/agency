@@ -4,7 +4,7 @@ export default `
 
 Elk groeiend bedrijf betaalt een onzichtbare belasting op de loonkosten: tijd om informatie van het ene systeem naar het andere te brengen. Verkopers kopiëren aanvragen uit e-mails naar het CRM. De administratie typt factuurgegevens in de boekhouding. Managers halen elke maandag cijfers uit vijf systemen en plakken ze in een gedeelde spreadsheet.
 
-Niets hiervan levert waarde op. Alles kost geld. En veel ervan is te automatiseren met [AI-automatisering van Webimot](/systems).
+Niets hiervan levert waarde op. Alles kost geld. En veel ervan is te automatiseren met [AI-automatisering van Webimot](/services/ai-ops-autopilot).
 
 Handmatig werk met gegevens is traag, geeft fouten die later hersteld moeten worden, en groeit met elke nieuwe medewerker en elke nieuwe tool.
 
@@ -16,7 +16,7 @@ Het goede nieuws: uw systemen zo verbinden dat gegevens vanzelf doorstromen, is 
 Tot voor kort had u ontwikkelaars, maatwerkkoppelingen en maanden voorbereiding nodig om invoerwerk te automatiseren. Voor de meeste kleine en middelgrote bedrijven was dat te duur.
 
 ### De nieuwe situatie
-[Het AI-automatiseringsplatform van Webimot](/systems), gebouwd op Make.com, n8n en eigen AI-agents, maakt inrichten veel sneller en betaalbaarder dan een softwareproject op maat. Een bedrijf met gewone tools in de cloud kan een groot deel van het invoerwerk automatiseren. Bekijk [webimot.com](/).
+[Het AI-automatiseringsplatform van Webimot](/services/ai-ops-autopilot), gebouwd op Make.com, n8n en eigen AI-agents, maakt inrichten veel sneller en betaalbaarder dan een softwareproject op maat. Een bedrijf met gewone tools in de cloud kan een groot deel van het invoerwerk automatiseren. Bekijk [webimot.com](/).
 
 ## De vijf soorten invoerwerk die u het best kunt wegnemen
 
