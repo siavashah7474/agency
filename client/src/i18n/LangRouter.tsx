@@ -26,10 +26,13 @@ function LanguageSync() {
     const tail = window.location.search + window.location.hash;
     if (lang !== "en") {
       if (!isTranslated(lang, path)) {
-        browserNavigate(path + tail, { replace: true });
+        browserNavigate(localizePath(path, "en") + tail, { replace: true });
         return;
       }
       setPreferredLang(lang);
+    } else if (!isTranslated("en", path)) {
+      browserNavigate(localizePath(path, "en") + tail, { replace: true });
+      return;
     } else if (!isPrerendering) {
       const preferred = getPreferredLang();
       if (preferred !== "en" && isTranslated(preferred, path)) {

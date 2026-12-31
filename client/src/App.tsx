@@ -47,6 +47,10 @@ const AestheticClinics = industry("AestheticClinics");
 const RealEstate = industry("RealEstate");
 const ProfessionalServices = industry("ProfessionalServices");
 const GrowingCompanies = industry("GrowingCompanies");
+// Written for one market, in one language: see i18n/single-language-pages.json.
+const DentalReceptionist = lazyWithPreload(() => import("@/pages/focus/DentalReceptionist"));
+const PhoneOrWhatsApp = lazyWithPreload(() => import("@/pages/focus/PhoneOrWhatsApp"));
+const HealthTourismCrm = lazyWithPreload(() => import("@/pages/focus/HealthTourismCrm"));
 const AiOffice = lazyWithPreload(() => import("@/pages/AiOffice"));
 const FreeCheck = lazyWithPreload(() => import("@/pages/FreeCheck"));
 const importServiceDetail = () => import("@/pages/ServiceDetail");
@@ -79,7 +83,7 @@ const AriaChat = lazy(() => import("@/components/whatsapp-ai/AriaChat"));
 // One chat on every page: Aria, a guided lead chat. Clinic pages get the clinic questions.
 function SiteChat() {
   const [location] = useLocation();
-  const clinic = ["/products/whatsapp-ai", "/clinics", "/industries/aesthetic-clinics"].includes(location);
+  const clinic = ["/products/whatsapp-ai", "/clinics", "/industries/aesthetic-clinics", "/ai-receptionist-tandartspraktijk", "/ai-receptionist-telefoon-of-whatsapp"].includes(location);
   return <AriaChat key={clinic ? "clinic" : "general"} variant={clinic ? "clinic" : "general"} />;
 }
 const importExitIntentPopup = () => import("@/components/ExitIntentPopup");
@@ -96,6 +100,9 @@ const routeImporters: [string, PreloadableComponent][] = [
   ["/industries/real-estate", RealEstate],
   ["/industries/professional-services", ProfessionalServices],
   ["/industries/growing-companies", GrowingCompanies],
+  ["/ai-receptionist-tandartspraktijk", DentalReceptionist],
+  ["/ai-receptionist-telefoon-of-whatsapp", PhoneOrWhatsApp],
+  ["/saglik-turizmi-crm", HealthTourismCrm],
   ["/ai-office", AiOffice],
   ["/digitalization-check", FreeCheck],
   ["/services/digital-transformation", DigitalTransformation],
@@ -163,6 +170,9 @@ function Router() {
         <Route path="/industries/real-estate" component={RealEstate} />
         <Route path="/industries/professional-services" component={ProfessionalServices} />
         <Route path="/industries/growing-companies" component={GrowingCompanies} />
+        <Route path="/ai-receptionist-tandartspraktijk" component={DentalReceptionist} />
+        <Route path="/ai-receptionist-telefoon-of-whatsapp" component={PhoneOrWhatsApp} />
+        <Route path="/saglik-turizmi-crm" component={HealthTourismCrm} />
         <Route path="/ai-office" component={AiOffice} />
         <Route path="/digitalization-check" component={FreeCheck} />
         <Route path="/small-business"><Redirect to="/industries/growing-companies" replace /></Route>

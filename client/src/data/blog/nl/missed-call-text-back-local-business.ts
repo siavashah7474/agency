@@ -79,5 +79,5 @@ Ja, zolang het eerste bericht algemeen blijft en geen gezondheidsgegevens bevat.
 - Houd het bericht kort, duidelijk van uw bedrijf en over de oproep. Geef één of twee vervolgstappen.
 - Stuur het per sms en bied WhatsApp aan als keuze, en bepaal vooraf wie de antwoorden afhandelt.
 
-Webimot richt dit in als onderdeel van het opvangen van elke aanvraag, voor [groeiende bedrijven](/industries/growing-companies) en [klinieken](/clinics) in Amsterdam. Onze [gratis digitaliseringscheck](/contact) laat zien waar oproepen en berichten nu wegglippen. Schrijft de beller terug via WhatsApp, dan kan een [AI Receptionist](/products/whatsapp-ai) het gesprek overnemen.
+Webimot richt dit in als onderdeel van het opvangen van elke aanvraag, voor [groeiende bedrijven](/industries/growing-companies) en [klinieken](/clinics) in Amsterdam. Onze [gratis digitaliseringscheck](/contact) laat zien waar oproepen en berichten nu wegglippen. Schrijft de beller terug via WhatsApp, dan kan een [AI Receptionist](/products/whatsapp-ai) het gesprek overnemen. Twijfelt u of uw patiënten liever bellen of schrijven, lees dan [telefoon of WhatsApp: welke AI-receptionist past](/ai-receptionist-telefoon-of-whatsapp).
 `;

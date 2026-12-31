@@ -7,7 +7,7 @@ import DemoVideo from "@/components/whatsapp-ai/DemoVideo";
 import { textLink } from "@/components/home2027/style";
 import { CLINICS } from "@/data/clinicsData";
 import { DESIGNED_FOR, EXTRAS, FAQS, GUARDRAILS, NOT_FOR, POSTS, SOLUTIONS, STEPS, USE_CASES } from "@/data/whatsappAiPage";
-import { useDigital, useL } from "@/i18n/useDigital";
+import { useDigital, useL, useSiteLang } from "@/i18n/useDigital";
 import { useTexts } from "@/i18n/tri";
 
 const PATH = "/products/whatsapp-ai";
@@ -37,6 +37,7 @@ const schemaFor = (faqs: { question: string; answer: string }[]) => ({
 export default function WhatsAppAIPage() {
   const { t } = useTranslation();
   const L = useL();
+  const lang = useSiteLang();
   const { PRODUCTS } = useDigital();
   const clinics = useTexts(CLINICS);
   const k = (key: string, english: string) => t(`whatsappAiPage.${key}`, english);
@@ -84,6 +85,7 @@ export default function WhatsAppAIPage() {
           {USE_CASES.map((u, i) => <div key={u.industry} className="rounded-3xl bg-[#e9f0f9] p-7"><dt className="text-xl font-semibold text-[#0c2d5a]">{k(`whoIsItFor.other.items.${i}.industry`, u.industry)}</dt><dd className="mt-2 leading-relaxed text-slate-600">{k(`whoIsItFor.other.items.${i}.useCase`, u.useCase)}</dd></div>)}
         </dl>
         <Link href="/clinics" className={`mt-8 text-lg ${textLink}`}>{L("See what we do for clinics", "Bekijk wat we voor klinieken doen", "Klinikler için ne yapıyoruz, görün")}</Link>
+        {lang === "nl" && <Link href="/ai-receptionist-telefoon-of-whatsapp" className={`mt-3 text-lg sm:ms-10 ${textLink}`}>Bellen uw klanten liever? Vergelijk telefoon en WhatsApp</Link>}
       </Section>
 
       <CaseTeaser slug="gorkem-atsal-clinic" {...clinics.work} />

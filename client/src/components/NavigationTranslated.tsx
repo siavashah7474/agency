@@ -9,7 +9,7 @@ import { useBookingModal } from "@/hooks/use-booking-modal";
 import { useTranslation } from "react-i18next";
 import { useDir } from "@/i18n/useDir";
 import { navigate as browserNavigate } from "wouter/use-browser-location";
-import { isTranslated, localizePath, setPreferredLang, type Lang } from "@/i18n/routes";
+import { setPreferredLang, switchPath, type Lang } from "@/i18n/routes";
 
 const LANGUAGES = [
   { code: "en", label: "EN", name: "English" },
@@ -45,7 +45,7 @@ export default function Navigation() {
   // to that language's home page when this page only exists in English.
   const switchLanguage = (code: Lang) => {
     setPreferredLang(code);
-    browserNavigate(code === "en" ? location : isTranslated(code, location) ? localizePath(location, code) : `/${code}`);
+    browserNavigate(switchPath(location, code));
   };
 
   // The Services menu: who we help and the AI agents sit side by side, ads after them.

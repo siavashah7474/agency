@@ -56,7 +56,7 @@ De kern: de goedkoopste optie per maand is zelden de goedkoopste per geboekte pa
 
 ### 1. Software die u zelf instelt (per gebruiker of per minuut)
 
-Algemene tools voor een AI-receptionist worden als maandabonnement verkocht, vaak met kosten per minuut voor telefoongesprekken en een limiet op het aantal gesprekken. Goedkope tools zien er op papier aantrekkelijk uit, maar weten vaak niets van klinieken, kunnen niet met foto's omgaan en zijn niet op meerdere talen afgestemd. Iemand uit uw team wordt dan de beheerder, en de fouten van de eerste maand gebeuren bij echte patiënten.
+Algemene tools voor een AI-receptionist worden als maandabonnement verkocht, vaak met kosten per minuut voor telefoongesprekken en een limiet op het aantal gesprekken. Goedkope tools zien er op papier aantrekkelijk uit, maar weten vaak niets van klinieken, kunnen niet met foto's omgaan en zijn niet op meerdere talen afgestemd. Iemand uit uw team wordt dan de beheerder, en de fouten van de eerste maand gebeuren bij echte patiënten. Weet u nog niet of u een assistent voor de telefoon of voor berichten zoekt, vergelijk dan eerst [AI-telefoniste en AI-receptionist op WhatsApp](/ai-receptionist-telefoon-of-whatsapp).
 
 ### 2. Beheerde dienst (wij doen het voor u)
 

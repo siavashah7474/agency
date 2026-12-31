@@ -12,7 +12,7 @@ export interface ClinicTexts {
   data: { title: string; text: string; points: string[] };
   travel: { title: string; text: string; points: string[] };
   work: { title: string; text: string; link: string };
-  more: { title: string; items: { name: string; text: string; href: string }[] };
+  more: { title: string; items: { name: string; text: string; href: string }[]; /** Pages that exist in this language only. */ also?: { name: string; href: string }[] };
   faqTitle: string;
   faqs: { question: string; answer: string }[];
   closing: { title: string; text: string; cta: string };
@@ -144,6 +144,10 @@ export const CLINICS: Record<SiteLang, ClinicTexts> = {
         { name: "Website en advertenties", text: "Een website waar patiënten vragen en afspraken kwijt kunnen, en advertenties waarvan u ziet welke aanvragen opleveren.", href: "/systems#online-growth" },
         { name: "CRM en planning", text: "Aanvragen, afspraken en opvolging op één plek in plaats van in losse lijsten.", href: "/systems#digital-systems" },
       ],
+      also: [
+        { name: "AI-receptionist voor tandartspraktijken", href: "/ai-receptionist-tandartspraktijk" },
+        { name: "Telefoon of WhatsApp: wat past bij uw praktijk?", href: "/ai-receptionist-telefoon-of-whatsapp" },
+      ],
     },
     faqTitle: "Wat klinieken en tandartsen het eerst vragen",
     faqs: [
@@ -214,6 +218,7 @@ export const CLINICS: Record<SiteLang, ClinicTexts> = {
         { name: "Web sitesi ve reklam", text: "Hastaların soru sorup randevu isteyebildiği bir site ve hangisinin talep getirdiğini gördüğünüz reklamlar.", href: "/systems#online-growth" },
         { name: "CRM ve planlama", text: "Talepler, randevular ve takip, ayrı listeler yerine tek yerde.", href: "/systems#digital-systems" },
       ],
+      also: [{ name: "Yurt dışından hasta alıyorsanız: sağlık turizmi CRM'i", href: "/saglik-turizmi-crm" }],
     },
     faqTitle: "Kliniklerin ilk sordukları",
     faqs: [

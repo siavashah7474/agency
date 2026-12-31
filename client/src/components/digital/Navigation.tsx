@@ -5,7 +5,7 @@ import { useState, useRef, useEffect, type PointerEvent as ReactPointerEvent } f
 import { useBookingModal } from "@/hooks/use-booking-modal";
 import { navigate as browserNavigate } from "wouter/use-browser-location";
 import { SERVICE_PAGES, type Product, type ServiceId } from "@/data/digitalData";
-import { isTranslated, localizePath, setPreferredLang, type Lang } from "@/i18n/routes";
+import { setPreferredLang, switchPath, type Lang } from "@/i18n/routes";
 import { useDigital, useL } from "@/i18n/useDigital";
 
 const ICONS: Record<ServiceId, LucideIcon> = {
@@ -30,7 +30,7 @@ function LanguageSwitch({ large = false, onChoose }: { large?: boolean; onChoose
     setPreferredLang(code);
     onChoose?.();
     if (code === current) return;
-    browserNavigate(code === "en" ? location : isTranslated(code, location) ? localizePath(location, code) : `/${code}`);
+    browserNavigate(switchPath(location, code));
     window.scrollTo(0, 0);
   };
   return (

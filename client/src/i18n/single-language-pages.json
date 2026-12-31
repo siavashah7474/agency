@@ -1,0 +1,14 @@
+{
+  "/ai-receptionist-tandartspraktijk": {
+    "lang": "nl",
+    "elsewhere": "/clinics"
+  },
+  "/ai-receptionist-telefoon-of-whatsapp": {
+    "lang": "nl",
+    "elsewhere": "/products/whatsapp-ai"
+  },
+  "/saglik-turizmi-crm": {
+    "lang": "tr",
+    "elsewhere": "/industries/aesthetic-clinics"
+  }
+}

@@ -89,7 +89,7 @@ Yapay zekâ ile takip dizisi kurmak karmaşık bir teknik proje değildir. Webim
 - Kliniğin mevcut WhatsApp Business numarasına bağlantı
 - Teklifle birlikte gelen takvime göre yayına alma
 
-Klinik ekibinden teknik iş istenmez. Sistemi sağlayıcı ayarlar, yayına alır ve sürdürür.
+Klinik ekibinden teknik iş istenmez. Sistemi sağlayıcı ayarlar, yayına alır ve sürdürür. Takibin kayıtları için bir sistem arıyorsanız [sağlık turizmi CRM'i nasıl seçilir](/saglik-turizmi-crm) sayfasına bakın.
 
 Webimot'un WhatsApp yapay zekâ asistanı ilk yanıtı, ön elemeyi, takibi ve devri üstlenir: tamamen yönetilir ve gece gündüz hemen yanıt verir. [Webimot'un WhatsApp yapay zekâ asistanının nasıl çalıştığını görün](/products/whatsapp-ai) ya da [ücretsiz dijitalleşme analizi isteyin](/contact): bir görüşme ve en önemli 3 iyileştirmenizi içeren kısa bir yazılı özet.
 

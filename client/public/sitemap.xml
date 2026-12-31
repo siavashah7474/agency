@@ -388,6 +388,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/ai-office"/>
   </url>
   <url>
+    <loc>https://webimot.com/nl/ai-receptionist-tandartspraktijk</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://webimot.com/nl/ai-receptionist-telefoon-of-whatsapp</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://webimot.com/nl/blog</loc>
     <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
@@ -1145,7 +1155,7 @@
   </url>
   <url>
     <loc>https://webimot.com/tr/blog/meta-ads-vs-google-ads-clinics-local-business-2026</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/blog/meta-ads-vs-google-ads-clinics-local-business-2026"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/blog/meta-ads-vs-google-ads-clinics-local-business-2026"/>
@@ -1172,7 +1182,7 @@
   </url>
   <url>
     <loc>https://webimot.com/tr/blog/replace-manual-followup-ai-medical-clinic</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/blog/replace-manual-followup-ai-medical-clinic"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/blog/replace-manual-followup-ai-medical-clinic"/>
@@ -1253,7 +1263,7 @@
   </url>
   <url>
     <loc>https://webimot.com/tr/clinics</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/clinics"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/clinics"/>
@@ -1280,7 +1290,7 @@
   </url>
   <url>
     <loc>https://webimot.com/tr/industries/aesthetic-clinics</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/industries/aesthetic-clinics"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/industries/aesthetic-clinics"/>
@@ -1342,6 +1352,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webimot.com/products/whatsapp-ai"/>
   </url>
   <url>
+    <loc>https://webimot.com/tr/saglik-turizmi-crm</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://webimot.com/tr/services/ai-ops-autopilot</loc>
     <lastmod>2026-12-27</lastmod>
     <priority>0.6</priority>
@@ -1352,7 +1367,7 @@
   </url>
   <url>
     <loc>https://webimot.com/tr/services/crm-integrations</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://webimot.com/services/crm-integrations"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://webimot.com/tr/services/crm-integrations"/>

@@ -3,7 +3,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { SiInstagram } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
 import { EMAIL, SERVICE_PAGES, WHATSAPP_LINK } from "@/data/digitalData";
-import { useDigital, useL } from "@/i18n/useDigital";
+import { useDigital, useL, useSiteLang } from "@/i18n/useDigital";
 
 // Shared link styles: one look for every footer link, with a visible keyboard focus ring
 const focusRing = "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-[#020817]";
@@ -14,6 +14,7 @@ const headingClass = "mb-4 text-xs font-semibold uppercase tracking-[0.15em] tex
 export default function Footer() {
   const { PRODUCTS, SERVICES } = useDigital();
   const L = useL();
+  const lang = useSiteLang();
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-[#020817]" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">{L("Footer", "Voettekst", "Alt bilgi")}</h2>
@@ -64,6 +65,7 @@ export default function Footer() {
                 ["/industries/real-estate", L("Real estate", "Makelaars", "Emlak")],
                 ["/industries/professional-services", L("Professional services", "Zakelijke diensten", "Profesyonel hizmetler")],
                 ["/industries/growing-companies", L("Growing companies", "Groeiende bedrijven", "Büyüyen şirketler")],
+                ...(lang === "nl" ? [["/ai-receptionist-tandartspraktijk", "Tandartspraktijken"] as const] : lang === "tr" ? [["/saglik-turizmi-crm", "Sağlık turizmi"] as const] : []),
               ] as const).map(([href, name]) => <li key={href}><Link href={href} data-testid={`link-footer-${href.split("/").pop()}`} className={linkClass}>{name}</Link></li>)}
             </ul>
           </div>

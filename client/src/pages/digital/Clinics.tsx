@@ -158,6 +158,7 @@ export default function Clinics() {
                   </li>
                 ))}
               </ul>
+              {c.more.also && <ul className="mt-12 flex flex-col gap-x-12 gap-y-3 border-t border-[#c9d8ec] pt-7 text-lg md:flex-row md:flex-wrap">{c.more.also.map((a) => <li key={a.href}><Link href={a.href} className={textLink}>{a.name}</Link></li>)}</ul>}
             </div>
           </section>
 

@@ -73,7 +73,7 @@ Aklınızda tutacağınız kural: iki platformda da yasal sağlık hizmetlerinin
 
 1. **Yavaş yanıt.** Hennessey Digital 2025'te ABD'de 1.333 hukuk bürosunu inceledi. Çevrimiçi formlara yanıt süresinin ortancası 13 dakikaydı, ama yalnızca %25'i beş dakika içinde döndü, %26'sı ise hiç yanıt vermedi ([Hennessey Digital](https://hennessey.com/2025-lead-form-response-time-study/)). Hukuk büroları taleplere çok önem veren bir sektördür. Meta taleplerinin çoğunun geldiği akşam ve hafta sonlarında yoğun bir klinik bankosunun daha iyi olması pek olası değil.
 2. **Takip olmaması.** Salı günü fiyat soran hastaya çarşamba teklif verilir, sonra kendi hâline bırakılır. En çok Meta talep reklamları etkilenir: talep maliyeti harika, randevu başına maliyet berbat görünür ve süreç sorunu platformun suçu sayılır.
-3. **Kaynağın bilinmemesi.** Reklam Yöneticisi 120 talep der, takvim 14 görüşme gösterir ve hangi kampanyanın hangi hastayı getirdiğini kimse söyleyemez. Sağlıktaki izleme kısıtları nedeniyle tek güvenilir kaynak kendi CRM'inizdir.
+3. **Kaynağın bilinmemesi.** Reklam Yöneticisi 120 talep der, takvim 14 görüşme gösterir ve hangi kampanyanın hangi hastayı getirdiğini kimse söyleyemez. Sağlıktaki izleme kısıtları nedeniyle tek güvenilir kaynak kendi CRM'inizdir. Yurt dışından hasta alıyorsanız [sağlık turizmi CRM'i](/saglik-turizmi-crm) sayfamız nelere bakmanız gerektiğini anlatır.
 
 ## Yapay zekâ ile talep toplama ve takip sistemi ikinci yarıyı nasıl düzeltir
 

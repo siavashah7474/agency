@@ -56,6 +56,9 @@ const TRANSLATED = JSON.parse(await fs.readFile(path.join(ROOT, "client", "src",
 const LANG_CODES = Object.keys(TRANSLATED);
 const localized = (lang, base) => (lang === "en" ? base : `/${lang}${base === "/" ? "" : base}`);
 for (const lang of LANG_CODES) for (const base of TRANSLATED[lang]) SEEDS.push(localized(lang, base));
+// Pages that exist in one language only.
+const SINGLE = JSON.parse(await fs.readFile(path.join(ROOT, "client", "src", "i18n", "single-language-pages.json"), "utf8"));
+for (const [base, { lang }] of Object.entries(SINGLE)) SEEDS.push(localized(lang, base));
 // Hidden pages: nothing links to them, but their addresses must keep working.
 const HIDDEN = JSON.parse(await fs.readFile(path.join(ROOT, "client", "src", "data", "hidden-pages.json"), "utf8"));
 SEEDS.push(...Object.keys(HIDDEN.pages), ...HIDDEN.posts.map((slug) => `/blog/${slug}`), "/about", "/sia-ahmadi", "/blog", "/contact");

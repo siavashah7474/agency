@@ -4,7 +4,10 @@
 // English. Pages that are not translated exist only in English, so a translated page links to
 // the English URL for them. translated-routes.json is the single list of translated pages; the
 // pre-render script (scripts/prerender.mjs) reads the same file.
+// A few pages are written for one market and exist in that language only; single-language-pages.json
+// names them, with the page that answers the same question in the other languages.
 import translated from "./translated-routes.json";
+import singleLanguage from "./single-language-pages.json";
 
 export const SITE = "https://webimot.com";
 export const LANGS = ["en", "tr", "nl", "es", "ar"] as const;
@@ -17,6 +20,7 @@ const VISIBLE: readonly Lang[] = ["en", "nl", "tr"];
 export const isVisibleLang = (lang: Lang) => VISIBLE.includes(lang);
 
 const TRANSLATED = translated as Record<PrefixedLang, string[]>;
+const ONLY = singleLanguage as Record<string, { lang: PrefixedLang; elsewhere: string }>;
 const PREF_KEY = "i18nextLng";
 
 const isPrefixed = (lang: string): lang is PrefixedLang => lang !== "en" && (LANGS as readonly string[]).includes(lang);
@@ -29,16 +33,28 @@ export function splitLang(pathname: string): { lang: Lang; path: string } {
   return { lang: "en", path: clean(pathname) };
 }
 
+/** Does this page exist in `lang`? */
 export function isTranslated(lang: Lang, path: string): boolean {
+  const only = ONLY[clean(path)];
+  if (only) return only.lang === lang;
   return lang === "en" || TRANSLATED[lang].includes(clean(path));
 }
 
-/** The URL of `path` in `lang`: prefixed when that page is translated, the English URL otherwise. */
+/** The URL of `path` in `lang`: prefixed when that page is translated, the English URL otherwise. A page in one language always gets its one address. */
 export function localizePath(path: string, lang: Lang): string {
-  if (lang === "en" || !path.startsWith("/") || path.startsWith("//")) return path;
+  if (!path.startsWith("/") || path.startsWith("//")) return path;
   const [, pathname, rest = ""] = path.match(/^([^?#]*)(.*)$/)!;
+  const only = ONLY[clean(pathname)];
+  if (only) return `/${only.lang}${clean(pathname)}${rest}`;
+  if (lang === "en") return path;
   if (splitLang(pathname).lang !== "en" || !isTranslated(lang, pathname)) return path;
   return `/${lang}${pathname === "/" ? "" : pathname}${rest}`;
+}
+
+/** Where the language buttons lead: the same page in `lang`, else the page that covers its subject, else the homepage. */
+export function switchPath(path: string, lang: Lang): string {
+  if (isTranslated(lang, path)) return localizePath(path, lang);
+  return localizePath(ONLY[clean(path)]?.elsewhere ?? "/", lang);
 }
 
 /** Languages a page exists in (English first), for hreflang links and the sitemap. */

@@ -4,7 +4,7 @@ import { Actions, CaseTeaser, Checks, CtaBand, DoDont, Facts, Faq, Page, PageHer
 import { FileScene, SheetScene, TravelScene, ViewingScene } from "@/components/site/demos/IndustryScenes";
 import { textLink } from "@/components/home2027/style";
 import { AESTHETIC, GROWING, PROFESSIONAL, REAL_ESTATE } from "@/data/industryPages";
-import { useL } from "@/i18n/useDigital";
+import { useL, useSiteLang } from "@/i18n/useDigital";
 import { useTexts } from "@/i18n/tri";
 
 // Four industry pages, each with its own order and its own demonstration. Medical and dental clinics
@@ -16,6 +16,7 @@ const schemaFor = (name: string, description: string, path: string, audience: st
 export function AestheticClinics() {
   const t = useTexts(AESTHETIC);
   const L = useL();
+  const lang = useSiteLang();
   const path = "/industries/aesthetic-clinics";
   return (
     <Page seo={{ path, title: "Digital Systems for Aesthetic Clinics", description: "For aesthetic, dental and hair clinics with patients from abroad: a first answer in the patient's language, one patient file and clear follow-up.", keywords: "aesthetic clinic software, medical tourism CRM, AI assistant for aesthetic clinics, international patient coordination, hair clinic WhatsApp", schema: schemaFor("Digital systems for aesthetic clinics", t.lead, path, "Aesthetic, dental and hair clinics", t.faqs) }}>
@@ -37,6 +38,7 @@ export function AestheticClinics() {
       <Section title={t.benefits.title} beside>
         <Checks className="text-lg" items={t.benefits.items} />
         <Link href="/clinics" className={`mt-8 text-lg ${textLink}`}>{L("Medical or dental clinic in your own city? See the page for clinics", "Een huisarts-, tandarts- of andere kliniek in uw eigen stad? Bekijk de pagina voor klinieken", "Kendi şehrinizde bir tıp ya da diş kliniği misiniz? Klinikler sayfasına bakın")}</Link>
+        {lang === "tr" && <Link href="/saglik-turizmi-crm" className={`mt-3 text-lg ${textLink}`}>Sağlık turizmi CRM'i nasıl seçilir ve kurulur?</Link>}
       </Section>
       <Faq title={t.faqTitle} items={t.faqs} />
       <CtaBand title={t.close.title} text={t.close.text} action={{ label: t.close.cta, ask: "AI Receptionist" }} />
